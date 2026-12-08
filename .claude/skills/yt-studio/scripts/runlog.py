@@ -49,11 +49,28 @@ def since_start(kind):
         if r['event'] == 'start' and r['kind'] == kind: i = j
     return rs[i:]
 
+def preflight_before_start(kind):
+    """The workflow runs `preflight` BEFORE `start`, so since_start() never sees it. Return the preflight logged just
+    before this run's start: same day, within STALE_H, with no other run's start/finish in between (an earlier run's
+    preflight never counts for this one)."""
+    rs = runs()
+    i = max((j for j, r in enumerate(rs) if r['event'] == 'start' and r['kind'] == kind), default=None)
+    if i is None: return None
+    t0 = datetime.datetime.fromisoformat(rs[i]['at'])
+    for r in reversed(rs[:i]):
+        if r['event'] in ('start', 'finish') and r['kind'] == kind: return None
+        if r['event'] == 'preflight':
+            age = (t0 - datetime.datetime.fromisoformat(r['at'])).total_seconds() / 3600
+            return r if r['at'][:10] == rs[i]['at'][:10] and 0 <= age < STALE_H else None
+    return None
+
 def finish(kind, status, note):
     if status in ('ok', 'no_script'):
         cur = since_start(kind)
+        pre = preflight_before_start(kind)
         okd = {r['name'] for r in cur if r['event'] == 'step' and r['status'] == 'ok'} | \
-              {'preflight' for r in cur if r['event'] == 'preflight' and r['status'] == 'ok'}
+              {'preflight' for r in cur if r['event'] == 'preflight' and r['status'] == 'ok'} | \
+              ({'preflight'} if pre and pre['status'] == 'ok' else set())
         need = STEPS + (SCRIPT_STEPS if status == 'ok' else ())
         missing = [s for s in need if s not in okd] if kind == 'daily' else []
         if missing:

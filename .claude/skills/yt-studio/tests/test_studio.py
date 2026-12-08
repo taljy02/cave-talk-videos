@@ -203,6 +203,24 @@ with tempfile.TemporaryDirectory() as d:
     for st in ('research', 'market', 'concepts', 'report', 'saved'): runlog.log(dict(event='step', kind='daily', name=st, status='ok'))
     assert runlog.finish('daily', 'no_script', 'nothing qualified')[0] == 0
     assert runlog.start('daily')[0] == 3 and runlog.runs()[-1]['event'] == 'duplicate'
+    # Preflight runs BEFORE start (the documented order) and must count; an earlier run's preflight must not
+    runlog.LOG = Path(d) / 'runs4.jsonl'
+    steps5 = ('research', 'market', 'concepts', 'report', 'saved')
+    runlog.log(dict(event='preflight', kind='daily', status='ok'))
+    assert runlog.start('daily')[0] == 0
+    for st in steps5: runlog.log(dict(event='step', kind='daily', name=st, status='ok'))
+    assert runlog.finish('daily', 'no_script', 'preflight before start')[0] == 0, runlog.runs()[-1]
+    runlog.LOG = Path(d) / 'runs5.jsonl'
+    runlog.log(dict(event='preflight', kind='daily', status='ok'))
+    assert runlog.start('daily')[0] == 0; runlog.log(dict(event='finish', kind='daily', status='failed'))
+    assert runlog.start('daily')[0] == 0                                                # retry without a fresh preflight
+    for st in steps5: runlog.log(dict(event='step', kind='daily', name=st, status='ok'))
+    code, msg = runlog.finish('daily', 'no_script', 'x'); assert code == 1 and 'preflight' in msg, msg
+    runlog.LOG = Path(d) / 'runs6.jsonl'
+    runlog.log(dict(event='preflight', kind='daily', status='failed'))
+    assert runlog.start('daily')[0] == 0
+    for st in steps5: runlog.log(dict(event='step', kind='daily', name=st, status='ok'))
+    assert runlog.finish('daily', 'no_script', 'x')[0] == 1                             # a failed preflight never counts
     runlog.LOG = Path(d) / 'runs3.jsonl'
     for _ in range(3): assert runlog.start('daily')[0] == 0; runlog.log(dict(event='finish', kind='daily', status='failed'))
     assert runlog.start('daily')[0] == 3                                                # 3 failed attempts: wait for tomorrow
