@@ -1,1 +1,4 @@
 {"event": "preflight", "kind": "daily", "status": "ok", "checks": {"research_writable": "ok", "youtube_search": "ok (25 results)", "git_remote": "ok"}, "at": "2026-12-08T18:39:14+00:00"}
+{"event": "preflight", "kind": "daily", "status": "ok", "checks": {"research_writable": "ok", "youtube_search": "ok (25 results)", "git_remote": "ok"}, "at": "2026-12-08T18:41:01+00:00"}
+{"event": "start", "kind": "daily-test", "at": "2026-12-08T18:41:01+00:00"}
+{"event": "finish", "kind": "daily-test", "status": "ok", "note": "dry run: preflight ok, duplicate refused exit 3, haiku agent replied ok", "at": "2026-12-08T18:41:07+00:00"}
