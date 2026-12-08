@@ -8,6 +8,7 @@
 {"event": "start", "kind": "daily", "attempt": 1, "at": "2026-12-08T22:17:41+00:00"}
 {"event": "step", "kind": "daily", "name": "research", "status": "ok", "note": "baseline x2, 2 channel pages, 5 logged queries (222 rows)", "at": "2026-12-08T22:18:23+00:00"}
 {"event": "step", "kind": "daily", "name": "market", "status": "ok", "note": "stone age/reborn: shorts competitive_healthy n=204", "at": "2026-12-08T22:18:23+00:00"}
+{"event": "agent", "kind": "daily", "stage": "concept", "role": "creative_breakthrough", "tokens": 127386, "status": "ok", "at": "2026-12-08T22:19:55+00:00"}
 {"event": "agent", "kind": "daily", "stage": "concept", "role": "concept_judge", "tokens": 130340, "status": "ok", "at": "2026-12-08T22:21:26+00:00"}
 {"event": "agent", "kind": "daily", "stage": "concept", "role": "creative_breakthrough", "tokens": 130386, "status": "ok", "at": "2026-12-08T22:22:58+00:00"}
 {"event": "agent", "kind": "daily", "stage": "concept", "role": "concept_judge", "tokens": 126293, "status": "ok", "at": "2026-12-08T22:23:51+00:00"}
@@ -15,3 +16,5 @@
 {"event": "step", "kind": "daily", "name": "report", "status": "ok", "note": "notes.md + report.md complete", "at": "2026-12-08T22:24:58+00:00"}
 {"event": "step", "kind": "daily", "name": "saved", "status": "ok", "note": "research/ pushed to main", "at": "2026-12-08T22:25:00+00:00"}
 {"event": "finish", "kind": "daily", "status": "partial", "note": "Stone Age rebirth: 12 angles, best 27/35 (41 Wheels, 0 Carts, improve); no concept approved -> no script | missing steps: preflight", "at": "2026-12-08T22:25:00+00:00"}
+{"event": "preflight", "kind": "daily", "status": "ok", "checks": {"research_writable": "ok", "youtube_search": "ok (25 results)", "git_remote": "ok"}, "at": "2026-12-08T22:25:17+00:00"}
+{"event": "finish", "kind": "daily", "status": "no_script", "note": "Stone Age rebirth: 12 angles, best 27/35 (41 Wheels, 0 Carts, improve); no concept approved -> no script (re-finish: preflight re-run after start, see note)", "at": "2026-12-08T22:25:17+00:00"}
