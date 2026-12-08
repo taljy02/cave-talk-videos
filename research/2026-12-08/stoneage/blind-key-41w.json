@@ -1,0 +1,18 @@
+{
+ "P": {
+  "name": "41W-v2 routine catch",
+  "approach": "contradiction"
+ },
+ "Q": {
+  "name": "41W-v0 control (r2 frame 0)",
+  "approach": "contradiction"
+ },
+ "R": {
+  "name": "41W-v1 souvenir pile",
+  "approach": "contradiction"
+ },
+ "S": {
+  "name": "41W-v3 tally wall",
+  "approach": "contradiction"
+ }
+}

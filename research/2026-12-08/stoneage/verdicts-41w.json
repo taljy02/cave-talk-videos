@@ -1,0 +1,78 @@
+{
+ "topic": "modern person reborn in the Stone Age",
+ "angles": [
+  {
+   "name": "41W-v2 routine catch",
+   "approach": "contradiction",
+   "total": 27,
+   "verdict": "improve",
+   "failure_reasons": [
+    "audience_appeal"
+   ],
+   "problems": [
+    "total 27/35 < 28"
+   ],
+   "salvage": "Ona tossing the new arrival's wheel onto the pile without looking up"
+  },
+  {
+   "name": "41W-v1 souvenir pile",
+   "approach": "contradiction",
+   "total": 22,
+   "verdict": "reinvent",
+   "failure_reasons": [
+    "audience_appeal",
+    "execution_difficulty",
+    "premise"
+   ],
+   "problems": [
+    "premise_clarity 3/5 < 4 (critical)",
+    "scroll_stop 3/5 < 4 (critical)",
+    "total 22/35 < 28"
+   ],
+   "salvage": "3-4 large modern leftovers on the nearest wheels as a quick 'they were all like me' read"
+  },
+  {
+   "name": "41W-v3 tally wall",
+   "approach": "contradiction",
+   "total": 22,
+   "verdict": "reinvent",
+   "failure_reasons": [
+    "audience_appeal",
+    "execution_difficulty",
+    "premise"
+   ],
+   "problems": [
+    "premise_clarity 2/5 < 4 (critical)",
+    "scroll_stop 2/5 < 4 (critical)",
+    "total 22/35 < 28"
+   ],
+   "salvage": "Ona adding a tally mark per arrival as an end beat"
+  },
+  {
+   "name": "41W-v0 control (r2 frame 0)",
+   "approach": "contradiction",
+   "total": 20,
+   "verdict": "reinvent",
+   "failure_reasons": [
+    "audience_appeal",
+    "execution_difficulty",
+    "premise",
+    "storytelling"
+   ],
+   "problems": [
+    "premise_clarity 1/5 < 4 (critical)",
+    "scroll_stop 2/5 < 4 (critical)",
+    "total 20/35 < 28"
+   ],
+   "salvage": "Ona using a wheel as a stool (background gag)"
+  }
+ ],
+ "winner": null,
+ "max": 35,
+ "pass_mark": 28,
+ "warnings": [
+  "near-duplicate premises: \"41W-v2 routine catch\" / \"41W-v3 tally wall\"",
+  "near-duplicate premises: \"41W-v0 control (r2 frame 0)\" / \"41W-v1 souvenir pile\""
+ ],
+ "next_step": "save salvage elements with opportunities.py, then next topic"
+}

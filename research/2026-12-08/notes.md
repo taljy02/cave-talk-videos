@@ -106,3 +106,15 @@ Concept gate (gates.md §1), using staged agents (§16):
 - Thumbnails, retention and comments of other channels were not measured. Format/title attributions are inferred from
   one channel's upload list, not tested.
 - "No logged competitor tells it from the tribe's side" rests on 222 rows from 5 queries. It is not a uniqueness claim.
+
+## 41 Wheels retry (user-requested, after the daily run)
+Goal: make frame 0 explain on its own that every wheel came from an earlier future arrival (r2 premise_clarity was 3).
+Three new frame-0 versions plus the unchanged r2 version as a control went to one fresh blind judge (concepts-stoneage-41w.json):
+- **v2 routine catch** (a sky-hole drops Tok holding a wheel; Ona tosses it onto the pile without looking; Dun drags a log past): **27/35, improve**.
+  premise_clarity **4**, scroll_stop 4, every other question 4 except interesting **3**. Frame 0 is fixed; the gap is now the
+  payoff: the judge called the "ideas are cheap" moral familiar.
+- v1 souvenir pile 22 (modern leftovers on each wheel read as clutter at 6 in; asset-heavy), v3 tally wall 22 (paintings
+  don't say "from the future"), v0 control 20 (this judge gave the old frame 0 premise 1; the r2 judge gave it 3 —
+  judge-to-judge variance of ±2 on one question, so treat single-point margins with caution).
+- No angle reaches 28, so concept.py has no winner and there is no script. Stored hook-0018. Next step: keep v2's frame 0 and give the
+  ending a sharper, less familiar turn (fresh Breakthrough on the payoff only, then a fresh judge).

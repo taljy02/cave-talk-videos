@@ -1,0 +1,103 @@
+{
+ "topic": "modern person reborn in the Stone Age",
+ "iteration": 3,
+ "note": "user-requested retry of salv-0011 (self-explaining frame 0); fresh blind judge; v0 = unchanged r2 control",
+ "angles": [
+  {
+   "name": "41W-v2 routine catch",
+   "approach": "contradiction",
+   "premise": "Future guys drop in so often that the tribe has a routine: catch him, take his wheel, toss it on the pile - and keep dragging logs by hand. Tok, the newest, is the first to make the stick that goes through the middle.",
+   "scores": {
+    "interesting": 3,
+    "premise_clarity": 4,
+    "scroll_stop": 4,
+    "reason_to_finish": 4,
+    "differentiation": 4,
+    "visual": 4,
+    "feasibility": 4
+   },
+   "evidence": {
+    "interesting": "Axle twist retellable but 'ideas are cheap' moral is familiar",
+    "premise_clarity": "Only angle where the opening action (Ona tossing the new arrival's wheel onto the pile unlooking) tells the routine with no text; relies on first-second motion; arriving with a stone wheel is a small logic snag",
+    "scroll_stop": "Sky-hole spitting a jeans guy + bored toss reads silent on a phone",
+    "reason_to_finish": "Log dragged past wheel mountain raises why; solid no-hole wheel answers it",
+    "differentiation": "Flips nLHofhHnjsM and god recaps yA2HlH6o2ew/NrTlV2MWvgI/N84utgOTJ6w; thematically near ezfHv76Vohk but cast comedy",
+    "visual": "Portal, wheel pile, log: three big shapes",
+    "feasibility": "4 characters, one wheel sprite, portal glow + toss tween; night/dawn cards moderate"
+   },
+   "salvage": "Ona tossing the new arrival's wheel onto the pile without looking up"
+  },
+  {
+   "name": "41W-v0 control (r2 frame 0)",
+   "approach": "contradiction",
+   "premise": "The tribe has a pile of 40 stone wheels, one from every future guy who dropped in, and still drags everything by hand. Tok, guy #41, is the first to do the boring part nobody did: he makes the stick that goes through the middle.",
+   "scores": {
+    "interesting": 3,
+    "premise_clarity": 1,
+    "scroll_stop": 2,
+    "reason_to_finish": 3,
+    "differentiation": 4,
+    "visual": 3,
+    "feasibility": 4
+   },
+   "evidence": {
+    "interesting": "Same twist; lands only once origin is known",
+    "premise_clarity": "Still frame gives no sign earlier future travellers left the wheels",
+    "scroll_stop": "Static pile, no motion; jeans weak at 6 in",
+    "reason_to_finish": "Why-question fuzzier than P",
+    "differentiation": "Same inversion vs nLHofhHnjsM, yA2HlH6o2ew, 7qnSjWIKPTk",
+    "visual": "Ona-as-stool muddies contrast",
+    "feasibility": "Simplest build"
+   },
+   "salvage": "Ona using a wheel as a stool (background gag)"
+  },
+  {
+   "name": "41W-v1 souvenir pile",
+   "approach": "contradiction",
+   "premise": "Every future guy who dropped into the tribe left a stone wheel - and something from his own time stuck to it - yet the tribe still drags everything by hand. Tok, the newest, finally makes the stick that goes through the middle.",
+   "scores": {
+    "interesting": 3,
+    "premise_clarity": 3,
+    "scroll_stop": 3,
+    "reason_to_finish": 4,
+    "differentiation": 4,
+    "visual": 3,
+    "feasibility": 2
+   },
+   "evidence": {
+    "interesting": "Leftovers add flavour not a new idea",
+    "premise_clarity": "Modern items per wheel say 'different modern person' but blur to clutter at 6 in",
+    "scroll_stop": "Busy; competes with log contrast",
+    "reason_to_finish": "Same strong question and payoff",
+    "differentiation": "Same inversion vs nLHofhHnjsM, NrTlV2MWvgI, N84utgOTJ6w",
+    "visual": "Dense picture",
+    "feasibility": "Many unique props; cutting them removes the angle's difference"
+   },
+   "salvage": "3-4 large modern leftovers on the nearest wheels as a quick 'they were all like me' read"
+  },
+  {
+   "name": "41W-v3 tally wall",
+   "approach": "contradiction",
+   "premise": "The tribe keeps count of future guys the way it counts moons: a painted figure with a wheel for each arrival on the cave wall, a matching pile of wheels below - and everyone still drags logs by hand. Tok is #41, and the first to make the stick that goes through the middle.",
+   "scores": {
+    "interesting": 3,
+    "premise_clarity": 2,
+    "scroll_stop": 2,
+    "reason_to_finish": 4,
+    "differentiation": 4,
+    "visual": 3,
+    "feasibility": 4
+   },
+   "evidence": {
+    "interesting": "Tally wall is world-building, not more retellable",
+    "premise_clarity": "Painted figures don't say 'from the future'; only jeans hint",
+    "scroll_stop": "Small paintings, dazed seated man: low energy",
+    "reason_to_finish": "Painting the 41st makes the count concrete",
+    "differentiation": "Same inversion vs nLHofhHnjsM, yA2HlH6o2ew",
+    "visual": "Three competing focal areas; tiny tally figures",
+    "feasibility": "Repeated sprites cheap"
+   },
+   "salvage": "Ona adding a tally mark per arrival as an end beat"
+  }
+ ]
+}

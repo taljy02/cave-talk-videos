@@ -1,0 +1,37 @@
+{
+ "note": "user-requested retry of salv-0011 with a self-explaining frame 0",
+ "angles": [
+  {
+   "name": "41W-v0 control (r2 frame 0)",
+   "approach": "contradiction",
+   "premise": "The tribe has a pile of 40 stone wheels, one from every future guy who dropped in, and still drags everything by hand. Tok, guy #41, is the first to do the boring part nobody did: he makes the stick that goes through the middle.",
+   "frame0": "Tok in jeans and sneakers sprawled on a big mound of identical round stone wheels; foreground Dun sweats dragging a huge log by hand right past the pile; Ona sits on a wheel like a stool. No text.",
+   "question": "They have 40 wheels. Why are they still dragging the log?",
+   "payoff": "Tok: 'THE WHEEL!' Ona points at the pile without looking. Tok: 'But you're not USING them!' Ona: 'Every one of them said: you just attach it. Attach it to what?' Close-up of one solid wheel: no hole. Tok has no answer. Night card: Tok alone chipping a hole. Dawn: Dun pushes a crude two-wheel cart past the pile, smiling. Ona: '41 wheels. 1 stick.' End card: 'Everyone brings the idea. Nobody brings the stick.'"
+  },
+  {
+   "name": "41W-v1 souvenir pile",
+   "approach": "contradiction",
+   "premise": "Every future guy who dropped into the tribe left a stone wheel - and something from his own time stuck to it - yet the tribe still drags everything by hand. Tok, the newest, finally makes the stick that goes through the middle.",
+   "frame0": "A mountain of identical stone wheels, and on almost every wheel a different modern leftover: a sneaker, a necktie, a baseball cap, a pair of sunglasses, a cracked phone. Tok in jeans lands on top, still clutching his own fresh wheel. Foreground: Dun drags a huge log by hand straight past the pile. No text.",
+   "question": "They have a mountain of wheels from people like him. Why are they still dragging the log?",
+   "payoff": "Tok: 'THE WHEEL!' Ona points at the pile without looking. Tok: 'But you're not USING them!' Ona: 'Every one of them said: you just attach it. Attach it to what?' Close-up of one solid wheel: no hole. Tok has no answer. Night card: Tok alone chipping a hole. Dawn: Dun pushes a crude two-wheel cart past the pile, smiling. Ona: '41 wheels. 1 stick.' End card: 'Everyone brings the idea. Nobody brings the stick.'"
+  },
+  {
+   "name": "41W-v2 routine catch",
+   "approach": "contradiction",
+   "premise": "Future guys drop in so often that the tribe has a routine: catch him, take his wheel, toss it on the pile - and keep dragging logs by hand. Tok, the newest, is the first to make the stick that goes through the middle.",
+   "frame0": "Action in the first second: a glowing hole in the sky spits out Tok in jeans, clutching a stone wheel and yelling. Ona, without looking up, plucks the wheel from his hands and tosses it onto a mountain of identical wheels behind her. Dun, in the foreground, keeps dragging a huge log by hand. No text.",
+   "question": "They have a mountain of wheels from people like him. Why are they still dragging the log?",
+   "payoff": "Tok: 'THE WHEEL!' Ona points at the pile without looking. Tok: 'But you're not USING them!' Ona: 'Every one of them said: you just attach it. Attach it to what?' Close-up of one solid wheel: no hole. Tok has no answer. Night card: Tok alone chipping a hole. Dawn: Dun pushes a crude two-wheel cart past the pile, smiling. Ona: '41 wheels. 1 stick.' End card: 'Everyone brings the idea. Nobody brings the stick.'"
+  },
+  {
+   "name": "41W-v3 tally wall",
+   "approach": "contradiction",
+   "premise": "The tribe keeps count of future guys the way it counts moons: a painted figure with a wheel for each arrival on the cave wall, a matching pile of wheels below - and everyone still drags logs by hand. Tok is #41, and the first to make the stick that goes through the middle.",
+   "frame0": "Cave wall covered in 40 identical painted stick figures, each holding a circle, above a pile of identical stone wheels. Ona is painting the 41st figure, glancing at Tok in jeans who sits dazed on the pile holding a wheel. Foreground: Dun drags a huge log past. No text.",
+   "question": "They have a mountain of wheels from people like him. Why are they still dragging the log?",
+   "payoff": "Tok: 'THE WHEEL!' Ona points at the pile without looking. Tok: 'But you're not USING them!' Ona: 'Every one of them said: you just attach it. Attach it to what?' Close-up of one solid wheel: no hole. Tok has no answer. Night card: Tok alone chipping a hole. Dawn: Dun pushes a crude two-wheel cart past the pile, smiling. Ona: '41 wheels. 1 stick.' End card: 'Everyone brings the idea. Nobody brings the stick.'"
+  }
+ ]
+}
