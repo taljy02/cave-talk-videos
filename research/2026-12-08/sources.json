@@ -3,7 +3,7 @@
  "sources": {
   "youtube_search": "ok",
   "youtube_channel_pages": "ok",
-  "youtube_watch_pages": "unavailable (fetch failed after 1 tries (curl=0 http=302): https://www.youtube.com/watch?v=jN)",
+  "youtube_watch_pages": "ok",
   "youtube_trending_page": "unavailable",
   "youtube_data_api": "missing: needs an API key (request_credential) and googleapis.com allowed in the environment",
   "google_trends": "missing: trends.google.com not allowed by the environment network policy",

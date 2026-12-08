@@ -1,0 +1,165 @@
+{
+ "topic": "modern person reborn in the Stone Age",
+ "angles": [
+  {
+   "name": "S2 The tribe that gets a new reborn guy every week",
+   "approach": "unexpected_angle",
+   "total": 27,
+   "verdict": "improve",
+   "failure_reasons": [
+    "storytelling"
+   ],
+   "problems": [
+    "reason_to_finish 2/5 < 3",
+    "total 27/35 < 28"
+   ],
+   "salvage": "Opening image: jeans guy dropped onto a pile of 40 identical stone wheels"
+  },
+  {
+   "name": "Will Explain Job For Food",
+   "approach": "visual_comedy",
+   "total": 27,
+   "verdict": "improve",
+   "failure_reasons": [
+    "audience_appeal"
+   ],
+   "problems": [
+    "scroll_stop 3/5 < 4 (critical)",
+    "total 27/35 < 28"
+   ],
+   "salvage": "Shrinking meat plate as a jargon meter"
+  },
+  {
+   "name": "The First Honest One",
+   "approach": "unexpected_angle",
+   "total": 25,
+   "verdict": "improve",
+   "failure_reasons": [
+    "execution_difficulty",
+    "premise"
+   ],
+   "problems": [
+    "premise_clarity 3/5 < 4 (critical)",
+    "total 25/35 < 28"
+   ],
+   "salvage": "Tok's confession: 'I don't know how to make any of it. I just knew it existed.'"
+  },
+  {
+   "name": "Ona's Last Notification",
+   "approach": "surprising_twist",
+   "total": 24,
+   "verdict": "reinvent",
+   "failure_reasons": [
+    "audience_appeal",
+    "execution_difficulty",
+    "premise"
+   ],
+   "problems": [
+    "premise_clarity 2/5 < 4 (critical)",
+    "scroll_stop 3/5 < 4 (critical)",
+    "total 24/35 < 28"
+   ],
+   "salvage": "Hoarded last 1% battery paying off with 'Your screen time is down 100% this week.'"
+  },
+  {
+   "name": "S1 Reborn with useless skills",
+   "approach": "contradiction",
+   "total": 21,
+   "verdict": "reinvent",
+   "failure_reasons": [
+    "audience_appeal",
+    "competition",
+    "execution_difficulty",
+    "storytelling"
+   ],
+   "problems": [
+    "scroll_stop 2/5 < 4 (critical)",
+    "visual 2/5 < 3",
+    "total 21/35 < 28"
+   ],
+   "salvage": "First meeting postpones the mammoth hunt forever"
+  },
+  {
+   "name": "S5 Ona was the first reborn",
+   "approach": "emotional_story",
+   "total": 20,
+   "verdict": "reinvent",
+   "failure_reasons": [
+    "audience_appeal",
+    "execution_difficulty",
+    "premise",
+    "storytelling"
+   ],
+   "problems": [
+    "premise_clarity 2/5 < 4 (critical)",
+    "scroll_stop 2/5 < 4 (critical)",
+    "visual 2/5 < 3",
+    "total 20/35 < 28"
+   ],
+   "salvage": "'I invented the email once. I buried it.'"
+  },
+  {
+   "name": "S3 Explaining my job to a caveman",
+   "approach": "relatable_situation",
+   "total": 20,
+   "verdict": "reinvent",
+   "failure_reasons": [
+    "audience_appeal",
+    "competition",
+    "execution_difficulty",
+    "storytelling"
+   ],
+   "problems": [
+    "scroll_stop 1/5 < 4 (critical)",
+    "reason_to_finish 2/5 < 3",
+    "visual 2/5 < 3",
+    "total 20/35 < 28"
+   ],
+   "salvage": "'So you moved pictures from one rock to another rock... for money.'"
+  },
+  {
+   "name": "S6 Reborn as the tax man",
+   "approach": "proven_format",
+   "total": 19,
+   "verdict": "reinvent",
+   "failure_reasons": [
+    "audience_appeal",
+    "competition",
+    "execution_difficulty",
+    "storytelling"
+   ],
+   "problems": [
+    "scroll_stop 2/5 < 4 (critical)",
+    "differentiation 2/5 < 3",
+    "visual 2/5 < 3",
+    "total 19/35 < 28"
+   ],
+   "salvage": "'He is exiled - and taxes the exile.'"
+  },
+  {
+   "name": "S4 First invention, first inflation",
+   "approach": "surprising_twist",
+   "total": 17,
+   "verdict": "reinvent",
+   "failure_reasons": [
+    "audience_appeal",
+    "competition",
+    "execution_difficulty",
+    "premise",
+    "storytelling"
+   ],
+   "problems": [
+    "premise_clarity 2/5 < 4 (critical)",
+    "scroll_stop 3/5 < 4 (critical)",
+    "differentiation 1/5 < 3",
+    "total 17/35 < 28"
+   ],
+   "salvage": "Last-shot inflation gag: 100 furs buy one berry"
+  }
+ ],
+ "winner": null,
+ "max": 35,
+ "pass_mark": 28,
+ "warnings": [],
+ "next_step": "one iteration: Creative Breakthrough agent upgrades the \"improve\" angles, fresh judge re-scores"
+}

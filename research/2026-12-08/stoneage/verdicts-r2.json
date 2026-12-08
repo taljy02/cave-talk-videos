@@ -1,0 +1,57 @@
+{
+ "topic": "modern person reborn in the Stone Age",
+ "angles": [
+  {
+   "name": "41 Wheels, 0 Carts",
+   "approach": "contradiction",
+   "total": 27,
+   "verdict": "improve",
+   "failure_reasons": [
+    "premise"
+   ],
+   "problems": [
+    "premise_clarity 3/5 < 4 (critical)",
+    "total 27/35 < 28"
+   ],
+   "salvage": "End card 'Everyone brings the idea. Nobody brings the stick.' over the 41-wheels/1-stick image"
+  },
+  {
+   "name": "Cave's Got Talent",
+   "approach": "unexpected_angle",
+   "total": 25,
+   "verdict": "reinvent",
+   "failure_reasons": [
+    "audience_appeal",
+    "competition",
+    "storytelling"
+   ],
+   "problems": [
+    "total 25/35 < 28"
+   ],
+   "salvage": "Judges' panel with huge bark '0' cards flipping"
+  },
+  {
+   "name": "Senior Bite Manager",
+   "approach": "surprising_twist",
+   "total": 21,
+   "verdict": "reinvent",
+   "failure_reasons": [
+    "audience_appeal",
+    "execution_difficulty",
+    "premise",
+    "storytelling"
+   ],
+   "problems": [
+    "premise_clarity 2/5 < 4 (critical)",
+    "scroll_stop 3/5 < 4 (critical)",
+    "total 21/35 < 28"
+   ],
+   "salvage": "Jargon-costs-a-bite steak meter"
+  }
+ ],
+ "winner": null,
+ "max": 35,
+ "pass_mark": 28,
+ "warnings": [],
+ "next_step": "save salvage elements with opportunities.py, then next topic"
+}

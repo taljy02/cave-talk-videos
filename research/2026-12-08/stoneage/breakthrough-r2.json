@@ -1,0 +1,34 @@
+{
+ "agent": "creative_breakthrough",
+ "iteration": 2,
+ "subagent_tokens": 130386,
+ "upgrades": [
+  {
+   "from": "S2 The tribe that gets a new reborn guy every week",
+   "name": "41 Wheels, 0 Carts",
+   "approach": "contradiction",
+   "premise": "The tribe has a pile of 40 stone wheels, one from every future guy who dropped in, and still drags everything by hand. Tok, guy #41, is the first to do the boring part nobody did: he makes the stick that goes through the middle.",
+   "frame0": "Tok in jeans and sneakers sprawled on a big mound of identical round stone wheels; foreground Dun sweats dragging a huge log by hand right past the pile; Ona sits on a wheel like a stool. No text.",
+   "question": "They have 40 wheels. Why are they still dragging the log?",
+   "payoff": "Tok: 'THE WHEEL!' Ona points at the pile. Tok: 'But you're not USING them!' Ona: 'Every one of them said: you just attach it. Attach it to what?' Tok has no answer: wheels have no hole, there is no stick. Night: Tok alone chipping a hole. Dawn: Dun pushes a crude two-wheel cart past the pile, smiling. Ona: '41 wheels. 1 stick.' End card: 'Everyone brings the idea. Nobody brings the stick.'"
+  },
+  {
+   "from": "Will Explain Job For Food",
+   "name": "Senior Bite Manager",
+   "approach": "surprising_twist",
+   "premise": "Tok drops from the sky in office clothes in front of the tribe's dinner. Rule shown: Dun says 'Hunt.' and gets a full steak. Every jargon word Tok uses to explain his job costs a bite, eaten by Bru. His job in plain words turns out to describe Bru exactly.",
+   "frame0": "Huge mammoth steak on a stone slab centre frame; Bru leaning in jaws wide; Tok in shirt, tie and lanyard in a smoking crater with a cracked laptop; Ona holding up one finger: wait.",
+   "question": "Can the office guy explain his job before Bru eats his dinner?",
+   "payoff": "Dun 'Hunt.' -> full steak. Tok: 'Senior Stakeholder Alignment...' CHOMP. 'Leverage cross-functional...' CHOMP. One bite left: 'I watched other people do the work and told the chief how it was going.' Everyone turns to Bru, who ate a whole steak without hunting. Bru, mouth full: '...Same.' Ona slides the last bite to Tok, the empty plate to Bru."
+  },
+  {
+   "from": "The First Honest One",
+   "name": "Cave's Got Talent",
+   "approach": "unexpected_angle",
+   "premise": "Future arrivals are so common the tribe judges them like a talent show; every pitch scores 0; Tok's only scoring pitch is the truth: he doesn't know how to make any of it.",
+   "frame0": "Tok in hoodie and sneakers, smoke rising off his shoulders, holds a rough stone wheel overhead like a trophy; behind a log judges' desk Ona, Bru and Kip each hold a big bark card with a huge '0'.",
+   "question": "What could a guy from the future pitch that scores above zero?",
+   "payoff": "Wheel: Kip 'Had four this month.' 000. Fire: Bru raises the torch already burning. 000. Phone: Tok mimes a rectangle 'Glowing rock, talks to anyone!' Ona: 'Make it.' Silence. 'I don't know how to make any of it. I just knew it existed.' Cards flip: 10, 10, Bru grudgingly 10: 'First one who didn't waste our afternoon.'"
+  }
+ ]
+}

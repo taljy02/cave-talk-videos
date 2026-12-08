@@ -1,0 +1,74 @@
+{
+ "agent": "concept_judge",
+ "iteration": 2,
+ "subagent_tokens": 126293,
+ "blind": true,
+ "angles": [
+  {
+   "id": "X",
+   "scores": {
+    "interesting": 3,
+    "premise_clarity": 2,
+    "scroll_stop": 3,
+    "reason_to_finish": 3,
+    "differentiation": 4,
+    "visual": 3,
+    "feasibility": 3
+   },
+   "evidence": {
+    "interesting": "Retellable office joke but steak ownership muddy (whose dinner Bru ate)",
+    "premise_clarity": "Needs two rules set up before the joke works",
+    "scroll_stop": "Four competing focal points in frame 0",
+    "reason_to_finish": "Countdown question is guessable; twist answers a different question",
+    "differentiation": "No logged competitor uses jargon/job-explanation; direct hits are power recaps (yA2HlH6o2ew, NrTlV2MWvgI, N84utgOTJ6w, dr-YlFqAYoE)",
+    "visual": "Shrinking steak is a strong timer but the joke is spoken jargon",
+    "feasibility": "4 characters, crater, laptop, multi-state steak, lip-synced jargon"
+   },
+   "salvage": "Jargon-costs-a-bite steak meter"
+  },
+  {
+   "id": "Y",
+   "scores": {
+    "interesting": 3,
+    "premise_clarity": 4,
+    "scroll_stop": 4,
+    "reason_to_finish": 3,
+    "differentiation": 3,
+    "visual": 4,
+    "feasibility": 4
+   },
+   "evidence": {
+    "interesting": "Fun inversion but soft, hard-to-retell payoff",
+    "premise_clarity": "Judges' desk + big '0' cards reads instantly",
+    "scroll_stop": "Three huge 0 cards vs proud hoodie guy: bold, sound-off readable",
+    "reason_to_finish": "Rejections predictable; admission payoff is mild relief",
+    "differentiation": "Mocks god recaps (yA2HlH6o2ew, 7qnSjWIKPTk, NrTlV2MWvgI) but lesson duplicates ezfHv76Vohk 'Smart ≠ Skilled'",
+    "visual": "Score cards big and repeatable",
+    "feasibility": "Log desk, cards, torch, wheel, mostly static characters"
+   },
+   "salvage": "Judges' panel with huge bark '0' cards flipping"
+  },
+  {
+   "id": "Z",
+   "scores": {
+    "interesting": 4,
+    "premise_clarity": 3,
+    "scroll_stop": 4,
+    "reason_to_finish": 4,
+    "differentiation": 4,
+    "visual": 4,
+    "feasibility": 4
+   },
+   "evidence": {
+    "interesting": "'Everyone brings the idea. Nobody brings the stick.' is quotable and relatable",
+    "premise_clarity": "Irony clear, but 'each wheel from a different future guy / Tok is #41' needs a line or caption",
+    "scroll_stop": "Dun dragging a log past a mountain of wheels is one readable contradiction",
+    "reason_to_finish": "Genuine puzzle paid off by missing axle; some will guess early",
+    "differentiation": "Inverts nLHofhHnjsM and god recaps (yA2HlH6o2ew, 7qnSjWIKPTk); partial overlap with ezfHv76Vohk",
+    "visual": "Wheel pile + dragged log, then cart rolling past: big before/after",
+    "feasibility": "One repeated sprite, 3 characters, log, cart; night/dawn can be a time card"
+   },
+   "salvage": "End card 'Everyone brings the idea. Nobody brings the stick.' over the 41-wheels/1-stick image"
+  }
+ ]
+}

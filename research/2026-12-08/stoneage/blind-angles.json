@@ -1,0 +1,65 @@
+[
+ {
+  "id": "A",
+  "premise": "Bru, reborn welder, makes the first metal knife and chiefs pay him 100 furs - so every caveman starts claiming to be 'reborn', and furs become worthless by sunset.",
+  "frame0": "Bru holding up a glowing knife over a mountain of furs.",
+  "question": "How rich can the only man from the future get?",
+  "payoff": "Last shot: 100 furs buy one berry. Tok sells the berry."
+ },
+ {
+  "id": "B",
+  "premise": "Told from the tribe's side: future arrivals are routine (Ona stamps hands, Bru holds talent-show bark scorecards). Tok lands, pitches fire/wheel/spear - each already on the 'Future Guy' pile, scores drop to 0. He finally admits: 'I don't know how to make any of it. I just knew it existed.' First honest arrival ever.",
+  "frame0": "Sky-hole drops Tok in jeans onto a huge pile of identical stone wheels; Ona, without looking, stamps his hand '#41'.",
+  "question": "If you woke up in the Stone Age, could you build anything - or do you just know things exist?",
+  "payoff": "Ona paints a shrugging stick-man on the wall; Bru flips his card to 10. Ona: 'Forty guys knew everything. You are the first who knew nothing. Useful.' Tok: 'Heh.'"
+ },
+ {
+  "id": "C",
+  "premise": "From the cavemen's point of view: a new guy 'from the future' falls out of the sky every week and 'invents' the wheel again - the tribe has a pile of 40 wheels and now charges reborn guys an entry fee.",
+  "frame0": "A sky portal drops a man in jeans onto a huge pile of identical stone wheels.",
+  "question": "Why is the tribe so unimpressed by the miracle?",
+  "payoff": "Ona stamps his hand: 'Reborn guy #41. Wheel goes on the pile.'"
+ },
+ {
+  "id": "D",
+  "premise": "Bru claims he's from the future and will bring 'the glowing rock everyone stares at'. Ona silently places a cracked ancient phone at 1% - she arrived 50 years ago and saved the last 1% 'for something important'. She presses the button.",
+  "frame0": "Close-up: Ona's wrinkled hand holds a cracked phone in firelight; screen flickers '1%'.",
+  "question": "What did a woman from the future save her last 1% for, for 50 years?",
+  "payoff": "Notification: 'Your screen time is down 100% this week.' Phone dies; she drops it in the fire: 'Best week of my life. Fifty years long.'"
+ },
+ {
+  "id": "E",
+  "premise": "A brash reborn guy boasts about the inventions he'll bring; elder Ona quietly reveals she arrived from the future 50 years ago - and chose to invent nothing.",
+  "frame0": "Ona's cave wall, slowly revealed: a faded drawing of a smartphone.",
+  "question": "Why would someone from the future keep it all secret?",
+  "payoff": "Ona: 'I invented the email once. I buried it.' Hold on the fire."
+ },
+ {
+  "id": "F",
+  "premise": "Kip (the online one) is reborn into the tribe promising to 'bring civilisation' - but every modern skill he has is a laptop skill; the tribe finds the one job that fits: he invents meetings.",
+  "frame0": "Kip in a hoodie made of fur, standing on a rock shouting 'I'M FROM THE FUTURE' to a bored tribe.",
+  "question": "What can a modern 20-something actually do with no Wi-Fi?",
+  "payoff": "He schedules the first meeting; the mammoth hunt is postponed forever. Tok: 'Heh.'"
+ },
+ {
+  "id": "G",
+  "premise": "Using the outlier title formula (trade + first invention + fur price): 'An Accountant Was Reborn in the Stone Age and Invented the First Tax. The Tribe Paid 100 Furs' - and then exiled him.",
+  "frame0": "Tok holding a stone tablet invoice in front of a furious mammoth-hunter crowd.",
+  "question": "What happens when the first accountant meets people who've never heard of tax?",
+  "payoff": "He is exiled - and taxes the exile."
+ },
+ {
+  "id": "H",
+  "premise": "Tok, reborn from an office job, has to explain what he 'did' for a living to Ona - each attempt sounds dumber in caveman terms.",
+  "frame0": "Tok at a campfire drawing a laptop on the cave wall; Ona squinting.",
+  "question": "Can a modern job survive being explained in caveman words?",
+  "payoff": "Ona: 'So you moved pictures from one rock to another rock... for money.' Tok: 'Heh.'"
+ },
+ {
+  "id": "I",
+  "premise": "Tribe rule: you eat by the work you do. Tok, from an office job, must explain his job to Ona to keep a slab of mammoth meat; every jargon word costs a bite eaten by Bru. The plate is the meter.",
+  "frame0": "Tok facing a huge steak on a stone plate, Ona arms crossed; bark sign 'EXPLAIN JOB. KEEP MEAT.'",
+  "question": "Can a modern job survive being said in plain words?",
+  "payoff": "With one scrap left Tok says plainly: 'I answer the annoying messages so others can work.' Ona slides him Bru's full plate. Tok: 'Heh.'"
+ }
+]

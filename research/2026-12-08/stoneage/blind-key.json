@@ -1,0 +1,47 @@
+{
+ "A": {
+  "name": "S4 First invention, first inflation",
+  "approach": "surprising_twist",
+  "origin": "author"
+ },
+ "B": {
+  "name": "The First Honest One",
+  "approach": "unexpected_angle",
+  "origin": "breakthrough"
+ },
+ "C": {
+  "name": "S2 The tribe that gets a new reborn guy every week",
+  "approach": "unexpected_angle",
+  "origin": "author"
+ },
+ "D": {
+  "name": "Ona's Last Notification",
+  "approach": "surprising_twist",
+  "origin": "breakthrough"
+ },
+ "E": {
+  "name": "S5 Ona was the first reborn",
+  "approach": "emotional_story",
+  "origin": "author"
+ },
+ "F": {
+  "name": "S1 Reborn with useless skills",
+  "approach": "contradiction",
+  "origin": "author"
+ },
+ "G": {
+  "name": "S6 Reborn as the tax man",
+  "approach": "proven_format",
+  "origin": "author"
+ },
+ "H": {
+  "name": "S3 Explaining my job to a caveman",
+  "approach": "relatable_situation",
+  "origin": "author"
+ },
+ "I": {
+  "name": "Will Explain Job For Food",
+  "approach": "visual_comedy",
+  "origin": "breakthrough"
+ }
+}

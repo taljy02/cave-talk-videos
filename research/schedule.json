@@ -1,7 +1,18 @@
 {
- "daily": {"runs_in": "runner session 'Cave Talk daily runner' (session_011hSzEaMeiboPexJNu661E1)",
-           "environment": "cave-talk-videos (env_01TjDA6HL9ZS9FdV7CDVPadm): repo taljy02/cave-talk-videos, network www.youtube.com + package registries",
-           "cron": "CRON_TZ=Europe/London 47 10 * * *", "trigger_id": "trig_014MsR697o43tL6mvn8axpTD"},
- "retired": {"trig_01RVRLYYKAixa6NVpwGS9qRK": "old daily task bound to the setup conversation (disabled, not deleted)"},
- "check": "get_trigger <trigger_id> in-session; runlog.py health for the run itself"
+ "daily": {
+  "runs_in": "runner session 'Cave Talk daily runner' (session_011hSzEaMeiboPexJNu661E1)",
+  "environment": "cave-talk-videos (env_01TjDA6HL9ZS9FdV7CDVPadm): repo taljy02/cave-talk-videos, network www.youtube.com + package registries",
+  "cron": "CRON_TZ=Europe/London 47 10 * * *",
+  "trigger_id": "trig_01UBpwTENYHNDNrkwFBcot3n"
+ },
+ "retired": {
+  "trig_01RVRLYYKAixa6NVpwGS9qRK": "old daily task bound to the setup conversation (disabled, not deleted)",
+  "trig_014MsR697o43tL6mvn8axpTD": "id previously recorded here; not present in list_triggers on 2026-12-08 22:3x UTC"
+ },
+ "check": "get_trigger <trigger_id> in-session; runlog.py health for the run itself",
+ "test_run": {
+  "trigger_id": "trig_014ktBo7ZkCCMStkQPhs2Tde",
+  "fired": "2026-12-08T22:17:28Z",
+  "note": "one-shot end-to-end test"
+ }
 }

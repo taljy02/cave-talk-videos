@@ -1,0 +1,205 @@
+{
+ "agent": "concept_judge",
+ "subagent_tokens": 130340,
+ "blind": true,
+ "angles": [
+  {
+   "id": "A",
+   "scores": {
+    "interesting": 3,
+    "premise_clarity": 2,
+    "scroll_stop": 3,
+    "reason_to_finish": 3,
+    "differentiation": 1,
+    "visual": 3,
+    "feasibility": 2
+   },
+   "evidence": {
+    "interesting": "Inflation twist clever but setup borrowed",
+    "premise_clarity": "Two-step premise; 'reborn' not visible",
+    "scroll_stop": "Glowing knife over furs reads like manhwa thumbnails",
+    "reason_to_finish": "'How rich?' weak; payoff needs inflation middle",
+    "differentiation": "Near-copy of dr-YlFqAYoE / nLHofhHnjsM formula",
+    "visual": "Currency devaluation abstract; needs extras",
+    "feasibility": "Crowd of claimants + fur piles + sunset; cuts kill the idea"
+   },
+   "salvage": "Last-shot inflation gag: 100 furs buy one berry"
+  },
+  {
+   "id": "B",
+   "scores": {
+    "interesting": 4,
+    "premise_clarity": 3,
+    "scroll_stop": 4,
+    "reason_to_finish": 4,
+    "differentiation": 4,
+    "visual": 4,
+    "feasibility": 2
+   },
+   "evidence": {
+    "interesting": "Flips power fantasy into retellable honest lesson",
+    "premise_clarity": "Four stacked mechanics; more than one sentence",
+    "scroll_stop": "Jeans guy on wheel pile stops; '#41' too small",
+    "reason_to_finish": "Self-question pays off in admission; soft button",
+    "differentiation": "Reverses yA2HlH6o2ew/NrTlV2MWvgI/N84utgOTJ6w/nLHofhHnjsM; overlaps ezfHv76Vohk lesson",
+    "visual": "Wheel pile + scorecards big; painting/stamp fussy",
+    "feasibility": "Portal, pile, scorecards, stamp, 3 pitch props, painting: heavy"
+   },
+   "salvage": "Tok's confession: 'I don't know how to make any of it. I just knew it existed.'"
+  },
+  {
+   "id": "C",
+   "scores": {
+    "interesting": 4,
+    "premise_clarity": 4,
+    "scroll_stop": 4,
+    "reason_to_finish": 2,
+    "differentiation": 4,
+    "visual": 5,
+    "feasibility": 4
+   },
+   "evidence": {
+    "interesting": "'Pile of 40 wheels from 40 future guys' is retellable",
+    "premise_clarity": "Wheel pile + jeans tells joke without setup",
+    "scroll_stop": "Portal drop onto wheel mound readable sound-off",
+    "reason_to_finish": "Frame 0 answers the question; payoff repeats opening; no lesson",
+    "differentiation": "Anti-version of nLHofhHnjsM and god recaps; no logged tribe-side boredom",
+    "visual": "One huge pile of identical wheels",
+    "feasibility": "Pile, portal, Ona, stamp: cheap"
+   },
+   "salvage": "Opening image: jeans guy dropped onto a pile of 40 identical stone wheels"
+  },
+  {
+   "id": "D",
+   "scores": {
+    "interesting": 4,
+    "premise_clarity": 2,
+    "scroll_stop": 3,
+    "reason_to_finish": 4,
+    "differentiation": 4,
+    "visual": 3,
+    "feasibility": 4
+   },
+   "evidence": {
+    "interesting": "Hoarded 1% + screen-time notification is a sharp twist",
+    "premise_clarity": "Needs Bru's claim + Ona's secret backstory",
+    "scroll_stop": "Phone in caveman hand is a hook but small/dim; '1%' tiny",
+    "reason_to_finish": "Strong curiosity gap; 50-year battery strains belief",
+    "differentiation": "No logged competitor uses elder-already-from-future",
+    "visual": "Core idea is small screen text",
+    "feasibility": "Two characters, phone, fire: cheap; text readability risk"
+   },
+   "salvage": "Hoarded last 1% battery paying off with 'Your screen time is down 100% this week.'"
+  },
+  {
+   "id": "E",
+   "scores": {
+    "interesting": 3,
+    "premise_clarity": 2,
+    "scroll_stop": 2,
+    "reason_to_finish": 3,
+    "differentiation": 4,
+    "visual": 2,
+    "feasibility": 4
+   },
+   "evidence": {
+    "interesting": "Weaker, vaguer version of D",
+    "premise_clarity": "Three hidden facts; none visible",
+    "scroll_stop": "Faded slow-reveal drawing is low contrast",
+    "reason_to_finish": "Real question; quiet one-liner payoff",
+    "differentiation": "No direct logged match",
+    "visual": "Core idea is an absence",
+    "feasibility": "Cheap but slow pacing"
+   },
+   "salvage": "'I invented the email once. I buried it.'"
+  },
+  {
+   "id": "F",
+   "scores": {
+    "interesting": 3,
+    "premise_clarity": 4,
+    "scroll_stop": 2,
+    "reason_to_finish": 3,
+    "differentiation": 3,
+    "visual": 2,
+    "feasibility": 4
+   },
+   "evidence": {
+    "interesting": "'Only invention is meetings' relatable but worn",
+    "premise_clarity": "Online kid promises civilisation: immediate",
+    "scroll_stop": "Shouting-on-rock frame is generic",
+    "reason_to_finish": "Guessable payoff; mild button",
+    "differentiation": "Close to yLJbt4oLNvs / ezfHv76Vohk",
+    "visual": "Meetings abstract",
+    "feasibility": "Simple build"
+   },
+   "salvage": "First meeting postpones the mammoth hunt forever"
+  },
+  {
+   "id": "G",
+   "scores": {
+    "interesting": 3,
+    "premise_clarity": 4,
+    "scroll_stop": 2,
+    "reason_to_finish": 3,
+    "differentiation": 2,
+    "visual": 2,
+    "feasibility": 3
+   },
+   "evidence": {
+    "interesting": "Exile-tax closer good; premise predictable",
+    "premise_clarity": "One sentence",
+    "scroll_stop": "Tablet invoice small text; generic crowd",
+    "reason_to_finish": "Predictable; only the exile twist open",
+    "differentiation": "Copies dr-YlFqAYoE / nLHofhHnjsM title formula",
+    "visual": "Tax abstract",
+    "feasibility": "Crowd + exile location"
+   },
+   "salvage": "'He is exiled - and taxes the exile.'"
+  },
+  {
+   "id": "H",
+   "scores": {
+    "interesting": 3,
+    "premise_clarity": 4,
+    "scroll_stop": 1,
+    "reason_to_finish": 2,
+    "differentiation": 3,
+    "visual": 2,
+    "feasibility": 5
+   },
+   "evidence": {
+    "interesting": "Quotable line; familiar bit",
+    "premise_clarity": "No setup needed",
+    "scroll_stop": "Static campfire talking heads",
+    "reason_to_finish": "Nothing at stake",
+    "differentiation": "No direct match; rebirth barely used; brushes ezfHv76Vohk",
+    "visual": "Dialogue-only",
+    "feasibility": "Cheapest build"
+   },
+   "salvage": "'So you moved pictures from one rock to another rock... for money.'"
+  },
+  {
+   "id": "I",
+   "scores": {
+    "interesting": 4,
+    "premise_clarity": 4,
+    "scroll_stop": 3,
+    "reason_to_finish": 4,
+    "differentiation": 4,
+    "visual": 4,
+    "feasibility": 4
+   },
+   "evidence": {
+    "interesting": "Jargon-costs-a-bite game is retellable; honest ending",
+    "premise_clarity": "Sign states rules; rebirth invisible; hook relies on reading sign",
+    "scroll_stop": "Steak stand-off decent but needs sign; no rebirth element",
+    "reason_to_finish": "Shrinking plate countdown + reversal payoff",
+    "differentiation": "No logged recap/what-if uses a stakes game; loosely about rebirth",
+    "visual": "Shrinking steak meter reads sound-off",
+    "feasibility": "Three characters, plate states, sign"
+   },
+   "salvage": "Shrinking meat plate as a jargon meter"
+  }
+ ]
+}
