@@ -2,10 +2,10 @@
  "scheduled_job": "see research/schedule.json (checked in-session with get_trigger)",
  "executed": "ok",
  "research": "ok",
- "agents": "ok (3 calls, 0 failed)",
+ "agents": "ok (4 calls, 0 failed)",
  "files_saved": "ok",
  "report": "ok",
  "github_sync": "ok",
  "duplicates_prevented": "ok (0 refused)",
- "final_status": "FAIL partial: Stone Age rebirth: 12 angles, best 27/35 (41 Wheels, 0 Carts, improve); no concept approved -> no script | missing steps: preflight"
+ "final_status": "no_script"
 }
