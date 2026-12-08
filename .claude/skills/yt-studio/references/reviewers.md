@@ -1,4 +1,4 @@
-# Review board — 10 independent reviewers
+# Review board — 11 independent reviewers (10 roles + continuity)
 
 Run every reviewer as its **own subagent, in parallel, in one message** (Agent tool, `run_in_background: false`).
 Each gets ONLY: its role brief below, the shared rules, the draft package path, and the research file paths.
@@ -15,7 +15,7 @@ pass yourself and write `"independent": false` in its record. Never fill in a mi
 - Score only your criteria, with one evidence sentence each. Use the full range; 15/15 means you could not improve it.
 - If you cannot verify something, say "unverified" — never assume it is true.
 - Return ONLY this JSON (no prose around it):
-  `{"role": "...", "scores": {criterion: points}, "evidence": {criterion: "..."}, "issues": [{"severity": "blocker|major|minor", "where": "...", "problem": "...", "fix": "..."}], "disqualifiers": [], "veto": false}`
+  `{"role": "...", "scores": {criterion: points}, "evidence": {criterion: "..."}, "issues": [{"severity": "blocker|major|minor", "type": "A-H", "where": "...", "problem": "...", "fix": "..."}], "disqualifiers": [], "veto": false}`
   `disqualifiers` may only use: plagiarism, serious_factual_error, misleading_central_claim, weak_or_misleading_hook, unworkable_production, unsupported_claim_as_fact.
 
 ## Roles and what each scores
@@ -31,8 +31,11 @@ pass yourself and write `"independent": false` in its record. Never fill in a mi
 | 7 | YouTube Growth Specialist | interaction (5) | Natural comment prompt (a debate or prediction, not "like and subscribe"); fits the channel's series/brand; next-video path. |
 | 8 | Thumbnail & Packaging Specialist | packaging (15) | Title ≤ 60 chars, search phrase up front, title+thumbnail say different things that add up; the 3 concepts are genuinely different; no deceptive promise. |
 | 9 | Fact-Checking Researcher | (no score; gatekeeper) | Every factual claim has a source URL in the evidence log; numbers match sources; opinion labelled as opinion. Sets disqualifiers. |
-| 10 | Critical QC Director | hook (15), production_feasibility (10) | Reads everything last. First 3 s: would *they* stop scrolling? Can this team actually make it (tools in references/production.md)? Holds the veto — use it when the work is mediocre even if numbers pass. |
+| 10 | Critical QC Director | hook (15), production_feasibility (10) | Reads everything last. Runs the hook stress test (gates.md §2) and the pre-production simulation check (§9): does the simulation match the beat sheet, are the moves achievable in the engine? Judges the production estimate (§8) against the real code — re-quote if it is optimistic. Holds the veto — use it when the work is mediocre even if numbers pass. Returns `"checks": {"hook_stress": {"pass","evidence"}, "simulation": {"pass","evidence"}}`. |
+| 11 | Continuity Reviewer | (no score; gatekeeper) | gates.md §4–5: every VO line and caption vs what is drawn — names (introduced before use), appearances, character count, objects, quantities, locations, actions, timeline, clues, story details. Fills the reveal-timeline table independently and says when a viewer could first guess the twist. Sets `continuity_problems`; any contradiction is a blocker. |
 
-The orchestrator merges: scores from the role that owns each criterion; disqualifiers = union; veto = QC Director.
+The orchestrator merges: scores from the role that owns each criterion; disqualifiers = union; veto = QC Director;
+checks = QC Director. Every reviewer also states which failure types (A–H, gates.md §11) its issues belong to, so
+rejections can be diagnosed.
 Disagreements (e.g. Strategist loves the topic, Psychologist says no one will feel anything) go into the package
 under "Reviewer disagreements" with how the revision resolved them.

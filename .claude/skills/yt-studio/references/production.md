@@ -33,5 +33,5 @@ Mix target for Shorts: -14 LUFS integrated, true peak -1.5 dB, VO always intelli
 | Buffer | schedules to YouTube/TikTok/Instagram | YouTube max 2/day; free plan 10 queued |
 
 Feasibility verdict per scene: **easy** (reuses existing code) / **medium** (new prop or background) / **hard** (new
-character rig, crowds, complex physics) + time estimate. If total > 1 day of build, propose a cheaper version.
+character rig, crowds, complex physics) + time estimate. Full estimate rules (per-task hours, budget 8 h, simpler alternative): gates.md §8.
 Licensing: no copyrighted music, footage, characters, logos, or real people's likeness/name implying endorsement.

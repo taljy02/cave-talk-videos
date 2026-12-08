@@ -2,10 +2,11 @@
 
 Status: **{APPROVED | REJECTED}** · Final score {total}/100 · Date {date} · Package v{n}
 
+## 0. Concept validation  (the ≥ 3 angles, judge scores, concept.py output, why the winner won; hook stress-test table; reveal timeline)
 ## 1. Research summary
 ## 2. Sources & links  (every URL, fetched-at time, verified vs estimated)
 ## 3. Trend analysis  (stage, opportunity score, velocity evidence from trends.json)
-## 4. Competitor insights  (top videos/channels for the topic: what works, what they miss)
+## 4. Competitor insights  (from competitors.jsonl: URL, title, est. upload date, direct/loose, difference; hedged language only)
 ## 5. Target audience  (who, situation they're in, what they feel)
 ## 6. Viral opportunity assessment  (why now, shelf life, saturation, honest risks)
 ## 7. Three title options  (+ one-line rationale each, chosen one marked)
@@ -19,8 +20,8 @@ Status: **{APPROVED | REJECTED}** · Final score {total}/100 · Date {date} · P
 ## 18. AI image & video prompts  (only for scenes that will be generated; else "none — built in stickman engine")
 ## 19. Audience psychology strategy  ## 20. Retention strategy  ## 21. Emotional engagement strategy
 ## 22. Shareability & the conversation moment
-## 23. Production feasibility  (per-scene easy/medium/hard, build hours, cost, licensing)
+## 23. Production feasibility  (per-scene easy/medium/hard; hours per task; min / recommended; simpler alternative + trade-offs; licensing; simulation notes)
 ## 24. Fact-check report  (claim → source → verdict; removed claims listed)
 ## 25. Reviewer reports  (round 1 + round 2, each role; disagreements and how resolved; independence flag)
-## 26. Final score  (score.py output, criterion by criterion)
-## 27. Decision  (approved / rejected + the reasons; what would make a rejected idea pass)
+## 26. Final score  (score.py output: concept / script / production groups, every critical check, criterion by criterion)
+## 27. Decision  (approved / rejected + diagnosis A–H; reuse the concept or retire it; lessons logged)

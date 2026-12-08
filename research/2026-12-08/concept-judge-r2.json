@@ -1,0 +1,15 @@
+{
+ "judge": "round 2",
+ "totals": {
+  "A": 24,
+  "A2": 26,
+  "A3": 22
+ },
+ "top_risk": "A2: payoff (painting reassembled on Bru's mountain) needs a big painting shown early; reveal lands ~17-25 s vs ~17 s median AVD; premise_clarity 3 and feasibility 3 fail critical minimums.",
+ "payoff_readable": "partly: handing over the roof reads; the painting twist only reads if the painting is large and shown early, else it collapses to angle A's payoff.",
+ "key_evidence": {
+  "A2 premise": "link between RENT: 1 ROCK and destroying his own home needs a setup beat",
+  "A2 differentiation": "none of 12 logged rows uses self-cannibalising home; not a proven gap",
+  "A3 differentiation": "Yna_Iq1sD6Y, mMtNg0fWc3g, 7CcBCxtwi-M cover small-home joke"
+ }
+}

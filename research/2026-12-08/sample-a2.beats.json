@@ -1,0 +1,129 @@
+{
+ "runtime": 8.0,
+ "median_avd": 17,
+ "note": "SAMPLE OPENING ONLY (gate test) - concept failed concept.py",
+ "hook_elements": [
+  {
+   "what": "Tok hacking a huge painted chunk out of his own cave wall",
+   "size_frac": 0.45,
+   "on_screen_s": 1.6
+  },
+  {
+   "what": "Bru at the cave mouth, hand out, label BRU · LANDLORD",
+   "size_frac": 0.25,
+   "on_screen_s": 3.0
+  },
+  {
+   "what": "card RENT: 1 ROCK",
+   "size_frac": 0.22,
+   "on_screen_s": 1.6
+  }
+ ],
+ "cast": {
+  "Bru": {
+   "introduced_at": 0.0,
+   "how": "on-screen label BRU · LANDLORD from frame 0"
+  },
+  "Tok": {
+   "introduced_at": null,
+   "how": "never named in the opening (not referred to by name)"
+  }
+ },
+ "beats": [
+  {
+   "t": 0.0,
+   "end": 0.3,
+   "shot": "WS static, cave interior, mammoth painting fills back wall",
+   "vo": null,
+   "text": "RENT: 1 ROCK",
+   "shows": {
+    "rock": 1
+   },
+   "sfx": [
+    {
+     "t": 0.0,
+     "name": "chisel crack"
+    }
+   ],
+   "clue": "weak"
+  },
+  {
+   "t": 0.3,
+   "end": 1.6,
+   "shot": "WS static, cave interior, mammoth painting fills back wall",
+   "vo": "Rent is due.",
+   "text": "RENT: 1 ROCK",
+   "shows": {
+    "rock": 1
+   },
+   "sfx": [],
+   "clue": "weak"
+  },
+  {
+   "t": 1.6,
+   "end": 3.0,
+   "shot": "MS, Tok drops chunk (mammoth leg painted on it) into Bru's palm",
+   "vo": "See you next month.",
+   "sfx": [
+    {
+     "t": 1.95,
+     "name": "rock thud in palm"
+    }
+   ],
+   "clue": "weak"
+  },
+  {
+   "t": 3.0,
+   "end": 4.6,
+   "shot": "WS same frame, MONTH 2 card slams, one hole in the wall",
+   "vo": "Month two.",
+   "text": "MONTH 2",
+   "shows": {
+    "hole": 1
+   },
+   "sfx": [
+    {
+     "t": 3.3,
+     "name": "card slam"
+    },
+    {
+     "t": 3.9,
+     "name": "chisel crack"
+    }
+   ],
+   "clue": "weak"
+  },
+  {
+   "t": 4.6,
+   "end": 6.2,
+   "shot": "WS same frame, half the wall gone, wind lines blowing in",
+   "vo": "Month six.",
+   "text": "MONTH 6",
+   "sfx": [
+    {
+     "t": 4.9,
+     "name": "card slam"
+    },
+    {
+     "t": 5.4,
+     "name": "wind gust"
+    }
+   ]
+  },
+  {
+   "t": 6.2,
+   "end": 8.0,
+   "shot": "slow push-in 1.0->1.15 on Tok looking up: only the roof is left",
+   "vo": null,
+   "text": "MONTH 12",
+   "sfx": [
+    {
+     "t": 6.3,
+     "name": "card slam"
+    }
+   ],
+   "static": false,
+   "silence": "dread beat: the question (what happens when the walls run out?) lands in silence"
+  }
+ ]
+}

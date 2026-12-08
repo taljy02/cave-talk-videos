@@ -1,0 +1,51 @@
+{
+ "subject": "sample-a2 opening (gate test)",
+ "independent": true,
+ "model": "sonnet",
+ "scores": {
+  "hook": 10,
+  "production_feasibility": 6,
+  "retention": 9
+ },
+ "qc_director_veto": true,
+ "checks": {
+  "hook_stress": {
+   "pass": false,
+   "evidence": "H1 best of 3 but fails \"understood in 1.5 s\": landlord link is a small label + hand; 0.3 s first beat; Bru absent 0.3-1.6."
+  },
+  "simulation": {
+   "pass": false,
+   "evidence": "pattern predictable by 4.6 s; no new image 1.6-6.2 s besides holes; mountain payoff never set up."
+  }
+ },
+ "estimate_requote_h": 9,
+ "continuity_blockers": [
+  "45%-of-frame chunk vs palm-sized rock; 12 months vs wall pieces/roof never defined",
+  "Bru missing from 0.0-1.6 shots; speakers untagged"
+ ],
+ "continuity_majors": [
+  "month 2 shows 1 hole (should be 2)",
+  "painting only on back wall, cannot fully reassemble"
+ ],
+ "first_guess_s": 6,
+ "premise_readable_frame0": "no - reads as vandalism until the chunk lands in Bru's palm at 1.6 s",
+ "retention_majors": [
+  "dead valley 8-13 s, no open loop for the mountain",
+  "13-20 s unplanned, no loop ending"
+ ],
+ "diagnosis": [
+  "A",
+  "C",
+  "G",
+  "H",
+  "E"
+ ],
+ "checker_misses_fixed": [
+  "speakerless VO",
+  "caption duration",
+  "hook character absent from shots",
+  "sfx inside a line",
+  "VO repeating caption",
+  "thin \"underexplored\" claim"
+ ]
+}

@@ -1,0 +1,135 @@
+{
+ "topic": "rich vs poor / renting (Trending 80.7, adult rent angle)",
+ "angles": [
+  {
+   "name": "V2 hidden-landlord tiers (the rejected concept)",
+   "premise": "Poor, Rich and Giga Rich cavemen compared at home and dinner; twist: every tenant's stone rolls uphill to Giga Rich Bru, the landlord.",
+   "frame0": "Three stacked bands POOR / RICH / GIGA RICH, Bru band grows to full frame",
+   "question": "How does Bru have forty caves and zero jobs?",
+   "payoff": "Reveal: Tok and Dun's rent rolls up the mountain to Bru.",
+   "twist": "hidden until 14.5 s",
+   "build_est_h": "18-24 (QC re-quote)",
+   "competitors": [
+    "J8E45Van938",
+    "l_Ra4rLxWnQ",
+    "VIfH6Pczsu0"
+   ],
+   "scores": {
+    "interesting": 3,
+    "premise_clarity": 3,
+    "scroll_stop": 3,
+    "reason_to_finish": 4,
+    "differentiation": 2,
+    "visual": 3,
+    "feasibility": 1
+   },
+   "evidence": {
+    "interesting": "see concept-judge-r1.json",
+    "premise_clarity": "see concept-judge-r1.json",
+    "scroll_stop": "see concept-judge-r1.json",
+    "reason_to_finish": "see concept-judge-r1.json",
+    "differentiation": "see concept-judge-r1.json",
+    "visual": "see concept-judge-r1.json",
+    "feasibility": "see concept-judge-r1.json"
+   }
+  },
+  {
+   "name": "A: Rent Day in the Stone Age (escalation, no hidden twist)",
+   "premise": "Every month Tok hauls his rent rock to Bru; the rock gets bigger each month (rent +10%) while Tok's pay (one fish) never changes, until he is carrying a boulder and Bru says \"market rate\".",
+   "frame0": "Tok, small, straining under a rock twice his size with RENT carved on it; big \"MONTH 1\" card",
+   "question": "How big can the rock get before Tok breaks?",
+   "payoff": "Final month: the boulder. Pull back: Bru's throne-mountain is built from every tenant's rent rocks.",
+   "twist": "none hidden - escalation is visible from frame 0",
+   "build_est_h": "~7-9",
+   "competitors": [
+    "VIfH6Pczsu0",
+    "LJW9cQDq-uM",
+    "J8E45Van938"
+   ],
+   "scores": {
+    "interesting": 3,
+    "premise_clarity": 5,
+    "scroll_stop": 4,
+    "reason_to_finish": 3,
+    "differentiation": 3,
+    "visual": 5,
+    "feasibility": 4
+   },
+   "evidence": {
+    "interesting": "see concept-judge-r1.json",
+    "premise_clarity": "see concept-judge-r1.json",
+    "scroll_stop": "see concept-judge-r1.json",
+    "reason_to_finish": "see concept-judge-r1.json",
+    "differentiation": "see concept-judge-r1.json",
+    "visual": "see concept-judge-r1.json",
+    "feasibility": "see concept-judge-r1.json"
+   }
+  },
+  {
+   "name": "B: Poor vs Rich vs Giga Rich - the same leak",
+   "premise": "One storm, three cavemen, one leaking roof: Poor puts a bucket on his head, Rich calls the landlord (\"next week\"), Giga Rich is the landlord and lets the calls go to voicemail.",
+   "frame0": "Three panels, rain hitting all three, big labels POOR / RICH / GIGA RICH, water drop the size of a head",
+   "question": "How does each tier deal with the same problem?",
+   "payoff": "Giga Rich Bru, dry under a waterfall-proof dome, hears his stone phone ring twice and ignores it - he is the landlord.",
+   "twist": "light, at tier 3, foreshadowed by \"calls the landlord\" in tier 2",
+   "build_est_h": "~8-10",
+   "competitors": [
+    "l_Ra4rLxWnQ",
+    "7NyHgUB6emE"
+   ],
+   "scores": {
+    "interesting": 2,
+    "premise_clarity": 4,
+    "scroll_stop": 3,
+    "reason_to_finish": 3,
+    "differentiation": 2,
+    "visual": 3,
+    "feasibility": 3
+   },
+   "evidence": {
+    "interesting": "see concept-judge-r1.json",
+    "premise_clarity": "see concept-judge-r1.json",
+    "scroll_stop": "see concept-judge-r1.json",
+    "reason_to_finish": "see concept-judge-r1.json",
+    "differentiation": "see concept-judge-r1.json",
+    "visual": "see concept-judge-r1.json",
+    "feasibility": "see concept-judge-r1.json"
+   }
+  },
+  {
+   "name": "C: Cave viewing - what the estate agent means",
+   "premise": "Estate agent Dun shows Tok a cave: \"cosy\" = a crack, \"open-plan\" = no roof, \"lively area\" = a mammoth path; each word is translated by the picture.",
+   "frame0": "Dun beaming beside a slab \"LUXURY CAVE - 3 FISH/MONTH\", Tok peeking into a crack",
+   "question": "What does each estate-agent word really mean?",
+   "payoff": "Tok signs anyway; \"it's the only one under 3 fish\".",
+   "twist": "none",
+   "build_est_h": "~7-8",
+   "competitors": [
+    "Yna_Iq1sD6Y",
+    "mMtNg0fWc3g",
+    "7CcBCxtwi-M",
+    "1a3CbuCLCE0"
+   ],
+   "scores": {
+    "interesting": 3,
+    "premise_clarity": 4,
+    "scroll_stop": 3,
+    "reason_to_finish": 2,
+    "differentiation": 1,
+    "visual": 4,
+    "feasibility": 4
+   },
+   "evidence": {
+    "interesting": "see concept-judge-r1.json",
+    "premise_clarity": "see concept-judge-r1.json",
+    "scroll_stop": "see concept-judge-r1.json",
+    "reason_to_finish": "see concept-judge-r1.json",
+    "differentiation": "see concept-judge-r1.json",
+    "visual": "see concept-judge-r1.json",
+    "feasibility": "see concept-judge-r1.json"
+   }
+  }
+ ],
+ "judge": "independent sonnet agent, round 1",
+ "salvage_v2": "partly: keep the rent-becomes-landlord's-mountain image; drop tiers, hidden twist, crowd"
+}

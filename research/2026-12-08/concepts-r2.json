@@ -1,0 +1,103 @@
+{
+ "topic": "rich vs poor / renting (Trending 80.7, adult rent angle)",
+ "iteration": 2,
+ "angles": [
+  {
+   "name": "A: Rent Day in the Stone Age (escalation, no hidden twist)",
+   "premise": "Every month Tok hauls his rent rock to Bru; the rock gets bigger each month (rent +10%) while Tok's pay (one fish) never changes, until he is carrying a boulder and Bru says \"market rate\".",
+   "frame0": "Tok, small, straining under a rock twice his size with RENT carved on it; big \"MONTH 1\" card",
+   "question": "How big can the rock get before Tok breaks?",
+   "payoff": "Final month: the boulder. Pull back: Bru's throne-mountain is built from every tenant's rent rocks.",
+   "twist": "none hidden - escalation is visible from frame 0",
+   "build_est_h": "~7-9",
+   "competitors": [
+    "VIfH6Pczsu0",
+    "LJW9cQDq-uM",
+    "J8E45Van938"
+   ],
+   "scores": {
+    "interesting": 2,
+    "premise_clarity": 4,
+    "scroll_stop": 4,
+    "reason_to_finish": 3,
+    "differentiation": 3,
+    "visual": 4,
+    "feasibility": 4
+   },
+   "evidence": {
+    "interesting": "see concept-judge-r2.json",
+    "premise_clarity": "see concept-judge-r2.json",
+    "scroll_stop": "see concept-judge-r2.json",
+    "reason_to_finish": "see concept-judge-r2.json",
+    "differentiation": "see concept-judge-r2.json",
+    "visual": "see concept-judge-r2.json",
+    "feasibility": "see concept-judge-r2.json"
+   }
+  },
+  {
+   "name": "A2: Paying rent with my own walls",
+   "premise": "Each month Tok chisels a rock out of his own cave wall to pay Bru; the cave visibly shrinks month by month until the last payment is his roof - and Bru's throne-mountain turns out to be Tok's old cave, his cave painting reassembled on it.",
+   "frame0": "Tok hacking a huge chunk out of his own cave wall, chunks flying; card \"RENT: 1 ROCK\"",
+   "question": "What happens when the walls run out?",
+   "payoff": "Last month he hands over the roof and sits in the open; pull back: Bru's mountain shows Tok's whole cave painting reassembled. Bru: \"Love what you did with the place.\"",
+   "twist": "payoff is the painting; weak clue: each rent rock carries a piece of the painting",
+   "build_est_h": "~7-9 (one cave set with removable wall segments, one mountain)",
+   "competitors": [
+    "VIfH6Pczsu0",
+    "J8E45Van938",
+    "LJW9cQDq-uM"
+   ],
+   "scores": {
+    "interesting": 4,
+    "premise_clarity": 3,
+    "scroll_stop": 4,
+    "reason_to_finish": 4,
+    "differentiation": 4,
+    "visual": 4,
+    "feasibility": 3
+   },
+   "evidence": {
+    "interesting": "see concept-judge-r2.json",
+    "premise_clarity": "see concept-judge-r2.json",
+    "scroll_stop": "see concept-judge-r2.json",
+    "reason_to_finish": "see concept-judge-r2.json",
+    "differentiation": "see concept-judge-r2.json",
+    "visual": "see concept-judge-r2.json",
+    "feasibility": "see concept-judge-r2.json"
+   }
+  },
+  {
+   "name": "A3: Downsizing every month",
+   "premise": "Every time Bru raises the rent, Tok moves to a smaller cave - big cave, small cave, crack, hole - until he is living in a pebble; final pull-back: Bru has moved into Tok's first cave and rents the pebble to someone else.",
+   "frame0": "Tok squeezing out of a cave with his spear, card \"RENT +10%\", the next cave visibly smaller",
+   "question": "How small can Tok's home get?",
+   "payoff": "Tok in a pebble-sized hole; pull back: Bru relaxing in Tok's original big cave, a \"TO LET\" slab on the pebble.",
+   "twist": "light, final role-swap",
+   "build_est_h": "~8-10 (4 cave sizes + scale gags)",
+   "competitors": [
+    "VIfH6Pczsu0",
+    "1a3CbuCLCE0",
+    "Yna_Iq1sD6Y"
+   ],
+   "scores": {
+    "interesting": 3,
+    "premise_clarity": 4,
+    "scroll_stop": 3,
+    "reason_to_finish": 3,
+    "differentiation": 2,
+    "visual": 4,
+    "feasibility": 3
+   },
+   "evidence": {
+    "interesting": "see concept-judge-r2.json",
+    "premise_clarity": "see concept-judge-r2.json",
+    "scroll_stop": "see concept-judge-r2.json",
+    "reason_to_finish": "see concept-judge-r2.json",
+    "differentiation": "see concept-judge-r2.json",
+    "visual": "see concept-judge-r2.json",
+    "feasibility": "see concept-judge-r2.json"
+   }
+  }
+ ],
+ "judge": "fresh independent sonnet agent, round 2, blind to round 1"
+}
