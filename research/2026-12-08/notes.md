@@ -118,3 +118,14 @@ Three new frame-0 versions plus the unchanged r2 version as a control went to on
   judge-to-judge variance of ±2 on one question, so treat single-point margins with caution).
 - No angle reaches 28, so concept.py has no winner and there is no script. Stored hook-0018. Next step: keep v2's frame 0 and give the
   ending a sharper, less familiar turn (fresh Breakthrough on the payoff only, then a fresh judge).
+
+## 41 Wheels: sharper ending (user-requested)
+I kept the v2 opening and asked the Breakthrough agent for 3 new endings (breakthrough-41w-ending.json). A fresh blind judge scored them with the
+old axle ending as a control (concepts-stoneage-41w-ending.json):
+- **E1 The Wheel Road**: the tribe lays the wheels flat as paving, and Dun's log slides on a road made of them. **27/35, improve.**
+  Differentiation 5, interesting 4, premise 4, but scroll_stop **3** and feasibility 3 (~11 lines overrun 45 s).
+- Control (v2 + axle ending): 26, improve. This judge gave interesting 4 (the last one gave 3) and scroll_stop 3 (the last one gave 4).
+- E2 And Then What? 22 (gives the answer away at ~10 s, turns into a lecture), E3 Visitor Number One 21 (too many beats, unreadable clues).
+- concept.py: no winner, so no script. The ending fix worked ("interesting" is now 4), but this judge marked the shared
+  opening down to scroll_stop 3. Across three independent judges the best version keeps landing at 27 ± 1, with one question at 3
+  that moves between judges. Further re-judging would be chasing judge noise rather than improving the idea. Stored visu-0019.

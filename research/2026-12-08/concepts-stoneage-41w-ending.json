@@ -1,0 +1,103 @@
+{
+ "topic": "modern person reborn in the Stone Age",
+ "iteration": 4,
+ "note": "user-requested ending sharpen on 41W-v2 opening; fresh blind judge; K = v2 with the old axle ending (control)",
+ "angles": [
+  {
+   "name": "41W-E3 Visitor Number One",
+   "approach": "cinematic_mini_story",
+   "premise": "The wheels are identical because they are the same museum replica that every visitor grabs for a selfie before falling through the hole; Ona was visitor number one. Everyone arrives to change everything and within a week stops needing to - and the loop turns Tok into the next Ona.",
+   "scores": {
+    "interesting": 3,
+    "premise_clarity": 3,
+    "scroll_stop": 3,
+    "reason_to_finish": 3,
+    "differentiation": 4,
+    "visual": 3,
+    "feasibility": 2
+   },
+   "evidence": {
+    "interesting": "Loop retellable but 'Hall C'/museum replica are inside jokes",
+    "premise_clarity": "Frame 0 shows earlier arrivals; museum layer adds a second premise only an unreadable lanyard explains",
+    "scroll_stop": "Sky hole decent hook but busy; identical to K/L/M",
+    "reason_to_finish": "'I stopped being in a hurry' is a mood, not a logical reveal; lanyard spoils backstory",
+    "differentiation": "Loop + elder-was-newcomer unlike yA2HlH6o2ew, N84utgOTJ6w, nLHofhHnjsM, yLJbt4oLNvs",
+    "visual": "Time loop + lanyard is conceptual; chip/lanyard clues too small",
+    "feasibility": "~12 dialogue beats, time skip, beard change, 4th character: too much for 45 s"
+   },
+   "salvage": "Loop beat: Tok in furs tosses Kip's wheel onto the pile without looking up"
+  },
+  {
+   "name": "41W-v2 routine catch (control, axle ending)",
+   "approach": "contradiction",
+   "premise": "Future guys drop in so often that the tribe has a routine: catch him, take his wheel, toss it on the pile - and keep dragging logs by hand. Tok, the newest, is the first to make the stick that goes through the middle.",
+   "scores": {
+    "interesting": 4,
+    "premise_clarity": 4,
+    "scroll_stop": 3,
+    "reason_to_finish": 4,
+    "differentiation": 3,
+    "visual": 4,
+    "feasibility": 4
+   },
+   "evidence": {
+    "interesting": "'41 brought the wheel, none brought the axle' is tight and retellable",
+    "premise_clarity": "Frame 0 reads in one glance",
+    "scroll_stop": "Sky hole + wheel pile is a mild hook; nothing outlandish in first second",
+    "reason_to_finish": "Solid-wheel close-up surprising yet obvious in hindsight; could be guessed early",
+    "differentiation": "Mocks nLHofhHnjsM/dr-YlFqAYoE but Tok building the cart slides toward that formula; lesson overlaps ezfHv76Vohk",
+    "visual": "Mountain of hole-less wheels + one stick is big and simple",
+    "feasibility": "Few props, 3 characters, fits 30-40 s"
+   },
+   "salvage": "'Attach it to what?' + solid-wheel close-up; end line"
+  },
+  {
+   "name": "41W-E1 The Wheel Road",
+   "approach": "surprising_twist",
+   "premise": "The tribe isn't ignoring the future guys' wheels: laid flat, a stone wheel is a perfect paving slab, and Dun's log has been sliding along a road made of them all along. Tok's world-changing invention becomes one more slab in someone else's project.",
+   "scores": {
+    "interesting": 4,
+    "premise_clarity": 4,
+    "scroll_stop": 3,
+    "reason_to_finish": 4,
+    "differentiation": 5,
+    "visual": 4,
+    "feasibility": 3
+   },
+   "evidence": {
+    "interesting": "Wheels used as paving stones is an absurd, retellable image-joke; 'not what it's FOR / what it's GOOD for' is sharp",
+    "premise_clarity": "Frame 0 clear; museum lanyard is unnecessary unreadable setup",
+    "scroll_stop": "Shared frame 0; cobble clue too small to add a hook",
+    "reason_to_finish": "Pull-back to a wheel road is logical in hindsight, but the frame-0 cobble clue risks spoiling it; end card muddier than the reveal",
+    "differentiation": "Repurposed, not world-changing: reverses nLHofhHnjsM, yA2HlH6o2ew, NrTlV2MWvgI, 7qnSjWIKPTk; no logged Short (yLJbt4oLNvs, ezfHv76Vohk) does this",
+    "visual": "Road of flat wheels is the strongest single image, but must be exaggerated to read as wheels at 6 in",
+    "feasibility": "Pull-back is just a camera move, but ~11 lines overrun 45 s unless cut by a third"
+   },
+   "salvage": "Pull-back reveal of the log sliding on a road of flat stone wheels + 'not what it's FOR / what it's GOOD for'"
+  },
+  {
+   "name": "41W-E2 And Then What?",
+   "approach": "contradiction",
+   "premise": "The tribe could build a cart any time; they don't because dragging the log is Dun's whole day, and saved time is only good if you know what to do with it. Tok builds the cart, saves Dun six hours, and neither of them can handle the free time - Tok ends up joining the drag.",
+   "scores": {
+    "interesting": 3,
+    "premise_clarity": 4,
+    "scroll_stop": 3,
+    "reason_to_finish": 2,
+    "differentiation": 4,
+    "visual": 2,
+    "feasibility": 4
+   },
+   "evidence": {
+    "interesting": "Relatable but a gentle observation, not a retellable twist",
+    "premise_clarity": "Pile from earlier arrivals clear; real premise (choosing to drag) not visible",
+    "scroll_stop": "Humming Dun is the opposite of a stopping image",
+    "reason_to_finish": "'And then what?' at ~10 s gives it away; rest is a lecture",
+    "differentiation": "Anti-productivity far from nLHofhHnjsM, dr-YlFqAYoE, N84utgOTJ6w, myAGmeMR_vQ, ezfHv76Vohk",
+    "visual": "Core idea is slow acting beats, not a drawable image",
+    "feasibility": "Simple build; fidget timing hard in the engine"
+   },
+   "salvage": "Freed Tok stares at a dead black phone"
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "agent": "creative_breakthrough",
+ "iteration": "41w-ending",
+ "subagent_tokens": 106150,
+ "upgrades": [
+  {
+   "name": "41W-E1 The Wheel Road",
+   "approach": "surprising_twist",
+   "premise": "The tribe isn't ignoring the future guys' wheels: laid flat, a stone wheel is a perfect paving slab, and Dun's log has been sliding along a road made of them all along. Tok's world-changing invention becomes one more slab in someone else's project.",
+   "frame0": "A glowing hole in the sky spits out Tok in jeans, clutching a stone wheel and yelling. Ona, without looking up, plucks the wheel from his hands and tosses it onto a mountain of identical wheels. In the foreground Dun keeps dragging a huge log by hand. Weak clue: the path under Dun's log is a line of flat grey circles that read as cobbles. Tok wears a 'MUSEUM VISITOR' lanyard (he grabbed the exhibit replica, which is why he holds a stone wheel).",
+   "payoff": "Tok: 'THAT'S THE WHEEL! You put it on its SIDE. It ROLLS.' Ona, not looking: 'Mm. Forty-one of you said that.' Tok: 'Then why is he DRAGGING that?' Ona points down. Slow pull-back: Dun's log slides along a long smooth road of stone wheels laid flat like cobbles; the mountain is the stockpile. Tok: 'You made a ROAD out of WHEELS?' Ona: 'Best stones we ever got. Perfectly flat. Same size every time.' Tok: 'That's not what it's FOR.' Ona: 'It's what it's GOOD for.' Ona lays Tok's wheel flat at the end of the road and taps it in with her foot. Dun drags the log over it, small bump: '...Nice one.' Tok sits on the road: 'I changed history.' Ona: 'You changed four steps of it.' End card: 'Your big idea. Someone else's brick.' Loop to the sky hole."
+  },
+  {
+   "name": "41W-E2 And Then What?",
+   "approach": "contradiction",
+   "premise": "The tribe could build a cart any time; they don't because dragging the log is Dun's whole day, and saved time is only good if you know what to do with it. Tok builds the cart, saves Dun six hours, and neither of them can handle the free time - Tok ends up joining the drag.",
+   "frame0": "A glowing hole in the sky spits out Tok in jeans, clutching a stone wheel and yelling. Ona, without looking up, plucks the wheel from his hands and tosses it onto a mountain of identical wheels. In the foreground Dun keeps dragging a huge log by hand. Weak clue: Dun is smiling slightly and humming as he drags. Tok wears a 'MUSEUM VISITOR' lanyard.",
+   "payoff": "Tok: 'With the wheel he'd be done by NOON!' Ona: 'And then what?' Tok: 'Then he's FREE.' Ona: 'Show him.' 4-s montage: Tok lashes two wheels to a branch under the log; it rolls; done in 3 s. Silence: Dun with empty hands looks left, right, sits, stands, pats for something to hold. Tok sits too, pulls a dead black phone from his pocket and stares at the blank screen. Ona: 'Every one of you saves him six hours. Not one of you knows what to do with them.' Dun quietly unties the wheels, rolls them onto the pile, picks up the rope. Tok grabs the other end; they drag together. Tok: '...This is actually nice.' End card: 'We don't want free time. We want something to do.' Loop."
+  },
+  {
+   "name": "41W-E3 Visitor Number One",
+   "approach": "cinematic_mini_story",
+   "premise": "The wheels are identical because they are the same museum replica that every visitor grabs for a selfie before falling through the hole; Ona was visitor number one. Everyone arrives to change everything and within a week stops needing to - and the loop turns Tok into the next Ona.",
+   "frame0": "A glowing hole in the sky spits out Tok in jeans, clutching a stone wheel and yelling. Ona, without looking up, plucks the wheel from his hands and tosses it onto a mountain of identical wheels. In the foreground Dun keeps dragging a huge log by hand. Weak clue: Tok's lanyard reads 'MUSEUM VISITOR'; the wheels share the same chip on the rim.",
+   "payoff": "Tok: 'I'm from the FUTURE, this changes EVERYTHING!' Ona, finally looking: 'Hall C. Next to the spear display.' Tok: '...How do you know that?' Ona pulls a faded 'MUSEUM VISITOR' lanyard from her fur. Tok: 'Then why didn't YOU build the cart?' Ona: 'I was going to. Day one, I had a whole plan.' Tok: 'And?' Ona watches Dun humming with his log: 'Day eight, I stopped being in a hurry.' Smash cut 'ONE WEEK LATER' scratched on a rock: Tok in furs, half a beard, where Ona sat. Sky hole spits out Kip in a hoodie with a stone wheel: 'I'M FROM THE FUTURE, THIS CHANGES EVERYTHING!' Tok, not looking up, tosses the wheel on the pile. Tok: 'Hall C?' Kip: '...How do you know that?' Hold on Kip's face; loop to the sky hole."
+  }
+ ]
+}

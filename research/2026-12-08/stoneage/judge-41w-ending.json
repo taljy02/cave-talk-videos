@@ -1,0 +1,96 @@
+{
+ "agent": "concept_judge",
+ "iteration": "41w-ending",
+ "subagent_tokens": 108253,
+ "blind": true,
+ "angles": [
+  {
+   "id": "J",
+   "scores": {
+    "interesting": 3,
+    "premise_clarity": 3,
+    "scroll_stop": 3,
+    "reason_to_finish": 3,
+    "differentiation": 4,
+    "visual": 3,
+    "feasibility": 2
+   },
+   "evidence": {
+    "interesting": "Loop retellable but 'Hall C'/museum replica are inside jokes",
+    "premise_clarity": "Frame 0 shows earlier arrivals; museum layer adds a second premise only an unreadable lanyard explains",
+    "scroll_stop": "Sky hole decent hook but busy; identical to K/L/M",
+    "reason_to_finish": "'I stopped being in a hurry' is a mood, not a logical reveal; lanyard spoils backstory",
+    "differentiation": "Loop + elder-was-newcomer unlike yA2HlH6o2ew, N84utgOTJ6w, nLHofhHnjsM, yLJbt4oLNvs",
+    "visual": "Time loop + lanyard is conceptual; chip/lanyard clues too small",
+    "feasibility": "~12 dialogue beats, time skip, beard change, 4th character: too much for 45 s"
+   },
+   "salvage": "Loop beat: Tok in furs tosses Kip's wheel onto the pile without looking up"
+  },
+  {
+   "id": "K",
+   "scores": {
+    "interesting": 4,
+    "premise_clarity": 4,
+    "scroll_stop": 3,
+    "reason_to_finish": 4,
+    "differentiation": 3,
+    "visual": 4,
+    "feasibility": 4
+   },
+   "evidence": {
+    "interesting": "'41 brought the wheel, none brought the axle' is tight and retellable",
+    "premise_clarity": "Frame 0 reads in one glance",
+    "scroll_stop": "Sky hole + wheel pile is a mild hook; nothing outlandish in first second",
+    "reason_to_finish": "Solid-wheel close-up surprising yet obvious in hindsight; could be guessed early",
+    "differentiation": "Mocks nLHofhHnjsM/dr-YlFqAYoE but Tok building the cart slides toward that formula; lesson overlaps ezfHv76Vohk",
+    "visual": "Mountain of hole-less wheels + one stick is big and simple",
+    "feasibility": "Few props, 3 characters, fits 30-40 s"
+   },
+   "salvage": "'Attach it to what?' + solid-wheel close-up; end line"
+  },
+  {
+   "id": "L",
+   "scores": {
+    "interesting": 4,
+    "premise_clarity": 4,
+    "scroll_stop": 3,
+    "reason_to_finish": 4,
+    "differentiation": 5,
+    "visual": 4,
+    "feasibility": 3
+   },
+   "evidence": {
+    "interesting": "Wheels used as paving stones is an absurd, retellable image-joke; 'not what it's FOR / what it's GOOD for' is sharp",
+    "premise_clarity": "Frame 0 clear; museum lanyard is unnecessary unreadable setup",
+    "scroll_stop": "Shared frame 0; cobble clue too small to add a hook",
+    "reason_to_finish": "Pull-back to a wheel road is logical in hindsight, but the frame-0 cobble clue risks spoiling it; end card muddier than the reveal",
+    "differentiation": "Repurposed, not world-changing: reverses nLHofhHnjsM, yA2HlH6o2ew, NrTlV2MWvgI, 7qnSjWIKPTk; no logged Short (yLJbt4oLNvs, ezfHv76Vohk) does this",
+    "visual": "Road of flat wheels is the strongest single image, but must be exaggerated to read as wheels at 6 in",
+    "feasibility": "Pull-back is just a camera move, but ~11 lines overrun 45 s unless cut by a third"
+   },
+   "salvage": "Pull-back reveal of the log sliding on a road of flat stone wheels + 'not what it's FOR / what it's GOOD for'"
+  },
+  {
+   "id": "M",
+   "scores": {
+    "interesting": 3,
+    "premise_clarity": 4,
+    "scroll_stop": 3,
+    "reason_to_finish": 2,
+    "differentiation": 4,
+    "visual": 2,
+    "feasibility": 4
+   },
+   "evidence": {
+    "interesting": "Relatable but a gentle observation, not a retellable twist",
+    "premise_clarity": "Pile from earlier arrivals clear; real premise (choosing to drag) not visible",
+    "scroll_stop": "Humming Dun is the opposite of a stopping image",
+    "reason_to_finish": "'And then what?' at ~10 s gives it away; rest is a lecture",
+    "differentiation": "Anti-productivity far from nLHofhHnjsM, dr-YlFqAYoE, N84utgOTJ6w, myAGmeMR_vQ, ezfHv76Vohk",
+    "visual": "Core idea is slow acting beats, not a drawable image",
+    "feasibility": "Simple build; fidget timing hard in the engine"
+   },
+   "salvage": "Freed Tok stares at a dead black phone"
+  }
+ ]
+}

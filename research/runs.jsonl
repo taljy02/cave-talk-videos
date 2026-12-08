@@ -19,3 +19,5 @@
 {"event": "preflight", "kind": "daily", "status": "ok", "checks": {"research_writable": "ok", "youtube_search": "ok (25 results)", "git_remote": "ok"}, "at": "2026-12-08T22:25:17+00:00"}
 {"event": "finish", "kind": "daily", "status": "no_script", "note": "Stone Age rebirth: 12 angles, best 27/35 (41 Wheels, 0 Carts, improve); no concept approved -> no script (re-finish: preflight re-run after start, see note)", "at": "2026-12-08T22:25:17+00:00"}
 {"event": "agent", "kind": "daily", "stage": "concept", "role": "concept_judge", "tokens": 107352, "status": "ok", "at": "2026-12-08T22:28:23+00:00"}
+{"event": "agent", "kind": "daily", "stage": "concept", "role": "creative_breakthrough", "tokens": 106150, "status": "ok", "at": "2026-12-08T22:30:48+00:00"}
+{"event": "agent", "kind": "daily", "stage": "concept", "role": "concept_judge", "tokens": 108253, "status": "ok", "at": "2026-12-08T22:31:56+00:00"}

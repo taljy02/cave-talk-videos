@@ -1,0 +1,76 @@
+{
+ "topic": "modern person reborn in the Stone Age",
+ "angles": [
+  {
+   "name": "41W-E1 The Wheel Road",
+   "approach": "surprising_twist",
+   "total": 27,
+   "verdict": "improve",
+   "failure_reasons": [
+    "audience_appeal",
+    "execution_difficulty"
+   ],
+   "problems": [
+    "scroll_stop 3/5 < 4 (critical)",
+    "total 27/35 < 28"
+   ],
+   "salvage": "Pull-back reveal of the log sliding on a road of flat stone wheels + 'not what it's FOR / what it's GOOD for'"
+  },
+  {
+   "name": "41W-v2 routine catch (control, axle ending)",
+   "approach": "contradiction",
+   "total": 26,
+   "verdict": "improve",
+   "failure_reasons": [
+    "audience_appeal",
+    "competition"
+   ],
+   "problems": [
+    "scroll_stop 3/5 < 4 (critical)",
+    "total 26/35 < 28"
+   ],
+   "salvage": "'Attach it to what?' + solid-wheel close-up; end line"
+  },
+  {
+   "name": "41W-E2 And Then What?",
+   "approach": "contradiction",
+   "total": 22,
+   "verdict": "reinvent",
+   "failure_reasons": [
+    "audience_appeal",
+    "execution_difficulty",
+    "storytelling"
+   ],
+   "problems": [
+    "scroll_stop 3/5 < 4 (critical)",
+    "reason_to_finish 2/5 < 3",
+    "visual 2/5 < 3",
+    "total 22/35 < 28"
+   ],
+   "salvage": "Freed Tok stares at a dead black phone"
+  },
+  {
+   "name": "41W-E3 Visitor Number One",
+   "approach": "cinematic_mini_story",
+   "total": 21,
+   "verdict": "reinvent",
+   "failure_reasons": [
+    "audience_appeal",
+    "execution_difficulty",
+    "premise",
+    "storytelling"
+   ],
+   "problems": [
+    "premise_clarity 3/5 < 4 (critical)",
+    "scroll_stop 3/5 < 4 (critical)",
+    "total 21/35 < 28"
+   ],
+   "salvage": "Loop beat: Tok in furs tosses Kip's wheel onto the pile without looking up"
+  }
+ ],
+ "winner": null,
+ "max": 35,
+ "pass_mark": 28,
+ "warnings": [],
+ "next_step": "save salvage elements with opportunities.py, then next topic"
+}
