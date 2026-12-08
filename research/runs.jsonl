@@ -23,3 +23,7 @@
 {"event": "agent", "kind": "daily", "stage": "concept", "role": "concept_judge", "tokens": 108253, "status": "ok", "at": "2026-12-08T22:31:56+00:00"}
 {"event": "agent", "kind": "daily", "stage": "concept", "role": "creative_breakthrough", "tokens": 108788, "status": "ok", "at": "2026-12-08T22:35:21+00:00"}
 {"event": "agent", "kind": "daily", "stage": "concept", "role": "concept_judge", "tokens": 110819, "status": "ok", "at": "2026-12-08T22:36:49+00:00"}
+{"event": "agent", "kind": "daily", "stage": "script", "role": "retention", "tokens": 106175, "status": "ok", "at": "2026-12-08T22:40:45+00:00"}
+{"event": "agent", "kind": "daily", "stage": "script", "role": "fact_checker", "tokens": 115785, "status": "ok", "at": "2026-12-08T22:40:57+00:00"}
+{"event": "agent", "kind": "daily", "stage": "script", "role": "scriptwriter", "tokens": 113524, "status": "ok", "at": "2026-12-08T22:41:08+00:00"}
+{"event": "agent", "kind": "daily", "stage": "script", "role": "continuity", "tokens": 109673, "status": "ok", "at": "2026-12-08T22:41:23+00:00"}

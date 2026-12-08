@@ -1,0 +1,21 @@
+{"role": "continuity", "scores": {}, "first_guess_t": 14.8,
+ "evidence": {"beatcheck": "errors [] warnings []; all problems semantic", "count_chain": "1 mammoth 0-17, 0 at 17-19, 3 from 19; 'brings friends' consistent", "time_jump": "circle back tomorrow / TOMORROW / Next day agree"},
+ "reveal_timeline": [
+  {"t": "0.0-7.8", "knows": "mammoth behind an oblivious circle; on the agenda", "hidden": "mammoth cares about the meeting", "clue": "none", "guess": "no"},
+  {"t": "7.8-12.2", "knows": "Kip proposes hunting; Bru defers", "hidden": "mammoth learning meetings are safe", "clue": "none", "guess": "no"},
+  {"t": "12.2-14.8", "knows": "VO states 'It starts listening'", "hidden": "what it does with it", "clue": "STRONG (stated aloud; mislabelled weak)", "guess": "mammoth is now the real character"},
+  {"t": "14.8-17.0", "knows": "leaves exactly on 'circle back tomorrow'", "hidden": "returns with others", "clue": "strong", "guess": "partly"},
+  {"t": "17.0-19.0", "knows": "empty horizon, footprint, slide whistle", "hidden": "return", "clue": "false ending", "guess": "most accept the false ending"},
+  {"t": "19.0", "knows": "REVEAL: three mammoths seated", "hidden": "why", "clue": "-", "guess": "-"},
+  {"t": "22.0-26.8", "knows": "meeting is a safe zone", "hidden": "-", "clue": "tilt + leaving on 'tomorrow' pay off", "guess": "-"}],
+ "continuity_problems": ["Rock 'AGENDA: MAMMOTH' vs VO 'It's not on the agenda.'", "Bru faces the circle with the mammoth behind it, so Bru would see it", "'The mammoth stops' after 12 s standing still", "'walks right up' vs static mammoth", "3 mammoths + 4 cavemen don't fit the frame-0 WS at frame-0 scale; scaling the sprite reads as calves", "single footprint for a four-legged animal; never placed or seen again", ".md §13 '5 cast seated' vs beats 4 seated + Bru standing", "simplified version '2 mammoths' contradicts 'friends'", "mammoth size given three ways; §11 staging contradicts beats"],
+ "issues": [
+  {"severity": "blocker", "type": "G", "where": "2.6-7.8 rock text vs VO", "problem": "Caption says on the agenda, VO says not.", "fix": "Change VO (e.g. 'Nobody turns around. They're busy discussing it.') or the rock text, not both."},
+  {"severity": "major", "type": "G", "where": "0.0 / 5.0 staging", "problem": "Bru looks straight at the mammoth.", "fix": "Bru reads from the rock head-down throughout, or make his seeing it a beat; side-on WS at 5.0."},
+  {"severity": "major", "type": "G", "where": "19.0 reveal scale", "problem": "3 mammoths + 4 cavemen don't fit at frame-0 scale; rescaling reads as calves.", "fix": "Keep frame-0 scale, flip not rescale; overlap/crop at frame edges; lock camera to frame 0."},
+  {"severity": "major", "type": "G", "where": "§23 simplified 2 mammoths", "problem": "Contradicts 'friends'.", "fix": "Keep 3 (static copies are cheap) or say 'a friend'."},
+  {"severity": "minor", "type": "G", "where": "12.2 'The mammoth stops. It starts listening.'", "problem": "'stops' contradicts picture; clue is strong, not weak.", "fix": "'The mammoth leans in.' keeping the clue weak, or relabel strong."},
+  {"severity": "minor", "type": "G", "where": "0.0 'walks right up'", "problem": "VO vs static picture.", "fix": "Last step lands on the 0.0 thud, or 'A mammoth is standing right behind the meeting.'"},
+  {"severity": "minor", "type": "G", "where": "17.0 footprint", "problem": "One print; position unstated; mammoth suddenly gone.", "fix": "Trail of prints to the horizon; end 14.8 with the mammoth a speck going over it; original sits in its first print at 19.0."},
+  {"severity": "minor", "type": "G", "where": ".md §11/§13", "problem": "Contradicts the beats.", "fix": "4 seated + Bru standing; one size spec."}],
+ "disqualifiers": [], "veto": true, "veto_note": "continuity set veto=true; per reviewers.md only the QC Director holds the veto - recorded as a gatekeeper blocker, not a veto", "independent": true}
