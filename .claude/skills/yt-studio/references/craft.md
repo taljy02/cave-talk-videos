@@ -1,0 +1,50 @@
+# Craft playbook: hooks, retention, psychology, script
+
+## First 30 seconds (Shorts: first 3 seconds) — its own mini-project
+
+Write it LAST-checked and FIRST-written. Three alternative hooks, each a different mechanism:
+
+| Mechanism | Example shape | Emotion | Question it plants |
+|---|---|---|---|
+| Visual contradiction | Show the impossible/wrong image first, explain later | surprise | "why is that happening?" |
+| Stakes in frame | The outcome is visible and in danger from frame 1 | anticipation/fear | "will it survive?" |
+| Relatable callout | "POV: it's 3am and…" with the exact situation | recognition | "is this about me?" |
+| Cold open at the peak | Start at the funniest/most dramatic beat, rewind | curiosity | "how did we get here?" |
+| Bold claim + proof promise | One specific claim the video then proves | doubt | "is that true?" |
+| Countdown/format promise | "$1 vs $1,000,000" — the format itself is the promise | curiosity + greed | "how good is the top one?" |
+
+For each hook write: line (≤ 12 words spoken), visual for frames 0–2 s, sound for frames 0–2 s, the emotion,
+the question, and how seconds 3–30 keep paying it off. Pick the winner with a reason. The hook's promise must be
+delivered in the video — if the payoff is weaker than the hook, change the hook.
+
+Never open with: greetings, the channel name, "in this video", context before the interesting part, a slow pan
+over an empty set.
+
+## Retention engine
+
+- Shorts: something new every 2–4 s (line, visual change, sound accent). Long-form: every 15–30 s a new
+  question, reveal or escalation — never a pause just to hit a timer.
+- Open loops: plant a question early, answer it late. Close every loop you open.
+- Escalation: each round/beat must be bigger, faster or stranger than the last. A flat middle kills Shorts.
+- Pattern interrupt = a *meaningful* change (angle, scale, tone, silence). Random zooms are not interrupts.
+- Shorts ending: last frame should cut cleanly back into frame 1 (loop), or end on the line people will quote.
+- Payoff test: say the ending in one sentence. If it isn't funny, surprising or useful, rewrite before production.
+
+## Psychology toolkit (use 2–3 per video, on purpose)
+
+Curiosity gap · surprise/reversal · anticipation · empathy/recognition ("that's me") · humour (specific beats
+generic) · status (rich vs poor, winner vs loser) · satisfaction (a mess resolved) · mild outrage (only if fair).
+
+One **conversation moment** per video: a choice viewers will argue about ("which cave would you pick?"),
+a prediction ("guess what happens to the $1,000,000 fire"), or a confession ("who else does this?").
+Ask once, in the place it arises. No begging.
+
+## Script rules
+
+- Write for the ear: short sentences, concrete nouns, verbs that move. Read every line aloud at speed.
+- Cut: "so", "basically", "in today's video", "let's", "actually", adjectives that don't change the picture.
+- Each line must do one of: set up, escalate, reveal, land a joke, or set the next question.
+- Original only: competitor videos are research. Never reuse their lines, character designs, names, catchphrases,
+  footage, audio or distinctive structure-for-structure sequence. A genre format ("$1 vs $1,000", "POV",
+  "last to leave") is fair; someone's specific video is not.
+- Facts: every factual claim gets a source in the evidence log or gets cut/softened ("some people say" is not a source).

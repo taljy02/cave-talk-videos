@@ -1,0 +1,13 @@
+{"round": 1, "independent": true, "reviewers": 10, "model": "sonnet subagents, parallel",
+ "scores": {"topic_demand": 9, "story_originality": 5, "retention": 7, "emotion_shareability": 9, "interaction": 2, "packaging": 9, "hook": 7, "production_feasibility": 4},
+ "evidence": {"topic_demand": "Strategist: trend real but '3-tier fastest' overstated (2/5), breakout score constant, adult-angle demand unproven",
+  "story_originality": "Scriptwriter: hook spoils twist at 1.4 s; 21 s middle has no written lines; ending explains its own joke",
+  "retention": "Retention: 33 s vs channel AVD 13-23 s; payoff at 26-29 s after most viewers leave; 3 identical rounds",
+  "emotion_shareability": "Psychologist: accusation not recognition; Rich tier logic (owner pays rent?) breaks; no quotable button",
+  "interaction": "Growth: foregone-answer prompt; no series link or next-video path; 1 share across 19 Shorts",
+  "packaging": "Packaging: title and cover A repeat each other; no adult signal; 3 titles not different",
+  "hook": "QC: 12 words in 2.6 s is unspeakable; frame 0 is an unreadable ECU of a hand",
+  "production_feasibility": "QC: ~15 new props quoted at 8.5 h, realistic 14-20 h; EWS reveal unreadable on phone"},
+ "disqualifiers": ["unsupported_claim_as_fact", "weak_or_misleading_hook", "unworkable_production"],
+ "qc_director_veto": true,
+ "tool_bugs_found": ["trends.py breakout=20 for all topics (median velocity included old videos)", "ad-hoc searches not logged, so one cited video (JZHQsvb-SEA) could not be traced"]}

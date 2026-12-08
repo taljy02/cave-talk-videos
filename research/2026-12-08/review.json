@@ -1,0 +1,52 @@
+{
+ "round": 2,
+ "independent": true,
+ "model": "sonnet",
+ "reviewers": 10,
+ "scores": {
+  "topic_demand": 11,
+  "story_originality": 6,
+  "retention": 10,
+  "emotion_shareability": 11,
+  "interaction": 3,
+  "packaging": 10,
+  "hook": 9,
+  "production_feasibility": 5
+ },
+ "evidence": {
+  "topic_demand": "Strategist: rich vs poor 80.7 Trending verified; adult landlord angle is old evergreen (largest landlord Short <=60 d: 59k); 3-tier precedent is kids long-form only.",
+  "story_originality": "Scriptwriter: payoff original; VO uneven, 'Bru' never introduced, narrator explains gags, voice.md structure missing.",
+  "retention": "Retention: 21.5 s vs median AVD 17 s; reveal 14.5-16.9 still at median; rail clues leak twist by ~8 s; 6 s VO desert 5.8-12.0.",
+  "emotion_shareability": "Psychologist: accusation gone, quotable button added; rounds are generic poverty slapstick, not renter truths; no send-to-a-person trigger; 3 closers in 3 s.",
+  "interaction": "Growth: prompt open-ended but names an unintroduced character; Part 2 path is a 0.7 s slab.",
+  "packaging": "Packaging: title 55 chars, no rent/adult cue, competes with kids' Giga Rich titles; cover A is not a real frame.",
+  "hook": "QC: 3-tier promise on screen ~0.6 s, clue is a tiny groove <1 s on a phone, dead 0.6 s before card; competent, not a thumb-stopper.",
+  "production_feasibility": "QC: 12 h under-counted, honest 18-24 h; breaks the 1-day rule with no cheaper fallback; panel() has no scale path (unverified)."
+ },
+ "disqualifiers": [
+  "unsupported_claim_as_fact"
+ ],
+ "disqualifier_basis": "Strategist + Packaging: \u00a77 '0 caveman takes' is false vs searches.jsonl (l_Ra4rLxWnQ, J8E45Van938 caveman-landlord Short 0.9 d old, etc.); GA5Apk5-veI untraceable. Fact-checker found same defects, rated non-central.",
+ "qc_director_veto": true,
+ "fixed_from_r1": [
+  "12-word hook -> 4 words",
+  "twist spoiled in hook",
+  "33 s -> 21.5 s",
+  "3 identical rounds -> 2 flipped",
+  "unreadable EWS reveal -> continuous move",
+  "foregone comment prompt",
+  "cue sheet with levels",
+  "JZHQsvb-SEA removed",
+  "breakout tool bug"
+ ],
+ "top_open_issues": [
+  "new untraceable ID GA5Apk5-veI + false '0 caveman takes'",
+  "build 18-24 h, no cheap version",
+  "3-tier promise ~0.6 s on screen",
+  "rail clues leak twist",
+  "Bru never named",
+  "'Forty caves' vs 12 holes drawn",
+  "VO/clink collisions at 1.9 s and 14.5 s",
+  "no renter truth before reveal"
+ ]
+}
