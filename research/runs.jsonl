@@ -13,3 +13,5 @@
 {"event": "agent", "kind": "daily", "stage": "concept", "role": "concept_judge", "tokens": 126293, "status": "ok", "at": "2026-12-08T22:23:51+00:00"}
 {"event": "step", "kind": "daily", "name": "concepts", "status": "ok", "note": "9 angles r1 (3 improve) -> 3 upgrades r2, best 27/35 '41 Wheels, 0 Carts' (premise 3): no approve", "at": "2026-12-08T22:24:06+00:00"}
 {"event": "step", "kind": "daily", "name": "report", "status": "ok", "note": "notes.md + report.md complete", "at": "2026-12-08T22:24:58+00:00"}
+{"event": "step", "kind": "daily", "name": "saved", "status": "ok", "note": "research/ pushed to main", "at": "2026-12-08T22:25:00+00:00"}
+{"event": "finish", "kind": "daily", "status": "partial", "note": "Stone Age rebirth: 12 angles, best 27/35 (41 Wheels, 0 Carts, improve); no concept approved -> no script | missing steps: preflight", "at": "2026-12-08T22:25:00+00:00"}
