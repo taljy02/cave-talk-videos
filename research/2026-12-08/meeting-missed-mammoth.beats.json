@@ -1,0 +1,165 @@
+{
+ "runtime": 28.0,
+ "hook_elements": [
+  {
+   "what": "huge mammoth standing right behind the seated meeting circle",
+   "size_frac": 0.4,
+   "on_screen_s": 7.8
+  },
+  {
+   "what": "circle of cavemen facing away from the mammoth",
+   "size_frac": 0.35,
+   "on_screen_s": 7.8
+  }
+ ],
+ "cast": {
+  "Bru": {
+   "introduced_at": 2.6,
+   "how": "speaks first, standing centre at the agenda rock, pointing at it"
+  },
+  "Kip": {
+   "introduced_at": 7.8,
+   "how": "raises a hand in the circle and speaks"
+  },
+  "Tok": {
+   "introduced_at": 26.8,
+   "how": "the last line; seated in the circle from frame 0"
+  }
+ },
+ "beats": [
+  {
+   "t": 0.0,
+   "end": 2.6,
+   "shot": "WS, eye level, static: huge mammoth (40% of frame) standing right behind a circle of Tok, Kip, Ona, Dun seated facing Bru at a flat rock",
+   "vo": "Narrator: A mammoth walks right up to camp.",
+   "shows": {
+    "mammoth": 1
+   },
+   "sfx": [
+    {
+     "t": 0.0,
+     "name": "heavy footstep thud",
+     "under": true
+    }
+   ]
+  },
+  {
+   "t": 2.6,
+   "end": 5.0,
+   "shot": "MS Bru at the agenda rock, pointing at the rock; mammoth's head visible over the circle behind",
+   "vo": "Bru: Okay team. Let's align on the mammoth.",
+   "text": "AGENDA: MAMMOTH",
+   "shows": {
+    "mammoth": 1
+   }
+  },
+  {
+   "t": 5.0,
+   "end": 7.8,
+   "shot": "WS circle from behind Bru: Tok, Kip, Ona, Dun nodding; mammoth sniffs Tok's hair, Tok swats it absent-mindedly",
+   "vo": "Narrator: Nobody turns around. It's not on the agenda.",
+   "sfx": [
+    {
+     "t": 6.6,
+     "name": "mammoth snort (ducked under VO)",
+     "under": true
+    }
+   ]
+  },
+  {
+   "t": 7.8,
+   "end": 9.6,
+   "shot": "MCU Kip raising a hand in the circle; mammoth trunk hovering above him",
+   "vo": "Kip: Should we hunt it?"
+  },
+  {
+   "t": 9.6,
+   "end": 12.2,
+   "shot": "MS Bru, finger up, beaming",
+   "vo": "Bru: Great question. Let's take it offline."
+  },
+  {
+   "t": 12.2,
+   "end": 14.8,
+   "shot": "slow push-in on the mammoth: it tilts its head, ears forward, watching the circle nod",
+   "vo": "Narrator: The mammoth stops. It starts listening.",
+   "clue": "weak"
+  },
+  {
+   "t": 14.8,
+   "end": 17.0,
+   "shot": "WS pull-out: mammoth turns and plods away into the distance while Bru taps the rock",
+   "vo": "Bru: Let's circle back tomorrow.",
+   "shows": {
+    "mammoth": 1
+   }
+  },
+  {
+   "t": 17.0,
+   "end": 18.4,
+   "shot": "MS Tok finally turns around: empty horizon, one huge footprint",
+   "vo": "Narrator: It leaves."
+  },
+  {
+   "t": 18.4,
+   "end": 19.0,
+   "shot": "same MS Tok, empty horizon",
+   "sfx": [
+    {
+     "t": 18.45,
+     "name": "slide whistle down"
+    }
+   ],
+   "silence": "0.6 s beat so the slide whistle lands the 'failure' before the smash cut"
+  },
+  {
+   "t": 19.0,
+   "end": 19.4,
+   "shot": "smash cut, same WS next morning: three mammoths sitting in the meeting circle among Tok, Kip, Ona, Dun, all nodding at Bru",
+   "text": "TOMORROW",
+   "reveal": true,
+   "shows": {
+    "mammoth": 3
+   },
+   "sfx": [
+    {
+     "t": 19.0,
+     "name": "stone clack + whoosh"
+    }
+   ],
+   "silence": "smash-cut accent before the line"
+  },
+  {
+   "t": 19.4,
+   "end": 22.0,
+   "shot": "smash cut, same WS next morning: three mammoths sitting in the meeting circle among Tok, Kip, Ona, Dun, all nodding at Bru",
+   "vo": "Narrator: Next day, it brings friends.",
+   "text": "TOMORROW",
+   "shows": {
+    "mammoth": 3
+   }
+  },
+  {
+   "t": 22.0,
+   "end": 25.0,
+   "shot": "MS Bru beaming at the three nodding mammoths; one mammoth raises its trunk like a hand",
+   "vo": "Narrator: Turns out, nothing gets killed in a meeting.",
+   "shows": {
+    "mammoth": 3
+   }
+  },
+  {
+   "t": 25.0,
+   "end": 26.8,
+   "shot": "CU Tok between two mammoths, deadpan",
+   "vo": "Narrator: Especially not the work."
+  },
+  {
+   "t": 26.8,
+   "end": 28.0,
+   "shot": "CU Tok, deadpan; hold, then loop cut to frame 0",
+   "vo": "Tok: Heh.",
+   "static": true
+  }
+ ]
+}
