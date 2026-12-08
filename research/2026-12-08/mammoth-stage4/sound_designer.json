@@ -1,0 +1,80 @@
+{
+ "role": "sound_designer",
+ "scores": {},
+ "evidence": {},
+ "issues": [
+  {
+   "severity": "major",
+   "type": "E",
+   "where": "voice casting",
+   "problem": "Kip and Tok have no voice.",
+   "fix": "Narrator am_michael; Bru am_onyx -2..-3 st formant-preserving; Kip am_puck; Tok existing 'Heh.' asset."
+  },
+  {
+   "severity": "major",
+   "type": "E",
+   "where": "0.0 thud vs 0.2 VO",
+   "problem": "Low tail runs over Bru's first words; no layer/level.",
+   "fix": "Layered thud (short low body + mid crunch), sidechain duck from 0.2, HPF VO 80 Hz."
+  },
+  {
+   "severity": "major",
+   "type": "G",
+   "where": "loop thuds 26.4 + 0.0",
+   "problem": "Double hit on replay; §17 says 28.0.",
+   "fix": "End on anticipation only; frame-0 thud is the only impact; fix §17; keep room tone under the seam."
+  },
+  {
+   "severity": "major",
+   "type": "E",
+   "where": "15.4-16.6 'silence'",
+   "problem": "Slide whistle fills it; whoosh pre-roll eats the rest.",
+   "fix": "Whistle 15.45-16.05; near-silence 16.1-16.6; clack on the cut; whoosh after the cut."
+  },
+  {
+   "severity": "major",
+   "type": "E",
+   "where": "TTS line lengths",
+   "problem": "22.0 line likely 3.2-3.6 s in a 2.8 s slot (unverified).",
+   "fix": "Render TTS and measure; speed 1.1-1.15 or cut words; >= 0.15 s gaps."
+  },
+  {
+   "severity": "major",
+   "type": "E",
+   "where": "§15 cue sheet",
+   "problem": "No layers/levels/reasons; no ambience bed; snort 'ducked' under nothing.",
+   "fix": "Cue sheet; wind + fire bed -32..-35 LUFS, hard cut at 16.6; snort foreground -16 dB + swat swish."
+  },
+  {
+   "severity": "minor",
+   "type": "D",
+   "where": "13.0-15.4 exit / reveal",
+   "problem": "No footsteps receding; reveal sounds empty.",
+   "fix": "4 receding steps; low group rumble 16.7-17.0."
+  },
+  {
+   "severity": "minor",
+   "type": "B",
+   "where": "19.6 trunk-hand",
+   "problem": "Bru answers a silent question.",
+   "fix": "Rising 'hm?' trunk toot 19.4-19.6; reuse the 8.8 Bru take."
+  },
+  {
+   "severity": "minor",
+   "type": "E",
+   "where": "loudness",
+   "problem": "Not enforced.",
+   "fix": "Two-pass loudnorm / TP limiter; log measured values."
+  },
+  {
+   "severity": "minor",
+   "type": "E",
+   "where": "music",
+   "problem": "voice.md format line mentions a music bed.",
+   "fix": "State: no music by design (brand.md overrides)."
+  }
+ ],
+ "disqualifiers": [],
+ "veto": false,
+ "independent": true
+}

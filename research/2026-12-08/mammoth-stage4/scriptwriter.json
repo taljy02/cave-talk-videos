@@ -1,0 +1,70 @@
+{
+ "role": "scriptwriter",
+ "scores": {
+  "story_originality": 7
+ },
+ "evidence": {
+  "story_originality": "'circle back' now drives the plot and no corporate/* row has the prey joining the meeting, but 3 of Bru's 4 lines are worn meeting phrases; DMm3F_7OI7U also jokes on a circle-back coming due (transcripts unverified)."
+ },
+ "issues": [
+  {
+   "severity": "major",
+   "type": "B",
+   "where": "'take it offline' x2, 'circle back', three 'Let's'",
+   "problem": "Stock phrasing partly fixed.",
+   "fix": "'Great question. Putting it on the rock.' (taps rock), same line to the mammoth."
+  },
+  {
+   "severity": "major",
+   "type": "B",
+   "where": "9 lines, 26.6 s, no 'you'; 'Heh.'",
+   "problem": "House voice not met.",
+   "fix": "Narrator over the Tok CU: 'That's you, by the way.'; trim toward 24 s."
+  },
+  {
+   "severity": "minor",
+   "type": "B",
+   "where": "TOMORROW + 'Next day'",
+   "problem": "Repeats; wrong label.",
+   "fix": "Caption 'NEXT MORNING'; VO 'It circles back. With friends.'"
+  },
+  {
+   "severity": "minor",
+   "type": "B",
+   "where": "19.6 silent trunk-raise",
+   "problem": "Bru has no cue.",
+   "fix": "Polite trumpet toot."
+  },
+  {
+   "severity": "minor",
+   "type": "B",
+   "where": "22.0 moral",
+   "problem": "Explains; idiom clash.",
+   "fix": "'Truth is, the safest place in the Stone Age is a meeting.'"
+  },
+  {
+   "severity": "minor",
+   "type": "F",
+   "where": "DMm3F_7OI7U",
+   "problem": "Circle-back-coming-due overlap unverified.",
+   "fix": "Watch it and cMyNvkAKUXM."
+  },
+  {
+   "severity": "minor",
+   "type": "G",
+   "where": "loop double thud",
+   "problem": "Stutter.",
+   "fix": "Single impact."
+  },
+  {
+   "severity": "minor",
+   "type": "G",
+   "where": "§17/§20",
+   "problem": "Stale.",
+   "fix": "Update."
+  }
+ ],
+ "disqualifiers": [],
+ "veto": false,
+ "independent": true
+}

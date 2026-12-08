@@ -1,0 +1,59 @@
+{
+ "role": "fact_checker",
+ "scores": {},
+ "evidence": {
+  "evidence_py": "passes",
+  "market_py_rerun": "matches §0/§6/§24",
+  "query_row_counts": "183 matches §4",
+  "stage3_status": "stale figures FIXED; verified label FIXED; underexplored PARTLY; baseline PARTLY; 11 mo FIXED; label table FIXED"
+ },
+ "issues": [
+  {
+   "severity": "blocker",
+   "type": "F",
+   "where": "§1 'every one logged is set in a modern office with no visible stake'",
+   "problem": "Contradicted by own logs: >= 9 Stone-Age/caveman meeting Shorts (xru2PFS3uxw, nut0kTGuhHM, m7qlVRf4aJE, mRRsFP-TYRI, XauTGsyWOjo, faQUI86kSfk, m2ba3tctRmU, QTY08myhaMQ, UhoDbp6dsyY).",
+   "fix": "Rewrite; log these rows with similarity labels."
+  },
+  {
+   "severity": "blocker",
+   "type": "F",
+   "where": "§4 difference/underexplored claim",
+   "problem": "Measured against the wrong nearest competitor; UhoDbp6dsyY pairs a mammoth with a meeting; only 'prey joins the meeting' may be new, unverified.",
+   "fix": "Log them; watch UhoDbp6dsyY and nut0kTGuhHM; narrow the claim; if same staging, needs a distinct visual."
+  },
+  {
+   "severity": "minor",
+   "type": "F",
+   "where": "§6 baseline",
+   "problem": "Mixes IG 1,777 with YT; 0.1k floor not in voice.md.",
+   "fix": "YT 1,206/1,073/862; label 0.1k owner-reported or drop."
+  },
+  {
+   "severity": "minor",
+   "type": "F",
+   "where": "§5 audience",
+   "problem": "Unlabelled.",
+   "fix": "inferred (voice.md)."
+  },
+  {
+   "severity": "minor",
+   "type": "B",
+   "where": "§17/§20",
+   "problem": "v1 timings.",
+   "fix": "Update."
+  },
+  {
+   "severity": "minor",
+   "type": "F",
+   "where": "§24",
+   "problem": "Row counts not in table.",
+   "fix": "Add."
+  }
+ ],
+ "disqualifiers": [
+  "unsupported_claim_as_fact"
+ ],
+ "veto": false,
+ "independent": true
+}

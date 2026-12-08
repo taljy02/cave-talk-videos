@@ -32,3 +32,7 @@
 {"event": "agent", "kind": "daily", "stage": "final_review", "role": "psychologist", "tokens": 113751, "status": "ok", "at": "2026-12-08T22:45:55+00:00"}
 {"event": "agent", "kind": "daily", "stage": "final_review", "role": "packaging", "tokens": 119505, "status": "ok", "at": "2026-12-08T22:46:22+00:00"}
 {"event": "agent", "kind": "daily", "stage": "final_review", "role": "retention", "tokens": 117995, "status": "ok", "at": "2026-12-08T22:46:22+00:00"}
+{"event": "agent", "kind": "daily", "stage": "final_review", "role": "fact_checker", "tokens": 121004, "status": "ok", "at": "2026-12-08T22:46:54+00:00"}
+{"event": "agent", "kind": "daily", "stage": "final_review", "role": "sound_designer", "tokens": 113926, "status": "ok", "at": "2026-12-08T22:46:54+00:00"}
+{"event": "agent", "kind": "daily", "stage": "final_review", "role": "viral_strategist", "tokens": 129228, "status": "ok", "at": "2026-12-08T22:46:54+00:00"}
+{"event": "agent", "kind": "daily", "stage": "final_review", "role": "scriptwriter", "tokens": 128423, "status": "ok", "at": "2026-12-08T22:46:54+00:00"}

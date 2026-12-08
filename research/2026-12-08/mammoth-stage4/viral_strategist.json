@@ -1,0 +1,63 @@
+{
+ "role": "viral_strategist",
+ "scores": {
+  "topic_demand": 6
+ },
+ "evidence": {
+  "topic_demand": "Package cites only the broad boss/corporate/jargon run; its 21/121 breakouts include no meeting video and many off-topic. market.py 'meeting' = weak_niche: 124 Shorts, 7 queries, median 462, 0/97 breakouts (estimated). Direct caveman-office Shorts top out ~7.7k."
+ },
+ "issues": [
+  {
+   "severity": "blocker",
+   "type": "F",
+   "where": "§0/§6 demand case",
+   "problem": "Cherry-picked superset; the meeting run is weak_niche 0/97.",
+   "fix": "Report both runs; re-anchor on boss/jargon (toxic boss) demand, or state the meeting topic is weak and the video is a concept bet."
+  },
+  {
+   "severity": "major",
+   "type": "F",
+   "where": "§3 trends",
+   "problem": "No meeting trend; stage borrowed.",
+   "fix": "Label the meeting stage from its own run."
+  },
+  {
+   "severity": "major",
+   "type": "F",
+   "where": "§1 freshness claim",
+   "problem": "Contradicted (xru2PFS3uxw, 50SICT87Mu8, FzzG-heUios, 4ti9H6sSFPQ, ixlPrb-TzZk unlogged).",
+   "fix": "Log and watch; reword."
+  },
+  {
+   "severity": "major",
+   "type": "F",
+   "where": "§4 183 rows",
+   "problem": "~63 off-topic rows (circle-bug trend, mammoth nature videos).",
+   "fix": "Count on-topic only (~120); search 'corporate meetings be like', 'meetings be like animation', 'stone age office', 'meetings in the stone age'."
+  },
+  {
+   "severity": "major",
+   "type": "A",
+   "where": "'take it offline' + y5dyqY7PMFo",
+   "problem": "'Corporate Meetings Be Like (Let's Take This Offline)' 1.7k/5 d uses the punchline as its title; unlogged.",
+   "fix": "Log it; sell the prey joining the meeting instead."
+  },
+  {
+   "severity": "minor",
+   "type": "F",
+   "where": "§7 'search phrase'",
+   "problem": "Never searched.",
+   "fix": "Search it or justify for CTR."
+  },
+  {
+   "severity": "minor",
+   "type": "F",
+   "where": "§6 baseline",
+   "problem": "No conclusion drawn.",
+   "fix": "Weak niche + 0.1-2k baseline: demand won't carry it."
+  }
+ ],
+ "disqualifiers": [],
+ "veto": false,
+ "independent": true
+}
