@@ -1,0 +1,9 @@
+{"role": "growth", "scores": {"interaction": 2}, "evidence": {"interaction": "The only comment hook is a story-sharing pinned question ('longest meeting that decided nothing'), not a debate or prediction; it isn't triggered in the video; no series slot or next-video path."},
+ "issues": [
+  {"severity": "major", "type": "H", "where": "§22 pinned comment", "problem": "Story ask, high effort, no disagreement.", "fix": "Pin a prediction/debate from the reveal: 'Day 3: who gets promoted first, Bru or the mammoth?' or 'Is \"let's take it offline\" ever NOT a dodge? Defend it.'"},
+  {"severity": "major", "type": "H", "where": "§7/§22/§27", "problem": "No next-video path; jobs series exists (j1-j5; 11_j3 your first bad boss).", "fix": "File in the jobs series (21_j6_meetings-in-the-stone-age, unverified whether j runs past 5); end screen 11_j3; description link; log sequel 'The mammoth gets promoted'."},
+  {"severity": "minor", "type": "H", "where": "Part X/5 label", "problem": "Jobs series already has 5 parts.", "fix": "'Season 2, Part 1/5' or standalone with a 'More cave jobs' playlist link; write the exact line in §7."},
+  {"severity": "minor", "type": "B", "where": "§7 title emoji", "problem": "brand.md wants the 🪨 rock in titles; chosen title uses 🦣.", "fix": "'Meetings in the Stone Age 🪨 #shorts'."},
+  {"severity": "minor", "type": "H", "where": "§22 share line", "problem": "Only in the package.", "fix": "First description line: 'Tag the coworker who books meetings about the meeting 🪨'."},
+  {"severity": "minor", "type": "D", "where": "Ona and Dun idle", "problem": "Unused debate hook.", "fix": "Ona alone doesn't nod at 22.0 s (side-eye); reply prompt 'Are you a Bru, a Kip or an Ona in meetings?'"}],
+ "disqualifiers": [], "veto": false, "independent": true}
