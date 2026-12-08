@@ -3,3 +3,4 @@
 {"event": "start", "kind": "daily-test", "at": "2026-12-08T18:41:01+00:00"}
 {"event": "finish", "kind": "daily-test", "status": "ok", "note": "dry run: preflight ok, duplicate refused exit 3, haiku agent replied ok", "at": "2026-12-08T18:41:07+00:00"}
 {"event":"probe","kind":"infra","status":"ok","note":"runner session (repo source) can read+push","at":"2026-12-08T18:50:21Z"}
+{"event": "preflight", "kind": "daily", "status": "ok", "checks": {"research_writable": "ok", "youtube_search": "ok (25 results)", "git_remote": "ok"}, "at": "2026-12-08T18:50:24+00:00"}
