@@ -1,56 +1,69 @@
 # The Meeting That Missed the Mammoth — production package
 
-Status: **DRAFT (stage 3, before specialist review)** · Final score: not yet scored · Date 2026-12-08 · Package v1
+Status: **DRAFT v2 (revised after stage-3 specialists)** · Final score: not yet scored · Date 2026-12-08 · Package v2
 
 ## 0. Market & concept
-- **Market** (market.py, research/2026-12-08, Shorts): boss / corporate / jargon: 76 videos from 4 queries, `emerging_opportunity`,
-  median 40,500 views, 10 of 40 recent Shorts ≥ 10,000 views/day (estimated from verified, rounded YouTube numbers).
+- **Market** (market.py `research/2026-12-08 boss corporate jargon`, re-run 2026-12-08T22:42Z after all searches): Shorts n=167 from
+  12 queries, `emerging_opportunity`, median 2,300 views, 21 of 121 recent Shorts ≥ 10,000 views/day (all estimated from verified,
+  rounded YouTube numbers). The v1 package quoted 76 / 4 queries / median 40,500 / 10 of 40. That was an earlier snapshot, before
+  more searches were appended (fact-checker finding). The median moves a lot with which searches are in the pool, so treat it as
+  unstable; the classification has held on every run.
 - **Approaches**: 6 authored angles (visual_comedy, surprising_twist, cinematic_mini_story, relatable_situation, proven_format,
   contradiction) plus 3 Creative Breakthrough upgrades, judged blind (research/2026-12-08/concepts-corporate.json).
 - **Verdicts**: C1 The meeting that missed the mammoth 29/35 **approve_for_development**. Improve: He Signs Everything 26,
   The Bar Moves 26, 'Quick question' 26. Reinvent: C3 23, Bru Read the Poster 22, C6 22, C4 21, C5 20.
-- **Why it won**: premise_clarity 5 and visual 5. The dramatic irony (a mammoth behind people who are not looking at it) reads with the
-  sound off. Weakest point: reason_to_finish 3 ("answer guessable; 'circle back' is familiar"). **Script response:** the mammoth leaves on
-  "circle back", and then a new payoff arrives: it comes back the next day with friends and joins the meeting, because nothing gets killed in a meeting.
-  The original concept had no such turn.
+- **Why it won**: premise_clarity 5 and visual 5. The weakest point was reason_to_finish 3, so the script adds a turn the concept
+  did not have: Bru's "circle back" comes true. The mammoth circles back the next day with friends and joins the meeting, because nothing
+  gets killed in a meeting. Bru then gives the mammoth the same "take it offline" brush-off.
 
-### Hook stress test (gates.md §2)
-| # | Opening | 1 Scroll-stop (off / on) | 2 Works at 6 in (≥ 20%, ≥ 1 s) | 3 Understood ≤ 1.5 s | 4 Opens a question | 5 Next beat keeps it alive | 6 Depends on a tiny detail? |
+### Hook stress test (gates.md §2), v2 opening
+| # | Opening | 1 Scroll-stop (off / on) | 2 ≥ 20% of frame, ≥ 1 s | 3 Understood ≤ 1.5 s | 4 Opens a question | 5 Next beat keeps it alive | 6 Tiny-detail dependence? |
 |---|---|---|---|---|---|---|---|
-| H1 **Visual contradiction** (chosen): a huge mammoth stands right behind a circle of cavemen who face Bru at a rock | yes: giant animal vs people not looking / yes: footstep thud + "walks right up to camp" | yes: mammoth ≈ 40% of frame, on screen 0–7.8 s | yes: big animal + people with their backs to it | yes: "will anyone turn around?" | yes: Bru's "align on the mammoth" makes the irony explicit and the mammoth stays | no |
-| H2 Bold spoken claim: black frame, Narrator: "Nothing has ever died in a meeting." | no: nothing to see / partly | no: there is no image | no: needs context | yes: "is that true?" | partly | no, but it spoils the payoff line |
-| H3 Cold open at the peak: three mammoths sitting in the meeting circle, nodding | yes: absurd image / yes | yes | partly: "mammoths in a meeting?" | yes: "how did we get here?" | no: the rewind to one mammoth deflates it | no, but it gives away the reveal |
-H1 kept: it is the only opening that passes all six questions without spending the reveal.
+| H1 **Visual contradiction** (chosen): the mammoth's last step lands, it lowers its head over a seated circle; Bru, eyes on a rock carved AGENDA: MAMMOTH, says "Mammoth sync. Spears down." | yes: a giant animal looming over people who are not looking / yes: thud + "Mammoth sync" | yes: mammoth ≈ 40% of frame height for 6 s; agenda carving ≈ 20% for 2.6 s | yes: meeting (rock + circle + Bru's line from 0.2 s) and danger in the same frame | yes: "will anyone notice?" | yes: "Nobody turns around. They're busy discussing it." | no |
+| H2 Bold claim over a black frame: "Nothing has ever died in a meeting." | no / partly | no image | no | yes | partly | no, but it spends the payoff |
+| H3 Cold open at the peak: three mammoths in the meeting | yes / yes | yes | partly | yes | no: rewinding deflates it | spends the reveal |
+H1 kept. The v2 fixes come from QC: the line starts at 0.2 s, the meeting is legible in frame 0, and there is motion in the first second.
 
-### Reveal timeline (gates.md §5)
-| t (s) | What the viewer knows | What is hidden | Clue (weak/strong) | Can they guess yet? |
+### Reveal timeline (gates.md §5), v2
+| t (s) | What the viewer knows | What is hidden | Clue | Can they guess yet? |
 |---|---|---|---|---|
-| 0–12 | mammoth is behind an oblivious meeting | that the mammoth is interested in the meeting | none | no |
-| 12.2–14.8 | mammoth stops and tilts its head toward the circle | why it is listening | weak: head tilt, ears forward | only in hindsight |
-| 14.8–19.0 | mammoth leaves on "circle back"; Tok sees an empty horizon | that it will return | none | expected ending: "they missed it" |
-| 19.0 | **reveal**: next day, three mammoths sit in the circle nodding | — | — | — |
-| 22–26.8 | "nothing gets killed in a meeting": the meeting is the safest place in the Stone Age | — | the head tilt now reads as the mammoth learning | — |
+| 0–11.2 | mammoth looms over a meeting that is discussing it without looking | that the mammoth is interested in the meeting | none | no |
+| 11.2–13.0 | mammoth leans in and nods once in time with the circle (picture only, no VO) | why | weak: copying the nod | only in hindsight |
+| 13.0–16.6 | it plods off on "Let's circle back on this."; Tok sees an empty horizon and prints; slide whistle | that it will return | none (no "tomorrow" in Bru's line) | the false ending is "they missed it" |
+| 16.6 | **reveal**: TOMORROW, three mammoths sitting in the circle | — | — | — |
+| 17–24.8 | "it circles back. With friends." + Bru gives the mammoth "take it offline" + "nothing gets killed in a meeting" | — | the nod and "circle back" now pay off | — |
+The continuity reviewer judged v1's clue strong (it was stated in the VO) with a first guess at 14.8 s. In v2 the clue is picture-only and Bru no longer says "tomorrow".
 
 ## 1. Research summary
-An extra run after the daily run (notes.md, "Ad-hoc run"). Corporate/boss Shorts have the strongest demand and momentum of three emerging topics checked today.
-Meeting jokes perform (bSajePu761E 588,000 views, verified rounded) but are set in modern offices with no tangible stake.
+This is an extra run after the daily run (notes.md, "Ad-hoc run"). Of three emerging topics checked today, corporate/boss Shorts had the
+strongest demand signal. Meeting jokes perform (bSajePu761E 588,000 views, verified rounded), but every one logged is set in a
+modern office with no visible stake.
 ## 2. Sources & links
 All YouTube numbers were read on 2026-12-08 from search and channel pages (verified, rounded as displayed). Ratios and velocities are estimated.
 Logged in research/2026-12-08/searches.jsonl and competitors.jsonl. Only these sources were used; vidIQ is unavailable (1 credit), so exact dates and likes are missing.
 ## 3. Trend analysis
 trends.md (today's scan): "corporate life be like" Emerging 62.7, "toxic boss" Emerging 59.3, "gen z at work" Growing 72.2 (estimates).
 ## 4. Competitor insights
-- bSajePu761E "The Mandatory Meeting Where Everyone Got More Work" (588k, ≈1 y, loose): modern office animation; the meeting costs more work, with no visible stake.
-- 4Z9VNWeAluw "Every RevOps Meeting" (100k, ≈2 w, loose) and U8VdWn636Jg (77k, loose): niche modern office meeting jokes.
-- HglN-XUo7U0 "Cavemen Meet Bureaucrat" (7.7k, ≈3 w, direct on setting): cavemen vs office bureaucracy, live action; different joke.
-- b56eAUCTLok Armstrong & Miller "Origin of Job Interviews" (3.0M, old, direct on setting): cavemen + office ritual, live action, job interviews, not meetings.
-Within the 6 angle-specific queries (about 190 logged rows) this appears to be an underexplored angle: a meeting that costs a visible hunt, with the prey joining in.
+- bSajePu761E "The Mandatory Meeting Where Everyone Got More Work" (588k, ≈11 mo, loose): modern office animation, no visible stake.
+- 5jZIlR2cs5E "This meeting could have been an email..." (70.6k, ≈2 y, loose); DMm3F_7OI7U "Let's circle back on Monday" skit (32k, ≈1 y, loose):
+  the phrase itself is the joke, in a modern office.
+- **cMyNvkAKUXM "A Caveman Ends a 2-Hour Office Meeting in 2 Words" (5k, ≈8 d, direct on setting)**: a caveman in a modern office meeting
+  who ends it. The difference: ours keeps the meeting in the Stone Age, makes the hunt the visible cost, and the prey joins the meeting.
+- HglN-XUo7U0 "Cavemen Meet Bureaucrat" (7.7k, ≈3 w) and b56eAUCTLok Armstrong & Miller job-interview sketch (3.0M, old): cavemen meet
+  office rituals in live action, not meetings or prey.
+Six meeting-specific queries were logged: "meeting instead of working funny animation" (26 rows), "caveman office meeting" (38),
+"this meeting could have been an email animation" (30), "caveman meeting shorts" (26), "lets circle back meme animation" (31),
+"mammoth meeting animation" (32), 183 rows in total. Within them, a meeting whose stake is the prey, and whose prey joins the meeting,
+appears to be an underexplored angle. Competitor transcripts were not available, so exact line overlap is unverified. "take it offline"
+and "circle back" are stock phrases, used here as recognition lines, not copied dialogue.
 ## 5. Target audience
 22–27, first office job, calendar full of meetings that produce nothing; recognises "let's take it offline" and "circle back" from last week.
 ## 6. Opportunity assessment
-Reasoned case (not a prediction): demand is verified at a high Shorts median (40.5k) with recent breakouts (estimated); the angle adds a visible stake the
-logged meeting Shorts lack; it fits the brand metaphor (jobs = the hunt). Risks: the corporate-phrase jokes are familiar, so the twist must carry it, and the
-channel's baseline is 0.1–2k views, so any result well above that would be notable rather than expected.
+Reasoned case (not a prediction): there is demand for boss/corporate Shorts (estimated: n=167, median 2,300, 21 of 121 recent Shorts ≥ 10k/day,
+emerging_opportunity). The angle adds a visible stake that the logged meeting Shorts lack, and it fits the brand metaphor (jobs = the hunt).
+Risks: the corporate phrases are familiar, so the twist has to carry the video; the median is unstable across runs. The channel's
+own baseline is estimated at about 0.1–2k views per video, from the owner's earlier ledger notes and voice.md (1,777 / 1,206 / 1,073 / 862 views on the best
+performers, per voice.md), not from today's logs.
 ## 7. Three title options
 1. **Meetings in the Stone Age 🦣 #shorts** (chosen: search phrase first, 34 characters)
 2. When the Meeting Could've Been a Hunt 🪨 #shorts
@@ -64,28 +77,34 @@ See the §0 stress-test table: H1 visual contradiction, H2 bold claim, H3 cold o
 ## 10. Winning hook
 H1: it passes all six questions, keeps the reveal hidden, and the "turn around!" tension does the work with the sound off.
 ## 11. First 3 seconds, frame by frame
-0.0 s: WS, mammoth fills the left 40%, the circle is centre-right with backs to it, Bru faces camera at the rock · 0.0 heavy thud · 0.2 VO "A mammoth walks right up to camp." ·
-2.6 s cut to MS Bru, "AGENDA: MAMMOTH" carved on the rock pops in, mammoth head still visible behind.
-## 12. Full script (VO / on-screen text / action) — source of truth: meeting-missed-mammoth.beats.json
+0.0 s: side-on WS. The mammoth's last step lands screen-left (thud). The circle of four is seated facing right. Bru stands right of the rock with his eyes on it; "AGENDA: MAMMOTH" is
+carved large · 0.2 s Bru: "Okay team. Mammoth sync. Spears down." · 0.3–1.0 s the mammoth lowers its head over the circle · 2.6 s Narrator line.
+## 12. Full script (VO / on-screen text / action). Source of truth: meeting-missed-mammoth.beats.json (v2, 26.6 s)
 | t | VO | Text | Action |
 |---|---|---|---|
-| 0.0–2.6 | Narrator: A mammoth walks right up to camp. | — | mammoth stands behind the oblivious circle |
-| 2.6–5.0 | Bru: Okay team. Let's align on the mammoth. | AGENDA: MAMMOTH | Bru points at the rock, not the mammoth |
-| 5.0–7.8 | Narrator: Nobody turns around. It's not on the agenda. | — | circle nods; mammoth sniffs Tok's hair, Tok swats it |
-| 7.8–9.6 | Kip: Should we hunt it? | — | Kip raises a hand, trunk above him |
-| 9.6–12.2 | Bru: Great question. Let's take it offline. | — | Bru, finger up, beaming |
-| 12.2–14.8 | Narrator: The mammoth stops. It starts listening. | — | mammoth tilts its head (weak clue) |
-| 14.8–17.0 | Bru: Let's circle back tomorrow. | — | mammoth plods away |
-| 17.0–19.0 | Narrator: It leaves. | — | Tok turns: empty horizon, one footprint; slide whistle |
-| 19.0–22.0 | Narrator: Next day, it brings friends. | TOMORROW | smash cut: three mammoths sitting in the circle, nodding |
-| 22.0–25.0 | Narrator: Turns out, nothing gets killed in a meeting. | — | one mammoth raises its trunk like a hand |
-| 25.0–26.8 | Narrator: Especially not the work. | — | CU Tok between two mammoths |
-| 26.8–28.0 | Tok: Heh. | — | hold, loop cut to frame 0 |
+| 0.0–2.6 | Bru: Okay team. Mammoth sync. Spears down. | AGENDA: MAMMOTH | last step lands; head lowers over the circle |
+| 2.6–5.2 | Narrator: Nobody turns around. They're busy discussing it. | — | the four nod at Bru |
+| 5.2–7.0 | — (snort) | — | MS: the trunk lifts Tok's hair tuft; he swats it without looking |
+| 7.0–8.8 | Kip: Should we hunt it? | — | Kip raises a hand under the trunk |
+| 8.8–11.2 | Bru: Great question. Let's take it offline. | — | Bru, eyes on the rock |
+| 11.2–13.0 | — | — | push-in: the mammoth leans in and nods once (weak clue) |
+| 13.0–15.4 | Bru: Let's circle back on this. | — | the mammoth plods off over the horizon, leaving a trail of prints |
+| 15.4–16.6 | — (slide whistle) | — | Tok turns: empty horizon |
+| 16.6–19.6 | Narrator: Next day, it circles back. With friends. | TOMORROW | smash cut: three mammoths sitting in the circle |
+| 19.6–22.0 | Bru: Great question. Let's take it offline. | — | the near mammoth raises its trunk like a hand |
+| 22.0–24.8 | Narrator: Truth is, nothing gets killed in a meeting. | — | everyone nods |
+| 24.8–25.8 | Tok: Heh. | — | CU Tok between two mammoths |
+| 25.8–26.6 | — (thud) | — | WS: a new mammoth foot lands at the left edge, matching frame 0 for the loop |
 ## 13. Scene-by-scene production breakdown
-- **S1 0–7.8 setup** · CAMERA WS eye level, static (the irony needs the whole picture; stillness = tension) · LIGHT warm morning, key from the left · VISUAL camp background (reuse), new mammoth prop, 5 cast seated in an arc, agenda rock = reused slab + popText · SOUND thud 0.0 (under), VO am_michael, ambient birds low, snort 6.6 ducked · EDIT cut at 2.6 to MS Bru, back to WS at 5.0 · feasibility: medium (new mammoth prop).
-- **S2 7.8–12.2 escalate** · MCU Kip then MS Bru, static · trunk overlay above Kip · VO am_puck (Kip), am_onyx pitch-shifted (Bru) · hard cuts · easy.
-- **S3 12.2–19.0 turn** · 1.0→1.25 push-in over 2.6 s ease-in-out on the mammoth (motivated: it is noticing), then 1.25→0.9 pull-out as it leaves · head-tilt pose, 2-pose walk · slide whistle at 18.45 in a 0.6 s silence · medium.
-- **S4 19.0–28.0 reveal + payoff** · smash cut, same WS framing as frame 0 (match composition), then MS, then CU Tok; hold still on the punchline · "TOMORROW" popText 19.0–22.0 · 3 mammoths = one sprite, scaled/flipped, sitting pose · clack + whoosh 19.0 · loop: last frame cuts to frame 0 · medium.
+Fixed side-on axis (beats.json "axis"): mammoth screen-left, 4 cast (Tok, Kip, Ona, Dun) seated in an arc facing right, Bru standing right of the rock with his eyes down throughout.
+Mammoth ≈ 40% of frame height in every shot.
+- **S1 0–7.0 setup** · CAMERA WS eye level, static (the irony needs the whole picture), then a cut to MS Tok for the trunk gag (it reads on a phone) · LIGHT warm morning, key from the left ·
+  VISUAL camp background drawn 12% oversized; new mammoth rig; agenda carving on the reused slab · SOUND thud 0.0, Bru am_onyx pitch-shifted from 0.2, narrator am_michael, snort 5.4 ·
+  feasibility: **hard** (new character rig: body, head, trunk in 3 states, walk, sit).
+- **S2 7.0–11.2 escalate** · MCU Kip, MS Bru, static, hard cuts · easy.
+- **S3 11.2–16.6 turn** · push-in 1.0→1.2 over 1.8 s, ease-in-out (motivated: the mammoth is noticing) · pull-out 1.2→1.0 as it leaves (never below 1.0) · trail of prints · slide whistle in a 1.2 s planned silence · hard (walk + scale-down).
+- **S4 16.6–26.6 reveal + payoff** · smash cut, locked to frame-0 geometry: the original sits in the near arc, a second larger one behind it overlapped, a third's head and trunk from the frame edge. All at frame-0 scale, flipped not rescaled.
+  Render a still board of this frame before animating · "TOMORROW" 16.6–19.6 · MWS trunk-hand · CU Tok · loop thud · hard (sit poses + nods).
 ## 14. Camera plan
 Static wides for setup and reveal (same composition so the change reads), one motivated push-in on the mammoth, one pull-out as it leaves, static CU on the punchline.
 ## 15. Sound & music plan
@@ -105,21 +124,45 @@ Mild, fair frustration at pointless meetings, released by absurd comedy; Tok's "
 ## 22. Shareability & the conversation moment
 Share line: "send this to the coworker who books meetings about the meeting". Conversation prompt (pinned comment): "What's the longest meeting you've sat in that decided nothing?"
 ## 23. Production versions
-Quoted against references/production.md. The engine code (~/stickman-20s) is not in this container, so the QC Director should re-quote against it.
+Re-quoted by the QC Director against production.md. The engine code (~/stickman-20s) is not in this container, so these are estimates to confirm against the code.
 | Version | research | script | image gen | video gen | voiceover | editing (engine code + render) | sound | QC | total | quality |
 |---|---|---|---|---|---|---|---|---|---|---|
-| premium | 0.5 | 1 | 0 | 0 | 0.5 | 6 | 1.5 | 1.5 | **11 h** | mammoth with a 4-pose walk cycle, ear/tail flicks, head tilt, sit pose; 3 mammoths with individual variation; all camera moves |
-| optimised (chosen) | 0.5 | 1 | 0 | 0 | 0.5 | 4 | 1 | 1 | **8 h** | 2-pose walk, head tilt, one sit pose; 3 mammoths = 1 sprite scaled/flipped; push-in and pull-out kept |
-| simplified | 0.5 | 1 | 0 | 0 | 0.5 | 2.5 | 0.75 | 0.75 | **6 h** | mammoth slides without a walk cycle, sit = sprite swap; 2 mammoths in the reveal; static camera. The concept is intact |
-Chosen: optimised, which keeps the readable walk-away and the reveal; it fits the 8 h budget. New props: mammoth (the biggest item), agenda text on the reused slab, footprint.
-Simulation (§9), read as a first-time viewer on a phone: 0 s giant animal behind people → "turn around!" · 2.6 s boss talks about it without looking → laugh 1 · 5 s it sniffs Tok → laugh 2 ·
-7.8 s "hunt it?" → "take it offline" → laugh 3 (recognition) · 12 s mammoth listens → "huh?" · 15–19 s it leaves, "it leaves", slide whistle → "ah, they missed it" (false ending) ·
-19 s smash cut, three mammoths in the meeting → surprise · 22 s "nothing gets killed in a meeting" → the head tilt makes sense · 25 s "especially not the work" → the lesson · 26.8 s "Heh." → loop.
-Issues found and fixed: the slide whistle and the smash-cut clack masked VO onsets (moved into planned silences); the snort is ducked under the VO.
+| premium | 0.5 | 1.5 | 0 | 0 | 0.75 | 10.5 | 1.5 | 1.25 | **16 h** | full mammoth rig with a 4-pose walk, ear/tail flicks, 3 individually varied mammoths, all moves, extra render passes |
+| optimised (chosen) | 0.5 | 1.5 | 0 | 0 | 0.75 | 7.25 | 1 | 1 | **12 h** | rig ~3.5 h (150–250 lines), ~10 staging layouts 2 h, reveal 0.75 h, camera + oversized background 0.5 h, 3 render passes 0.5 h |
+| simplified | 0.5 | 1.5 | 0 | 0 | 0.75 | 4.25 | 0.75 | 0.75 | **8.5 h** | 2 mammoth drawings (stand, sit), trunk swap, tilt/nod by whole-sprite rotation, exit as a slide + scale-down, static camera, sniff gag cut; reveal keeps 3 mammoths as static copies so "with friends" stays true. Concept intact |
+Chosen: optimised, on quality grounds: the walk-away, the nod clue and the reveal all read. **All three versions exceed the 8 h default budget.** If quality passes, this is a budget
+question for the owner (approve about 12 h, or take simplified at 8.5 h), not a rejection.
+Simulation (§9), v2, read as a first-time viewer on a phone: 0 s a foot lands; a giant head lowers over a meeting; "Mammoth sync. Spears down." → laugh 1 (they're meeting about it) ·
+2.6 s "busy discussing it" → irony · 5.2 s MS: the trunk lifts Tok's hair, he swats it (readable at MS) → laugh 2 · 7–11 s "hunt it?" / "take it offline" → laugh 3 ·
+11.2 s the mammoth nods along → "huh" (weak clue) · 13 s "circle back on this", it plods off → 15.4 s empty horizon, whistle → "they missed it" (1.2 s false ending) ·
+16.6 s TOMORROW, three mammoths in the meeting → surprise · 17 s "it circles back. With friends." → the phrase pays off · 19.6 s Bru tells the mammoth "take it offline" → callback laugh ·
+22 s "nothing gets killed in a meeting" → the lesson; the nod makes sense · 24.8 s "Heh." → 25.8 s a foot lands → loops into frame 0's thud.
+Engine checks: zoom never goes below 1.0 (background 12% oversized as a safety margin); the reveal keeps frame-0 scale with overlap and a frame-edge crop; beat 19.6 is relabelled MWS.
+Still unverified until the code is available: cam() easing, and props with animated sub-parts (the trunk) vs building a cast rig.
 ## 24. Fact-check report
-No factual claims: the video is a comedic fiction (cavemen and mammoths together is the channel's established conceit). No statistics, quotes or real people.
+The video contains no factual claims. It is comedic fiction (cavemen and mammoths together is the channel's conceit); "nothing gets killed in a meeting" is a comedic opinion, not a claim.
+Package numbers, labelled:
+| Number | Label |
+|---|---|
+| competitor views and ages (bSajePu761E 588k ≈11 mo, cMyNvkAKUXM 5k ≈8 d, 5jZIlR2cs5E 70.6k, DMm3F_7OI7U 32k, HglN-XUo7U0 7.7k, b56eAUCTLok 3.0M) | verified (rounded as displayed, read 2026-12-08) |
+| market n=167 / 12 queries / median 2,300 / 21 of 121 / emerging_opportunity | estimated (market.py, 22:42Z) |
+| trend scores (corporate life be like 62.7, toxic boss 59.3, gen z at work 72.2) | estimated (trends.md) |
+| channel baseline ≈0.1–2k views | estimated (owner-reported in voice.md / ledger, not logged today) |
+| exact upload dates, likes, comments | missing (no vidIQ credits, no Data API) |
 ## 25. Reviewer reports
-Pending (stage 3 specialists, then the stage 4 full board).
+**Stage 3** (5 specialists, independent; research/2026-12-08/mammoth-stage3/*.json): scriptwriter story_originality 6/10 · retention 10/15 · QC Director hook 11/15,
+production_feasibility 6/10, simulation check failed on v1 · fact-checker disqualifier unsupported_claim_as_fact (stale market median stated as verified) · continuity: 1 blocker
+(the agenda rock text contradicted the VO) and set veto=true. Under reviewers.md only the QC Director holds the veto, so this is recorded as a gatekeeper blocker, not a veto.
+**Revisions in v2**: the agenda contradiction is fixed ("They're busy discussing it."); Bru keeps his eyes down on the rock throughout (sightline); there is one fixed side-on axis; the opening line moved to 0.2 s with
+motion in the first second; "It leaves." is cut and the false ending is 1.2 s; "circle back" now pays off ("it circles back. With friends.") and "tomorrow" is removed from Bru's line;
+"It starts listening" is cut, so the clue is weak and picture-only; the trunk-hand callback was added; "Especially not the work." is cut; the reveal geometry keeps frame-0 scale; the loop ends on a matching thud; the
+market numbers were re-run and labelled; 4 more meeting-specific searches were logged (cMyNvkAKUXM found and added as a direct competitor); production was re-quoted at 16 / 12 / 8.5 h.
+**Disagreements and how they were resolved**:
+- Scriptwriter tagged "stock buzzword lines" as A (weak concept). I treat it as B (execution): the concept is the mammoth/meeting irony plus the prey joining, which the lines serve.
+  Partly taken: "align" became cave terms ("Mammoth sync. Spears down."); "take it offline" and "circle back" are kept on purpose, because both now pay off (callback and reveal line).
+- Scriptwriter asked for a second-person "you" beat. Not taken: it would push the runtime past 26.6 s, and the voice.md structure is still met (setup, escalation, the turn "Truth is,", payoff).
+- Retention suggested a fourth mammoth arriving at the end for the loop. Partly taken: only a foot lands at the edge (cheaper, and it matches the frame-0 thud).
+Stage 4 (full board) pending.
 ## 26. Final score
 Pending.
 ## 27. Decision

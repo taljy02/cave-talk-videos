@@ -1,0 +1,95 @@
+{
+ "role": "qc_director",
+ "scores": {
+  "hook": 11,
+  "production_feasibility": 6
+ },
+ "evidence": {
+  "hook": "Frame-0 idea passes all six questions, but the first 2.6 s are a static WS with a VO that repeats the picture, and 'meeting' isn't legible until 2.6 s.",
+  "production_feasibility": "Achievable in the engine, but the mammoth is a new character rig (trunk states, tilt, walk, sit, nod), not a 20-60-line prop; 3 mammoths at frame-0 scale don't fit; zoom < 1 needs an oversized background. Engine unverified (not in container)."
+ },
+ "checks": {
+  "hook_stress": {
+   "pass": true,
+   "evidence": "H1 re-run: Q1 yes/yes, Q2 yes (0.4 / 7.8 s), Q3 partial (meeting legible only at 2.6 s), Q4 yes, Q5 yes, Q6 no tiny-detail dependence."
+  },
+  "simulation": {
+   "pass": false,
+   "evidence": "Matches beat order and timings but skips engine feasibility and read-without-explanation checks: reveal geometry, pull-out < 1.0, beat 22 not an MS, sniff too small at WS, inconsistent screen axis."
+  }
+ },
+ "requote": {
+  "premium": 16,
+  "optimised": 12,
+  "simplified": 8.5,
+  "notes": "Mammoth rig ~3.5 h (150-250 lines); ~10 staging layouts 2 h; reveal 0.75 h; camera + oversized bg 0.5 h; 3 render passes 0.5 h. All versions over 8 h -> approved_pending_budget; don't present optimised as 8 h."
+ },
+ "issues": [
+  {
+   "severity": "major",
+   "type": "E",
+   "where": "\u00a713/\u00a723",
+   "problem": "Mammoth is a new character rig; 8 h optimistic by ~4 h.",
+   "fix": "Reclassify hard; requote optimised ~12 h; or simplified rig."
+  },
+  {
+   "severity": "major",
+   "type": "D",
+   "where": "19.0 reveal",
+   "problem": "3 mammoths + cast don't fit frame-0 WS.",
+   "fix": "Keep geometry: one sitting in near arc, one larger behind overlapped, third only head/trunk from frame edge; still board first."
+  },
+  {
+   "severity": "major",
+   "type": "C",
+   "where": "0.0-2.6",
+   "problem": "VO repeats picture; meeting not legible in 1.5 s.",
+   "fix": "Bru line at 0.2 s, AGENDA: MAMMOTH large in frame 0, mammoth lowers head 0.3-1.0 s on the thud."
+  },
+  {
+   "severity": "major",
+   "type": "H",
+   "where": "17.0-19.0",
+   "problem": "Expected ending plays 2 s, invites a swipe.",
+   "fix": "~1.2 s: Tok turns, whistle, smash cut; drop 'It leaves.'"
+  },
+  {
+   "severity": "minor",
+   "type": "E",
+   "where": "pull-out 1.25->0.9",
+   "problem": "zoom < 1 exposes edges; cam() unverified.",
+   "fix": "Pull out to 1.0 or oversize background."
+  },
+  {
+   "severity": "minor",
+   "type": "D",
+   "where": "5.0 sniff at WS",
+   "problem": "Too small on a phone.",
+   "fix": "MS of Tok + trunk lifting the whole hair tuft."
+  },
+  {
+   "severity": "minor",
+   "type": "G",
+   "where": "2.6 / 22.0 geometry",
+   "problem": "Axis and shot sizes inconsistent.",
+   "fix": "Side-on axis: mammoth left, circle facing right, Bru right of the rock eyes down; relabel 22.0 MWS."
+  },
+  {
+   "severity": "minor",
+   "type": "B",
+   "where": "25.0 'Especially not the work.'",
+   "problem": "Ambiguous second punchline.",
+   "fix": "Cut; go to CU Tok 'Heh.' + 0.5 s hold."
+  },
+  {
+   "severity": "minor",
+   "type": "B",
+   "where": "19.4 VO vs TOMORROW",
+   "problem": "VO repeats caption.",
+   "fix": "'It brings friends.'"
+  }
+ ],
+ "disqualifiers": [],
+ "veto": false,
+ "independent": true
+}

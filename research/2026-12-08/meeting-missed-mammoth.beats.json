@@ -1,165 +1,24 @@
-{
- "runtime": 28.0,
- "hook_elements": [
-  {
-   "what": "huge mammoth standing right behind the seated meeting circle",
-   "size_frac": 0.4,
-   "on_screen_s": 7.8
-  },
-  {
-   "what": "circle of cavemen facing away from the mammoth",
-   "size_frac": 0.35,
-   "on_screen_s": 7.8
-  }
- ],
- "cast": {
-  "Bru": {
-   "introduced_at": 2.6,
-   "how": "speaks first, standing centre at the agenda rock, pointing at it"
-  },
-  "Kip": {
-   "introduced_at": 7.8,
-   "how": "raises a hand in the circle and speaks"
-  },
-  "Tok": {
-   "introduced_at": 26.8,
-   "how": "the last line; seated in the circle from frame 0"
-  }
- },
+{"runtime": 26.6,
+ "axis": "side-on, fixed for the whole video: mammoth screen-left, 4 cast (Tok, Kip, Ona, Dun) seated in an arc facing screen-right, Bru standing right of the agenda rock with his eyes down on the rock throughout (that is why he never sees the mammoth). Mammoth size: about 40% of frame height everywhere.",
+ "hook_elements": [{"what": "huge mammoth lowering its head right over the seated meeting circle", "size_frac": 0.4, "on_screen_s": 6.0},
+                   {"what": "agenda rock carved 'AGENDA: MAMMOTH' in big letters", "size_frac": 0.2, "on_screen_s": 2.6}],
+ "cast": {"Bru": {"introduced_at": 0.2, "how": "first line at 0.2 s, standing at the agenda rock, eyes on the rock"},
+          "Kip": {"introduced_at": 7.0, "how": "raises a hand in the circle and speaks"},
+          "Tok": {"introduced_at": 24.8, "how": "the last line; seated in the circle from frame 0 and featured in the 5.2 s gag"}},
  "beats": [
-  {
-   "t": 0.0,
-   "end": 2.6,
-   "shot": "WS, eye level, static: huge mammoth (40% of frame) standing right behind a circle of Tok, Kip, Ona, Dun seated facing Bru at a flat rock",
-   "vo": "Narrator: A mammoth walks right up to camp.",
-   "shows": {
-    "mammoth": 1
-   },
-   "sfx": [
-    {
-     "t": 0.0,
-     "name": "heavy footstep thud",
-     "under": true
-    }
-   ]
-  },
-  {
-   "t": 2.6,
-   "end": 5.0,
-   "shot": "MS Bru at the agenda rock, pointing at the rock; mammoth's head visible over the circle behind",
-   "vo": "Bru: Okay team. Let's align on the mammoth.",
-   "text": "AGENDA: MAMMOTH",
-   "shows": {
-    "mammoth": 1
-   }
-  },
-  {
-   "t": 5.0,
-   "end": 7.8,
-   "shot": "WS circle from behind Bru: Tok, Kip, Ona, Dun nodding; mammoth sniffs Tok's hair, Tok swats it absent-mindedly",
-   "vo": "Narrator: Nobody turns around. It's not on the agenda.",
-   "sfx": [
-    {
-     "t": 6.6,
-     "name": "mammoth snort (ducked under VO)",
-     "under": true
-    }
-   ]
-  },
-  {
-   "t": 7.8,
-   "end": 9.6,
-   "shot": "MCU Kip raising a hand in the circle; mammoth trunk hovering above him",
-   "vo": "Kip: Should we hunt it?"
-  },
-  {
-   "t": 9.6,
-   "end": 12.2,
-   "shot": "MS Bru, finger up, beaming",
-   "vo": "Bru: Great question. Let's take it offline."
-  },
-  {
-   "t": 12.2,
-   "end": 14.8,
-   "shot": "slow push-in on the mammoth: it tilts its head, ears forward, watching the circle nod",
-   "vo": "Narrator: The mammoth stops. It starts listening.",
-   "clue": "weak"
-  },
-  {
-   "t": 14.8,
-   "end": 17.0,
-   "shot": "WS pull-out: mammoth turns and plods away into the distance while Bru taps the rock",
-   "vo": "Bru: Let's circle back tomorrow.",
-   "shows": {
-    "mammoth": 1
-   }
-  },
-  {
-   "t": 17.0,
-   "end": 18.4,
-   "shot": "MS Tok finally turns around: empty horizon, one huge footprint",
-   "vo": "Narrator: It leaves."
-  },
-  {
-   "t": 18.4,
-   "end": 19.0,
-   "shot": "same MS Tok, empty horizon",
-   "sfx": [
-    {
-     "t": 18.45,
-     "name": "slide whistle down"
-    }
-   ],
-   "silence": "0.6 s beat so the slide whistle lands the 'failure' before the smash cut"
-  },
-  {
-   "t": 19.0,
-   "end": 19.4,
-   "shot": "smash cut, same WS next morning: three mammoths sitting in the meeting circle among Tok, Kip, Ona, Dun, all nodding at Bru",
-   "text": "TOMORROW",
-   "reveal": true,
-   "shows": {
-    "mammoth": 3
-   },
-   "sfx": [
-    {
-     "t": 19.0,
-     "name": "stone clack + whoosh"
-    }
-   ],
-   "silence": "smash-cut accent before the line"
-  },
-  {
-   "t": 19.4,
-   "end": 22.0,
-   "shot": "smash cut, same WS next morning: three mammoths sitting in the meeting circle among Tok, Kip, Ona, Dun, all nodding at Bru",
-   "vo": "Narrator: Next day, it brings friends.",
-   "text": "TOMORROW",
-   "shows": {
-    "mammoth": 3
-   }
-  },
-  {
-   "t": 22.0,
-   "end": 25.0,
-   "shot": "MS Bru beaming at the three nodding mammoths; one mammoth raises its trunk like a hand",
-   "vo": "Narrator: Turns out, nothing gets killed in a meeting.",
-   "shows": {
-    "mammoth": 3
-   }
-  },
-  {
-   "t": 25.0,
-   "end": 26.8,
-   "shot": "CU Tok between two mammoths, deadpan",
-   "vo": "Narrator: Especially not the work."
-  },
-  {
-   "t": 26.8,
-   "end": 28.0,
-   "shot": "CU Tok, deadpan; hold, then loop cut to frame 0",
-   "vo": "Tok: Heh.",
-   "static": true
-  }
- ]
-}
+  {"t": 0.0, "end": 0.2, "shot": "WS side-on: mammoth's last step lands (thud) screen-left behind the circle; Bru eyes-down at the agenda rock screen-right; Tok, Kip, Ona, Dun seated facing Bru", "text": "AGENDA: MAMMOTH", "shows": {"mammoth": 1}, "sfx": [{"t": 0.0, "name": "heavy footstep thud"}], "silence": "0.2 s: the thud lands before the first word"},
+  {"t": 0.2, "end": 2.6, "shot": "same WS; mammoth lowers its head over the circle 0.3-1.0 s; Bru, eyes on the rock, gestures at the carving", "vo": "Bru: Okay team. Mammoth sync. Spears down.", "text": "AGENDA: MAMMOTH", "shows": {"mammoth": 1}},
+  {"t": 2.6, "end": 5.2, "shot": "same WS; the four nod at Bru; the mammoth's head hangs right above them", "vo": "Narrator: Nobody turns around. They're busy discussing it.", "shows": {"mammoth": 1}},
+  {"t": 5.2, "end": 7.0, "shot": "MS Tok: the mammoth's trunk lifts Tok's whole hair tuft; Tok swats it away without looking", "sfx": [{"t": 5.4, "name": "mammoth snort"}], "silence": "visual gag carries it: snort + swat, no line needed"},
+  {"t": 7.0, "end": 8.8, "shot": "MCU Kip raising a hand; trunk hovering above him", "vo": "Kip: Should we hunt it?"},
+  {"t": 8.8, "end": 11.2, "shot": "MS Bru, eyes still on the rock, finger up", "vo": "Bru: Great question. Let's take it offline."},
+  {"t": 11.2, "end": 13.0, "shot": "push-in 1.0 to 1.2 on the mammoth: it leans in and nods once in sync with the circle", "clue": "weak", "shows": {"mammoth": 1}, "silence": "picture-only clue: the mammoth copying the nod is the weak clue; no VO so it stays weak"},
+  {"t": 13.0, "end": 15.4, "shot": "pull-out 1.2 to 1.0 (background drawn 12% oversized): the mammoth turns and plods off, becoming a speck over the horizon, leaving a trail of prints", "vo": "Bru: Let's circle back on this.", "shows": {"mammoth": 1}},
+  {"t": 15.4, "end": 16.6, "shot": "MS Tok finally turns around: empty horizon, a trail of huge prints", "sfx": [{"t": 15.5, "name": "slide whistle down"}], "silence": "1.2 s false ending: the whistle lands 'they missed it' before the smash cut"},
+  {"t": 16.6, "end": 17.0, "shot": "smash cut, frame-0 geometry locked, next morning: the original mammoth sitting in the near arc in its own first print, a second larger mammoth sitting behind it (overlapped), a third's head and trunk entering from the left frame edge; all nodding at Bru", "text": "TOMORROW", "reveal": true, "shows": {"mammoth": 3}, "sfx": [{"t": 16.6, "name": "stone clack + whoosh"}], "silence": "smash-cut accent before the line"},
+  {"t": 17.0, "end": 19.6, "shot": "same locked WS, three mammoths nodding among the cast", "vo": "Narrator: Next day, it circles back. With friends.", "text": "TOMORROW", "shows": {"mammoth": 3}},
+  {"t": 19.6, "end": 22.0, "shot": "MWS: the near mammoth raises its trunk like a hand; Bru, eyes on the rock, finger up", "vo": "Bru: Great question. Let's take it offline.", "shows": {"mammoth": 3}},
+  {"t": 22.0, "end": 24.8, "shot": "WS, three mammoths and the cast nodding together", "vo": "Narrator: Truth is, nothing gets killed in a meeting.", "shows": {"mammoth": 3}},
+  {"t": 24.8, "end": 25.8, "shot": "CU Tok, wedged between two mammoths, deadpan", "vo": "Tok: Heh."},
+  {"t": 25.8, "end": 26.6, "shot": "WS frame-0 geometry: a new mammoth foot lands at the left edge (thud), matching frame 0 for the loop", "sfx": [{"t": 26.4, "name": "heavy footstep thud"}], "static": true, "silence": "0.8 s loop hold: the thud matches the frame-0 thud"}
+ ]}
