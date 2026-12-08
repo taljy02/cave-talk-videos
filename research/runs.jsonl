@@ -36,3 +36,4 @@
 {"event": "agent", "kind": "daily", "stage": "final_review", "role": "sound_designer", "tokens": 113926, "status": "ok", "at": "2026-12-08T22:46:54+00:00"}
 {"event": "agent", "kind": "daily", "stage": "final_review", "role": "viral_strategist", "tokens": 129228, "status": "ok", "at": "2026-12-08T22:46:54+00:00"}
 {"event": "agent", "kind": "daily", "stage": "final_review", "role": "scriptwriter", "tokens": 128423, "status": "ok", "at": "2026-12-08T22:46:54+00:00"}
+{"event": "agent", "kind": "daily", "stage": "final_review", "role": "continuity", "tokens": null, "status": "ok", "at": "2026-12-08T22:47:15+00:00"}

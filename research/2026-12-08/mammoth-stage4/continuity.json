@@ -1,0 +1,103 @@
+{
+ "role": "continuity",
+ "scores": {},
+ "first_guess_t": 13.0,
+ "evidence": {
+  "beatcheck": "errors [] warnings []",
+  "stage3_status": "agenda blocker FIXED; sightline FIXED except 19.6; 'stops' FIXED; 'walks' FIXED; reveal scale LARGELY FIXED (no seat order); footprint FIXED; §13 FIXED; simplified 3 mammoths FIXED; size spec MOSTLY FIXED; strong clue FIXED"
+ },
+ "continuity_problems": [
+  "19.6 Bru answers a silent trunk he can't see",
+  "24.8 Tok 'between two mammoths' not supported by the reveal layout (no seat order)",
+  "'Spears down.' but no spears drawn",
+  "§17 28.0 s vs 26.6 s",
+  "§20 stale v1 timings",
+  "§8 cover 'ALIGN ON IT?' quotes a removed line",
+  "size spec '40% everywhere' vs speck exit and close shots",
+  "25.8 foot: 3rd or 4th mammoth ambiguous; loop is a sound match, not a frame match",
+  "13.0 exit direction unspecified",
+  "hook on_screen_s 6.0 overstated (full figure 0-5.2 s)"
+ ],
+ "issues": [
+  {
+   "severity": "blocker",
+   "type": "G",
+   "where": "19.6 trunk-hand + Bru 'Great question'",
+   "problem": "Breaks the sightline rule: Bru reacts to a silent visual cue he can't see.",
+   "fix": "Questioning grunt/trumpet 'Hrrm?' ~19.8; optionally Kip raises a hand alongside."
+  },
+  {
+   "severity": "major",
+   "type": "G",
+   "where": "24.8 CU Tok between two mammoths",
+   "problem": "No seat order supports it.",
+   "fix": "Seat order L->R: [mammoth] Tok, Kip, Ona, Dun ... rock, Bru; second mammoth between Tok and Kip at the reveal; still board first."
+  },
+  {
+   "severity": "major",
+   "type": "G",
+   "where": "0.2 'Spears down.'",
+   "problem": "Spears never drawn.",
+   "fix": "4 spears lying flat in front of the circle in frame 0 and the reveal."
+  },
+  {
+   "severity": "major",
+   "type": "G",
+   "where": "§17",
+   "problem": "28.0 vs 26.6.",
+   "fix": "Fix."
+  },
+  {
+   "severity": "major",
+   "type": "G",
+   "where": "§20",
+   "problem": "Stale timings.",
+   "fix": "Rewrite."
+  },
+  {
+   "severity": "major",
+   "type": "B",
+   "where": "§8 cover 1",
+   "problem": "Quotes a removed line.",
+   "fix": "'MAMMOTH SYNC?' or 'TURN AROUND!'"
+  },
+  {
+   "severity": "minor",
+   "type": "G",
+   "where": "size spec",
+   "problem": "Contradicted.",
+   "fix": "40% in WS at cam 1.0; ratio kept in close shots."
+  },
+  {
+   "severity": "minor",
+   "type": "G",
+   "where": "13.0 exit direction",
+   "problem": "Unspecified.",
+   "fix": "Upstage-left; Tok turns screen-left to the print trail."
+  },
+  {
+   "severity": "minor",
+   "type": "G",
+   "where": "25.8 foot",
+   "problem": "Ambiguous.",
+   "fix": "4th mammoth's foot; call it a sound + position match."
+  },
+  {
+   "severity": "minor",
+   "type": "H",
+   "where": "§0 reveal table 13.0 clue",
+   "problem": "Exit timed to 'circle back' is an unlabelled weak clue.",
+   "fix": "Label weak; first guess 13.0."
+  },
+  {
+   "severity": "minor",
+   "type": "G",
+   "where": "hook on_screen_s",
+   "problem": "6.0 overstated.",
+   "fix": "5.2."
+  }
+ ],
+ "disqualifiers": [],
+ "veto": false,
+ "independent": true
+}
