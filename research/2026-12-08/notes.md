@@ -129,3 +129,9 @@ old axle ending as a control (concepts-stoneage-41w-ending.json):
 - concept.py: no winner, so no script. The ending fix worked ("interesting" is now 4), but this judge marked the shared
   opening down to scroll_stop 3. Across three independent judges the best version keeps landing at 27 ± 1, with one question at 3
   that moves between judges. Further re-judging would be chasing judge noise rather than improving the idea. Stored visu-0019.
+
+## Parked: 41 Wheels
+Owner decision (2026-12-08): 41 Wheels is parked. Four rounds and three independent judges put its best version at 27 ± 1/35, one short of the 28 pass mark.
+Do not re-pitch it as a whole concept. Its parts stay available through `opportunities.py revisit`:
+salv-0011, hook-0012, hook-0018 (routine-catch opening), visu-0019 (Wheel Road reveal).
+The next daily run starts on a fresh topic.
