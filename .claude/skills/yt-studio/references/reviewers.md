@@ -1,4 +1,4 @@
-# Review board — 11 independent reviewers (10 roles + continuity)
+# Review board — 11 independent reviewers (10 roles + continuity) + the Creative Breakthrough agent
 
 Run every reviewer as its **own subagent, in parallel, in one message** (Agent tool, `run_in_background: false`).
 Each gets ONLY: its role brief below, the shared rules, the draft package path, and the research file paths.
@@ -33,6 +33,18 @@ pass yourself and write `"independent": false` in its record. Never fill in a mi
 | 9 | Fact-Checking Researcher | (no score; gatekeeper) | Every factual claim has a source URL in the evidence log; numbers match sources; opinion labelled as opinion. Sets disqualifiers. |
 | 10 | Critical QC Director | hook (15), production_feasibility (10) | Reads everything last. Runs the hook stress test (gates.md §2) and the pre-production simulation check (§9): does the simulation match the beat sheet, are the moves achievable in the engine? Judges the production estimate (§8) against the real code — re-quote if it is optimistic. Holds the veto — use it when the work is mediocre even if numbers pass. Returns `"checks": {"hook_stress": {"pass","evidence"}, "simulation": {"pass","evidence"}}`. |
 | 11 | Continuity Reviewer | (no score; gatekeeper) | gates.md §4–5: every VO line and caption vs what is drawn — names (introduced before use), appearances, character count, objects, quantities, locations, actions, timeline, clues, story details. Fills the reveal-timeline table independently and says when a viewer could first guess the twist. Sets `continuity_problems`; any contradiction is a blocker. |
+
+## #12 Creative Breakthrough agent (not a reviewer — an amplifier)
+Runs at concept stage (gates.md §1c) and again after review round 1 on the chosen script. Its job is NOT to criticise:
+it makes ordinary ideas extraordinary. For each idea it gets, it asks: how could this be far more visual? how could
+the opening be impossible to ignore? is there an unexpected angle, character relationship or contradiction? can it
+be more relatable, funnier or more moving? what surprising-but-satisfying payoff fits? what would make someone send
+it to a friend? It must challenge the obvious version (reverse the roles, change the point of view, raise the
+stakes, swap the setting, end on the opposite of what was promised) and return 1 bold upgrade per idea:
+`{"upgrades": [{"from": "<angle name>", "name": "...", "approach": "<concept.py approach>", "premise": "...",
+"frame0": "...", "question": "...", "payoff": "...", "why_it_is_better": "...", "risk": "..."}]}`
+It never scores and cannot approve anything. Its upgrades are judged blind like any other angle, and the QC Director
+keeps the final veto.
 
 The orchestrator merges: scores from the role that owns each criterion; disqualifiers = union; veto = QC Director;
 checks = QC Director. Every reviewer also states which failure types (A–H, gates.md §11) its issues belong to, so

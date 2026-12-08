@@ -14,7 +14,7 @@ ID = re.compile(r'(?<![A-Za-z0-9_-])([A-Za-z0-9_-]{11})(?![A-Za-z0-9_-]|\.(?:jso
 # absolute claims about the competitive landscape; hedge instead ("appears to be an underexplored angle")
 ABSOLUTE = re.compile(r"\b(no ?one (has|is|else)|nobody (has|is|else|makes|made)|nothing like (it|this)|first[- ]ever|never been done|"
                       r"(zero|0|no) (similar|competitor|competing|other|existing)\w*|(zero|0|no) [\w/-]+ (takes?|videos?|versions?)\b|unclaimed|untapped|one of a kind|"
-                      r"(is|it's|totally|completely) unique|no fresh supply)\b", re.I)
+                      r"(is|it's|totally|completely) unique|no fresh supply|(will|going to|guaranteed to|sure to) (definitely )?go viral|guaranteed (views|virality|success))\b", re.I)
 HEDGE_MIN_ROWS, HEDGE_MIN_QUERIES = 30, 3   # 'underexplored' needs at least this much logged searching
 COMP_FIELDS = ('id', 'url', 'title', 'upload_date_est', 'similarity', 'difference')
 MIN_COMPETITORS = 3

@@ -61,13 +61,14 @@ def score_topic(vids):
 
 def run(seeds, out):
     stamp = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds')
-    topics, errors = [], []
+    topics, errors, raw = [], [], []
     for q in seeds['queries']:
         vids = []
         for since in (None, 'month'):   # all-time = demand; last month = momentum
             try: vids += yt.search(q, since)
             except Exception as e: errors.append(f'{q} [{since or "all"}]: {e}')
         uniq = {v['id']: v for v in vids if v['id']}
+        raw += [dict(v, query=q) for v in uniq.values()]
         if not uniq: continue
         m = score_topic(list(uniq.values()))
         fast = sorted((v for v in uniq.values() if v.get('age_days') is not None and v['age_days'] <= 30), key=lambda v: -velocity(v))[:5]
@@ -78,6 +79,7 @@ def run(seeds, out):
                errors=errors, topics=topics)
     out.mkdir(parents=True, exist_ok=True)
     (out / 'trends.json').write_text(json.dumps(rep, indent=1, ensure_ascii=False))
+    (out / 'scan.jsonl').write_text(''.join(json.dumps(v, ensure_ascii=False) + '\n' for v in raw))   # raw rows for market.py
     lines = [f'# Trend scan — {rep["niche"]} — {stamp}', '', 'Views/age verified from YouTube; velocity, score and stage are estimates.', '',
              '| # | Query | Score | Stage | Demand (median views) | Fastest recent video (est. views/day) |', '|---|---|---|---|---|---|']
     for i, t in enumerate(topics, 1):

@@ -6,20 +6,34 @@ Order matters: each gate is cheaper than the next. A weak idea dies at gate 1 in
 `python3 $S/ledger.py lessons` — read every lesson and the most common failure types before choosing a topic.
 A rejected concept is a training example, not proof that the whole topic is bad. Do not repeat a listed mistake.
 
-## 1. Concept validation (no script yet)
-For one promising topic write **≥ 3 angles** that differ in premise, not just wording (e.g. different situation,
-different twist, different format). Each angle = one-sentence premise + what frame 0 shows + the question that keeps
-people watching + the payoff.
+## 1. Market check, then creative exploration, then concept validation (no script yet)
+**1a. Market check** (§12) — `python3 $S/market.py research/<day> <keywords>` on the topic. Know whether the niche is
+weak, oversaturated, emerging or healthy before judging ideas in it.
 
-Score each 0–5 on the seven questions in `scripts/concept.py` (interesting · premise_clarity · scroll_stop ·
-reason_to_finish · differentiation · visual · feasibility), with one evidence sentence each. Differentiation evidence must
-cite rows in `competitors.jsonl` (§7). **Scores come from an independent judge agent** that sees the angles and the
-research files, not from the author.
-`python3 $S/concept.py research/<day>/concepts.json` → winner, or exit 1 = reject the topic and take the next one.
-Pass: ≥ 28/35, every question ≥ 3, premise_clarity / scroll_stop / feasibility ≥ 4.
-**One concept iteration allowed:** if no angle passes but the best is within 3 points, write ≤ 2 new angles that fix the
-judge's named weaknesses and have a *fresh* judge score them together with the best old angle (blind to the old
-scores). Still no winner → next topic. Never raise scores by re-arguing with the same judge.
+**1b. Creative exploration** — `python3 $S/opportunities.py revisit research/<day>` and `… list` first: stored hooks,
+visual ideas, salvageable elements and competitor gaps are raw material. Then write **≥ 5 genuinely different
+approaches**, each tagged with one `approach` from `concept.py` (unexpected_angle, humour, relatable_situation,
+surprising_twist, visual_comedy, emotional_story, unusual_relationship, cinematic_mini_story, contradiction,
+proven_format) — at least 4 different tags. Different premise, not different wording. Each = premise + frame 0 +
+the question that keeps people watching + the payoff. Check each premise with `opportunities.py seen` — a concept
+rejected before is only allowed back with a genuinely new angle.
+
+**1c. Creative Breakthrough agent** (reviewers.md #12) gets the set *before* judging and returns, for the most
+promising 2–3, one bolder version each (bigger visual, impossible-to-ignore opening, surprising payoff, share trigger).
+Those versions join the set as extra angles. It does not score.
+
+**1d. Independent judge** scores every angle on the seven questions (0–5, one evidence sentence each; differentiation
+cites `competitors.jsonl`). The judge must not know which angles came from the Breakthrough agent.
+`python3 $S/concept.py research/<day>/concepts.json` gives each angle one verdict:
+| Verdict | Meaning | Next step |
+|---|---|---|
+| approve_for_development | ≥ 28/35, premise & scroll-stop ≥ 4, others ≥ 3, feasibility ≥ 2 | hook stress test (§2) |
+| improve | ≥ 24, premise ≥ 3, interesting or reason-to-finish ≥ 4 | one iteration: Breakthrough agent upgrades it, a fresh judge re-scores (with ≤ 2 more angles) |
+| reinvent | weak overall, but one element is excellent (a 5, or the judge names a salvage element) | save the element (`opportunities.py add salvageable/visual_idea/hook`), don't rewrite the concept |
+| reject | fundamentally weak | never rewritten; logged as rejected_concept |
+Every failing angle states its failure reasons: premise · audience_appeal · execution_difficulty · competition ·
+storytelling. Difficulty alone never kills an idea (feasibility floor is 2): long builds go to production tiers (§8).
+No winner after the iteration → next topic. Never raise scores by re-arguing with the same judge.
 
 ## 2. Hook stress test (3 openings for the winning angle)
 Write three openings using three different approaches (e.g. visual situation, spoken bold claim, mid-action cold open).
@@ -73,12 +87,16 @@ Never claim "unique", "nobody has", "0 videos": write "appears to be an underexp
 and cite them. "Underexplored" needs ≥ 30 logged results from ≥ 3 angle-specific queries; with less, say "unverified".
 `python3 $S/evidence.py <package.md> research/<day>` rejects untraceable IDs, absolute claims and thin "underexplored" claims.
 
-## 8. Production estimate
-Hours per task: research, scriptwriting, image_generation, video_generation, voiceover, editing, sound_design,
-quality_control (0 if unused) + min_h, recommended_h, and a **simpler alternative** with hours and quality trade-offs.
-Count every new prop/background (20–60 lines of code each), every timed event, render/re-render passes and review.
-Default budget 8 h. Over budget → make the simpler version, or ask the user to approve the budget. Never promise
-8 h for 24 h of work.
+## 8. Production versions (never cut quality just to hit a deadline)
+Three versions, each with hours per task (research, scriptwriting, image_generation, video_generation, voiceover,
+editing, sound_design, quality_control — 0 if unused), total hours and an honest quality note:
+- **premium** — the best this toolset can do.
+- **optimised** — strong quality, less time (say exactly what is cut).
+- **simplified** — minimum viable *without destroying the concept* (`"concept_intact": true`, or it isn't a version).
+Count every new prop/background (20–60 lines of engine code each), every timed event, render/re-render passes and
+review; quote against the real code. Pick `chosen` on quality grounds. Over the 8 h default budget is **not** a
+rejection: `score.py` returns `approved_pending_budget` and the report asks the user to approve hours or pick another
+version. Never promise 8 h for 24 h of work.
 
 ## 9. Pre-production simulation (before final review)
 Play the finished video in your head, beat by beat, as a first-time viewer on a phone, and write one line per beat:
@@ -89,13 +107,41 @@ when time allows (`research/<day>/<slug>-board-*.png`). Problems found here are 
 
 ## 10. Approval (score.py)
 Concept / script / production group scores each ≥ 80% AND total ≥ 85 AND every critical check passes (concept gate,
-beat sheet, evidence, hook stress, simulation, estimate) AND no disqualifier AND no QC veto. A high average never
-hides a failed check.
+beat sheet, evidence, hook stress, simulation, three production versions) AND no disqualifier AND no QC veto. A high
+average never hides a failed check. Decisions: `approved` (exit 0) · `rejected` (1) · `approved_pending_budget` (2 —
+quality passed, chosen version is over budget: ask the user; budget never rescues quality and never sinks it).
 
 ## 11. Rejection diagnosis
 Every rejection is logged with `ledger.py reject` and diagnosed with one or more of:
 A weak concept · B script execution · C weak hook · D visual storytelling · E production limits · F research ·
 G continuity · H audience engagement.
-**A → retire the concept, go back to gate 1 with a new angle.** Anything else → keep the concept, fix execution
-(at most one loop). Record: idea, scores, weaknesses, reviewer feedback, why it failed, whether/what is reusable,
+**A → retire the concept (log it as rejected_concept, save any salvageable element), go back to gate 1.** Anything
+else → keep the concept, fix execution (at most one loop) — a strong idea is never abandoned because its first
+execution was poor. Record: idea, scores, weaknesses, reviewer feedback, why it failed, whether/what is reusable,
 lessons for future scripts.
+
+## 12. Niche & market analysis (before calling anything weak or unexplored)
+`python3 $S/market.py research/<day> <keyword> …` over scan.jsonl (every daily scan) + searches.jsonl. Shorts and
+long-form are judged separately. It reports sample size, age spread, median views, velocity, recent breakouts,
+channel-relative outliers (vs the channel's other videos when known, else the format's 75th-percentile velocity) and
+title patterns shared by several outliers. Classification: insufficient_evidence · weak_niche · oversaturated_format ·
+emerging_opportunity · competitive_healthy. Rules:
+- Never call a niche weak on < 40 videos from < 3 queries — run more logged searches first.
+- In a healthy or emerging niche a failure is a concept or execution problem (diagnosis A/B), not a niche problem.
+- Views alone are not evidence: compare against the channel baseline and video age; look for a pattern across several
+  outliers, not one lucky video. Likes, comments, subscriber counts need vidIQ (`get_videos_by_ids`, `outliers`) —
+  if no credits, say "not measured".
+- Other platforms (vidIQ TikTok/Instagram tools) are separate audiences with different metrics; label them, never mix.
+- Never claim a topic will go viral (`evidence.py` rejects it). Write a reasoned case: demand, momentum, gap, fit.
+
+## 13. Creative opportunity database
+`research/opportunities.jsonl` via `opportunities.py add` — types: successful_concept, rejected_concept, salvageable,
+unexplored_angle, hook, visual_idea, format, competitor_gap. Every run adds what it learned (a rejected concept AND
+its salvageable parts; strong hooks/visuals the judge praised; competitor gaps found in research). `revisit` brings
+back stored *elements* when their topic becomes Emerging/Growing/Trending — never a whole rejected concept as-is.
+
+## 14. Automation & weekly intelligence
+Each scheduled run: `runlog.py preflight` (stop and report if it fails) → `runlog.py start daily` (exit 3 = duplicate,
+stop silently) → workflow → `runlog.py finish daily ok|no_script|failed "<note>"` → commit research/.
+Mondays first: `python3 $S/weekly.py` → research/weekly/<date>.md; fill "Recommended creative directions"; apply the
+seed suggestions to research/seeds.json with judgement (keep ≥ 15 queries); send the user the summary.

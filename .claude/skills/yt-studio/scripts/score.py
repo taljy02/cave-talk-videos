@@ -1,15 +1,18 @@
 #!/usr/bin/env python3
-"""Approval gate for a script. Usage: python3 score.py review.json  -> prints verdict JSON; exit 0 approved, 1 rejected.
+"""Approval gate for a script. Usage: python3 score.py review.json  -> verdict JSON; exit 0 approved, 1 rejected, 2 approved on quality but the
+chosen production version needs the user's budget approval.
 
 review.json: {"scores": {criterion: points}, "evidence": {criterion: "why"}, "disqualifiers": [...], "qc_director_veto": false,
   "concept": "research/<day>/concepts.json", "beats": "research/<day>/<slug>.beats.json",
   "package": "research/<day>/<slug>.md", "research_dir": "research/<day>",
   "checks": {"hook_stress": {"pass": true, "evidence": ".."}, "simulation": {"pass": true, "evidence": ".."}},
-  "estimate": {"tasks": {category: hours}, "min_h": .., "recommended_h": .., "simpler": {"hours": .., "tradeoffs": ".."}},
-  "budget_h": 8, "budget_override": false}
+  "estimate": {"premium": {"tasks": {category: h}, "hours": .., "quality": ".."}, "optimised": {..},
+               "simplified": {.., "concept_intact": true}, "chosen": "optimised"},
+  "budget_h": 8, "budget_approved_h": null}
 Rules: total >= 85; each criterion >= 60% of its max; hook >= 12/15; concept, script and production group scores each
 >= 80%; every critical check passes (concept gate, beat-sheet continuity/reveal/pacing, research evidence, hook stress
-test, pre-production simulation, a complete production estimate within budget); any disqualifier or QC veto rejects.
+test, pre-production simulation, three complete production versions); any disqualifier or QC veto rejects. Budget is
+never a quality failure: a chosen version over budget gives decision approved_pending_budget for the user to decide.
 Paths are relative to the repo root; the linked gates are re-run here, so their results cannot be typed in by hand.
 """
 import sys, json, importlib.util
@@ -30,20 +33,26 @@ HERE = Path(__file__).resolve().parent
 def _mod(name):
     s = importlib.util.spec_from_file_location(name, HERE / f'{name}.py'); m = importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
 
-def estimate_problems(e, budget, override):
-    if not e: return ['estimate: missing (needs per-task hours, min, recommended, simpler alternative)']
-    p, t = [], e.get('tasks', {})
-    miss = [k for k in ESTIMATE_TASKS if not isinstance(t.get(k), (int, float))]
-    if miss: p.append(f'estimate: no hours for {miss} (use 0 when a task is not needed)')
-    mn, rec = e.get('min_h'), e.get('recommended_h')
-    if not isinstance(mn, (int, float)) or not isinstance(rec, (int, float)): return p + ['estimate: min_h and recommended_h required']
-    if mn > rec: p.append('estimate: min_h > recommended_h')
-    if not miss and abs(sum(t[k] for k in ESTIMATE_TASKS) - rec) > 0.1 * rec + 0.5:
-        p.append(f'estimate: tasks add up to {sum(t[k] for k in ESTIMATE_TASKS)} h, recommended_h says {rec} h')
-    s = e.get('simpler') or {}
-    if not isinstance(s.get('hours'), (int, float)) or not str(s.get('tradeoffs', '')).strip(): p.append('estimate: simpler alternative needs hours + quality trade-offs')
-    elif s['hours'] >= rec: p.append('estimate: simpler alternative is not cheaper')
-    if rec > budget and not override: p.append(f'estimate: {rec} h > budget {budget} h - produce the simpler version or get the user to approve the budget')
+TIERS = ('premium', 'optimised', 'simplified')
+
+def estimate_problems(e):
+    """Three production versions, each with per-task hours and honest quality notes. Quality problems only - the
+    budget is a separate decision for the user (see verdict)."""
+    if not e: return ['estimate: missing (needs premium / optimised / simplified versions)']
+    p = []
+    for tier in TIERS:
+        t = (e.get(tier) or {})
+        tasks = t.get('tasks') or {}
+        miss = [k for k in ESTIMATE_TASKS if not isinstance(tasks.get(k), (int, float))]
+        if miss: p.append(f'estimate.{tier}: no hours for {miss} (0 when not needed)'); continue
+        h = t.get('hours')
+        if not isinstance(h, (int, float)): p.append(f'estimate.{tier}: hours missing'); continue
+        if abs(sum(tasks.values()) - h) > 0.1 * h + 0.5: p.append(f'estimate.{tier}: tasks add up to {sum(tasks.values())} h, hours says {h} h')
+        if not str(t.get('quality', '')).strip(): p.append(f'estimate.{tier}: describe the quality / trade-offs')
+    hs = [(e.get(t) or {}).get('hours') for t in TIERS]
+    if all(isinstance(h, (int, float)) for h in hs) and not hs[0] >= hs[1] >= hs[2]: p.append('estimate: hours must fall premium >= optimised >= simplified')
+    if (e.get('simplified') or {}).get('concept_intact') is not True: p.append('estimate.simplified: must keep the concept intact ("concept_intact": true) - a version that destroys the idea is not a version')
+    if e.get('chosen') not in TIERS: p.append(f'estimate: "chosen" must be one of {TIERS}')
     return p
 
 def verdict(r, root=Path('.')):
@@ -86,10 +95,19 @@ def verdict(r, root=Path('.')):
         c = (r.get('checks') or {}).get(k) or {}
         checks[k] = bool(c.get('pass')) and bool(str(c.get('evidence', '')).strip())
         if not checks[k]: problems.append(f'{k}: not passed or no evidence')
-    ep = estimate_problems(r.get('estimate'), r.get('budget_h', BUDGET_H), r.get('budget_override'))
+    ep = estimate_problems(r.get('estimate'))
     checks['estimate'] = not ep; problems += ep
-    return dict(total=total, groups=groups, checks=checks, approved=not problems, problems=problems)
+    # budget: never a quality failure. Over budget -> the user decides (approve hours, or pick a cheaper tier)
+    budget = r.get('budget_approved_h') or r.get('budget_h', BUDGET_H)
+    e = r.get('estimate') or {}
+    hours = (e.get(e.get('chosen')) or {}).get('hours')
+    over = isinstance(hours, (int, float)) and hours > budget
+    decision = 'rejected' if problems else ('approved_pending_budget' if over else 'approved')
+    return dict(total=total, groups=groups, checks=checks, decision=decision, approved=decision == 'approved',
+                budget=dict(chosen=e.get('chosen'), hours=hours, budget_h=budget,
+                            options={t: (e.get(t) or {}).get('hours') for t in TIERS}),
+                problems=problems)
 
 if __name__ == '__main__':
     v = verdict(json.load(open(sys.argv[1])))
-    print(json.dumps(v, indent=1)); sys.exit(0 if v['approved'] else 1)
+    print(json.dumps(v, indent=1)); sys.exit({'approved': 0, 'rejected': 1, 'approved_pending_budget': 2}[v['decision']])

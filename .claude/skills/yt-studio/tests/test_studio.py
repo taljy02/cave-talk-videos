@@ -22,13 +22,29 @@ assert flat['points']['breakout'] == 0, flat['points']     # equal recent videos
 spike = trends.score_topic([dict(id=f'r{i}', views=10_000, age_days=10) for i in range(8)] + [dict(id='x', views=200_000, age_days=2)])
 assert spike['points']['breakout'] == 20, spike['points']
 
-# Concept gate: needs 3 angles; a weak scroll-stop sinks an otherwise high angle
+# Concept gate: >= 5 creatively diverse angles; four verdicts; a weak scroll-stop sinks an otherwise high angle
 Q = list(concept.QUESTIONS)
-ang = lambda name, **o: dict(name=name, scores={q: o.get(q, 5) for q in Q}, evidence={q: 'x' for q in Q})
-r = concept.rank(dict(angles=[ang('strong'), ang('flashy', scroll_stop=3), ang('meh', interesting=2)]))
-assert r['winner'] == 'strong', r
-assert concept.rank(dict(angles=[ang('flashy', scroll_stop=3), ang('meh', interesting=2), ang('dull', **{q: 3 for q in Q})]))['winner'] is None
-assert 'error' in concept.rank(dict(angles=[ang('a'), ang('b')]))
+APP = iter(concept.APPROACHES * 3)
+def ang(name, approach=None, premise=None, salvage=None, **o):
+    return dict(name=name, approach=approach or next(APP), premise=premise or f'{name} premise words {name}',
+                scores={q: o.get(q, 5) for q in Q}, evidence={q: 'x' for q in Q}, salvage=salvage)
+five = lambda *a: dict(angles=list(a))
+r = concept.rank(five(ang('strong'), ang('flashy', scroll_stop=3), ang('meh', interesting=2, reason_to_finish=2, scroll_stop=4, premise_clarity=4, visual=3, differentiation=3, feasibility=3),
+                     ang('almost', interesting=4, differentiation=3, visual=3, feasibility=3, premise_clarity=4, scroll_stop=4, reason_to_finish=3),
+                     ang('gem', interesting=2, premise_clarity=2, scroll_stop=2, reason_to_finish=2, differentiation=2, feasibility=2, visual=5)))
+V_ = {a['name']: a['verdict'] for a in r['angles']}
+assert r['winner'] == 'strong' and V_['strong'] == 'approve_for_development', r
+assert V_['almost'] == 'improve' and V_['gem'] == 'reinvent' and V_['meh'] == 'reject', V_
+assert 'premise' in [a for a in r['angles'] if a['name'] == 'gem'][0]['failure_reasons']
+long_build = concept.rank(five(*(ang(f'x{i}', feasibility=2) for i in range(5))))      # hard to build is not fatal
+assert long_build['winner'], long_build
+same = concept.rank(dict(angles=[ang(f's{i}', approach='humour') for i in range(5)]))
+assert same.get('error') and not same['winner']                                          # no creative diversity
+assert 'error' in concept.rank(five(ang('a'), ang('b'), ang('c')))                       # too few angles
+dup = concept.rank(five(*(ang(f'd{i}', premise='tok pays rent with rocks from his cave') for i in range(5))))
+assert dup['warnings']
+it2 = concept.rank(dict(iteration=2, angles=[ang('a', approach='humour'), ang('b', approach='humour'), ang('c', approach='humour')]))
+assert it2['winner']                                                                     # iteration 2 needs only 3
 
 # Beat sheet: the round-2 caveman failures are caught mechanically
 good = dict(runtime=6, median_avd=17, hook_elements=[dict(what='rent slab', size_frac=0.4, on_screen_s=2)],
@@ -67,6 +83,7 @@ with tempfile.TemporaryDirectory() as d:
     dd = Path(d)
     (dd / 'searches.jsonl').write_text(''.join(json.dumps(dict(id=i)) + '\n' for i in ('l_Ra4rLxWnQ', 'J8E45Van938', 'Wyn-z-pQkho')))
     (dd / 'competitors.jsonl').write_text(''.join(json.dumps(dict(id=i, url='u', title='t', upload_date_est='≈2026-12-07', similarity='direct', difference='x')) + '\n' for i in ('l_Ra4rLxWnQ', 'J8E45Van938', 'Wyn-z-pQkho')))
+    assert any('go viral' in x for x in evid.check('This rent video will go viral.', dd)['errors'])
     e = evid.check('Shelf life (GA5Apk5-veI). Caveman is kept: 0 caveman takes in the logged search.', dd)['errors']
     assert any('GA5Apk5-veI' in x for x in e) and any('absolute claim' in x for x in e), e
     assert any('needs >= 30' in x for x in evid.check('This appears to be an underexplored angle.', dd)['errors'])   # 3 rows is too thin
@@ -79,7 +96,7 @@ with tempfile.TemporaryDirectory() as d:
 
 # Approval gate: high scores alone never pass; every critical check must too
 def passing(root):
-    (root / 'c.json').write_text(json.dumps(dict(angles=[ang('a'), ang('b'), ang('c')])))
+    (root / 'c.json').write_text(json.dumps(five(ang('a'), ang('b'), ang('c'), ang('d'), ang('e'))))
     (root / 'b.json').write_text(json.dumps(good))
     (root / 'r').mkdir(); (root / 'r/searches.jsonl').write_text(''.join(json.dumps(dict(id=i)) + '\n' for i in ('l_Ra4rLxWnQ', 'J8E45Van938', 'Wyn-z-pQkho')))
     (root / 'r/competitors.jsonl').write_text((root / 'r/searches.jsonl').read_text().replace('}', ', "url":"u","title":"t","upload_date_est":"d","similarity":"loose","difference":"x"}'))
@@ -87,7 +104,10 @@ def passing(root):
     full = {k: m for k, m in score.RUBRIC.items()}; ev = {k: 'reason' for k in score.RUBRIC}
     return dict(scores=full, evidence=ev, concept='c.json', beats='b.json', package='p.md', research_dir='r',
                 checks=dict(hook_stress={'pass': True, 'evidence': 'x'}, simulation={'pass': True, 'evidence': 'x'}),
-                estimate=dict(tasks=dict(zip(score.ESTIMATE_TASKS, [0.5, 1, 0, 0, 0.5, 2, 1, 1])), min_h=4, recommended_h=6, simpler=dict(hours=3, tradeoffs='fewer props')))
+                estimate=dict(premium=tier(14), optimised=tier(6), simplified=dict(tier(3), concept_intact=True), chosen='optimised'))
+def tier(h):
+    t = dict(zip(score.ESTIMATE_TASKS, [0.5, 1, 0, 0, 0.5, h - 4.5, 1, 1.5]))
+    return dict(tasks=t, hours=h, quality=f'{h} h quality notes')
 with tempfile.TemporaryDirectory() as d:
     root = Path(d); base = passing(root)
     V = lambda **o: score.verdict(dict(base, **o), root)
@@ -100,9 +120,14 @@ with tempfile.TemporaryDirectory() as d:
     assert not V(scores={k: round(m * 0.8) for k, m in score.RUBRIC.items()})['approved']
     assert not V(beats='missing.json')['approved']
     assert not V(checks=dict(base['checks'], simulation={'pass': True}))['approved']    # no evidence
-    assert not V(estimate=dict(base['estimate'], recommended_h=20, tasks=dict(base['estimate']['tasks'], editing=16)))['approved']  # over budget
-    assert V(estimate=dict(base['estimate'], recommended_h=20, tasks=dict(base['estimate']['tasks'], editing=16)), budget_override=True)['approved']
-    assert not V(estimate=dict(base['estimate'], simpler={}))['approved']
+    pend = V(estimate=dict(base['estimate'], chosen='premium'))                         # 14 h > 8 h budget
+    assert pend['decision'] == 'approved_pending_budget' and not pend['approved'] and not pend['problems'], pend
+    assert V(estimate=dict(base['estimate'], chosen='premium'), budget_approved_h=15)['decision'] == 'approved'
+    assert V(estimate=dict(base['estimate'], simplified=dict(tier(3), concept_intact=False)))['decision'] == 'rejected'
+    assert V(estimate=dict(base['estimate'], premium=tier(4)))['decision'] == 'rejected'            # premium cheaper than optimised
+    assert V(estimate={k: v for k, v in base['estimate'].items() if k != 'simplified'})['decision'] == 'rejected'
+    pend_bad = V(estimate=dict(base['estimate'], chosen='premium'), qc_director_veto=True)
+    assert pend_bad['decision'] == 'rejected'                                            # budget never rescues quality
     (root / 'b.json').write_text(json.dumps(bad)); assert not V()['approved']            # continuity errors block approval
 
 # Rejection database: incomplete records refused; weak concept routes to a new concept
@@ -127,4 +152,38 @@ with tempfile.TemporaryDirectory() as d:
     assert rep['topics'] == [] and len(rep['errors']) == 2 and 'simulated outage' in rep['errors'][0]
     assert 'Errors' in (Path(d) / 'trends.md').read_text()
 yt.fetch = real
+# Market: tiny samples are never called weak; breakout patterns are classified
+mk = mod('market', HERE / 'scripts/market.py')
+few = mk.analyse([dict(id=f'v{i}', views=100, age_days=10, short=True, query='q') for i in range(10)])
+assert few['short']['classification'] == 'insufficient_evidence'
+weak = mk.analyse([dict(id=f'v{i}', views=300, age_days=10 + i, short=True, query=f'q{i % 3}') for i in range(50)])
+assert weak['short']['classification'] == 'weak_niche', weak['short']['classification']
+sat = mk.analyse([dict(id=f'o{i}', views=2_000_000, age_days=900, short=True, query=f'q{i % 3}') for i in range(20)] +
+                 [dict(id=f'n{i}', views=500, age_days=20, short=True, query=f'q{i % 3}') for i in range(40)])
+assert sat['short']['classification'] == 'oversaturated_format', sat['short']['classification']
+em = mk.analyse([dict(id=f'o{i}', views=200_000, age_days=400, short=True, query=f'q{i % 3}') for i in range(35)] +
+                [dict(id=f'n{i}', views=600_000, age_days=5, short=True, query=f'q{i % 3}') for i in range(10)])
+assert em['short']['classification'] == 'emerging_opportunity', em['short']['classification']
+assert em['short']['outliers'] and em['short']['outliers'][0]['baseline'] == 'format p75'
+
+# Opportunity DB: dedupe, rejected concepts flagged, only reusable elements revisited
+op = mod('opportunities', HERE / 'scripts/opportunities.py')
+runlog = mod('runlog', HERE / 'scripts/runlog.py')
+with tempfile.TemporaryDirectory() as d:
+    op.DB = Path(d) / 'opp.jsonl'
+    assert op.add(dict(type='rejected_concept', title='paying rent with my own walls', detail='tok chisels cave to pay bru', topic='rich vs poor', source='x'))[0]
+    assert op.add(dict(type='visual_idea', title='rent becomes landlord mountain', detail='pile of rent rocks is his throne', topic='rich vs poor', source='x'))[0]
+    assert not op.add(dict(type='visual_idea', title='rent becomes the landlord mountain', detail='pile of rent rocks is his throne', topic='rent', source='y'))[0]
+    assert not op.add(dict(type='banana', title='t', detail='d', topic='t', source='s'))[0]
+    assert op.seen('Tok pays rent by chiseling his own cave walls') and not op.seen('a dog learns to skate')
+    (Path(d) / 'trends.json').write_text(json.dumps(dict(topics=[dict(query='rich vs poor', stage='Trending', score=80)])))
+    rv = op.revisit(d); assert [x['type'] for x in rv] == ['visual_idea'], rv      # the rejected concept itself never comes back
+
+    # Run log: second start the same day is refused; a failed run may be retried
+    runlog.LOG = Path(d) / 'runs.jsonl'
+    assert runlog.start('daily')[0] == 0 and runlog.start('daily')[0] == 3              # in progress
+    runlog.log(dict(event='finish', kind='daily', status='failed'))
+    assert runlog.start('daily')[0] == 0                                                # retry after failure allowed
+    runlog.log(dict(event='finish', kind='daily', status='ok'))
+    assert runlog.start('daily')[0] == 3 and runlog.start('weekly')[0] == 0             # done today; weekly separate
 print('all offline tests passed')
