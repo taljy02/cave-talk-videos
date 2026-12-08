@@ -4,8 +4,10 @@
 - research: ok — baseline x2, 2 channel pages, 5 logged queries (222 rows)
 - market: ok — stone age/reborn: shorts competitive_healthy n=204
 - concepts: ok — 9 angles r1 (3 improve) -> 3 upgrades r2, best 27/35 '41 Wheels, 0 Carts' (premise 3): no approve
+- report: ok — notes.md + report.md complete
+- saved: ok — research/ pushed to main
 
-**Videos analysed:** 817 unique (verified: views/age as YouTube displays them) from 19 queries; 26 competitor records.
+**Videos analysed:** 1427 unique (verified: views/age as YouTube displays them) from 38 queries; 48 competitor records.
 
 ## Sources used
 - youtube_search: ok
@@ -21,9 +23,26 @@
 ## Concepts
 | file | concept | approach | total /35 | verdict | failure reasons |
 |---|---|---|---|---|---|
+| concepts-corporate.json | Bru Read the Poster | proven_format | 22 | reinvent | audience_appeal, competition, execution_difficulty, premise |
+| concepts-corporate.json | C3 First painting, Bru's name | cinematic_mini_story | 23 | reinvent | audience_appeal, competition, execution_difficulty, storytelling |
+| concepts-corporate.json | He Signs Everything | surprising_twist | 26 | improve | execution_difficulty, premise |
+| concepts-corporate.json | C5 Boss vs Leader, but it's a mammoth | proven_format | 20 | reinvent | audience_appeal, competition, premise, storytelling |
+| concepts-corporate.json | The Bar Moves | contradiction | 26 | improve | audience_appeal, execution_difficulty |
+| concepts-corporate.json | C4 Performance review after the hunt | relatable_situation | 21 | reinvent | audience_appeal, competition, execution_difficulty, storytelling |
+| concepts-corporate.json | C6 Unlimited time off | contradiction | 22 | reinvent | audience_appeal, execution_difficulty, premise, storytelling |
+| concepts-corporate.json | C2 'Quick question' | surprising_twist | 26 | improve | audience_appeal, execution_difficulty |
+| concepts-corporate.json | C1 The meeting that missed the mammoth | visual_comedy | 29 | approve_for_development |  |
 | concepts-r2.json | A: Rent Day in the Stone Age (escalation, no hidden twist) |  | 24 | reject | audience_appeal, competition, storytelling |
 | concepts-r2.json | A2: Paying rent with my own walls |  | 26 | improve | execution_difficulty, premise |
 | concepts-r2.json | A3: Downsizing every month |  | 22 | reject | audience_appeal, competition, execution_difficulty, storytelling |
+| concepts-stoneage-41w-ending.json | 41W-E3 Visitor Number One | cinematic_mini_story | 21 | reinvent | audience_appeal, execution_difficulty, premise, storytelling |
+| concepts-stoneage-41w-ending.json | 41W-v2 routine catch (control, axle ending) | contradiction | 26 | improve | audience_appeal, competition |
+| concepts-stoneage-41w-ending.json | 41W-E1 The Wheel Road | surprising_twist | 27 | improve | audience_appeal, execution_difficulty |
+| concepts-stoneage-41w-ending.json | 41W-E2 And Then What? | contradiction | 22 | reinvent | audience_appeal, execution_difficulty, storytelling |
+| concepts-stoneage-41w.json | 41W-v2 routine catch | contradiction | 27 | improve | audience_appeal |
+| concepts-stoneage-41w.json | 41W-v0 control (r2 frame 0) | contradiction | 20 | reinvent | audience_appeal, execution_difficulty, premise, storytelling |
+| concepts-stoneage-41w.json | 41W-v1 souvenir pile | contradiction | 22 | reinvent | audience_appeal, execution_difficulty, premise |
+| concepts-stoneage-41w.json | 41W-v3 tally wall | contradiction | 22 | reinvent | audience_appeal, execution_difficulty, premise |
 | concepts-stoneage-r2.json | Senior Bite Manager | surprising_twist | 21 | reinvent | audience_appeal, execution_difficulty, premise, storytelling |
 | concepts-stoneage-r2.json | Cave's Got Talent | unexpected_angle | 25 | reinvent | audience_appeal, competition, storytelling |
 | concepts-stoneage-r2.json | 41 Wheels, 0 Carts | contradiction | 27 | improve | premise |
@@ -60,12 +79,14 @@
   - problem: estimate: missing (needs premium / optimised / simplified versions)
 
 ## Logged today
-- opportunities added: 17 reje-0001 Poor vs Rich vs Giga Rich caveman, hidden landlord twist; reje-0002 Paying rent with my own walls; reje-0003 Rent Day in the Stone Age; reje-0004 Cave viewing estate agent euphemisms; visu-0005 Rent becomes the landlord's mountain; visu-0006 Man dismantling his own home to pay rent; comp-0007 Stickman/caveman rent Shorts are tiny; form-0008 Long-form rent exposes are emerging; unex-0009 Modern person reborn in the Stone Age; hook-0010 Free rent vs freedom contrast; salv-0011 41 Wheels, 0 Carts (improve 27/35); hook-0012 Dun drags a log past a mountain of wheels; visu-0013 Bark score cards 0-0-0 flipping to 10-10-10; visu-0014 Jargon-costs-a-bite steak meter; hook-0015 Ona's hoarded last 1% battery; reje-0016 Reborn as welder/accountant + first invention + fur price; comp-0017 Tribe-side (bored cavemen) view of reborn arrivals
-- rejections logged: 2
+- opportunities added: 23 reje-0001 Poor vs Rich vs Giga Rich caveman, hidden landlord twist; reje-0002 Paying rent with my own walls; reje-0003 Rent Day in the Stone Age; reje-0004 Cave viewing estate agent euphemisms; visu-0005 Rent becomes the landlord's mountain; visu-0006 Man dismantling his own home to pay rent; comp-0007 Stickman/caveman rent Shorts are tiny; form-0008 Long-form rent exposes are emerging; unex-0009 Modern person reborn in the Stone Age; hook-0010 Free rent vs freedom contrast; salv-0011 41 Wheels, 0 Carts (improve 27/35); hook-0012 Dun drags a log past a mountain of wheels; visu-0013 Bark score cards 0-0-0 flipping to 10-10-10; visu-0014 Jargon-costs-a-bite steak meter; hook-0015 Ona's hoarded last 1% battery; reje-0016 Reborn as welder/accountant + first invention + fur price; comp-0017 Tribe-side (bored cavemen) view of reborn arrivals; hook-0018 Routine catch: Ona tosses the new arrival's wheel onto the pile without looking; visu-0019 The Wheel Road: 41 future wheels laid flat as paving; comp-0020 Meetings with real stakes: cavemen miss the hunt; reje-0021 The meeting that missed the mammoth; salv-0022 A stock phrase that comes literally true (circle back -> the prey circles back); comp-0023 Boss/jargon demand breaks out; meeting comedy does not
+- rejections logged: 3
 
 ## Agent usage
-- 3 agent calls, 387,019 tokens recorded (0 without a token count), 0 failed/retried
-  - concept: 3 calls, 387,019 tokens
+- 25 agent calls, 2,963,662 tokens recorded (0 without a token count), 0 failed/retried
+  - concept: 9 calls, 1,055,767 tokens
+  - script: 5 calls, 571,003 tokens
+  - final_review: 11 calls, 1,336,892 tokens
 
 ---
 
@@ -177,4 +198,65 @@ Concept gate (gates.md §1), using staged agents (§16):
 - Thumbnails, retention and comments of other channels were not measured. Format/title attributions are inferred from
   one channel's upload list, not tested.
 - "No logged competitor tells it from the tribe's side" rests on 222 rows from 5 queries. It is not a uniqueness claim.
+
+## 41 Wheels retry (user-requested, after the daily run)
+Goal: make frame 0 explain on its own that every wheel came from an earlier future arrival (r2 premise_clarity was 3).
+Three new frame-0 versions plus the unchanged r2 version as a control went to one fresh blind judge (concepts-stoneage-41w.json):
+- **v2 routine catch** (a sky-hole drops Tok holding a wheel; Ona tosses it onto the pile without looking; Dun drags a log past): **27/35, improve**.
+  premise_clarity **4**, scroll_stop 4, every other question 4 except interesting **3**. Frame 0 is fixed; the gap is now the
+  payoff: the judge called the "ideas are cheap" moral familiar.
+- v1 souvenir pile 22 (modern leftovers on each wheel read as clutter at 6 in; asset-heavy), v3 tally wall 22 (paintings
+  don't say "from the future"), v0 control 20 (this judge gave the old frame 0 premise 1; the r2 judge gave it 3 —
+  judge-to-judge variance of ±2 on one question, so treat single-point margins with caution).
+- No angle reaches 28, so concept.py has no winner and there is no script. Stored hook-0018. Next step: keep v2's frame 0 and give the
+  ending a sharper, less familiar turn (fresh Breakthrough on the payoff only, then a fresh judge).
+
+## 41 Wheels: sharper ending (user-requested)
+I kept the v2 opening and asked the Breakthrough agent for 3 new endings (breakthrough-41w-ending.json). A fresh blind judge scored them with the
+old axle ending as a control (concepts-stoneage-41w-ending.json):
+- **E1 The Wheel Road**: the tribe lays the wheels flat as paving, and Dun's log slides on a road made of them. **27/35, improve.**
+  Differentiation 5, interesting 4, premise 4, but scroll_stop **3** and feasibility 3 (~11 lines overrun 45 s).
+- Control (v2 + axle ending): 26, improve. This judge gave interesting 4 (the last one gave 3) and scroll_stop 3 (the last one gave 4).
+- E2 And Then What? 22 (gives the answer away at ~10 s, turns into a lecture), E3 Visitor Number One 21 (too many beats, unreadable clues).
+- concept.py: no winner, so no script. The ending fix worked ("interesting" is now 4), but this judge marked the shared
+  opening down to scroll_stop 3. Across three independent judges the best version keeps landing at 27 ± 1, with one question at 3
+  that moves between judges. Further re-judging would be chasing judge noise rather than improving the idea. Stored visu-0019.
+
+## Parked: 41 Wheels
+Owner decision (2026-12-08): 41 Wheels is parked. Four rounds and three independent judges put its best version at 27 ± 1/35, one short of the 28 pass mark.
+Do not re-pitch it as a whole concept. Its parts stay available through `opportunities.py revisit`:
+salv-0011, hook-0012, hook-0018 (routine-catch opening), visu-0019 (Wheel Road reveal).
+The next daily run starts on a fresh topic.
+
+## Ad-hoc run (after the daily run): corporate life / bad boss
+The owner asked for today's research on a fresh topic after 41 Wheels was parked. The daily run had already finished,
+so this extra run is not logged as a second daily start or finish; its agent calls are logged in runs.jsonl.
+
+**Shortlist** (from today's scan plus 9 logged searches; market.py, Shorts):
+| topic | n / queries | class | median views | recent breakouts |
+|---|---|---|---|---|
+| boss / corporate / jargon | 76 / 4 | emerging_opportunity | 40,500 | 10/40 ≥ 10k/day |
+| social media vs reality | 78 / 6 | emerging_opportunity | 5,250 | 6/33 (travel "expectation vs reality" dominates) |
+| doomscroll / screen time / phone | 62 / 8 | competitive_healthy | 1,400 | 3/36 |
+All figures are estimates computed from verified, rounded YouTube numbers. I picked corporate/boss for its demand and momentum; jargon also performs in long-form
+(NwcFT2HuFJ8 3.1M at ~3 weeks, verified).
+
+**Competitors** (6 angle-specific queries, 16 rows logged with angle "corporate/…"): credit-theft Shorts (Xro0wU03f2M 15k,
+Sshs1TK1tls), performance-review animations (K10qYLfI8Ws 2.1M, 3zsP016ZFac 4M), boss-vs-leader (2Z4zImrreL8 14M in ~2 days, very
+crowded), cavemen-meet-office sketches (b56eAUCTLok, HglN-XUo7U0 7.7k). Meeting jokes (bSajePu761E 588k) are all set in modern offices.
+
+**Concept gate**: 6 authored angles plus 3 Breakthrough upgrades, judged blind (concepts-corporate.json):
+- **C1 The meeting that missed the mammoth: 29/35, approve_for_development.** Premise 5, visual 5, scroll-stop 4.
+  Weakest point: reason_to_finish 3. The judge found the ending guessable and called "circle back" a familiar line, so the ending needs a real twist
+  before scripting (fix it in the hook stress test / script stage).
+- improve: He Signs Everything 26, The Bar Moves 26, 'Quick question' 26. reinvent: C3 23, Bru Read the Poster 22,
+  C6 22, C4 21, C5 Boss vs Leader 20.
+- Next stage (not started): stage 3 script development (hook stress test, script + beat sheet, 5 specialist agents),
+  then the full 11-reviewer board twice and score.py at 85+.
+
+### Script stage result: The meeting that missed the mammoth, rejected 62/100
+Stage 3 (5 specialists) → v2 revision → stage 4 (11 fresh reviewers) → score.py **62/100, rejected** (topic_demand 6, packaging 7 and interaction 2
+are below their floors; simulation check failed; unsupported_claim_as_fact). Diagnosis A + F: the hook image is already used by UhoDbp6dsyY, and the meeting
+niche is weak (market.py "meeting": median 462, 0/97 breakouts). Both were in my own logs and I missed them. No second loop. Details: meeting-missed-mammoth.md §26–27.
+Agent calls this ad-hoc run: 2 concept + 5 stage-3 + 11 stage-4 = 18 (tokens in research/runs.jsonl).
 

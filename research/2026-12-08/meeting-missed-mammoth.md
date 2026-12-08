@@ -1,6 +1,6 @@
 # The Meeting That Missed the Mammoth — production package
 
-Status: **DRAFT v2 (revised after stage-3 specialists)** · Final score: not yet scored · Date 2026-12-08 · Package v2
+Status: **REJECTED** · Final score 62/100 · Date 2026-12-08 · Package v2
 
 ## 0. Market & concept
 - **Market** (market.py `research/2026-12-08 boss corporate jargon`, re-run 2026-12-08T22:42Z after all searches): Shorts n=167 from
@@ -164,6 +164,16 @@ market numbers were re-run and labelled; 4 more meeting-specific searches were l
 - Retention suggested a fourth mammoth arriving at the end for the loop. Partly taken: only a foot lands at the edge (cheaper, and it matches the frame-0 thud).
 Stage 4 (full board) pending.
 ## 26. Final score
-Pending.
+score.py on research/2026-12-08/review-mammoth.json (stage 4, 11 fresh independent reviewers, research/2026-12-08/mammoth-stage4/): **62/100, rejected**.
+Groups: concept 15/30 · script 34/45 · production 13/25 (each needs 80%). Criteria: topic_demand 6/15, hook 12/15, packaging 7/15, retention 12/15,
+emotion_shareability 10/15, story_originality 7/10, production_feasibility 6/10, interaction 2/5. Checks: concept gate ✓, beat sheet ✓, evidence ✓,
+hook stress ✓, simulation ✗, estimate ✓ (17 / 13 / 9 h, all over the 8 h budget). Disqualifier: unsupported_claim_as_fact. No QC veto. Full output: score-mammoth.json.
 ## 27. Decision
-Pending.
+**Rejected. Diagnosis A (weak concept) + F (research), with H, D and E secondary.**
+- A/F: the concept's differentiation (scored 4/5 at the gate) rested on incomplete research. The core image, a mammoth behind a meeting, is already in use
+  (UhoDbp6dsyY, 452 views), and at least 9 small caveman-meeting Shorts were in the run's own logs but missed, because only the top-viewed rows were scanned. The video's
+  real subject, meetings, is a weak niche (market.py "meeting": 124 Shorts, median 462, 0/97 breakouts). Only the broad boss/corporate superset had been quoted.
+- H/D/E: no debate-style comment prompt; the reveal and loop staging does not fit 9:16; a new character rig puts it at 13 h.
+- No second revise+review loop: a total of 62 with topic_demand 6/15 cannot reach 85 by fixing execution, and gates §11 says an A diagnosis retires the concept.
+- Reusable (opportunities salv-0022, comp-0023): a stock phrase that comes literally true; the trunk-hand callback; aim corporate angles at toxic-boss/jargon demand.
+  Logged: ledger, rejections.jsonl (4 lessons), opportunities reje-0021.

@@ -1,0 +1,110 @@
+{
+ "role": "qc_director",
+ "scores": {
+  "hook": 12,
+  "production_feasibility": 6
+ },
+ "evidence": {
+  "hook": "Up from 11: the thud, head lowering, 0.2 s line and agenda carving fix the opening, and the irony reads with the sound off; held back by a familiar 'elephant in the room' image never searched, a muddy 'Okay team... Spears down.', and a static 0-5.2 s WS.",
+  "production_feasibility": "Still a new character rig, and v2 added rig demands (head lower, turn, walk to a speck, trunk-hand, 3 nodding mammoths, Tok hair-tuft part); ~12 layouts; no still board; 9:16 width unchecked; engine unverified (not in container)."
+ },
+ "checks": {
+  "hook_stress": {
+   "pass": true,
+   "evidence": "H1 on v2: Q1 yes/yes, Q2 yes (0.4 for ~5.2 s full figure; carving 0.2 for 2.6 s), Q3 yes ('Spears down' ambiguous), Q4 yes, Q5 yes, Q6 no; beatcheck exits 0. Passes on a familiar image."
+  },
+  "simulation": {
+   "pass": false,
+   "evidence": "Matches beat order and timings, but fails staging achievability on the payoff frame: 'second larger mammoth' vs 'frame-0 scale, not rescaled'; the loop foot collides with the third mammoth at the left edge and the cut jumps 3 -> 1; no still boards; 9:16 width unchecked; Tok hair-part rig unverified."
+  }
+ },
+ "requote": {
+  "premium": 17,
+  "optimised": 13,
+  "simplified": 9,
+  "notes": "v2 added scope over the v1 quote; all over 8 h -> approved_pending_budget at best; confirm against engine code."
+ },
+ "issues": [
+  {
+   "severity": "major",
+   "type": "D",
+   "where": "16.6 reveal geometry",
+   "problem": "Contradictory and un-boarded.",
+   "fix": "Same sprite, overlapped, cropped; render the reveal board first."
+  },
+  {
+   "severity": "major",
+   "type": "G",
+   "where": "25.8 loop foot vs third mammoth",
+   "problem": "Collision; count jump at the loop.",
+   "fix": "Move the third head; or end on an empty-camp foot landing."
+  },
+  {
+   "severity": "major",
+   "type": "E",
+   "where": "5.2 hair tuft",
+   "problem": "Unverified rig part.",
+   "fix": "Trunk boop + swat if hair isn't a part."
+  },
+  {
+   "severity": "major",
+   "type": "E",
+   "where": "§23 hours",
+   "problem": "v1 quote reused.",
+   "fix": "17 / 13 / 9 h."
+  },
+  {
+   "severity": "minor",
+   "type": "F",
+   "where": "§4 'elephant in the room'",
+   "problem": "Never searched.",
+   "fix": "Log 'elephant in the room meeting animation' / 'mammoth in the room'."
+  },
+  {
+   "severity": "minor",
+   "type": "C",
+   "where": "0.2 line",
+   "problem": "'Okay team' delays; 'Spears down' muddy.",
+   "fix": "'Mammoth sync. Spears on the floor, team.'"
+  },
+  {
+   "severity": "minor",
+   "type": "B",
+   "where": "TOMORROW + 'Next day'",
+   "problem": "Repeats caption.",
+   "fix": "'It circles back. With friends.'"
+  },
+  {
+   "severity": "minor",
+   "type": "B",
+   "where": "§17/§20",
+   "problem": "Stale.",
+   "fix": "Update."
+  },
+  {
+   "severity": "minor",
+   "type": "D",
+   "where": "§8 cover 1",
+   "problem": "Stale 'ALIGN'; no face >= 35%.",
+   "fix": "Lead with cover 2 or a face-led crop."
+  },
+  {
+   "severity": "minor",
+   "type": "G",
+   "where": "size spec",
+   "problem": "Contradicted.",
+   "fix": "40% in every WS; hook on_screen_s 5.2."
+  },
+  {
+   "severity": "minor",
+   "type": "B",
+   "where": "three 'Let's' deflections",
+   "problem": "Same beat twice.",
+   "fix": "'Parking lot it. Circle back.' with a box drawn on the rock."
+  }
+ ],
+ "disqualifiers": [],
+ "veto": false,
+ "veto_note": "No veto: not mediocre; remaining issues are fixable execution, but the simulation check fails until boards are rendered.",
+ "independent": true
+}

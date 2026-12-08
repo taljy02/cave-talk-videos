@@ -1,0 +1,89 @@
+{
+ "stage": "4 (full board, 11 roles, fresh agents)",
+ "reviews_dir": "research/2026-12-08/mammoth-stage4",
+ "scores": {
+  "retention": 12,
+  "packaging": 7,
+  "emotion_shareability": 10,
+  "topic_demand": 6,
+  "story_originality": 7,
+  "hook": 12,
+  "production_feasibility": 6,
+  "interaction": 2
+ },
+ "evidence": {
+  "retention": "v2 never goes more than 2.8 s without a new line, cut, move or sound, and the false ending is down to 1.2 s; it loses points for the explaining narrator line after the biggest laugh, a 1.8 s low-information tail, and a loop cut that jumps from three seated mammoths to one standing. Real retention data unverified.",
+  "packaging": "Titles ≤ 60 chars and not deceptive, but the chosen title's lead phrase isn't a logged query and uses 🦣 not the brand 🪨; cover 1 quotes 'ALIGN', a word v2 removed; cover 3 is not a concept; UhoDbp6dsyY (logged, 452 views, ~3 d) packages the same mammoth-behind-the-meeting image and the package never mentions it.",
+  "emotion_shareability": "The 'turn around!' irony and Bru telling the mammoth 'take it offline' are an earned laugh and share moment, but the feeling is general office cynicism with no junior stand-in (Kip's brush-off gets no reaction; Tok ends on 'Heh.'), and the share line points at something the video never shows. Share behaviour unverified.",
+  "topic_demand": "Package cites only the broad boss/corporate/jargon run; its 21/121 breakouts include no meeting video and many off-topic. market.py 'meeting' = weak_niche: 124 Shorts, 7 queries, median 462, 0/97 breakouts (estimated). Direct caveman-office Shorts top out ~7.7k.",
+  "story_originality": "'circle back' now drives the plot and no corporate/* row has the prey joining the meeting, but 3 of Bru's 4 lines are worn meeting phrases; DMm3F_7OI7U also jokes on a circle-back coming due (transcripts unverified).",
+  "hook": "Up from 11: the thud, head lowering, 0.2 s line and agenda carving fix the opening, and the irony reads with the sound off; held back by a familiar 'elephant in the room' image never searched, a muddy 'Okay team... Spears down.', and a static 0-5.2 s WS.",
+  "production_feasibility": "Still a new character rig, and v2 added rig demands (head lower, turn, walk to a speck, trunk-hand, 3 nodding mammoths, Tok hair-tuft part); ~12 layouts; no still board; 9:16 width unchecked; engine unverified (not in container).",
+  "interaction": "The only comment hook is a story-sharing pinned question ('longest meeting that decided nothing'), not a debate or prediction; it isn't triggered in the video; no series slot or next-video path."
+ },
+ "disqualifiers": [
+  "unsupported_claim_as_fact"
+ ],
+ "qc_director_veto": false,
+ "checks": {
+  "hook_stress": {
+   "pass": true,
+   "evidence": "H1 on v2: Q1 yes/yes, Q2 yes (0.4 for ~5.2 s full figure; carving 0.2 for 2.6 s), Q3 yes ('Spears down' ambiguous), Q4 yes, Q5 yes, Q6 no; beatcheck exits 0. Passes on a familiar image."
+  },
+  "simulation": {
+   "pass": false,
+   "evidence": "Matches beat order and timings, but fails staging achievability on the payoff frame: 'second larger mammoth' vs 'frame-0 scale, not rescaled'; the loop foot collides with the third mammoth at the left edge and the cut jumps 3 -> 1; no still boards; 9:16 width unchecked; Tok hair-part rig unverified."
+  }
+ },
+ "concept": "research/2026-12-08/concepts-corporate.json",
+ "beats": "research/2026-12-08/meeting-missed-mammoth.beats.json",
+ "package": "research/2026-12-08/meeting-missed-mammoth.md",
+ "research_dir": "research/2026-12-08/",
+ "estimate": {
+  "premium": {
+   "tasks": {
+    "research": 0.5,
+    "scriptwriting": 1.5,
+    "image_generation": 0,
+    "video_generation": 0,
+    "voiceover": 0.75,
+    "editing": 11.25,
+    "sound_design": 1.75,
+    "quality_control": 1.25
+   },
+   "hours": 17,
+   "quality": "full rig, 4-pose walk, varied mammoths, all moves (QC re-quote v2)"
+  },
+  "optimised": {
+   "tasks": {
+    "research": 0.5,
+    "scriptwriting": 1.5,
+    "image_generation": 0,
+    "video_generation": 0,
+    "voiceover": 0.75,
+    "editing": 8.25,
+    "sound_design": 1,
+    "quality_control": 1
+   },
+   "hours": 13,
+   "quality": "rig 3.5-4 h, ~12 layouts, reveal + boards, camera + oversized bg, footprints, 3 render passes (QC re-quote v2)"
+  },
+  "simplified": {
+   "tasks": {
+    "research": 0.5,
+    "scriptwriting": 1.5,
+    "image_generation": 0,
+    "video_generation": 0,
+    "voiceover": 0.75,
+    "editing": 4.75,
+    "sound_design": 0.75,
+    "quality_control": 0.75
+   },
+   "hours": 9,
+   "quality": "2 drawings, trunk swap, slide exit, static camera, 3 static mammoth copies, trunk boop instead of hair gag",
+   "concept_intact": true
+  },
+  "chosen": "optimised"
+ },
+ "budget_h": 8
+}

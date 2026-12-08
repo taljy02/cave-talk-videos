@@ -161,3 +161,9 @@ crowded), cavemen-meet-office sketches (b56eAUCTLok, HglN-XUo7U0 7.7k). Meeting 
   C6 22, C4 21, C5 Boss vs Leader 20.
 - Next stage (not started): stage 3 script development (hook stress test, script + beat sheet, 5 specialist agents),
   then the full 11-reviewer board twice and score.py at 85+.
+
+### Script stage result: The meeting that missed the mammoth, rejected 62/100
+Stage 3 (5 specialists) → v2 revision → stage 4 (11 fresh reviewers) → score.py **62/100, rejected** (topic_demand 6, packaging 7 and interaction 2
+are below their floors; simulation check failed; unsupported_claim_as_fact). Diagnosis A + F: the hook image is already used by UhoDbp6dsyY, and the meeting
+niche is weak (market.py "meeting": median 462, 0/97 breakouts). Both were in my own logs and I missed them. No second loop. Details: meeting-missed-mammoth.md §26–27.
+Agent calls this ad-hoc run: 2 concept + 5 stage-3 + 11 stage-4 = 18 (tokens in research/runs.jsonl).

@@ -1,0 +1,108 @@
+{
+ "role": "cinematic_director",
+ "scores": {},
+ "evidence": {},
+ "issues": [
+  {
+   "severity": "major",
+   "type": "D",
+   "where": "frame-0 / reveal geometry",
+   "problem": "A side-on mammoth at 40% height is ~850-1000 px long; with rock, Bru and 4 cast it doesn't fit 1080 px; the reveal doesn't fit.",
+   "fix": "Pixel board: crop mammoth A at the left edge, B upstage higher, C head only; cast downstage y 1250-1500 L->R Tok, Kip, Ona, Dun; rock x 700-850, Bru x 820-960; or drop the mammoth to ~33%."
+  },
+  {
+   "severity": "major",
+   "type": "D",
+   "where": "Shorts UI safe zone",
+   "problem": "Bru and the carving sit under the right-hand button column.",
+   "fix": "Keep key elements within x 60-920, y 250-1550; check against a safe-zone overlay."
+  },
+  {
+   "severity": "major",
+   "type": "D",
+   "where": "13.0 exit 'turns ... speck over the horizon'",
+   "problem": "Breaks the side-on axis; reads as a sprint.",
+   "fix": "Walk off screen-left in profile; prints run left along the ground plane."
+  },
+  {
+   "severity": "major",
+   "type": "D",
+   "where": "§13/§14 shot specificity",
+   "problem": "Only the push-in is fully specified.",
+   "fix": "One production.md scene block per beat (13 blocks)."
+  },
+  {
+   "severity": "major",
+   "type": "D",
+   "where": "25.8 loop",
+   "problem": "Sound match only; 3 -> 1 jump; double thud.",
+   "fix": "Tight ECU of a foot landing frame-left at 26.5-26.6, cutting into frame 0's landing; one thud."
+  },
+  {
+   "severity": "major",
+   "type": "D",
+   "where": "'second larger' vs 'not rescaled'; 'flipped'",
+   "problem": "Contradiction; mirroring faces away from Bru.",
+   "fix": "Same scale, all facing right; depth by height and overlap."
+  },
+  {
+   "severity": "minor",
+   "type": "D",
+   "where": "push-in straight into pull-out",
+   "problem": "Yo-yo; the nod lands mid-move.",
+   "fix": "Push 11.2-12.2, hold, nod at 12.4, pull 13.0-14.6."
+  },
+  {
+   "severity": "minor",
+   "type": "G",
+   "where": "seat order",
+   "problem": "Unspecified.",
+   "fix": "L->R Tok, Kip, Ona, Dun; mammoth A between Tok and Kip in the reveal."
+  },
+  {
+   "severity": "minor",
+   "type": "D",
+   "where": "MS Bru 'eyes on the rock'",
+   "problem": "Without the rock in frame it reads as staring at his feet.",
+   "fix": "Rock top in the lower-left third; head 20° down, eyes 'lid'."
+  },
+  {
+   "severity": "minor",
+   "type": "D",
+   "where": "5.2 trunk direction",
+   "problem": "Unstated; risks 'turning'.",
+   "fix": "Trunk from top-left behind Tok; swat back-left; head stays facing right."
+  },
+  {
+   "severity": "minor",
+   "type": "D",
+   "where": "24.8 CU Tok",
+   "problem": "Mammoths read as tan blocks; no lip-sync.",
+   "fix": "MCU; eyes to camera; 2-frame grin swap."
+  },
+  {
+   "severity": "minor",
+   "type": "D",
+   "where": "size spec",
+   "problem": "Can't hold everywhere.",
+   "fix": "World scale constant; shot size changes."
+  },
+  {
+   "severity": "minor",
+   "type": "G",
+   "where": "§17/§20",
+   "problem": "Stale.",
+   "fix": "Update."
+  },
+  {
+   "severity": "minor",
+   "type": "D",
+   "where": "'in its own first print'",
+   "problem": "Not visible.",
+   "fix": "Drop or show a print in front of mammoth A."
+  }
+ ],
+ "disqualifiers": [],
+ "veto": false,
+ "independent": true
+}
