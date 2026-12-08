@@ -145,3 +145,51 @@ Each scheduled run: `runlog.py preflight` (stop and report if it fails) → `run
 stop silently) → workflow → `runlog.py finish daily ok|no_script|failed "<note>"` → commit research/.
 Mondays first: `python3 $S/weekly.py` → research/weekly/<date>.md; fill "Recommended creative directions"; apply the
 seed suggestions to research/seeds.json with judgement (keep ≥ 15 queries); send the user the summary.
+
+## 15. Research sources, fallbacks & data labels
+`python3 $S/sources.py status` at the start of every run → research/<day>/sources.json (which sources work today).
+Fallback order — use the first that works, never stop the run because a paid source is down:
+1. YouTube search pages (`sources.py search`, cached per day, logged to searches.jsonl — never repeat a query the same day).
+2. YouTube channel pages (`sources.py channel` / `baseline <id>`) → channel median of its last ~30 uploads, same format.
+3. vidIQ (only in a session that has the connector AND credits; check `vidiq_balance` first; ≤ 1 batched
+   `get_videos_by_ids` per run) → exact upload dates, likes, comments, outlier scores.
+4. YouTube Data API — only if the user adds a key (request_credential) and googleapis.com is allowed.
+5. Google Trends / Reddit / industry reports — only if the environment allows the host; otherwise "missing".
+YouTube Analytics of our own channel only via vidIQ `channel_analytics` when the account is authorised.
+Label every number in notes, reports and packages: **verified** (read today; say "rounded as displayed" for YouTube's
+"195K" / "6 days ago"), **estimated** (computed from verified numbers: velocity, ratio vs channel median), **inferred**
+(a judgement from patterns), **missing** (no source today — write "missing", never fill it in). Exact upload dates and
+likes are *missing* unless vidIQ or the Data API supplied them.
+
+## 16. Staged agent use (cost control without weaker review)
+Agents are spent only on work that survived the previous stage. Record every call:
+`python3 $S/runlog.py agent <stage> <role> <tokens|-> ok|failed|retry` (tokens = the Agent result's subagent_tokens).
+| Stage | When | Agents |
+|---|---|---|
+| 1 Research | every run | 0–1: scripts do the scraping/market maths; one Viral Strategist (#1) challenges the shortlist only if ≥ 2 topics are close |
+| 2 Concept | best topic only | 2: Creative Breakthrough (#12) + one blind concept judge (scores all angles in one call) |
+| 3 Script development | only a concept rated approve_for_development | 5: Scriptwriter (#2), Retention (#3), Fact-checker (#9), Continuity (#11), QC Director (#10: hook stress + feasibility, may veto now) |
+| 4 Final review | only a revised script with no A diagnosis and no stage-3 veto | full board: all 11 roles, fresh agents, + Breakthrough on the script if a blocker needs a new idea |
+Rules: score.py is run on the **stage-4** scores (same gate as before: 85+, floors, checks, QC veto). One agent per role
+per stage; a failed agent is retried once (`retry`), then that pass is done in-session and labelled `independent: false`.
+Save every agent's output to research/<day>/ before using it; on a same-day retry reuse saved outputs whose input has
+not changed instead of re-spawning. Use the smallest model that does the job only for mechanical checks (never for the
+QC Director, the judge or the Breakthrough agent). A day that stops after stage 1 or 2 is a normal research day.
+
+## 17. Health, failure & retries
+Log each step: `runlog.py step <research|market|concepts|script|review_r1|revise|review_r2|gate|report|saved> ok|failed "note"`.
+`runlog.py finish daily ok|no_script` checks the steps: anything missing → recorded as **partial** (exit 1), never ok.
+`ok` needs the script steps too; `no_script` (no concept qualified) needs research, market, concepts, report, saved.
+On a crash: `runlog.py finish daily failed "<error>"`, commit research/, report the error. `start` allows a retry
+(max 3 attempts/day; a start left open > 3 h is closed as failed). After pushing: `runlog.py health` →
+research/<day>/health.json (scheduled job, executed, research, agents, files, report, GitHub sync, duplicates).
+Any FAIL → say it first in the report. The scheduled job itself is checked in-session with `get_trigger` (id in
+research/schedule.json) and recorded in the report.
+
+## 18. Daily report & monthly review
+Every run ends with research/<day>/notes.md (sections: Emerging trends, Strongest opportunities, Competitor findings,
+Why no script / Script decision, Limitations — all numbers labelled per §15) and `python3 $S/report.py` →
+research/<day>/report.md (adds computed counts: videos analysed, sources, concepts + verdicts, scores, agent usage).
+report.py exit 1 = report incomplete → fix before `step report ok`. No approved script is not a failed day.
+Last day of the month (or the first run of a new month for the previous one): `python3 $S/monthly.py <YYYY-MM>` →
+research/monthly/; review its inferred recommendations and apply the ones the evidence supports.

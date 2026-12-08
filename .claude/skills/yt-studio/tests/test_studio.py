@@ -186,4 +186,53 @@ with tempfile.TemporaryDirectory() as d:
     assert runlog.start('daily')[0] == 0                                                # retry after failure allowed
     runlog.log(dict(event='finish', kind='daily', status='ok'))
     assert runlog.start('daily')[0] == 3 and runlog.start('weekly')[0] == 0             # done today; weekly separate
+
+    # Never report success for a half-run; retries capped; duplicates logged
+    runlog.LOG = Path(d) / 'runs2.jsonl'
+    assert runlog.start('daily')[0] == 0
+    runlog.log(dict(event='preflight', kind='daily', status='ok'))
+    for st in ('research', 'market', 'concepts'): runlog.log(dict(event='step', kind='daily', name=st, status='ok'))
+    code, msg = runlog.finish('daily', 'no_script', 'x'); assert code == 1 and 'report' in msg and 'saved' in msg, msg
+    assert runlog.runs()[-1]['status'] == 'partial'
+    assert runlog.start('daily')[0] == 0                                                # partial counts as not done: retry
+    runlog.log(dict(event='preflight', kind='daily', status='ok'))
+    for st in ('research', 'market', 'concepts', 'report', 'saved'): runlog.log(dict(event='step', kind='daily', name=st, status='ok'))
+    assert runlog.finish('daily', 'ok', 'x')[0] == 1                                    # ok needs the script steps too
+    assert runlog.start('daily')[0] == 0
+    runlog.log(dict(event='preflight', kind='daily', status='ok'))
+    for st in ('research', 'market', 'concepts', 'report', 'saved'): runlog.log(dict(event='step', kind='daily', name=st, status='ok'))
+    assert runlog.finish('daily', 'no_script', 'nothing qualified')[0] == 0
+    assert runlog.start('daily')[0] == 3 and runlog.runs()[-1]['event'] == 'duplicate'
+    runlog.LOG = Path(d) / 'runs3.jsonl'
+    for _ in range(3): assert runlog.start('daily')[0] == 0; runlog.log(dict(event='finish', kind='daily', status='failed'))
+    assert runlog.start('daily')[0] == 3                                                # 3 failed attempts: wait for tomorrow
+
+# Sources: cache prevents a second fetch; channel baseline uses same-format peers and labels numbers; missing stays missing
+src = mod('sources', HERE / 'scripts/sources.py')
+with tempfile.TemporaryDirectory() as d:
+    cwd = os.getcwd(); os.chdir(d)
+    try:
+        calls = []
+        src.yt.search = lambda q, since=None: calls.append(q) or [dict(id='v1', short=False, title='t', views=100, age_days=2, channel='c', channel_url='/@c')]
+        src.search('q', 'D'); src.search('q', 'D'); assert calls == ['q'], calls
+        assert len(Path('research/D/searches.jsonl').read_text().splitlines()) == 1
+        src._tab = lambda url: [dict(id=f'p{i}', short=url.endswith('/shorts'), title='', views=1000, age_days=10) for i in range(8)]
+        b = src.baseline('v1', 'D', rows=[dict(id='v1', short=False, views=20000, channel_url='/@c')])
+        assert b['ratio'] == 20.0 and b['ratio_label'].startswith('estimated') and b['views_label'].startswith('verified'), b
+        assert src.baseline('zz', 'D', rows=[])['label'] == 'missing'
+        assert src.baseline('v2', 'D', rows=[dict(id='v2', short=True, views=5)])['label'] == 'missing'
+        src.PROBES = {'ok_src': lambda: True, 'down_src': lambda: (_ for _ in ()).throw(RuntimeError('boom'))}
+        st = src.status('D'); assert st['ok_src'] == 'ok' and st['down_src'].startswith('unavailable') and st['google_trends'].startswith('missing')
+
+        # Daily report: computed counts + required notes; monthly review aggregates
+        Path('research/D/sources.json').write_text(json.dumps(dict(sources=st)))
+        rep = mod('report', HERE / 'scripts/report.py')
+        assert any('notes.md missing' in p for p in rep.build('D'))
+        Path('research/D/notes.md').write_text('\n'.join(f'## {s}\nx' for s in rep.NOTE_SECTIONS))
+        assert rep.build('D') == [] and 'Videos analysed:** 1 unique' in Path('research/D/report.md').read_text()
+        mon = mod('monthly', HERE / 'scripts/monthly.py')
+        Path('research/2026-01-05').mkdir(parents=True)
+        Path('research/runs.jsonl').write_text(json.dumps(dict(event='finish', kind='daily', status='no_script', at='2026-01-05T11:00:00')) + '\n')
+        m = mon.build('2026-01'); assert m['research_runs'] == 1 and Path('research/monthly/2026-01.md').exists()
+    finally: os.chdir(cwd)
 print('all offline tests passed')

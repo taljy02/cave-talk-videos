@@ -1,0 +1,7 @@
+{
+ "daily": {"runs_in": "runner session 'Cave Talk daily runner' (session_011hSzEaMeiboPexJNu661E1)",
+           "environment": "cave-talk-videos (env_01TjDA6HL9ZS9FdV7CDVPadm): repo taljy02/cave-talk-videos, network www.youtube.com + package registries",
+           "cron": "CRON_TZ=Europe/London 47 10 * * *", "trigger_id": "set below"},
+ "retired": {"trig_01RVRLYYKAixa6NVpwGS9qRK": "old daily task bound to the setup conversation (disabled, not deleted)"},
+ "check": "get_trigger <trigger_id> in-session; runlog.py health for the run itself"
+}

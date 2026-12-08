@@ -3,9 +3,15 @@
 
 python3 runlog.py preflight                 -> checks research/ is writable, YouTube search works, git remote reachable;
                                                logs a failed run and exits 1 if any check fails
-python3 runlog.py start daily|weekly        -> exit 3 if that run already finished today or is still in progress (< 3 h)
+python3 runlog.py start daily|weekly        -> exit 3 if that run already finished today, is still in progress (< 3 h),
+                                               or has failed MAX_ATTEMPTS times today (then it waits for tomorrow)
+python3 runlog.py step <name> ok|failed "note"            -> record a workflow step (STEPS below)
+python3 runlog.py agent <stage> <role> <tokens|-> ok|failed|retry  -> record one agent call (tokens from the Agent result)
 python3 runlog.py finish daily|weekly ok|no_script|failed "note"
+                                            -> ok/no_script is downgraded to "partial" (exit 1) unless every required
+                                               step was logged ok today: never report success for a half-run
 python3 runlog.py status                    -> last 10 runs
+python3 runlog.py health [day]              -> automation health check -> research/<day>/health.json (exit 1 on any FAIL)
 Log: research/runs.jsonl (committed with research/).
 """
 import sys, json, datetime, subprocess, importlib.util
@@ -14,6 +20,9 @@ from pathlib import Path
 LOG = Path('research/runs.jsonl')
 HERE = Path(__file__).resolve().parent
 STALE_H = 3
+MAX_ATTEMPTS = 3
+STEPS = ('preflight', 'research', 'market', 'concepts', 'report', 'saved')   # required for ok / no_script
+SCRIPT_STEPS = ('script', 'review_r1', 'revise', 'review_r2', 'gate')        # also required for ok (a script was approved)
 
 def now(): return datetime.datetime.now(datetime.timezone.utc)
 def runs(): return [json.loads(l) for l in LOG.read_text().splitlines() if l.strip()] if LOG.exists() else []
@@ -24,12 +33,57 @@ def log(e):
 def start(kind):
     today = now().date().isoformat()
     mine = [r for r in runs() if r['kind'] == kind and r['at'][:10] == today]
-    if any(r['event'] == 'finish' and r['status'] in ('ok', 'no_script') for r in mine): return 3, f'duplicate: {kind} run already finished today'
+    def refuse(msg): log(dict(event='duplicate', kind=kind, note=msg)); return 3, msg
+    if any(r['event'] == 'finish' and r['status'] in ('ok', 'no_script') for r in mine): return refuse(f'duplicate: {kind} run already finished today')
     open_ = [r for r in mine if r['event'] == 'start']
     if len(open_) > len([r for r in mine if r['event'] == 'finish']):
         age = (now() - datetime.datetime.fromisoformat(open_[-1]['at'])).total_seconds() / 3600
-        if age < STALE_H: return 3, f'duplicate: {kind} run in progress since {open_[-1]["at"]}'
-    log(dict(event='start', kind=kind)); return 0, f'{kind} run started'
+        if age < STALE_H: return refuse(f'duplicate: {kind} run in progress since {open_[-1]["at"]}')
+        log(dict(event='finish', kind=kind, status='failed', note=f'abandoned after {age:.1f} h (no finish logged)'))
+    if len(open_) >= MAX_ATTEMPTS: return refuse(f'{kind}: {len(open_)} attempts today, giving up until tomorrow')
+    log(dict(event='start', kind=kind, attempt=len(open_) + 1)); return 0, f'{kind} run started (attempt {len(open_) + 1})'
+
+def since_start(kind):
+    rs, i = runs(), 0
+    for j, r in enumerate(rs):
+        if r['event'] == 'start' and r['kind'] == kind: i = j
+    return rs[i:]
+
+def finish(kind, status, note):
+    if status in ('ok', 'no_script'):
+        cur = since_start(kind)
+        okd = {r['name'] for r in cur if r['event'] == 'step' and r['status'] == 'ok'} | \
+              {'preflight' for r in cur if r['event'] == 'preflight' and r['status'] == 'ok'}
+        need = STEPS + (SCRIPT_STEPS if status == 'ok' else ())
+        missing = [s for s in need if s not in okd] if kind == 'daily' else []
+        if missing:
+            log(dict(event='finish', kind=kind, status='partial', note=f'{note} | missing steps: {", ".join(missing)}'))
+            return 1, f'partial: missing steps {missing}'
+    log(dict(event='finish', kind=kind, status=status, note=note)); return 0, 'logged'
+
+def health(day):
+    rs = [r for r in runs() if r['at'][:10] == day]
+    daily = [r for r in rs if r['kind'] == 'daily']
+    fin = [r for r in daily if r['event'] == 'finish']
+    agents = [r for r in rs if r['event'] == 'agent']
+    steps = {r['name']: r['status'] for r in rs if r['event'] == 'step'}
+    d = Path('research') / day
+    git = subprocess.run('git fetch -q origin main && git diff --quiet origin/main -- research && echo ok', shell=True, capture_output=True, text=True)
+    h = {
+        'scheduled_job': 'see research/schedule.json (checked in-session with get_trigger)',
+        'executed': 'ok' if any(r['event'] == 'start' for r in daily) else 'FAIL no daily start logged',
+        'research': 'ok' if steps.get('research') == 'ok' else f'FAIL research step {steps.get("research", "not logged")}',
+        'agents': (f'ok ({len(agents)} calls, {sum(1 for a in agents if a["status"] == "failed")} failed)' if agents and
+                   not any(a['status'] == 'failed' for a in agents[-3:]) else 'FAIL no agent calls logged' if not agents else 'FAIL last agent calls failed'),
+        'files_saved': 'ok' if (d / 'report.md').exists() and (d / 'sources.json').exists() else 'FAIL report.md or sources.json missing',
+        'report': 'ok' if steps.get('report') == 'ok' else 'FAIL report step not ok',
+        'github_sync': 'ok' if git.stdout.strip() == 'ok' else 'FAIL research/ differs from origin/main (not pushed)',
+        'duplicates_prevented': f'ok ({sum(1 for r in rs if r["event"] == "duplicate")} refused)',
+        'final_status': fin[-1]['status'] if fin else 'FAIL no finish logged',
+    }
+    if fin and fin[-1]['status'] in ('failed', 'partial'): h['final_status'] = f'FAIL {fin[-1]["status"]}: {fin[-1]["note"]}'
+    d.mkdir(parents=True, exist_ok=True); (d / 'health.json').write_text(json.dumps(h, indent=1))
+    return (1 if any(str(v).startswith('FAIL') for v in h.values()) else 0), h
 
 def preflight():
     checks = {}
@@ -57,7 +111,13 @@ if __name__ == '__main__':
     if cmd == 'start':
         code, msg = start(sys.argv[2]); print(msg); sys.exit(code)
     if cmd == 'finish':
-        log(dict(event='finish', kind=sys.argv[2], status=sys.argv[3], note=sys.argv[4] if len(sys.argv) > 4 else ''))
-        print('logged'); sys.exit(0)
+        code, msg = finish(sys.argv[2], sys.argv[3], sys.argv[4] if len(sys.argv) > 4 else ''); print(msg); sys.exit(code)
+    if cmd == 'step':
+        log(dict(event='step', kind='daily', name=sys.argv[2], status=sys.argv[3], note=sys.argv[4] if len(sys.argv) > 4 else '')); print('logged')
+    if cmd == 'agent':
+        t = sys.argv[4]; log(dict(event='agent', kind='daily', stage=sys.argv[2], role=sys.argv[3],
+                                  tokens=int(t) if t.isdigit() else None, status=sys.argv[5] if len(sys.argv) > 5 else 'ok')); print('logged')
+    if cmd == 'health':
+        code, h = health(sys.argv[2] if len(sys.argv) > 2 else now().date().isoformat()); print(json.dumps(h, indent=1)); sys.exit(code)
     if cmd == 'status':
         for r in runs()[-10:]: print(r)

@@ -45,7 +45,8 @@ def search(q, since=None):
                 out.append(dict(id=v['videoId'], short=False, title=t,
                                 views=views(v.get('viewCountText', {}).get('simpleText', '')),
                                 age_days=age_days(v.get('publishedTimeText', {}).get('simpleText', '')),
-                                channel=v.get('ownerText', {}).get('runs', [{}])[0].get('text', '')))
+                                channel=v.get('ownerText', {}).get('runs', [{}])[0].get('text', ''),
+                                channel_url=next(iter(re.findall(r'"(?:canonicalBaseUrl|url)": "(/@[^"/]+|/channel/[^"/]+)"', json.dumps(v.get('ownerText', {})))), '')))
             if 'shortsLockupViewModel' in o:
                 v = o['shortsLockupViewModel']
                 vid = v.get('onTap', {}).get('innertubeCommand', {}).get('reelWatchEndpoint', {}).get('videoId', '')
