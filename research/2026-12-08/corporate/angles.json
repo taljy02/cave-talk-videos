@@ -1,0 +1,53 @@
+{
+ "topic": "corporate life / bad boss",
+ "angles": [
+  {
+   "name": "C1 The meeting that missed the mammoth",
+   "approach": "visual_comedy",
+   "premise": "A mammoth wanders right up to the cave, and boss Bru calls a meeting to 'align on the mammoth' - the whole tribe sits in a circle discussing it while it slowly walks away behind them.",
+   "frame0": "A huge mammoth standing right behind a circle of cavemen who sit facing a rock with 'AGENDA' scratched on it, all looking at Bru, not at the mammoth.",
+   "question": "Will anyone turn around before it leaves?",
+   "payoff": "The mammoth leaves; Bru: 'Great sync. Let's circle back tomorrow.' Dun, quietly, points at the empty horizon. Tok: 'Heh.'"
+  },
+  {
+   "name": "C2 'Quick question'",
+   "approach": "surprising_twist",
+   "premise": "Bru leans into Tok's cave: 'Quick question.' One continuous shot: seasons change, Tok's beard grows to the floor, a child grows up in the background - and the question finally turns out to be 'how was your weekend?'",
+   "frame0": "Bru leaning into the cave entrance with one finger up; Tok, young and clean-shaven, freezing mid-bite.",
+   "question": "How long can one 'quick question' take?",
+   "payoff": "Snow, then flowers, then Tok with a floor-length beard; Bru: '...so yeah. How was your weekend?' Tok: 'Which one.'"
+  },
+  {
+   "name": "C3 First painting, Bru's name",
+   "approach": "cinematic_mini_story",
+   "premise": "Tok paints the first-ever cave painting all night; in the morning boss Bru presents it to the chief and signs it - and 40,000 years later the museum placard still says 'BRU'.",
+   "frame0": "Tok's hands finishing a glowing mammoth painting by firelight; Bru's big hand with charcoal entering frame to sign it.",
+   "question": "Will Tok ever get credit?",
+   "payoff": "Hard cut to a modern museum: visitors in front of the painting, placard 'Artist: BRU, c. 40,000 BC'. In the corner, tiny, a painted Tok rolling his eyes. Tok (VO): 'Heh.'"
+  },
+  {
+   "name": "C4 Performance review after the hunt",
+   "approach": "relatable_situation",
+   "premise": "Tok single-handedly brings home a mammoth; in his review Bru rates him 'meets expectations - needs more visibility', while Dun, who nodded loudly in every meeting, gets promoted.",
+   "frame0": "Tok dragging a whole mammoth into camp, exhausted; Bru waiting with a stone tablet and a pointed stick.",
+   "question": "What score does the guy who fed everyone get?",
+   "payoff": "Tablet: '3/5 - work on visibility.' Dun gets a shiny new rock-crown for 'great energy in meetings'. Dun nods loudly. Tok: 'Heh.'"
+  },
+  {
+   "name": "C5 Boss vs Leader, but it's a mammoth",
+   "approach": "proven_format",
+   "premise": "The classic boss-vs-leader picture, Stone Age edition: Bru rides on the sled shouting while the tribe pulls; Ona pulls at the front - and the twist: the sled is going the wrong way and only the pullers can see it.",
+   "frame0": "A sled heaped with meat, Bru riding on top pointing forward, tribe straining on ropes.",
+   "question": "Who actually knows where they're going?",
+   "payoff": "The pullers stop at a cliff edge; Bru, still pointing, keeps sliding forward alone. Ona: 'Leader.'"
+  },
+  {
+   "name": "C6 Unlimited time off",
+   "approach": "contradiction",
+   "premise": "Bru announces 'unlimited rest days' for the tribe - the tally wall of days off stays at zero all year, because everyone who leaves comes back to find their cave 'reassigned'.",
+   "frame0": "Bru proudly unveiling a cave-wall sign 'REST DAYS: ∞' while every caveman behind him is still working.",
+   "question": "Why does nobody take a single day?",
+   "payoff": "Kip takes one day, comes back to find Bru's cousin in his cave. Pan to the tally: 0. Tok: 'Heh.'"
+  }
+ ]
+}

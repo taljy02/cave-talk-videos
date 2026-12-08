@@ -1,0 +1,159 @@
+{
+ "topic": "corporate life / bad boss",
+ "angles": [
+  {
+   "name": "C1 The meeting that missed the mammoth",
+   "approach": "visual_comedy",
+   "total": 29,
+   "verdict": "approve_for_development",
+   "failure_reasons": [],
+   "problems": [],
+   "salvage": "Mammoth looming behind the oblivious meeting circle; needs a stronger ending than 'circle back'"
+  },
+  {
+   "name": "He Signs Everything",
+   "approach": "surprising_twist",
+   "total": 26,
+   "verdict": "improve",
+   "failure_reasons": [
+    "execution_difficulty",
+    "premise"
+   ],
+   "problems": [
+    "premise_clarity 3/5 < 4 (critical)",
+    "total 26/35 < 28"
+   ],
+   "salvage": "Bru signs, unlooking, a painting of himself asleep while the mammoth leaves"
+  },
+  {
+   "name": "The Bar Moves",
+   "approach": "contradiction",
+   "total": 26,
+   "verdict": "improve",
+   "failure_reasons": [
+    "audience_appeal",
+    "execution_difficulty"
+   ],
+   "problems": [
+    "scroll_stop 3/5 < 4 (critical)",
+    "total 26/35 < 28"
+   ],
+   "salvage": "Tok holds up one fish; Bru: 'Finally. Consistent.'"
+  },
+  {
+   "name": "C2 'Quick question'",
+   "approach": "surprising_twist",
+   "total": 26,
+   "verdict": "improve",
+   "failure_reasons": [
+    "audience_appeal",
+    "execution_difficulty"
+   ],
+   "problems": [
+    "scroll_stop 3/5 < 4 (critical)",
+    "total 26/35 < 28"
+   ],
+   "salvage": "Locked time-lapse beard to floor; 'Which one.'"
+  },
+  {
+   "name": "C3 First painting, Bru's name",
+   "approach": "cinematic_mini_story",
+   "total": 23,
+   "verdict": "reinvent",
+   "failure_reasons": [
+    "audience_appeal",
+    "competition",
+    "execution_difficulty",
+    "storytelling"
+   ],
+   "problems": [
+    "scroll_stop 3/5 < 4 (critical)",
+    "total 23/35 < 28"
+   ],
+   "salvage": "Museum placard 'Artist: BRU, c. 40,000 BC'"
+  },
+  {
+   "name": "Bru Read the Poster",
+   "approach": "proven_format",
+   "total": 22,
+   "verdict": "reinvent",
+   "failure_reasons": [
+    "audience_appeal",
+    "competition",
+    "execution_difficulty",
+    "premise"
+   ],
+   "problems": [
+    "premise_clarity 3/5 < 4 (critical)",
+    "scroll_stop 3/5 < 4 (critical)",
+    "total 22/35 < 28"
+   ],
+   "salvage": "Bru dragging the sled with the tribe riding; 'A LEADER... DELEGATES'"
+  },
+  {
+   "name": "C6 Unlimited time off",
+   "approach": "contradiction",
+   "total": 22,
+   "verdict": "reinvent",
+   "failure_reasons": [
+    "audience_appeal",
+    "execution_difficulty",
+    "premise",
+    "storytelling"
+   ],
+   "problems": [
+    "premise_clarity 3/5 < 4 (critical)",
+    "scroll_stop 2/5 < 4 (critical)",
+    "total 22/35 < 28"
+   ],
+   "salvage": "Tally at 0 under 'REST DAYS: ∞'"
+  },
+  {
+   "name": "C4 Performance review after the hunt",
+   "approach": "relatable_situation",
+   "total": 21,
+   "verdict": "reinvent",
+   "failure_reasons": [
+    "audience_appeal",
+    "competition",
+    "execution_difficulty",
+    "storytelling"
+   ],
+   "problems": [
+    "scroll_stop 3/5 < 4 (critical)",
+    "reason_to_finish 2/5 < 3",
+    "differentiation 2/5 < 3",
+    "total 21/35 < 28"
+   ],
+   "salvage": "'Work on visibility' under a whole mammoth"
+  },
+  {
+   "name": "C5 Boss vs Leader, but it's a mammoth",
+   "approach": "proven_format",
+   "total": 20,
+   "verdict": "reinvent",
+   "failure_reasons": [
+    "audience_appeal",
+    "competition",
+    "premise",
+    "storytelling"
+   ],
+   "problems": [
+    "interesting 2/5 < 3",
+    "premise_clarity 3/5 < 4 (critical)",
+    "scroll_stop 3/5 < 4 (critical)",
+    "reason_to_finish 2/5 < 3",
+    "differentiation 2/5 < 3",
+    "total 20/35 < 28"
+   ],
+   "salvage": "Pullers stop at the edge; Bru keeps sliding and pointing"
+  }
+ ],
+ "winner": "C1 The meeting that missed the mammoth",
+ "max": 35,
+ "pass_mark": 28,
+ "warnings": [
+  "near-duplicate premises: \"C3 First painting, Bru's name\" / \"He Signs Everything\""
+ ],
+ "next_step": "hook stress test (gates.md §2)"
+}

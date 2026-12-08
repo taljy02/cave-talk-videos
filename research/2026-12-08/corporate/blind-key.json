@@ -1,0 +1,47 @@
+{
+ "A": {
+  "name": "Bru Read the Poster",
+  "approach": "proven_format",
+  "origin": "breakthrough"
+ },
+ "B": {
+  "name": "C3 First painting, Bru's name",
+  "approach": "cinematic_mini_story",
+  "origin": "author"
+ },
+ "C": {
+  "name": "He Signs Everything",
+  "approach": "surprising_twist",
+  "origin": "breakthrough"
+ },
+ "D": {
+  "name": "C5 Boss vs Leader, but it's a mammoth",
+  "approach": "proven_format",
+  "origin": "author"
+ },
+ "E": {
+  "name": "The Bar Moves",
+  "approach": "contradiction",
+  "origin": "breakthrough"
+ },
+ "F": {
+  "name": "C4 Performance review after the hunt",
+  "approach": "relatable_situation",
+  "origin": "author"
+ },
+ "G": {
+  "name": "C6 Unlimited time off",
+  "approach": "contradiction",
+  "origin": "author"
+ },
+ "H": {
+  "name": "C2 'Quick question'",
+  "approach": "surprising_twist",
+  "origin": "author"
+ },
+ "I": {
+  "name": "C1 The meeting that missed the mammoth",
+  "approach": "visual_comedy",
+  "origin": "author"
+ }
+}

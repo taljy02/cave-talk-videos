@@ -1,0 +1,33 @@
+{
+ "agent": "creative_breakthrough",
+ "subagent_tokens": 108788,
+ "upgrades": [
+  {
+   "from": "C4 Performance review after the hunt",
+   "name": "The Bar Moves",
+   "approach": "contradiction",
+   "premise": "Every time Tok beats his target, Bru scratches it out and carves a bigger one (1 mammoth, 2, 4); Dun brings one small fish a day, 'meets expectations' and gets promoted for reliability. Tok learns the reward for great work is more work.",
+   "frame0": "A giant stone tablet (~30% of frame) held by Bru reads 'TARGET: 1' with a mammoth pictogram; exhausted Tok drags in TWO mammoths behind it.",
+   "question": "What does Tok get for doing double?",
+   "payoff": "Bru scratches '1', carves '2': 'Great. New target.' Tok staggers in with 3 mammoths; Bru carves '4': 'Love the energy.' Dun walks past with one small fish; Bru ticks 'MEETS': 'So reliable.' Rock-crown on Dun: 'Promoted.' Tok drops the sled rope, picks up one fish, holds it up. Bru: 'Finally. Consistent.' Hold on Tok; loop to the 'TARGET: 1' tablet."
+  },
+  {
+   "from": "C3 First painting, Bru's name",
+   "name": "He Signs Everything",
+   "approach": "surprising_twist",
+   "premise": "Bru signs every painting Tok makes without looking; so Tok paints Bru asleep while the mammoth walks off - Bru signs that one too, in front of the chief, and takes all the blame. 40,000 years later the museum placard credits BRU.",
+   "frame0": "Bru's huge hand drags charcoal across a glowing mammoth painting writing 'BRU' in fat letters (~25% of frame); Tok's small hand frozen with the brush in the corner.",
+   "question": "How does Tok get his name back?",
+   "payoff": "Bru holds it up for Ona: 'My work.' Night: Tok paints Bru snoring on a rock while the mammoth walks off. Morning: Bru, not looking: 'Mine.' Signs it huge. Ona actually looks. 'Yours?' Bru: 'All mine.' Hard cut to a museum: placard 'BRU: Self-Portrait, Asleep at the Hunt'. Tiny painted Tok in the corner gives a thumbs-up. Loop."
+  },
+  {
+   "from": "C5 Boss vs Leader, but it's a mammoth",
+   "name": "Bru Read the Poster",
+   "approach": "proven_format",
+   "premise": "The famous boss-vs-leader image: Bru rides the meat sled pointing while the tribe pulls - until he reads a cave-wall poster 'BOSS RIDES. LEADER PULLS.', jumps off to pull, and without his weight the tribe climbs on for the ride. Exhausted, he carves a new poster: 'A LEADER... DELEGATES.'",
+   "frame0": "Meat sled with Bru on top pointing and shouting, three cavemen straining on ropes; on the rock wall a carved poster (~25% of frame): stick figure riding with an X, stick figure pulling with a tick.",
+   "question": "What happens when the boss finally reads the motivational poster?",
+   "payoff": "Bru: 'FASTER!' Sled barely moves. Bru reads the poster, lips moving. Hops off, grabs the front rope: 'I... am leader.' Sled shoots forward; tribe climbs on; Tok eats a rib. Bru drags them all, red-faced. Ona from the top: 'Good leader.' Bru: 'Thank... you.' They arrive; Bru collapses, scratches out the poster, carves 'A LEADER... DELEGATES.', climbs back on and points. Loop."
+  }
+ ]
+}

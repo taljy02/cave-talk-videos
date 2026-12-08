@@ -135,3 +135,29 @@ Owner decision (2026-12-08): 41 Wheels is parked. Four rounds and three independ
 Do not re-pitch it as a whole concept. Its parts stay available through `opportunities.py revisit`:
 salv-0011, hook-0012, hook-0018 (routine-catch opening), visu-0019 (Wheel Road reveal).
 The next daily run starts on a fresh topic.
+
+## Ad-hoc run (after the daily run): corporate life / bad boss
+The owner asked for today's research on a fresh topic after 41 Wheels was parked. The daily run had already finished,
+so this extra run is not logged as a second daily start or finish; its agent calls are logged in runs.jsonl.
+
+**Shortlist** (from today's scan plus 9 logged searches; market.py, Shorts):
+| topic | n / queries | class | median views | recent breakouts |
+|---|---|---|---|---|
+| boss / corporate / jargon | 76 / 4 | emerging_opportunity | 40,500 | 10/40 ≥ 10k/day |
+| social media vs reality | 78 / 6 | emerging_opportunity | 5,250 | 6/33 (travel "expectation vs reality" dominates) |
+| doomscroll / screen time / phone | 62 / 8 | competitive_healthy | 1,400 | 3/36 |
+All figures are estimates computed from verified, rounded YouTube numbers. I picked corporate/boss for its demand and momentum; jargon also performs in long-form
+(NwcFT2HuFJ8 3.1M at ~3 weeks, verified).
+
+**Competitors** (6 angle-specific queries, 16 rows logged with angle "corporate/…"): credit-theft Shorts (Xro0wU03f2M 15k,
+Sshs1TK1tls), performance-review animations (K10qYLfI8Ws 2.1M, 3zsP016ZFac 4M), boss-vs-leader (2Z4zImrreL8 14M in ~2 days, very
+crowded), cavemen-meet-office sketches (b56eAUCTLok, HglN-XUo7U0 7.7k). Meeting jokes (bSajePu761E 588k) are all set in modern offices.
+
+**Concept gate**: 6 authored angles plus 3 Breakthrough upgrades, judged blind (concepts-corporate.json):
+- **C1 The meeting that missed the mammoth: 29/35, approve_for_development.** Premise 5, visual 5, scroll-stop 4.
+  Weakest point: reason_to_finish 3. The judge found the ending guessable and called "circle back" a familiar line, so the ending needs a real twist
+  before scripting (fix it in the hook stress test / script stage).
+- improve: He Signs Everything 26, The Bar Moves 26, 'Quick question' 26. reinvent: C3 23, Bru Read the Poster 22,
+  C6 22, C4 21, C5 Boss vs Leader 20.
+- Next stage (not started): stage 3 script development (hook stress test, script + beat sheet, 5 specialist agents),
+  then the full 11-reviewer board twice and score.py at 85+.

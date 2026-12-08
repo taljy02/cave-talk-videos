@@ -1,0 +1,65 @@
+[
+ {
+  "id": "A",
+  "premise": "The famous boss-vs-leader image: Bru rides the meat sled pointing while the tribe pulls - until he reads a cave-wall poster 'BOSS RIDES. LEADER PULLS.', jumps off to pull, and without his weight the tribe climbs on for the ride. Exhausted, he carves a new poster: 'A LEADER... DELEGATES.'",
+  "frame0": "Meat sled with Bru on top pointing and shouting, three cavemen straining on ropes; on the rock wall a carved poster (~25% of frame): stick figure riding with an X, stick figure pulling with a tick.",
+  "question": "What happens when the boss finally reads the motivational poster?",
+  "payoff": "Bru: 'FASTER!' Sled barely moves. Bru reads the poster, lips moving. Hops off, grabs the front rope: 'I... am leader.' Sled shoots forward; tribe climbs on; Tok eats a rib. Bru drags them all, red-faced. Ona from the top: 'Good leader.' Bru: 'Thank... you.' They arrive; Bru collapses, scratches out the poster, carves 'A LEADER... DELEGATES.', climbs back on and points. Loop."
+ },
+ {
+  "id": "B",
+  "premise": "Tok paints the first-ever cave painting all night; in the morning boss Bru presents it to the chief and signs it - and 40,000 years later the museum placard still says 'BRU'.",
+  "frame0": "Tok's hands finishing a glowing mammoth painting by firelight; Bru's big hand with charcoal entering frame to sign it.",
+  "question": "Will Tok ever get credit?",
+  "payoff": "Hard cut to a modern museum: visitors in front of the painting, placard 'Artist: BRU, c. 40,000 BC'. In the corner, tiny, a painted Tok rolling his eyes. Tok (VO): 'Heh.'"
+ },
+ {
+  "id": "C",
+  "premise": "Bru signs every painting Tok makes without looking; so Tok paints Bru asleep while the mammoth walks off - Bru signs that one too, in front of the chief, and takes all the blame. 40,000 years later the museum placard credits BRU.",
+  "frame0": "Bru's huge hand drags charcoal across a glowing mammoth painting writing 'BRU' in fat letters (~25% of frame); Tok's small hand frozen with the brush in the corner.",
+  "question": "How does Tok get his name back?",
+  "payoff": "Bru holds it up for Ona: 'My work.' Night: Tok paints Bru snoring on a rock while the mammoth walks off. Morning: Bru, not looking: 'Mine.' Signs it huge. Ona actually looks. 'Yours?' Bru: 'All mine.' Hard cut to a museum: placard 'BRU: Self-Portrait, Asleep at the Hunt'. Tiny painted Tok in the corner gives a thumbs-up. Loop."
+ },
+ {
+  "id": "D",
+  "premise": "The classic boss-vs-leader picture, Stone Age edition: Bru rides on the sled shouting while the tribe pulls; Ona pulls at the front - and the twist: the sled is going the wrong way and only the pullers can see it.",
+  "frame0": "A sled heaped with meat, Bru riding on top pointing forward, tribe straining on ropes.",
+  "question": "Who actually knows where they're going?",
+  "payoff": "The pullers stop at a cliff edge; Bru, still pointing, keeps sliding forward alone. Ona: 'Leader.'"
+ },
+ {
+  "id": "E",
+  "premise": "Every time Tok beats his target, Bru scratches it out and carves a bigger one (1 mammoth, 2, 4); Dun brings one small fish a day, 'meets expectations' and gets promoted for reliability. Tok learns the reward for great work is more work.",
+  "frame0": "A giant stone tablet (~30% of frame) held by Bru reads 'TARGET: 1' with a mammoth pictogram; exhausted Tok drags in TWO mammoths behind it.",
+  "question": "What does Tok get for doing double?",
+  "payoff": "Bru scratches '1', carves '2': 'Great. New target.' Tok staggers in with 3 mammoths; Bru carves '4': 'Love the energy.' Dun walks past with one small fish; Bru ticks 'MEETS': 'So reliable.' Rock-crown on Dun: 'Promoted.' Tok drops the sled rope, picks up one fish, holds it up. Bru: 'Finally. Consistent.' Hold on Tok; loop to the 'TARGET: 1' tablet."
+ },
+ {
+  "id": "F",
+  "premise": "Tok single-handedly brings home a mammoth; in his review Bru rates him 'meets expectations - needs more visibility', while Dun, who nodded loudly in every meeting, gets promoted.",
+  "frame0": "Tok dragging a whole mammoth into camp, exhausted; Bru waiting with a stone tablet and a pointed stick.",
+  "question": "What score does the guy who fed everyone get?",
+  "payoff": "Tablet: '3/5 - work on visibility.' Dun gets a shiny new rock-crown for 'great energy in meetings'. Dun nods loudly. Tok: 'Heh.'"
+ },
+ {
+  "id": "G",
+  "premise": "Bru announces 'unlimited rest days' for the tribe - the tally wall of days off stays at zero all year, because everyone who leaves comes back to find their cave 'reassigned'.",
+  "frame0": "Bru proudly unveiling a cave-wall sign 'REST DAYS: ∞' while every caveman behind him is still working.",
+  "question": "Why does nobody take a single day?",
+  "payoff": "Kip takes one day, comes back to find Bru's cousin in his cave. Pan to the tally: 0. Tok: 'Heh.'"
+ },
+ {
+  "id": "H",
+  "premise": "Bru leans into Tok's cave: 'Quick question.' One continuous shot: seasons change, Tok's beard grows to the floor, a child grows up in the background - and the question finally turns out to be 'how was your weekend?'",
+  "frame0": "Bru leaning into the cave entrance with one finger up; Tok, young and clean-shaven, freezing mid-bite.",
+  "question": "How long can one 'quick question' take?",
+  "payoff": "Snow, then flowers, then Tok with a floor-length beard; Bru: '...so yeah. How was your weekend?' Tok: 'Which one.'"
+ },
+ {
+  "id": "I",
+  "premise": "A mammoth wanders right up to the cave, and boss Bru calls a meeting to 'align on the mammoth' - the whole tribe sits in a circle discussing it while it slowly walks away behind them.",
+  "frame0": "A huge mammoth standing right behind a circle of cavemen who sit facing a rock with 'AGENDA' scratched on it, all looking at Bru, not at the mammoth.",
+  "question": "Will anyone turn around before it leaves?",
+  "payoff": "The mammoth leaves; Bru: 'Great sync. Let's circle back tomorrow.' Dun, quietly, points at the empty horizon. Tok: 'Heh.'"
+ }
+]
