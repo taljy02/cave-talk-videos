@@ -29,4 +29,6 @@
 {"event": "agent", "kind": "daily", "stage": "script", "role": "continuity", "tokens": 109673, "status": "ok", "at": "2026-12-08T22:41:23+00:00"}
 {"event": "agent", "kind": "daily", "stage": "script", "role": "qc_director", "tokens": 125846, "status": "ok", "at": "2026-12-08T22:42:22+00:00"}
 {"event": "agent", "kind": "daily", "stage": "final_review", "role": "growth", "tokens": 110431, "status": "ok", "at": "2026-12-08T22:45:34+00:00"}
-{"event": "agent", "kind": "daily", "stage": "final_review", "role": "psychologist", "tokens": null, "status": "ok", "at": "2026-12-08T22:45:55+00:00"}
+{"event": "agent", "kind": "daily", "stage": "final_review", "role": "psychologist", "tokens": 113751, "status": "ok", "at": "2026-12-08T22:45:55+00:00"}
+{"event": "agent", "kind": "daily", "stage": "final_review", "role": "packaging", "tokens": 119505, "status": "ok", "at": "2026-12-08T22:46:22+00:00"}
+{"event": "agent", "kind": "daily", "stage": "final_review", "role": "retention", "tokens": 117995, "status": "ok", "at": "2026-12-08T22:46:22+00:00"}

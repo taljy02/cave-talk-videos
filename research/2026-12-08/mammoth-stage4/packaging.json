@@ -1,0 +1,70 @@
+{
+ "role": "packaging",
+ "scores": {
+  "packaging": 7
+ },
+ "evidence": {
+  "packaging": "Titles ≤ 60 chars and not deceptive, but the chosen title's lead phrase isn't a logged query and uses 🦣 not the brand 🪨; cover 1 quotes 'ALIGN', a word v2 removed; cover 3 is not a concept; UhoDbp6dsyY (logged, 452 views, ~3 d) packages the same mammoth-behind-the-meeting image and the package never mentions it."
+ },
+ "issues": [
+  {
+   "severity": "major",
+   "type": "F",
+   "where": "§4 / §7 vs searches.jsonl lines 1263/1377",
+   "problem": "UhoDbp6dsyY 'When the Mammoth Is Behind You but the Meeting Isn't Over' is a direct competitor on the hook image, unlisted; option 2 copies its 'When the ... Meeting' structure.",
+   "fix": "Add as direct; build packaging on what only we have (the mammoth joins the meeting; circle-back payoff); drop option 2's structure."
+  },
+  {
+   "severity": "major",
+   "type": "F",
+   "where": "§7 option 1",
+   "problem": "'Meetings in the Stone Age' is not a logged query; niche titles use 'caveman'; generic label.",
+   "fix": "'Caveman Meeting: Let's Circle Back on the Mammoth 🪨 #shorts' or 'Caveman Meeting Ignores the Mammoth 🪨 #shorts'."
+  },
+  {
+   "severity": "major",
+   "type": "B",
+   "where": "§7 emoji",
+   "problem": "🦣 instead of brand 🪨.",
+   "fix": "Use 🪨, one emoji."
+  },
+  {
+   "severity": "major",
+   "type": "G",
+   "where": "§8 cover 1 'ALIGN ON IT?'",
+   "problem": "Stale v1 word; not a real frame's text.",
+   "fix": "'SPEARS DOWN.' or frame 0 with 'AGENDA: MAMMOTH' only."
+  },
+  {
+   "severity": "major",
+   "type": "D",
+   "where": "§8 cover 1 wide shot",
+   "problem": "No face ≥ 35% (brand cover rule).",
+   "fix": "CU Tok deadpan ≥ 35% with mammoth eye/trunk at the frame edge, 'SPEARS DOWN.'"
+  },
+  {
+   "severity": "major",
+   "type": "D",
+   "where": "§8 cover 3",
+   "problem": "Not a concept; covers 1 and 2 not genuinely different.",
+   "fix": "Bru smug face ≥ 35%, finger up, trunk raised like a hand at the edge, 'TAKE IT OFFLINE'; give Kip's cover an expression."
+  },
+  {
+   "severity": "minor",
+   "type": "H",
+   "where": "title + cover pairing",
+   "problem": "Both say 'Stone Age meeting'.",
+   "fix": "Cover carries danger, title carries the jargon payoff."
+  },
+  {
+   "severity": "minor",
+   "type": "F",
+   "where": "§7 char count",
+   "problem": "35, not 34.",
+   "fix": "Recount after the swap."
+  }
+ ],
+ "disqualifiers": [],
+ "veto": false,
+ "independent": true
+}

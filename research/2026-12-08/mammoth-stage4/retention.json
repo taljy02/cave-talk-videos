@@ -1,0 +1,82 @@
+{
+ "role": "retention",
+ "scores": {
+  "retention": 12
+ },
+ "evidence": {
+  "retention": "v2 never goes more than 2.8 s without a new line, cut, move or sound, and the false ending is down to 1.2 s; it loses points for the explaining narrator line after the biggest laugh, a 1.8 s low-information tail, and a loop cut that jumps from three seated mammoths to one standing. Real retention data unverified."
+ },
+ "issues": [
+  {
+   "severity": "major",
+   "type": "B",
+   "where": "22.0-24.8 'Truth is, nothing gets killed in a meeting.'",
+   "problem": "Explains after the laugh peak over a static nodding wide.",
+   "fix": "Put the moral over the trunk-hand shot as a tag or cut it; go straight to CU Tok + thud (~24 s)."
+  },
+  {
+   "severity": "major",
+   "type": "H",
+   "where": "24.8-26.6 Heh + static hold + loop",
+   "problem": "Mammoth count jumps 3 -> 1 at the loop; 1.8 s tail.",
+   "fix": "'Heh.' <= 0.5 s; drop the static hold; end on CU Tok + thud + trunk entering frame-left, cutting on action to frame 0's landing foot."
+  },
+  {
+   "severity": "major",
+   "type": "G",
+   "where": "package §17/§20 timings",
+   "problem": "Still v1 timings (28.0 s, reveal 19 s).",
+   "fix": "Update to the v2 beats; check every .md time against the beats file."
+  },
+  {
+   "severity": "minor",
+   "type": "B",
+   "where": "8.8 / 13.0 Bru deflections",
+   "problem": "Same pattern, no escalation.",
+   "fix": "'Let's circle back on this. Next quarter.'"
+  },
+  {
+   "severity": "minor",
+   "type": "B",
+   "where": "17.0 'Next day' + TOMORROW",
+   "problem": "VO repeats the caption.",
+   "fix": "'It circled back. With friends.'"
+  },
+  {
+   "severity": "minor",
+   "type": "H",
+   "where": "reveal at 16.6 s",
+   "problem": "38% of runtime after the reveal; median AVD unverified.",
+   "fix": "Check research/performance; shorten the tail."
+  },
+  {
+   "severity": "minor",
+   "type": "C",
+   "where": "sound-off captions",
+   "problem": "Unstated whether VO is burned in.",
+   "fix": "State in §16: every VO line burned in as 2-word chunks clear of the rock carving."
+  }
+ ],
+ "stage3_followup": {
+  "fixed": [
+   "false ending 1.2 s",
+   "opening line at 0.2 s with head motion",
+   "push-in beat 1.8 s with a nod"
+  ],
+  "partly_fixed": [
+   "narrator taglines",
+   "loop"
+  ],
+  "not_fixed": [
+   "same-pattern deflections"
+  ],
+  "new_problems": [
+   "stale §17/§20 timings",
+   "'Next day' repeats TOMORROW",
+   "0.8 s static hold"
+  ]
+ },
+ "disqualifiers": [],
+ "veto": false,
+ "independent": true
+}
