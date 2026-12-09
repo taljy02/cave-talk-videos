@@ -1,0 +1,111 @@
+{
+ "title": "Opening C - 'Clean hands' (recognition: the boss presents your work)",
+ "frames": [
+  {
+   "t": "0.0-1.0 s",
+   "label": "Bru presents the painting; Tok behind, covered in red paint",
+   "bg": "#d9c49a",
+   "camera": "WS, static, eye level",
+   "sound": "Bru: 'Mine.'",
+   "elements": [
+    {
+     "name": "Bru (clean)",
+     "shape": "figure",
+     "x": 360,
+     "y": 520,
+     "w": 420,
+     "h": 950,
+     "color": "#f2e3bf",
+     "face": "smile",
+     "key": true
+    },
+    {
+     "name": "Tok (paint-splattered)",
+     "shape": "figure",
+     "x": 80,
+     "y": 880,
+     "w": 280,
+     "h": 620,
+     "color": "#b8321f",
+     "face": "frown"
+    },
+    {
+     "name": "painting",
+     "shape": "rect",
+     "x": 400,
+     "y": 360,
+     "w": 380,
+     "h": 250,
+     "color": "#e2632b"
+    },
+    {
+     "name": "Ona",
+     "shape": "figure",
+     "x": 700,
+     "y": 1000,
+     "w": 200,
+     "h": 480,
+     "color": "#f2e3bf"
+    }
+   ]
+  },
+  {
+   "t": "1-5 s",
+   "label": "Ona looks from Bru's spotless hands to Tok's red ones",
+   "bg": "#d9c49a",
+   "camera": "CU insert of hands, whip-pan between them",
+   "sound": "two 'tick' accents",
+   "elements": [
+    {
+     "name": "Bru's clean hand",
+     "shape": "hand",
+     "x": 80,
+     "y": 600,
+     "w": 420,
+     "h": 560,
+     "color": "#f2e3bf",
+     "key": true
+    },
+    {
+     "name": "Tok's red hand",
+     "shape": "hand",
+     "x": 500,
+     "y": 600,
+     "w": 420,
+     "h": 560,
+     "color": "#b8321f",
+     "key": true
+    }
+   ]
+  },
+  {
+   "t": "5-10 s",
+   "label": "Bru quickly dips his hand in paint - too late / too big",
+   "bg": "#d9c49a",
+   "camera": "MS, static",
+   "sound": "splash; Ona 'Mm.'",
+   "elements": [
+    {
+     "name": "Bru",
+     "shape": "figure",
+     "x": 420,
+     "y": 600,
+     "w": 400,
+     "h": 900,
+     "color": "#c79c62",
+     "face": "o",
+     "key": true
+    },
+    {
+     "name": "paint pot",
+     "shape": "ellipse",
+     "x": 180,
+     "y": 1250,
+     "w": 260,
+     "h": 200,
+     "color": "#b8321f"
+    }
+   ]
+  }
+ ]
+}

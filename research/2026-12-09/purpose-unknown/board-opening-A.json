@@ -1,0 +1,148 @@
+{
+ "title": "Opening A - 'The signature' (injustice, ECU)",
+ "frames": [
+  {
+   "t": "0.0-1.0 s",
+   "label": "giant hand scrawls BRU on Tok's mammoth",
+   "bg": "#d9c49a",
+   "camera": "ECU, static, low angle",
+   "sound": "charcoal scrape (loud, dry)",
+   "elements": [
+    {
+     "name": "painted mammoth",
+     "shape": "ellipse",
+     "x": 180,
+     "y": 560,
+     "w": 760,
+     "h": 440,
+     "color": "#e2632b"
+    },
+    {
+     "name": "Bru's hand",
+     "shape": "hand",
+     "x": 330,
+     "y": 780,
+     "w": 620,
+     "h": 760,
+     "color": "#c79c62",
+     "key": true
+    },
+    {
+     "name": "text",
+     "shape": "text",
+     "x": 120,
+     "y": 1180,
+     "w": 700,
+     "h": 230,
+     "text": "BRU",
+     "color": "#1d140e"
+    },
+    {
+     "name": "Tok's hand + brush",
+     "shape": "hand",
+     "x": 70,
+     "y": 1290,
+     "w": 150,
+     "h": 190,
+     "color": "#c79c62"
+    }
+   ]
+  },
+  {
+   "t": "1-5 s",
+   "label": "pull back: Bru presents it, Ona nods, Tok gapes",
+   "bg": "#d9c49a",
+   "camera": "pull-out 1.6->1.0 over 0.8 s, ease-out",
+   "sound": "Bru: 'Mine.' / Ona: 'Mm.' / tiny gasp",
+   "elements": [
+    {
+     "name": "Bru",
+     "shape": "figure",
+     "x": 520,
+     "y": 520,
+     "w": 400,
+     "h": 900,
+     "color": "#c79c62",
+     "face": "smile",
+     "key": true
+    },
+    {
+     "name": "Ona",
+     "shape": "figure",
+     "x": 60,
+     "y": 700,
+     "w": 300,
+     "h": 720,
+     "color": "#f2e3bf",
+     "face": "neutral"
+    },
+    {
+     "name": "Tok",
+     "shape": "figure",
+     "x": 380,
+     "y": 1060,
+     "w": 200,
+     "h": 420,
+     "color": "#c79c62",
+     "face": "o"
+    },
+    {
+     "name": "painting held up",
+     "shape": "rect",
+     "x": 560,
+     "y": 380,
+     "w": 330,
+     "h": 220,
+     "color": "#e2632b"
+    }
+   ]
+  },
+  {
+   "t": "5-10 s",
+   "label": "night: Tok blows ochre over his own hand",
+   "bg": "#3a2a3e",
+   "camera": "MCU, static; push-in 1.0->1.15 on the reveal",
+   "sound": "fire crackle; breath 'pff'; mist hiss",
+   "elements": [
+    {
+     "name": "ochre mist",
+     "shape": "ellipse",
+     "x": 260,
+     "y": 520,
+     "w": 620,
+     "h": 760,
+     "color": "#b8321f",
+     "key": true
+    },
+    {
+     "name": "stencil (bare wall)",
+     "shape": "hand",
+     "x": 380,
+     "y": 640,
+     "w": 380,
+     "h": 520,
+     "color": "#d9c49a"
+    },
+    {
+     "name": "Tok",
+     "shape": "figure",
+     "x": 60,
+     "y": 1050,
+     "w": 260,
+     "h": 520,
+     "color": "#c79c62",
+     "face": "smile"
+    },
+    {
+     "name": "fire",
+     "shape": "ellipse",
+     "x": 780,
+     "y": 1300,
+     "w": 200,
+     "h": 240,
+     "color": "#e2632b"
+    }
+   ]
+  }
+ ]
+}

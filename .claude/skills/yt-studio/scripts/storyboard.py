@@ -13,7 +13,8 @@ board.json:
                           {"name": "caption", "shape": "text", "x": 120, "y": 260, "w": 840, "h": 140, "text": "SUN STILL UP"}],
              "sound": "0.0 tiptoe tick; Bru silent", "camera": "WS static"}]}
 
-Coordinates are in the real 1080x1920 frame. Element shapes: rect, ellipse, text (text needs "text").
+Coordinates are in the real 1080x1920 frame. Element shapes: rect, ellipse, text (text needs "text"), figure (stick character filling its box; optional "face": "smile|frown|o|neutral"),
+hand (open palm filling its box; "fill" colour, "outline" for a stencil look).
 Checks (approximate Shorts overlay, unverified against the live app, so check one exported frame on a phone):
   - error: a "key" element mostly (> 25%) under the right-hand action column or the bottom title band, or < 20% of frame height
   - error: a "key" element more than half outside the frame (set "crop": true when the crop is intended)
@@ -63,13 +64,32 @@ def render(board, out):
         for el in f.get('elements', []):
             box = [el['x'], el['y'], el['x'] + el['w'], el['y'] + el['h']]
             col = el.get('color', '#c79c62')
-            if el.get('shape') == 'ellipse': fd.ellipse(box, fill=col, outline='#1d140e', width=8)
+            if el.get('shape') == 'figure':
+                x, y, w, h = el['x'], el['y'], el['w'], el['h']; lw = max(6, int(w * 0.07)); r = min(w, h) * 0.28
+                cx = x + w / 2; hy = y + r; fd.ellipse([cx - r, y, cx + r, y + 2 * r], fill=col, outline='#1d140e', width=lw)
+                fd.line([(cx, y + 2 * r), (cx, y + h * 0.7)], fill='#1d140e', width=lw)
+                fd.line([(x + w * 0.1, y + h * 0.42), (x + w * 0.9, y + h * 0.42)], fill='#1d140e', width=lw)
+                fd.line([(cx, y + h * 0.7), (x + w * 0.2, y + h)], fill='#1d140e', width=lw); fd.line([(cx, y + h * 0.7), (x + w * 0.8, y + h)], fill='#1d140e', width=lw)
+                fd.ellipse([cx - r * 0.45, hy - r * 0.25, cx - r * 0.25, hy - r * 0.05], fill='#1d140e'); fd.ellipse([cx + r * 0.25, hy - r * 0.25, cx + r * 0.45, hy - r * 0.05], fill='#1d140e')
+                m = el.get('face', 'neutral'); mb = [cx - r * 0.4, hy + r * 0.15, cx + r * 0.4, hy + r * 0.6]
+                if m == 'smile': fd.arc(mb, 10, 170, fill='#1d140e', width=lw)
+                elif m == 'frown': fd.arc([mb[0], mb[1] + r * 0.3, mb[2], mb[3] + r * 0.3], 190, 350, fill='#1d140e', width=lw)
+                elif m == 'o': fd.ellipse([cx - r * 0.15, hy + r * 0.25, cx + r * 0.15, hy + r * 0.55], outline='#1d140e', width=lw)
+                else: fd.line([(cx - r * 0.3, hy + r * 0.4), (cx + r * 0.3, hy + r * 0.4)], fill='#1d140e', width=lw)
+            elif el.get('shape') == 'hand':
+                x, y, w, h = el['x'], el['y'], el['w'], el['h']; fill = None if el.get('outline') else col; lw = max(4, int(w * 0.03))
+                fd.rounded_rectangle([x + w * 0.15, y + h * 0.45, x + w * 0.85, y + h], radius=w * 0.15, fill=fill, outline=col if el.get('outline') else '#1d140e', width=lw)
+                for i, fx in enumerate((0.17, 0.33, 0.49, 0.65)):
+                    top = y + h * (0.05 if i in (1, 2) else 0.12)
+                    fd.rounded_rectangle([x + w * fx, top, x + w * (fx + 0.14), y + h * 0.55], radius=w * 0.07, fill=fill, outline=col if el.get('outline') else '#1d140e', width=lw)
+                fd.rounded_rectangle([x + w * 0.78, y + h * 0.38, x + w, y + h * 0.62], radius=w * 0.08, fill=fill, outline=col if el.get('outline') else '#1d140e', width=lw)
+            elif el.get('shape') == 'ellipse': fd.ellipse(box, fill=col, outline='#1d140e', width=8)
             elif el.get('shape') == 'text':
                 try: tf = ImageFont.truetype('DejaVuSans-Bold.ttf', max(20, int(el['h'] * 0.7)))
                 except OSError: tf = ImageFont.load_default()
                 fd.text((el['x'], el['y']), el.get('text', ''), fill=col if col != '#c79c62' else '#1d140e', font=tf, stroke_width=4, stroke_fill='#f2e3bf')
             else: fd.rectangle(box, fill=col, outline='#1d140e', width=8)
-            if el.get('shape') != 'text':
+            if el.get('shape') not in ('text', 'figure', 'hand') or el.get('label'):
                 try: lf = ImageFont.truetype('DejaVuSans.ttf', 36)
                 except OSError: lf = ImageFont.load_default()
                 fd.text((el['x'] + 12, el['y'] + 12), el['name'], fill='#ffffff', font=lf, stroke_width=3, stroke_fill='#1d140e')

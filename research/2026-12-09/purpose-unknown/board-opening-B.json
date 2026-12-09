@@ -1,0 +1,129 @@
+{
+ "title": "Opening B - 'Purpose: ?' (cold open at the museum, curiosity)",
+ "frames": [
+  {
+   "t": "0.0-1.0 s",
+   "label": "museum: one red hand stencil, label 'PURPOSE: ?'",
+   "bg": "#c9cfd6",
+   "camera": "WS, static, centred",
+   "sound": "gallery hush; one footstep echo",
+   "elements": [
+    {
+     "name": "cave-wall slab",
+     "shape": "rect",
+     "x": 150,
+     "y": 420,
+     "w": 780,
+     "h": 900,
+     "color": "#d9c49a"
+    },
+    {
+     "name": "red stencil",
+     "shape": "ellipse",
+     "x": 300,
+     "y": 560,
+     "w": 480,
+     "h": 620,
+     "color": "#b8321f",
+     "key": true
+    },
+    {
+     "name": "stencil hand",
+     "shape": "hand",
+     "x": 400,
+     "y": 650,
+     "w": 280,
+     "h": 420,
+     "color": "#d9c49a"
+    },
+    {
+     "name": "text",
+     "shape": "text",
+     "x": 180,
+     "y": 1360,
+     "w": 720,
+     "h": 120,
+     "text": "PURPOSE: ?",
+     "color": "#1d140e"
+    }
+   ]
+  },
+  {
+   "t": "1-3 s",
+   "label": "Tok (VO): 'Purpose: known.' - smash cut",
+   "bg": "#c9cfd6",
+   "camera": "push-in on the label, then smash cut",
+   "sound": "VO; stone clack on the cut",
+   "elements": [
+    {
+     "name": "text",
+     "shape": "text",
+     "x": 140,
+     "y": 520,
+     "w": 800,
+     "h": 160,
+     "text": "PURPOSE: ?",
+     "color": "#1d140e"
+    },
+    {
+     "name": "text",
+     "shape": "text",
+     "x": 140,
+     "y": 900,
+     "w": 800,
+     "h": 160,
+     "text": "KNOWN.",
+     "color": "#b8321f"
+    },
+    {
+     "name": "museum visitor",
+     "shape": "figure",
+     "x": 700,
+     "y": 1050,
+     "w": 260,
+     "h": 480,
+     "color": "#8a99a8",
+     "face": "o"
+    }
+   ]
+  },
+  {
+   "t": "3-8 s",
+   "label": "40,000 years earlier: the giant hand signs BRU",
+   "bg": "#d9c49a",
+   "camera": "ECU as opening A frame 0",
+   "sound": "charcoal scrape",
+   "elements": [
+    {
+     "name": "painted mammoth",
+     "shape": "ellipse",
+     "x": 180,
+     "y": 560,
+     "w": 760,
+     "h": 440,
+     "color": "#e2632b"
+    },
+    {
+     "name": "Bru's hand",
+     "shape": "hand",
+     "x": 330,
+     "y": 780,
+     "w": 620,
+     "h": 760,
+     "color": "#c79c62",
+     "key": true
+    },
+    {
+     "name": "text",
+     "shape": "text",
+     "x": 120,
+     "y": 1180,
+     "w": 700,
+     "h": 230,
+     "text": "BRU",
+     "color": "#1d140e"
+    }
+   ]
+  }
+ ]
+}

@@ -43,3 +43,6 @@
 {"event": "agent", "kind": "daily", "stage": "concept", "role": "concept_judge", "tokens": 135146, "status": "ok", "at": "2026-12-08T22:53:53+00:00"}
 {"event": "agent", "kind": "daily", "stage": "concept", "role": "creative_breakthrough", "tokens": 117820, "status": "ok", "at": "2026-12-08T22:55:33+00:00"}
 {"event": "agent", "kind": "daily", "stage": "concept", "role": "concept_judge", "tokens": null, "status": "failed", "at": "2026-12-09T08:43:26+00:00"}
+{"event": "preflight", "kind": "daily", "status": "ok", "checks": {"research_writable": "ok", "youtube_search": "ok (25 results)", "git_remote": "ok"}, "at": "2026-12-09T08:49:40+00:00"}
+{"event": "start", "kind": "daily", "attempt": 1, "at": "2026-12-09T08:49:40+00:00"}
+{"event": "agent", "kind": "daily", "stage": "concept", "role": "concept_judge", "tokens": 125109, "status": "ok", "model": "claude-opus-5-5", "in_tokens": null, "out_tokens": null, "at": "2026-12-09T08:51:44+00:00"}

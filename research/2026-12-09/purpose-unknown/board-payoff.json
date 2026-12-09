@@ -1,0 +1,129 @@
+{
+ "title": "Payoff + loop (shared by all openings)",
+ "frames": [
+  {
+   "t": "14-17 s",
+   "label": "Bru's mitt over Tok's stencil: covers it like a lid",
+   "bg": "#d9c49a",
+   "camera": "MCU, locked; hold 1 s on the mismatch",
+   "sound": "slap; silence 0.6 s",
+   "elements": [
+    {
+     "name": "red mist",
+     "shape": "ellipse",
+     "x": 280,
+     "y": 560,
+     "w": 520,
+     "h": 640,
+     "color": "#b8321f"
+    },
+    {
+     "name": "Bru's mitt",
+     "shape": "hand",
+     "x": 170,
+     "y": 420,
+     "w": 760,
+     "h": 980,
+     "color": "#c79c62",
+     "key": true,
+     "label": true
+    },
+    {
+     "name": "Tok's palm beside",
+     "shape": "hand",
+     "x": 620,
+     "y": 1260,
+     "w": 220,
+     "h": 280,
+     "color": "#c79c62"
+    }
+   ]
+  },
+  {
+   "t": "22-25 s",
+   "label": "museum today: 'PURPOSE: ?' / Tok: 'Purpose: known.'",
+   "bg": "#c9cfd6",
+   "camera": "WS static, slow push-in 1.0->1.08",
+   "sound": "hush; VO line; tiny ding",
+   "elements": [
+    {
+     "name": "wall of stencils",
+     "shape": "rect",
+     "x": 100,
+     "y": 420,
+     "w": 880,
+     "h": 860,
+     "color": "#d9c49a"
+    },
+    {
+     "name": "stencil",
+     "shape": "hand",
+     "x": 200,
+     "y": 520,
+     "w": 220,
+     "h": 300,
+     "color": "#b8321f"
+    },
+    {
+     "name": "stencil",
+     "shape": "hand",
+     "x": 700,
+     "y": 560,
+     "w": 220,
+     "h": 300,
+     "color": "#b8321f"
+    },
+    {
+     "name": "small stencil (Tok)",
+     "shape": "hand",
+     "x": 390,
+     "y": 820,
+     "w": 300,
+     "h": 400,
+     "color": "#b8321f",
+     "key": true,
+     "crop": false
+    },
+    {
+     "name": "text",
+     "shape": "text",
+     "x": 160,
+     "y": 1340,
+     "w": 760,
+     "h": 120,
+     "text": "PURPOSE: ?",
+     "color": "#1d140e"
+    }
+   ]
+  },
+  {
+   "t": "25-26 s",
+   "label": "loop: back to the giant hand mid-scrawl",
+   "bg": "#d9c49a",
+   "camera": "hard cut to frame 0",
+   "sound": "scrape starts",
+   "elements": [
+    {
+     "name": "Bru's hand",
+     "shape": "hand",
+     "x": 330,
+     "y": 780,
+     "w": 620,
+     "h": 760,
+     "color": "#c79c62",
+     "key": true
+    },
+    {
+     "name": "text",
+     "shape": "text",
+     "x": 120,
+     "y": 1180,
+     "w": 700,
+     "h": 230,
+     "text": "BRU",
+     "color": "#1d140e"
+    }
+   ]
+  }
+ ]
+}

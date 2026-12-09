@@ -1,0 +1,126 @@
+{
+ "topic": "toxic boss",
+ "iteration": 2,
+ "angles": [
+  {
+   "name": "Why Cave Art Has Handprints (r1 control)",
+   "approach": "unexpected_angle",
+   "premise": "Bru scrawls BRU over every painting Tok makes, so Tok invents proof nobody can fake: he blows red ochre over his own hand and leaves a hand stencil. Bru tries to match it with his huge mitt and the size gives him away. End card: a wall of 40,000-year-old-style hand stencils - 'That's why cave art has handprints' (a playful invented origin).",
+   "scores": {
+    "interesting": 4,
+    "premise_clarity": 3,
+    "scroll_stop": 4,
+    "reason_to_finish": 3,
+    "differentiation": 4,
+    "visual": 4,
+    "feasibility": 3
+   },
+   "evidence": {
+    "interesting": "'Signed it with my body: that's why caves have handprints' is retellable",
+    "premise_clarity": "Big hand writing BRU reads as credit theft, but nothing shows Bru is the boss",
+    "scroll_stop": "Giant hand over glowing painting reads at 6 in sound-off if BRU stays huge",
+    "reason_to_finish": "Size mismatch guessable once the stencil appears; montage pads the middle",
+    "differentiation": "Credit theft crowded (2KspcM3sixc, Xro0wU03f2M, ho5h8dN-dCU, 22Vrp1WYUCk, ZmG_f4dumEM, I_szmc8LGek, hNKcV2uQdaE), none solve it with physical evidence; caveman rows 4ti9H6sSFPQ, 5tYlWbHSm84, PbPiOVTgvjk, 2IgtuWpcurw don't touch it",
+    "visual": "Red stencil next to a mitt 3x its size",
+    "feasibility": "Spray effect, wall painting, stencil wall; montage + night + reveal + card is a lot for 30 s"
+   },
+   "shareability": {
+    "share_to_colleague": "yes: coworker whose manager presented their deck - 'sign your work with you'",
+    "recognise_workplace": "yes: boss takes credit",
+    "laugh_understood_comment": "yes: mitt dwarfs stencil ~18 s; 'Team effort' ~20 s",
+    "generic_seen_before": "trope common (2KspcM3sixc, Xro0wU03f2M, LcK1yIRBzIo, Sshs1TK1tls); stencil mechanism new"
+   },
+   "salvage": "Hand-stencil-as-proof; reword the invented-origin card"
+  },
+  {
+   "name": "Purpose: Unknown",
+   "approach": "unexpected_angle",
+   "premise": "Bru scrawls a fat BRU over every painting Tok makes, so Tok blows red ochre over his own hand to leave a stencil; Bru slaps his huge mitt over it to claim it and the size gives him away. Ends on a real museum-style label ('Hand stencil. Over 40,000 years old. Purpose: unknown.') and Tok's deadpan 'Purpose: known.' - the fact stays true, the origin is plainly a gag.",
+   "scores": {
+    "interesting": 4,
+    "premise_clarity": 4,
+    "scroll_stop": 4,
+    "reason_to_finish": 4,
+    "differentiation": 4,
+    "visual": 5,
+    "feasibility": 3
+   },
+   "evidence": {
+    "interesting": "'Real stencils say purpose unknown; we know: the boss kept signing your stuff' is a clean retellable twist on a real artefact",
+    "premise_clarity": "The question frames the boss situation; the ECU keeps the BRU scrawl dominant",
+    "scroll_stop": "Bold ECU of a giant hand over glowing ochre; BRU must be huge and Tok not lost",
+    "reason_to_finish": "The lid gag is somewhat guessable, but the museum cut + 'Purpose: known.' is a second payoff, surprising and logical in hindsight",
+    "differentiation": "Same edge over the credit-theft field (2KspcM3sixc, Xro0wU03f2M, 22Vrp1WYUCk, hNKcV2uQdaE); the real-artefact ending sets it apart from caveman rows (4ti9H6sSFPQ, 5tYlWbHSm84, PbPiOVTgvjk)",
+    "visual": "Mitt over the small red hand, then the same wall under gallery light: one big image used twice",
+    "feasibility": "Spray effect, gallery-lit wall, readable label (keep to 5 large words or voice it); one repeat keeps it to 30 s"
+   },
+   "shareability": {
+    "share_to_colleague": "yes: teammate whose lead puts their name on shared work - 'Purpose: known.'",
+    "recognise_workplace": "yes: boss taking credit; keeping receipts",
+    "laugh_understood_comment": "yes: 'Mine was bigger.' ~22 s, 'Purpose: known.' ~28 s",
+    "generic_seen_before": "trope yes (2KspcM3sixc, Xro0wU03f2M, Sshs1TK1tls); execution no"
+   },
+   "salvage": "Real-label ending 'Purpose: unknown' / 'Purpose: known.' (label wording: 'over 40,000 years' safe; purpose = debated)"
+  },
+  {
+   "name": "Sun Still Up",
+   "approach": "visual_comedy",
+   "premise": "Bru just stares, owl-like, at anyone who leaves before dark, so Tok sneaks home disguised as a bush, walks into a second bush - Bru. Pull back: the whole hillside is bushes with feet, the entire tribe sneaking home; only Dun walks out in plain sight.",
+   "scores": {
+    "interesting": 4,
+    "premise_clarity": 3,
+    "scroll_stop": 4,
+    "reason_to_finish": 4,
+    "differentiation": 4,
+    "visual": 4,
+    "feasibility": 4
+   },
+   "evidence": {
+    "interesting": "Boss who glares at leavers is sneaking out in a bush too, and so is everyone: retellable",
+    "premise_clarity": "Bush with feet reads as sneaking out; the toxic-boss link needs the first line",
+    "scroll_stop": "Tiptoeing bush with hairy feet + white eyes in the dark: strong, uncluttered",
+    "reason_to_finish": "Bush gag old and Bush-Bru guessable; hillside + Dun walking home is a logical surprise",
+    "differentiation": "Near MYz2S0QD-YQ and the 4:59 quick-question cluster (J3u4I5VE5A0, 9H7cvD1UJdk, LAD2JCsIPK0, WuRSzDoLAF0); no collective-hiding reveal; no caveman row",
+    "visual": "Bushes with feet freezing as Dun walks past",
+    "feasibility": "Cheap assets; risk is fitting it into 30 s"
+   },
+   "shareability": {
+    "share_to_colleague": "yes: team chat at 5 pm - 'who's going to be Dun today'",
+    "recognise_workplace": "yes: not leaving before the boss",
+    "laugh_understood_comment": "yes: 'Didn't see me' x2 ~18 s; bushes freeze at Dun ~25 s",
+    "generic_seen_before": "partly (MYz2S0QD-YQ; bush disguise familiar); boss sneaking out too is fresh"
+   },
+   "salvage": "Dun just walking home while every bush freezes"
+  },
+  {
+   "name": "Tiny Thing",
+   "approach": "contradiction",
+   "premise": "New hire Tok is terrified of the sabre-tooth behind the BOSS slab while smiling Bru keeps an arm round him: 'I'll look after you.' The tiger is gentle and sends Tok home at sunset; Bru's pinched-finger 'tiny thing' grows the spear pile until night. Last shot: Tok hides behind the tiger from Bru.",
+   "scores": {
+    "interesting": 3,
+    "premise_clarity": 2,
+    "scroll_stop": 3,
+    "reason_to_finish": 2,
+    "differentiation": 3,
+    "visual": 3,
+    "feasibility": 2
+   },
+   "evidence": {
+    "interesting": "Known shape",
+    "premise_clarity": "Two authority figures blur who the toxic boss is",
+    "scroll_stop": "Three focal points, busy",
+    "reason_to_finish": "Question gives the answer away",
+    "differentiation": "Scope creep overlaps z0Ux5XnGZFQ, cXcuQB6QewQ, 1NaZZIHSiaQ, rZTMXkyTNQQ; animal boss near 2PbL0Ng9Y3E",
+    "visual": "Spear pile is clean; frames busy",
+    "feasibility": "New complex creature; three dissolves strain 30 s"
+   },
+   "shareability": {
+    "share_to_colleague": "weak",
+    "recognise_workplace": "yes",
+    "laugh_understood_comment": "partly ~27 s",
+    "generic_seen_before": "yes: scope creep (z0Ux5XnGZFQ, cXcuQB6QewQ, 1NaZZIHSiaQ)"
+   },
+   "salvage": "'Tiny thing' spear pile rising to Tok's chin"
+  }
+ ]
+}

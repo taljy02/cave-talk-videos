@@ -1,0 +1,71 @@
+{
+ "topic": "toxic boss",
+ "angles": [
+  {
+   "name": "Purpose: Unknown",
+   "approach": "unexpected_angle",
+   "total": 28,
+   "verdict": "approve_for_development",
+   "failure_reasons": [],
+   "problems": [],
+   "salvage": "Real-label ending 'Purpose: unknown' / 'Purpose: known.' (label wording: 'over 40,000 years' safe; purpose = debated)"
+  },
+  {
+   "name": "Sun Still Up",
+   "approach": "visual_comedy",
+   "total": 27,
+   "verdict": "improve",
+   "failure_reasons": [
+    "premise"
+   ],
+   "problems": [
+    "premise_clarity 3/5 < 4 (critical)",
+    "total 27/35 < 28"
+   ],
+   "salvage": "Dun just walking home while every bush freezes"
+  },
+  {
+   "name": "Why Cave Art Has Handprints (r1 control)",
+   "approach": "unexpected_angle",
+   "total": 25,
+   "verdict": "improve",
+   "failure_reasons": [
+    "execution_difficulty",
+    "premise",
+    "storytelling"
+   ],
+   "problems": [
+    "premise_clarity 3/5 < 4 (critical)",
+    "total 25/35 < 28"
+   ],
+   "salvage": "Hand-stencil-as-proof; reword the invented-origin card"
+  },
+  {
+   "name": "Tiny Thing",
+   "approach": "contradiction",
+   "total": 18,
+   "verdict": "reinvent",
+   "failure_reasons": [
+    "audience_appeal",
+    "competition",
+    "execution_difficulty",
+    "premise",
+    "storytelling"
+   ],
+   "problems": [
+    "premise_clarity 2/5 < 4 (critical)",
+    "scroll_stop 3/5 < 4 (critical)",
+    "reason_to_finish 2/5 < 3",
+    "total 18/35 < 28"
+   ],
+   "salvage": "'Tiny thing' spear pile rising to Tok's chin"
+  }
+ ],
+ "winner": "Purpose: Unknown",
+ "max": 35,
+ "pass_mark": 28,
+ "warnings": [
+  "near-duplicate premises: \"Why Cave Art Has Handprints (r1 control)\" / \"Purpose: Unknown\""
+ ],
+ "next_step": "hook stress test (gates.md §2)"
+}
