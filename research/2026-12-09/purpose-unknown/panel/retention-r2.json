@@ -1,0 +1,59 @@
+{
+ "role": "retention",
+ "round": 2,
+ "scores": {
+  "retention": 12
+ },
+ "evidence": {
+  "retention": "Up from 10: the escalation, the 3.5 s night, the 12-20 s payoff and the exact-match loop hand fix most pacing; 8.5-12 s is an unboarded hole (swipe risk ~10 s); the 4-5 s board contradicts its label; frame 0 ownership still weak; 'Mine.' at 1.3 s clarifies by ~2 s."
+ },
+ "earlier_issues": {
+  "frame0 ownership": "partly fixed",
+  "4-6 s repeat": "fixed in outline; board mismatch",
+  "6-11 s process": "fixed",
+  "stencil count/museum": "fixed",
+  "loop match": "fixed",
+  "payoff guessable": "fixed",
+  "B fact caption": "fixed (dropped)"
+ },
+ "issues": [
+  {
+   "severity": "major",
+   "type": "H",
+   "where": "8.5-12 s",
+   "problem": "Unboarded 3.5 s hole.",
+   "fix": "Board it: morning, Ona 'Whose?' 9 s, Bru 'Mine.' 10.5 s, slap 12 s; or cut to 2 s and pull everything 1.5 s earlier."
+  },
+  {
+   "severity": "major",
+   "type": "G",
+   "where": "4-5 s board",
+   "problem": "Tok faces camera holding a 'BRU' sign: reads as Tok signing; mitt floating.",
+   "fix": "Tok's back to camera, painting behind him, mitt mid-stroke on it."
+  },
+  {
+   "severity": "minor",
+   "type": "C",
+   "where": "0-1 s",
+   "problem": "Arm is a rectangle; drip hidden.",
+   "fix": "Draw Tok's small hand gripping the brush; drip visible right of the mitt."
+  },
+  {
+   "severity": "minor",
+   "type": "G",
+   "where": "museum",
+   "problem": "Solid stencil vs negative earlier; mitt print 1.4x breaks 2.5x; Bru's hand was dry.",
+   "fix": "Negative stencil; drop the mitt print, keep a faded BRU (or 2.5x print + paint on the mitt)."
+  },
+  {
+   "severity": "minor",
+   "type": "G",
+   "where": "15-18 s",
+   "problem": "Ona's raise of Tok's arm not drawn.",
+   "fix": "Draw the raised arm."
+  }
+ ],
+ "pass": false,
+ "veto": false,
+ "independent": true
+}
