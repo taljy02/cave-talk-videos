@@ -1,0 +1,42 @@
+{
+ "role": "scriptwriter",
+ "scores": {
+  "story_originality": 7
+ },
+ "evidence": {
+  "story_originality": "~12 spoken words in 25 s; picture carries it; setup->payoff holds (frame-0 fist -> stencil too small); 'Mine' rule of three works; no competitor wording overlap; loses points for the unsayable closing line and for dropping the voice.md narrator/turn/truth with no line tying it to modern credit theft."
+ },
+ "issues": [
+  {
+   "severity": "major",
+   "type": "B",
+   "where": "22.5 Tok: 'Purpose: known.'",
+   "problem": "Spoken, the colon vanishes; out of character; adds nothing to the label",
+   "fix": "Replace with 'Tok.' (callback to 7.5 s, answers 'Purpose: ?' with his name)"
+  },
+  {
+   "severity": "minor",
+   "type": "B",
+   "where": "18.0 'Mine was bigger.'",
+   "problem": "Repeats the size gag",
+   "fix": "Keep, trim to ~1.5 s; or a new excuse ('Wall shrank.')"
+  },
+  {
+   "severity": "major",
+   "type": "H",
+   "where": "whole script vs voice.md",
+   "problem": "No narrator/turn/truth; no line maps it to coworkers stealing credit; may read as a cave-art origin joke",
+   "fix": "Owner sign-off for dialogue-only, or carry the modern frame in the title/on-screen text; no preachy VO"
+  },
+  {
+   "severity": "minor",
+   "type": "B",
+   "where": "2.4 Ona: 'Mm.'",
+   "problem": "Duplicates the nod",
+   "fix": "Cut; give the time to the post-slap silence"
+  }
+ ],
+ "disqualifiers": [],
+ "veto": false,
+ "independent": true
+}

@@ -1,0 +1,51 @@
+{
+ "role": "fact_checker",
+ "scores": {},
+ "evidence": {
+  "evidence_py": "pass",
+  "market": "credit and toxic numbers match; toxic class omitted",
+  "competitor_numbers": "all match",
+  "angle_rows": "188 rows / 5 queries; no combined-angle query",
+  "video_claims": "none; 40,000-year claim correctly removed"
+ },
+ "issues": [
+  {
+   "severity": "major",
+   "type": "B",
+   "where": "§4 originality",
+   "problem": "No combined-angle query; direct competitor not watched; mixed labels",
+   "fix": "Run >= 3 combined queries, or reword to 'unverified'"
+  },
+  {
+   "severity": "minor",
+   "type": "B",
+   "where": "§0 toxic",
+   "problem": "'re-run 2026-12-09' implies fresh data; class missing",
+   "fix": "'data from 2026-12-08 searches, emerging_opportunity'"
+  },
+  {
+   "severity": "minor",
+   "type": "B",
+   "where": "§4 titles/labels",
+   "problem": "Abbreviated title; bwk50ud5cho direct vs loose",
+   "fix": "Full title; reconcile"
+  },
+  {
+   "severity": "minor",
+   "type": "B",
+   "where": "§1/§4 resolution claims",
+   "problem": "From titles only",
+   "fix": "Label inferred"
+  },
+  {
+   "severity": "minor",
+   "type": "B",
+   "where": "§24 baseline",
+   "problem": "Owner-reported labelled estimated",
+   "fix": "Label owner-reported (unverified)"
+  }
+ ],
+ "disqualifiers": [],
+ "veto": false,
+ "independent": true
+}

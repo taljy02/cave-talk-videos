@@ -60,3 +60,5 @@
 {"event": "step", "kind": "daily", "name": "concepts", "status": "ok", "note": "resumed r2 judge: Purpose: Unknown 28/35 approve; stage-2b panel passed after 3 rounds", "at": "2026-12-09T09:03:49+00:00"}
 {"event": "step", "kind": "daily", "name": "script", "status": "ok", "note": "beats 25.0 s beatcheck 0 errors; package evidence 0 errors", "at": "2026-12-09T09:03:49+00:00"}
 {"event": "agent", "kind": "daily", "stage": "script", "role": "retention", "tokens": 106559, "status": "ok", "model": "claude-opus-5-5", "in_tokens": null, "out_tokens": null, "at": "2026-12-09T09:04:41+00:00"}
+{"event": "agent", "kind": "daily", "stage": "script", "role": "scriptwriter", "tokens": 106698, "status": "ok", "model": "claude-opus-5-5", "in_tokens": null, "out_tokens": null, "at": "2026-12-09T09:05:02+00:00"}
+{"event": "agent", "kind": "daily", "stage": "script", "role": "fact_checker", "tokens": 117982, "status": "ok", "model": "claude-opus-5-5", "in_tokens": null, "out_tokens": null, "at": "2026-12-09T09:05:02+00:00"}
