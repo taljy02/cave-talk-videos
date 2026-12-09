@@ -1,0 +1,67 @@
+{
+ "role": "qc_director",
+ "scores": {
+  "hook": 11,
+  "production_feasibility": 6
+ },
+ "evidence": {
+  "hook": "Fist ~30% for 1.3 s and 'Mine.' at 1.3 s fix the theft read, but on the board the fist is a tan block hiding 'BR', Tok's arm ~8% (not 30%), the situation reads at ~2 s, and the best image waits until 12 s.",
+  "production_feasibility": "cam() pan/zoom only; ~15 new hand-coded assets, no particle system; 5 h editing optimistic."
+ },
+ "checks": {
+  "hook_stress": {
+   "pass": true,
+   "evidence": "Q1 yes/yes; Q2 yes fist, no Tok arm (8%); Q3 borderline (~2 s); Q4 yes; Q5 yes; Q6 no."
+  },
+  "simulation": {
+   "pass": false,
+   "evidence": "4.0 s 'next painting' is the same signed mammoth; 9-11 s stencil bigger than Ona's head (breaks 2.5x); 6.0 s mist reads as blood; 15 deg tilt not an engine move."
+  }
+ },
+ "requote": {
+  "premium": 15,
+  "optimised": 11.5,
+  "simplified": 9,
+  "notes": "~15 assets x 0.3 h + ~18 timed events + 2-3 render passes; all over 8 h -> approved_pending_budget at best."
+ },
+ "issues": [
+  {
+   "severity": "major",
+   "type": "G",
+   "where": "9-11 s",
+   "problem": "Stencil larger than heads",
+   "fix": "Palm-size, 2.5x ratio"
+  },
+  {
+   "severity": "major",
+   "type": "G",
+   "where": "4.0 s",
+   "problem": "Hidden painting is the signed mammoth",
+   "fix": "New unmarked bison painting"
+  },
+  {
+   "severity": "major",
+   "type": "C",
+   "where": "0-1.3 s",
+   "problem": "Tok's arm 8%; frame 0 abstract",
+   "fix": "Clear knuckles + charcoal tip, arm/brush >= 20%, full 'BR', correct size_frac"
+  },
+  {
+   "severity": "minor",
+   "type": "H",
+   "where": "4.0 s",
+   "problem": "Tilt unsupported",
+   "fix": "Hard cut to 3/4 back"
+  },
+  {
+   "severity": "minor",
+   "type": "E",
+   "where": "6.0 s",
+   "problem": "Mist reads as blood",
+   "fix": "Cone between pipe tip and hand"
+  }
+ ],
+ "disqualifiers": [],
+ "veto": false,
+ "independent": true
+}
