@@ -1,0 +1,84 @@
+{
+ "role": "cinematic_director",
+ "round": 2,
+ "earlier_issues": {
+  "payoff stencil hidden": "fixed",
+  "museum stencil size": "partly fixed; new: positive print, off-scale smear in UI zone",
+  "A frame0 ownership": "not fixed",
+  "A frame2 face/lineup": "fixed",
+  "night hand floats": "not fixed"
+ },
+ "clarity": {
+  "A2": {
+   "1": "yes by 1-4 s",
+   "2": "yes",
+   "3": "no: open palm over orange oval reads 'stop'",
+   "4": "n/a",
+   "5": "yes",
+   "6": "no: flat, mitt centred"
+  },
+  "night2": {
+   "1": "no: stencil making not shown",
+   "2": "no: mist hides wall and hand",
+   "3": "n/a",
+   "4": "yes: 'TOK.' lift",
+   "5": "yes",
+   "6": "no: bare hand, no face"
+  },
+  "payoff2": {
+   "1": "yes",
+   "2": "no: palm covers the stencil",
+   "3": "yes",
+   "4": "no: positive print; smear blob",
+   "5": "no: 18-20 repeats a layout",
+   "6": "no: flat lineup, arm not raised, crammed panel"
+  }
+ },
+ "issues": [
+  {
+   "severity": "blocker",
+   "type": "B",
+   "where": "A2 0-1 s",
+   "problem": "Theft unreadable",
+   "fix": "Fist gripping charcoal, stroke cutting the wet red; Tok's arm + brush unobscured bottom-left; mitt enters from x<0"
+  },
+  {
+   "severity": "blocker",
+   "type": "C",
+   "where": "night 6-7.5 s",
+   "problem": "Stencil making unreadable",
+   "fix": "Profile: palm on wall, pipe at lips, mist cone to the side"
+  },
+  {
+   "severity": "blocker",
+   "type": "C",
+   "where": "payoff 15-18 s",
+   "problem": "Match hidden",
+   "fix": "Insert: palm with a red rim around every finger, hold 12 frames; then WS, Ona raises Tok's arm"
+  },
+  {
+   "severity": "blocker",
+   "type": "C",
+   "where": "museum 20-24 s",
+   "problem": "Positive print; smear off-scale + UI zone",
+   "fix": "Negative stencil ~200x260; hand-shaped smear 500x650, x+w<860"
+  },
+  {
+   "severity": "major",
+   "type": "F",
+   "where": "night 5-6 s",
+   "problem": "Hand with no owner",
+   "fix": "Firelit Tok face behind the palm, eyes to the wall"
+  },
+  {
+   "severity": "minor",
+   "type": "F",
+   "where": "24-25 s",
+   "problem": "Guard's hand = Bru's",
+   "fix": "Uniform cuff + marker"
+  }
+ ],
+ "pass": false,
+ "veto": false,
+ "independent": true
+}
