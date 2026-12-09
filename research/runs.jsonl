@@ -46,3 +46,8 @@
 {"event": "preflight", "kind": "daily", "status": "ok", "checks": {"research_writable": "ok", "youtube_search": "ok (25 results)", "git_remote": "ok"}, "at": "2026-12-09T08:49:40+00:00"}
 {"event": "start", "kind": "daily", "attempt": 1, "at": "2026-12-09T08:49:40+00:00"}
 {"event": "agent", "kind": "daily", "stage": "concept", "role": "concept_judge", "tokens": 125109, "status": "ok", "model": "claude-opus-5-5", "in_tokens": null, "out_tokens": null, "at": "2026-12-09T08:51:44+00:00"}
+{"event": "agent", "kind": "daily", "stage": "creative_panel", "role": "viral_strategist", "tokens": 114336, "status": "ok", "model": "claude-opus-5-5", "in_tokens": null, "out_tokens": null, "at": "2026-12-09T08:56:12+00:00"}
+{"event": "agent", "kind": "daily", "stage": "creative_panel", "role": "cinematic_director", "tokens": 110032, "status": "ok", "model": "claude-opus-5-5", "in_tokens": null, "out_tokens": null, "at": "2026-12-09T08:56:24+00:00"}
+{"event": "agent", "kind": "daily", "stage": "creative_panel", "role": "qc_director", "tokens": 117489, "status": "ok", "model": "claude-opus-5-5", "in_tokens": null, "out_tokens": null, "at": "2026-12-09T08:56:33+00:00"}
+{"event": "agent", "kind": "daily", "stage": "creative_panel", "role": "retention", "tokens": 112629, "status": "ok", "model": "claude-opus-5-5", "in_tokens": null, "out_tokens": null, "at": "2026-12-09T08:56:57+00:00"}
+{"event": "agent", "kind": "daily", "stage": "research", "role": "web_fetch", "tokens": 10869, "status": "failed", "model": "web-fetch", "in_tokens": null, "out_tokens": null, "at": "2026-12-09T08:57:24+00:00"}

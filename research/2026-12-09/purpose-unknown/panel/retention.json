@@ -1,0 +1,81 @@
+{
+ "role": "retention",
+ "scores": {
+  "retention": 10
+ },
+ "evidence": {
+  "retention": "Frame 0 sets up giant-vs-tiny hand and the ending pays it off, but the 4-6 s repeat adds nothing, 6-11 s is ~5 s wordless, and the loop seam has no match across the cut."
+ },
+ "openings": {
+  "A": {
+   "frame0": "pass (weak): ownership unreadable at phone size",
+   "curiosity_1_5s": "injustice clear by 3 s; repeat adds nothing; no question until 6 s",
+   "development_5_30s": "good chain; weak 6-11 s and 11-14 s repeats the 1-4 s structure"
+  },
+  "B": {
+   "frame0": "fail: object, not situation; looks educational",
+   "curiosity_1_5s": "spends the payoff",
+   "development_5_30s": "restarts at 3 s; caption '40,000 years earlier' breaks the fact policy"
+  },
+  "C": {
+   "frame0": "fail: hands invisible in the wide",
+   "curiosity_1_5s": "answered by 3 s",
+   "development_5_30s": "resolves by 10 s; mechanism changes"
+  }
+ },
+ "best_opening": "A",
+ "issues": [
+  {
+   "severity": "major",
+   "type": "C",
+   "where": "A frame 0",
+   "problem": "Ownership doesn't read",
+   "fix": "Tok's hand touching the last wet stroke, drip running; BRU stroke runs over his brush tip; start mid-'R'"
+  },
+  {
+   "severity": "major",
+   "type": "H",
+   "where": "4-6 s",
+   "problem": "Repeat; swipe risk ~4 s",
+   "fix": "Escalate: Tok hides the next painting behind his back, BRU lands on it anyway (1 s); then the palm look at 5 s"
+  },
+  {
+   "severity": "major",
+   "type": "H",
+   "where": "6-11 s",
+   "problem": "~5 s of process; swipe risk ~8 s",
+   "fix": "3.5 s: palm 1, pff/mist 1.5, lift 1"
+  },
+  {
+   "severity": "major",
+   "type": "G",
+   "where": "outline vs payoff board",
+   "problem": "Museum timing and stencil count inconsistent",
+   "fix": "ONE stencil (Tok's) + one label, readable >= 1.5 s"
+  },
+  {
+   "severity": "major",
+   "type": "H",
+   "where": "loop",
+   "problem": "No match across the cut",
+   "fix": "Museum: a visitor/guard's big hand reaches toward the label; match-cut to Bru's hand at the same position and scale"
+  },
+  {
+   "severity": "minor",
+   "type": "D",
+   "where": "0 s -> stencil",
+   "problem": "Payoff guessable",
+   "fix": "Don't show stencil next to Bru's hand before 14 s; surprise from 'Mine was bigger.' + museum"
+  },
+  {
+   "severity": "major",
+   "type": "F",
+   "where": "board B caption",
+   "problem": "'40,000 years earlier' is a cut date claim",
+   "fix": "Drop B"
+  }
+ ],
+ "pass": false,
+ "veto": false,
+ "independent": true
+}

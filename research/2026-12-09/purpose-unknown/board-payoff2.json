@@ -1,0 +1,207 @@
+{
+ "title": "Payoff v2 + match-cut loop",
+ "frames": [
+  {
+   "t": "12-15 s",
+   "label": "overhead: mitt slaps down; lifted 30% like a lid - small stencil peeks out",
+   "bg": "#d9c49a",
+   "camera": "overhead locked MCU; hold 1 s",
+   "sound": "slap; 0.6 s silence",
+   "elements": [
+    {
+     "name": "red mist",
+     "shape": "ellipse",
+     "x": 270,
+     "y": 840,
+     "w": 540,
+     "h": 640,
+     "color": "#b8321f"
+    },
+    {
+     "name": "Tok's stencil",
+     "shape": "hand",
+     "x": 380,
+     "y": 950,
+     "w": 320,
+     "h": 400,
+     "color": "#d9c49a",
+     "key": true
+    },
+    {
+     "name": "Bru's mitt (lifting)",
+     "shape": "hand",
+     "x": 140,
+     "y": -140,
+     "w": 800,
+     "h": 1000,
+     "color": "#c79c62",
+     "crop": true
+    }
+   ]
+  },
+  {
+   "t": "15-18 s",
+   "label": "Tok's palm slides over the stencil: exact match. Ona lifts Tok's hand to the tribe; haunch slides to him",
+   "bg": "#d9c49a",
+   "camera": "insert then WS, static",
+   "sound": "'tick'; crowd 'ooh'; haunch slide",
+   "elements": [
+    {
+     "name": "Tok's palm on stencil",
+     "shape": "hand",
+     "x": 380,
+     "y": 300,
+     "w": 320,
+     "h": 400,
+     "color": "#c79c62",
+     "key": false
+    },
+    {
+     "name": "Ona raising Tok's arm",
+     "shape": "figure",
+     "x": 120,
+     "y": 760,
+     "w": 320,
+     "h": 760,
+     "color": "#f2e3bf",
+     "face": "smile"
+    },
+    {
+     "name": "Tok (arm up)",
+     "shape": "figure",
+     "x": 440,
+     "y": 820,
+     "w": 300,
+     "h": 700,
+     "color": "#c79c62",
+     "face": "smile",
+     "key": true
+    },
+    {
+     "name": "haunch",
+     "shape": "ellipse",
+     "x": 700,
+     "y": 1320,
+     "w": 200,
+     "h": 140,
+     "color": "#e2632b"
+    }
+   ]
+  },
+  {
+   "t": "18-20 s",
+   "label": "Bru, deadpan, holding up his mitt: 'Mine was bigger.'",
+   "bg": "#d9c49a",
+   "camera": "MCU eye level, static punchline",
+   "sound": "Bru line; silence",
+   "elements": [
+    {
+     "name": "Bru",
+     "shape": "figure",
+     "x": 200,
+     "y": 520,
+     "w": 520,
+     "h": 1000,
+     "color": "#c79c62",
+     "face": "neutral",
+     "key": true
+    },
+    {
+     "name": "mitt raised",
+     "shape": "hand",
+     "x": 620,
+     "y": 420,
+     "w": 300,
+     "h": 375,
+     "color": "#c79c62"
+    }
+   ]
+  },
+  {
+   "t": "20-24 s",
+   "label": "museum: ONE small stencil, smeared mitt print + faded BRU beside it; label",
+   "bg": "#c9cfd6",
+   "camera": "WS, slow push 1.0->1.08",
+   "sound": "gallery hush; Tok VO 'Purpose: known.' at 22.5; tiny ding",
+   "elements": [
+    {
+     "name": "cave wall",
+     "shape": "rect",
+     "x": 100,
+     "y": 300,
+     "w": 820,
+     "h": 900,
+     "color": "#d9c49a"
+    },
+    {
+     "name": "Tok's stencil",
+     "shape": "hand",
+     "x": 230,
+     "y": 480,
+     "w": 320,
+     "h": 400,
+     "color": "#b8321f",
+     "key": true
+    },
+    {
+     "name": "smeared mitt print",
+     "shape": "ellipse",
+     "x": 560,
+     "y": 420,
+     "w": 420,
+     "h": 640,
+     "color": "#8a7a66"
+    },
+    {
+     "name": "text",
+     "shape": "text",
+     "x": 560,
+     "y": 1020,
+     "w": 260,
+     "h": 90,
+     "text": "BRU",
+     "color": "#8a7a66"
+    },
+    {
+     "name": "text",
+     "shape": "text",
+     "x": 120,
+     "y": 1260,
+     "w": 800,
+     "h": 110,
+     "text": "PURPOSE: ?",
+     "color": "#1d140e"
+    }
+   ]
+  },
+  {
+   "t": "24-25 s",
+   "label": "a guard's big hand reaches to the label -> match cut to Bru's mitt (frame 0, same position)",
+   "bg": "#c9cfd6",
+   "camera": "hand enters frame-left at frame-0 position",
+   "sound": "scrape starts on the cut",
+   "elements": [
+    {
+     "name": "guard's hand (same pos/scale as frame-0 mitt)",
+     "shape": "hand",
+     "x": 300,
+     "y": 780,
+     "w": 600,
+     "h": 750,
+     "color": "#e0c9a6",
+     "key": true
+    },
+    {
+     "name": "text",
+     "shape": "text",
+     "x": 120,
+     "y": 500,
+     "w": 800,
+     "h": 110,
+     "text": "PURPOSE: ?",
+     "color": "#1d140e"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,88 @@
+{
+ "role": "cinematic_director",
+ "clarity": {
+  "opening-A": {
+   "1": "no: frame 0 never shows the mammoth is Tok's; tiny hand unreadable; BRU half under the hand",
+   "2": "yes",
+   "3": "yes",
+   "4": "n/a",
+   "5": "yes",
+   "6": "no: frame 2 flat lineup, Bru's head hidden by slab; night stencil floats with no wall/pipe"
+  },
+  "opening-B": {
+   "1": "no",
+   "2": "yes",
+   "3": "no",
+   "4": "no: spoils the end tag",
+   "5": "no",
+   "6": "no"
+  },
+  "opening-C": {
+   "1": "yes",
+   "2": "yes",
+   "3": "no",
+   "4": "no: undercuts the stencil payoff",
+   "5": "yes",
+   "6": "no"
+  },
+  "payoff": {
+   "1": "yes",
+   "2": "no: mitt hides the stencil completely; the exact match can't be seen",
+   "3": "yes",
+   "4": "no: Tok's museum stencil drawn LARGER than the others; right stencil in UI zone",
+   "5": "yes",
+   "6": "no: mismatch shot cluttered"
+  }
+ },
+ "best_opening": "A",
+ "direction": [
+  "0-1 s low-angle ECU up the wall; Tok's mammoth sharp top third; Bru's fist enters frame-left with motion blur; Tok's dripping brush frozen in the foreground; thumb out of the UI zone",
+  "1-4 s snap-zoom out 1.6->1.0 in 6 frames; Bru turns the slab to camera, face above it; hold Tok's jaw-drop 12 frames",
+  "4-6 s smash-cut repeat at a Dutch tilt, 2 strokes faster",
+  "6-11 s macro profile: palm on wall, bone pipe; mist puffs to camera; rack reveals the crisp negative hand; firelight flicker",
+  "14-17 s overhead locked MCU: mitt slaps down; cut to Bru lifting the mitt 30% like a lid so the small stencil peeks out; Tok's palm slides in beside it, matching; hold; tick",
+  "17-20 s two-shot; haunch slides across frame; 'Mine was bigger' at eye level",
+  "22-25 s museum WS; Tok's stencil the smallest, centred, label under; slow push; faint mitt-shaped charcoal smudge beside it"
+ ],
+ "issues": [
+  {
+   "severity": "blocker",
+   "type": "C",
+   "where": "payoff 14-17 s",
+   "problem": "Stencil disappears under the mitt; exact match invisible",
+   "fix": "Mitt lifted or beside; Tok's palm aligns over the visible small stencil; no overlap in the hold frame"
+  },
+  {
+   "severity": "blocker",
+   "type": "C",
+   "where": "museum 22-25 s",
+   "problem": "Tok's stencil drawn bigger than the others",
+   "fix": "~200x260, smallest, centred; right stencil x < 860"
+  },
+  {
+   "severity": "major",
+   "type": "B",
+   "where": "A frame 0",
+   "problem": "Ownership unclear",
+   "fix": "Tok's hand + wet brush ~260 px foreground; BRU above the knuckles; thumb out of UI zone"
+  },
+  {
+   "severity": "major",
+   "type": "F",
+   "where": "A frame 2",
+   "problem": "Bru's face hidden; static lineup",
+   "fix": "Slab at chest height; staggered depth, Tok foreground frame-left"
+  },
+  {
+   "severity": "minor",
+   "type": "C",
+   "where": "A night frame",
+   "problem": "Hand floats; reads as magic",
+   "fix": "Palm on wall, bone pipe, mist cone, then lift"
+  }
+ ],
+ "pass": false,
+ "veto": false,
+ "independent": true,
+ "note": "board-level blockers (blocking boards), not concept-level"
+}

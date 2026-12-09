@@ -45,3 +45,22 @@ mitt gives him away. In a museum today, the stencil's label reads "Purpose: ?". 
 ## Production notes (to be quoted after the panel)
 Reuses the cast, slab and haunch. New: wall painting (mammoth), charcoal BRU stroke animation, ochre mist particle, hand-stencil art,
 giant-hand insert (a scaled hand drawing), museum wall + label. No new creature rig. The engine code is not in this container, so hours are unverified.
+
+---
+## v2, revised after the stage-2b panel (panel/*.json)
+Panel: viral strategist pass (topic_demand 10/15; current "toxic" run: 87 Shorts / 6 queries, median 4,300, 9 of 54, estimated). QC: proceed,
+no veto (hook 10/15, feasibility 6/10, estimate 12 / 9 / 6.5 h). Cinematic: fail (2 board blockers). Retention: fail (5 majors).
+All chose opening A. **Opening B is dropped**: its board caption "40,000 years earlier" broke the fact policy and it spends the payoff early.
+**Opening C is kept only as a fallback concept** (it changes the mechanism).
+
+Fixes in v2 (board-A2.png, board-night2.png, board-payoff2.png):
+- Frame 0: low-angle ECU. Tok's arm and dripping brush are in the foreground (≥ 20% of the frame height); Bru's mitt enters frame-left mid-"R", writing over the wet stroke. "Mine." by 1.3 s.
+- Fixed scale: **Bru's mitt = 2.5× Tok's palm in every shot.**
+- 4–5 s escalation instead of a repeat: Tok hides the next painting behind his back, and BRU lands on it anyway (Dutch tilt, smash cut).
+- Night cut to 3.5 s with 3 actions: palm (1 s), bone pipe "pff" and mist (1.5 s), lift to a crisp small stencil; whispered "Tok." (1 s).
+- 12–15 s overhead: the mitt slaps down, then lifts 30% like a lid, so the small stencil peeks out. 15–18 s: Tok's palm matches it exactly; **Ona raises Tok's arm to the tribe**
+  (public verdict) and the haunch slides to him. 18–20 s: Bru, deadpan, holding up his mitt: "Mine was bigger."
+- 20–24 s museum: ONE small red stencil beside a smeared giant mitt print and a faded BRU; label "Hand stencil. Very old. Purpose: ?" (≥ 1.5 s readable); Tok VO
+  "Purpose: known." at 22.5 s.
+- 24–25 s loop: a guard's big hand reaches toward the label from the frame-0 mitt position and scale → match cut to Bru's mitt mid-scrawl.
+- Title direction (viral strategist): "My Boss Took Credit… So I Signed It With My Hand 🪨 #shorts".

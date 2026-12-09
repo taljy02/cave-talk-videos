@@ -1,0 +1,64 @@
+{
+ "role": "qc_director",
+ "scores": {
+  "hook": 10,
+  "production_feasibility": 6
+ },
+ "evidence": {
+  "hook": "A wins: giant hand + BRU > 20% of frame for 1 s, but it reads as 'someone signs a painting' until the 1.5-2 s pull-out; Tok's ownership hangs on a 2% hand; the mitt gag is guessable; the real hook (museum + 'Purpose: known.') arrives at 20 s. B and C fail stress questions.",
+  "production_feasibility": "9:16 boards, each payoff reads in one frame; no new rig; ~8 new props/BGs + night lighting; engine not in container, hours unverified."
+ },
+ "checks": {
+  "hook_stress": {
+   "pass": true,
+   "evidence": "A: Q1 yes/yes, Q2 yes, Q3 partial (theft at ~1.5-2 s), Q4 yes, Q5 yes, Q6 borderline (2% hand, fix required). B fails Q1, Q5; C fails Q5."
+  }
+ },
+ "estimate": {
+  "premium": 12,
+  "optimised": 9,
+  "simplified": 6.5,
+  "notes": "Optimised: wipe-reveal BRU, sprite mist, single-stencil museum shot. Simplified: cut the 4-6 s repeat, static museum card; concept intact. Premium/optimised over 8 h -> approved_pending_budget. Unverified: particle/mask support for the negative stencil, text-reveal stroke, lighting swaps."
+ },
+ "best_opening": "A",
+ "issues": [
+  {
+   "severity": "major",
+   "type": "C",
+   "where": "0-1 s",
+   "problem": "Theft hangs on a 2% hand.",
+   "fix": "Tok's arm + brush mid-stroke >= 10% of frame, mitt writing over wet paint; 'Mine.' by 1.5 s."
+  },
+  {
+   "severity": "major",
+   "type": "G",
+   "where": "1-4 s, 11-17 s",
+   "problem": "Bru's hands normal-size in wides; mitt scale inconsistent.",
+   "fix": "Oversized mitts in every wide; one fixed ratio to Tok's palm (~2.5x)."
+  },
+  {
+   "severity": "major",
+   "type": "H",
+   "where": "6-11 s",
+   "problem": "5 s wordless invention: dead-valley risk; technique may not read.",
+   "fix": "3.5 s, 3 actions (palm, bone puff, lift); whispered 'Tok.' on the lift."
+  },
+  {
+   "severity": "minor",
+   "type": "A",
+   "where": "14-17 s",
+   "problem": "Size mismatch guessable.",
+   "fix": "Fast; land 'Mine was bigger.' as the laugh; spend surprise on the museum."
+  },
+  {
+   "severity": "minor",
+   "type": "D",
+   "where": "20-25 s",
+   "problem": "Three equal stencils waste the callback.",
+   "fix": "Tok's small stencil beside a smeared giant mitt print + faded BRU under 'PURPOSE: ?'."
+  }
+ ],
+ "proceed_to_stage3": true,
+ "veto": false,
+ "independent": true
+}

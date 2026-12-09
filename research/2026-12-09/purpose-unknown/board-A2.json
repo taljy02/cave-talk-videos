@@ -1,0 +1,168 @@
+{
+ "title": "Opening A v2 - 'The signature' (mitt = 2.5x Tok's palm everywhere)",
+ "frames": [
+  {
+   "t": "0.0-1.0 s",
+   "label": "low-angle ECU: mitt writes 'BR' over Tok's wet stroke",
+   "bg": "#d9c49a",
+   "camera": "ECU low angle; mitt enters frame-left with motion blur, mid-'R'",
+   "sound": "wet charcoal scrape over paint",
+   "elements": [
+    {
+     "name": "Tok's mammoth (wet)",
+     "shape": "ellipse",
+     "x": 140,
+     "y": 300,
+     "w": 780,
+     "h": 430,
+     "color": "#e2632b"
+    },
+    {
+     "name": "Tok's arm + dripping brush",
+     "shape": "rect",
+     "x": 40,
+     "y": 1060,
+     "w": 520,
+     "h": 400,
+     "color": "#c79c62",
+     "key": true
+    },
+    {
+     "name": "red drip",
+     "shape": "rect",
+     "x": 520,
+     "y": 1460,
+     "w": 26,
+     "h": 90,
+     "color": "#e2632b"
+    },
+    {
+     "name": "text",
+     "shape": "text",
+     "x": 150,
+     "y": 640,
+     "w": 560,
+     "h": 230,
+     "text": "BR",
+     "color": "#1d140e"
+    },
+    {
+     "name": "Bru's mitt",
+     "shape": "hand",
+     "x": 300,
+     "y": 780,
+     "w": 600,
+     "h": 750,
+     "color": "#c79c62",
+     "key": true
+    }
+   ]
+  },
+  {
+   "t": "1-4 s",
+   "label": "snap-zoom out: Bru turns slab to camera, 'Mine.'; Ona 'Mm.'; Tok gapes (foreground)",
+   "bg": "#d9c49a",
+   "camera": "snap-zoom 1.6->1.0 in 6 frames; staggered depth",
+   "sound": "Bru 'Mine.' (1.3 s), Ona 'Mm.', gulp",
+   "elements": [
+    {
+     "name": "Bru",
+     "shape": "figure",
+     "x": 520,
+     "y": 300,
+     "w": 360,
+     "h": 820,
+     "color": "#c79c62",
+     "face": "smile"
+    },
+    {
+     "name": "slab: mammoth + BRU",
+     "shape": "rect",
+     "x": 520,
+     "y": 760,
+     "w": 360,
+     "h": 260,
+     "color": "#e2632b"
+    },
+    {
+     "name": "Bru's mitt on slab",
+     "shape": "hand",
+     "x": 690,
+     "y": 900,
+     "w": 200,
+     "h": 250,
+     "color": "#c79c62"
+    },
+    {
+     "name": "Ona",
+     "shape": "figure",
+     "x": 120,
+     "y": 560,
+     "w": 240,
+     "h": 600,
+     "color": "#f2e3bf",
+     "face": "neutral"
+    },
+    {
+     "name": "Tok (foreground)",
+     "shape": "figure",
+     "x": 60,
+     "y": 1080,
+     "w": 380,
+     "h": 480,
+     "color": "#c79c62",
+     "face": "o",
+     "key": true
+    }
+   ]
+  },
+  {
+   "t": "4-5 s",
+   "label": "escalation: Tok hides the next painting behind his back - BRU lands on his back",
+   "bg": "#d9c49a",
+   "camera": "MS, Dutch tilt 8 deg, smash cut",
+   "sound": "two fast scrapes; Tok 'hnk'",
+   "elements": [
+    {
+     "name": "Tok (back to camera, painting behind)",
+     "shape": "figure",
+     "x": 300,
+     "y": 560,
+     "w": 460,
+     "h": 900,
+     "color": "#c79c62",
+     "face": "frown",
+     "key": true
+    },
+    {
+     "name": "hidden painting",
+     "shape": "rect",
+     "x": 340,
+     "y": 980,
+     "w": 380,
+     "h": 240,
+     "color": "#e2632b"
+    },
+    {
+     "name": "text",
+     "shape": "text",
+     "x": 370,
+     "y": 1000,
+     "w": 320,
+     "h": 160,
+     "text": "BRU",
+     "color": "#1d140e"
+    },
+    {
+     "name": "Bru's mitt",
+     "shape": "hand",
+     "x": 600,
+     "y": 700,
+     "w": 300,
+     "h": 375,
+     "color": "#c79c62"
+    }
+   ]
+  }
+ ]
+}

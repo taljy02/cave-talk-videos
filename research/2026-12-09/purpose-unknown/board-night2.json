@@ -1,0 +1,108 @@
+{
+ "title": "Night stencil (5.0-8.5 s) + the claim (8.5-12 s)",
+ "frames": [
+  {
+   "t": "5.0-6.0 s",
+   "label": "Tok looks at his palm by the fire",
+   "bg": "#3a2a3e",
+   "camera": "CU, static, firelight flicker",
+   "sound": "fire crackle",
+   "elements": [
+    {
+     "name": "Tok's palm (to camera)",
+     "shape": "hand",
+     "x": 300,
+     "y": 520,
+     "w": 480,
+     "h": 600,
+     "color": "#c79c62",
+     "key": true
+    },
+    {
+     "name": "fire",
+     "shape": "ellipse",
+     "x": 640,
+     "y": 1260,
+     "w": 220,
+     "h": 260,
+     "color": "#e2632b"
+    }
+   ]
+  },
+  {
+   "t": "6.0-7.5 s",
+   "label": "palm flat on wall, bone pipe: 'pff' - red mist cone",
+   "bg": "#3a2a3e",
+   "camera": "macro profile, static",
+   "sound": "'pff' + mist hiss",
+   "elements": [
+    {
+     "name": "wall",
+     "shape": "rect",
+     "x": 560,
+     "y": 200,
+     "w": 360,
+     "h": 1350,
+     "color": "#d9c49a"
+    },
+    {
+     "name": "red mist cone",
+     "shape": "ellipse",
+     "x": 470,
+     "y": 520,
+     "w": 460,
+     "h": 620,
+     "color": "#b8321f",
+     "key": true
+    },
+    {
+     "name": "Tok + bone pipe",
+     "shape": "figure",
+     "x": 60,
+     "y": 520,
+     "w": 420,
+     "h": 900,
+     "color": "#c79c62",
+     "face": "o"
+    }
+   ]
+  },
+  {
+   "t": "7.5-8.5 s",
+   "label": "lift: a crisp small negative hand. Tok (whisper): 'Tok.'",
+   "bg": "#3a2a3e",
+   "camera": "rack focus wall; push-in 1.0->1.15",
+   "sound": "whisper 'Tok.'",
+   "elements": [
+    {
+     "name": "red mist halo",
+     "shape": "ellipse",
+     "x": 270,
+     "y": 500,
+     "w": 540,
+     "h": 700,
+     "color": "#b8321f"
+    },
+    {
+     "name": "Tok's stencil (bare wall)",
+     "shape": "hand",
+     "x": 420,
+     "y": 620,
+     "w": 240,
+     "h": 300,
+     "color": "#d9c49a"
+    },
+    {
+     "name": "text",
+     "shape": "text",
+     "x": 330,
+     "y": 1280,
+     "w": 420,
+     "h": 160,
+     "text": "TOK.",
+     "color": "#f2e3bf"
+    }
+   ]
+  }
+ ]
+}
