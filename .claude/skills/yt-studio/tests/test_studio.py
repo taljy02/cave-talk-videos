@@ -243,7 +243,11 @@ with tempfile.TemporaryDirectory() as d2:
     runlog.log(dict(event='agent', kind='daily', stage='concept', role='judge', tokens=None, status='failed'))
     c = runlog.cost('all'); assert c['tokens'] == 100000 and c['by_stage']['concept']['failed'] == 1 and 'not set' in c['approx_usd']
     runlog.COSTS.write_text(json.dumps(dict(usd_per_mtok=10, source='test')))
-    assert runlog.cost('all')['approx_usd'] == 1.0
+    assert runlog.cost('all')['approx_usd'] == 1.0 and 'UNRELIABLE' in runlog.cost('all')['approx_usd_note']
+    runlog.PENDING = Path(d2) / 'pending.jsonl'
+    assert runlog.pending('add', 'j1', 'concept', 'judge', 'in.json')[0]['id'] == 'j1'
+    assert runlog.pending('fail', 'j1', 'usage limit')[0]['status'] == 'open'          # a failed call stays open
+    assert runlog.pending('done', 'j1') == [] and runlog.pending('list') == []
 
 # Sources: cache prevents a second fetch; channel baseline uses same-format peers and labels numbers; missing stays missing
 src = mod('sources', HERE / 'scripts/sources.py')

@@ -38,6 +38,15 @@ workplace situations · humorous but relatable power dynamics.
 - Carry forward from the paused round only what survived: Purpose: Unknown / Sun Still Up / Tiny Thing (r2, not yet judged),
   and the r1 salvage elements. Re-judge them blind alongside the new concepts; never re-argue an old score.
 
+### 2a. Creative diversity (owner, 2026-12-09)
+Each subject's concepts must use **materially different storytelling mechanisms**, not different jokes or props on one mechanism.
+Tag every concept with its emotional engine: recognition · surprise · injustice · escalation · reversal · absurdity · empathy ·
+satisfying revenge. **A set of 7 uses at least 5 engines, and no two concepts share both an engine and a mechanism.**
+Tag the visual approach too (caveman / modern cast / split-screen / pure metaphor). Use cavemen only where they strengthen the story.
+When a round fails, the next round explores **different territory** (a new engine, mechanism or visual approach), not tweaks of the
+failed ideas. Protect quality in both directions: the bar never drops, and caution is not a substitute for searching harder for
+stronger, less obvious ideas.
+
 ## 3. Shareability gate (part of the concept judge's brief)
 For every concept the judge answers yes/no + why:
 1. Would someone who has had a terrible boss send this to a colleague? Who exactly, with what message?
@@ -65,6 +74,12 @@ detailed sound design (cue sheet: time / layer / level / reason), fast but reada
 - Check on the boards: character consistency (same scale and design in every shot), composition (does everything fit in 1080 px wide;
   nothing under the right-hand button column or the bottom caption band), visual clarity at phone size, animation complexity (new rigs vs reused
   cast/props), shot continuity (axis, sightlines, counts), and sound requirements.
+- **Human-style visual clarity review (required; the automated check is not enough).** The Cinematic Director answers each question
+  yes/no with a reason, looking at the PNG boards:
+  1. Can someone understand the premise with the sound off?  2. Is the central visual readable on a phone?
+  3. Is the first frame immediately intriguing?  4. Is the visual payoff obvious and satisfying?
+  5. Does each frame communicate something new?  6. Is the composition cinematic, not merely technically compliant?
+  Any "no" is a blocker for that board. **A storyboard never passes just because its elements fit the safe area.**
 - Then give premium / optimised / simplified versions per gates.md §8, quoted against the boards.
 
 ## 7. Independent review (existing system, staged)
@@ -87,6 +102,18 @@ concept decision**, without lowering any threshold.
 - Track spend: `runlog.py agent … <tokens>` for every call, then `runlog.py cost [day]` (tokens per stage, plus approximate cost when
   research/costs.json gives a rate). Report both in the deliverable.
 
+## 8b. Recoverable agent failures (usage limits, API errors)
+Before each agent call: `runlog.py pending add <id> <stage> <role> <input file>`, saving the exact prompt and inputs to that file.
+On success: `pending done <id>` + `agent … ok`. On failure: `pending fail <id> "<reason>"` + `agent … failed`; the stage stays
+**incomplete**. Every run starts with `runlog.py pending list` and resumes open calls first. Saved outputs of completed calls and logged
+research rows are reused, never redone. **A missing review is never a pass; a score is never invented or substituted.**
+
+## 8c. Cost accounting
+`runlog.py agent <stage> <role> <tokens> <status> <model> [in] [out]`. The Agent tool reports one total per call, so input/output
+splits are "not available" unless a tool reports them. USD is shown only when research/costs.json has a rate **and** a source,
+and the token accounting is complete (otherwise it is labelled unreliable). Compare each run with the 2026-12-08 baseline:
+28 calls, ~3.33M subagent tokens.
+
 ## 9. Final deliverable: research/<day>/toxic-boss-report.md (publish as an artifact if the owner asks)
 1. Research findings  2. Evidence of market demand (labelled numbers)  3. Competitor examples + URLs (direct / loose)
 4. Seven different concepts  5. Scores + rejection reasons  6. The strongest recommended concept  7. Three alternative hooks
@@ -95,3 +122,9 @@ concept decision**, without lowering any threshold.
 - **A concept passes stage 2b** (approve_for_development + shareability gate + no QC veto): proceed to the complete original
   script and cinematic production package (stages 3–4, package-template.md, score.py ≥ 85).
 - **None passes**: explain why per concept, log rejections and salvage, and recommend the next research direction with evidence.
+
+## 10. Definition of done (only these two outcomes close the brief)
+1. An approved script that passes every required review and check (score.py approved or approved_pending_budget, all gates, no veto); or
+2. A documented "none passed" covering what was tested (concepts, engines, visual approaches, scores), why each failed, **what creative
+   territory remains unexplored**, and the strongest recommended next direction with evidence.
+An interrupted, partial or usage-limited run is **not** done: it leaves open `pending` calls and the brief stays OPEN.

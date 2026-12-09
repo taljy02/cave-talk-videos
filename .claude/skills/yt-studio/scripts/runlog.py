@@ -12,6 +12,10 @@ python3 runlog.py finish daily|weekly ok|no_script|failed "note"
                                                step was logged ok today: never report success for a half-run
 python3 runlog.py status                    -> last 10 runs
 python3 runlog.py health [day]              -> automation health check -> research/<day>/health.json (exit 1 on any FAIL)
+python3 runlog.py agent ... [model] [in_tokens] [out_tokens]  -> optional extra fields (use "-" for unknown)
+python3 runlog.py pending add <id> <stage> <role> <input_file>  -> record an agent call BEFORE making it (the exact task + inputs)
+python3 runlog.py pending done <id> | fail <id> "<reason>"       -> close it; a failed/usage-limited call stays open (stage incomplete)
+python3 runlog.py pending list                                  -> open calls to resume first (exit 1 if any are open)
 python3 runlog.py cost [day|all]            -> agent calls + subagent tokens per stage (and approximate USD when research/costs.json
                                                gives {"usd_per_mtok": <blended rate>, "source": "..."}); calls without tokens are listed
 Log: research/runs.jsonl (committed with research/).
@@ -106,6 +110,20 @@ def health(day):
 
 COSTS = Path('research/costs.json')
 
+PENDING = Path('research/pending.jsonl')
+
+def pending(op, *a):
+    rows = [json.loads(l) for l in PENDING.read_text().splitlines() if l.strip()] if PENDING.exists() else []
+    if op == 'add':
+        rows.append(dict(id=a[0], stage=a[1], role=a[2], input=a[3], status='open', at=now().isoformat(timespec='seconds')))
+    elif op in ('done', 'fail'):
+        for r in rows:
+            if r['id'] == a[0] and r['status'] != 'done':
+                r['status'] = 'done' if op == 'done' else 'open'; r['note'] = a[1] if len(a) > 1 else ''; r['updated'] = now().isoformat(timespec='seconds')
+    PENDING.parent.mkdir(parents=True, exist_ok=True)
+    PENDING.write_text(''.join(json.dumps(r, ensure_ascii=False) + '\n' for r in rows))
+    return [r for r in rows if r['status'] == 'open']
+
 def cost(day):
     a = [r for r in runs() if r['event'] == 'agent' and (day == 'all' or r['at'][:10] == day)]
     by = {}
@@ -114,10 +132,17 @@ def cost(day):
         x['calls'] += 1; x['tokens'] += r.get('tokens') or 0
         x['failed'] += r.get('status') == 'failed'; x['missing_tokens'] += r.get('tokens') is None and r.get('status') != 'failed'
     total = sum(x['tokens'] for x in by.values())
-    out = dict(day=day, calls=len(a), tokens=total, by_stage=by)
+    models = {}
+    for r in a: models[r.get('model') or 'unrecorded'] = models.get(r.get('model') or 'unrecorded', 0) + (r.get('tokens') or 0)
+    io = [r for r in a if isinstance(r.get('in_tokens'), int) and isinstance(r.get('out_tokens'), int)]
+    out = dict(day=day, calls=len(a), tokens=total, by_stage=by, by_model=models,
+               input_output=dict(calls_with_split=len(io), input=sum(r['in_tokens'] for r in io), output=sum(r['out_tokens'] for r in io)) if io else 'not available (the Agent result reports one total per call)')
+    reliable = not any(x['missing_tokens'] for x in by.values()) and set(models) != {'unrecorded'}
     rate = json.loads(COSTS.read_text()) if COSTS.exists() else {}
-    if isinstance(rate.get('usd_per_mtok'), (int, float)):
+    if isinstance(rate.get('usd_per_mtok'), (int, float)) and rate.get('source'):
         out['approx_usd'] = round(total / 1e6 * rate['usd_per_mtok'], 2); out['rate'] = rate
+        if not reliable: out['approx_usd_note'] = 'UNRELIABLE: some calls lack tokens or model; do not report as actual cost'
+    elif rate: out['approx_usd'] = 'not reported: research/costs.json needs both "usd_per_mtok" and "source"' 
     else: out['approx_usd'] = 'not set: add research/costs.json {"usd_per_mtok": <rate>, "source": "<where the rate came from>"}'
     return out
 
@@ -151,8 +176,12 @@ if __name__ == '__main__':
     if cmd == 'step':
         log(dict(event='step', kind='daily', name=sys.argv[2], status=sys.argv[3], note=sys.argv[4] if len(sys.argv) > 4 else '')); print('logged')
     if cmd == 'agent':
-        t = sys.argv[4]; log(dict(event='agent', kind='daily', stage=sys.argv[2], role=sys.argv[3],
-                                  tokens=int(t) if t.isdigit() else None, status=sys.argv[5] if len(sys.argv) > 5 else 'ok')); print('logged')
+        t = sys.argv[4]; x = lambda i: sys.argv[i] if len(sys.argv) > i and sys.argv[i] != '-' else None
+        n = lambda v: int(v) if v and v.isdigit() else None
+        log(dict(event='agent', kind='daily', stage=sys.argv[2], role=sys.argv[3], tokens=int(t) if t.isdigit() else None,
+                 status=sys.argv[5] if len(sys.argv) > 5 else 'ok', model=x(6), in_tokens=n(x(7)), out_tokens=n(x(8)))); print('logged')
+    if cmd == 'pending':
+        op = pending(sys.argv[2], *sys.argv[3:]); print(json.dumps(op, indent=1)); sys.exit(1 if sys.argv[2] == 'list' and op else 0)
     if cmd == 'health':
         code, h = health(sys.argv[2] if len(sys.argv) > 2 else now().date().isoformat()); print(json.dumps(h, indent=1)); sys.exit(code)
     if cmd == 'cost':
