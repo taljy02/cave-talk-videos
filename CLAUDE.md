@@ -7,7 +7,8 @@ Use these three skills in every session. They are installed in `.claude/skills/`
 3. **OmniRoute** (`omni-*` and `cli-*` skills): when a cheap model call is useful, route it through OmniRoute instead of spawning extra Claude agents.
    - Use it only if a server is reachable at `$OMNIROUTE_BASE_URL` (default `http://localhost:20128`).
    - None runs in the cloud container by default. If none is up, say so in one line and carry on without it.
-   - To start one in a cloud session (tested 2026-12-09; Groq and NVIDIA keys are proxy-injected from the environment's network secrets):
+   - The owner removed the Groq and NVIDIA keys on 2026-12-09. Re-add them only if the owner asks, and only through the environment's network secrets, never pasted.
+   - To start one in a cloud session (tested 2026-12-09 while those keys were saved; they were proxy-injected from the environment's network secrets):
      ```bash
      npm install --prefix "$SCRATCH/omni" --ignore-scripts --include=optional omniroute
      # run in the background; Node needs these two variables to use the container's proxy
