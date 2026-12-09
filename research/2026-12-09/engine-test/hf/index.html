@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      :root {
+        --sky: #f4a259;
+        --sky-top: #f7c58b;
+        --ground: #8a9a5b;
+        --rock: #8d8d8d;
+        --ink: #1f1a17;
+        --skin: #e8b98a;
+        --fur: #7a4b2a;
+        --font-display: "Archivo Black", sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--sky); }
+      #root { position: relative; width: 100%; height: 100%; background: linear-gradient(var(--sky-top), var(--sky)); }
+      #stage { position: absolute; inset: 0; }
+      #hook {
+        position: absolute; left: 150px; right: 150px; top: 260px;
+        font-family: var(--font-display); font-size: 70px; line-height: 1.05;
+        color: #fff; text-align: center; -webkit-text-stroke: 4px var(--ink); paint-order: stroke fill;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="3" data-width="1080" data-height="1920">
+      <svg id="stage" class="clip" data-layout-allow-overflow data-start="0" data-duration="3" data-track-index="0" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <!-- hand-drawn "boil": the seed steps with timeline time, so every render is identical -->
+          <filter id="boil" x="-5%" y="-5%" width="110%" height="110%">
+            <feTurbulence id="turb" type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="1" />
+            <feDisplacementMap in="SourceGraphic" scale="5" />
+          </filter>
+        </defs>
+        <g filter="url(#boil)" stroke="var(--ink)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+          <!-- hill: rises to the upper right -->
+          <path d="M-40 1980 L-40 1500 L1120 700 L1120 1980 Z" fill="var(--ground)" />
+          <path d="M60 1560 l30 -25 M300 1395 l25 -22 M720 1105 l28 -20" fill="none" stroke-width="7" />
+
+          <!-- Dun at the summit: clean, feathered boss headband -->
+          <g id="dun">
+            <line x1="880" y1="560" x2="880" y2="700" />
+            <path d="M850 600 L910 600 L930 690 L830 690 Z" fill="var(--fur)" />
+            <line x1="880" y1="700" x2="855" y2="790" />
+            <line x1="880" y1="700" x2="905" y2="790" />
+            <line x1="880" y1="615" x2="930" y2="660" />
+            <circle cx="880" cy="510" r="50" fill="var(--skin)" />
+            <path d="M832 492 Q880 470 928 492" fill="none" stroke="#c0392b" stroke-width="14" />
+            <path d="M910 482 q22 -70 8 -100 M922 486 q34 -60 30 -92" fill="#f1c40f" stroke-width="7" />
+            <circle cx="866" cy="506" r="5" fill="var(--ink)" stroke="none" />
+            <circle cx="896" cy="506" r="5" fill="var(--ink)" stroke="none" />
+            <path d="M864 530 Q880 542 898 530" fill="none" stroke-width="6" />
+            <!-- the arm that drops ONE finger on the boulder -->
+            <g id="dunArm">
+              <line x1="880" y1="615" x2="760" y2="735" />
+              <line x1="760" y1="735" x2="690" y2="815" />
+              <line x1="690" y1="815" x2="668" y2="838" stroke-width="6" />
+            </g>
+          </g>
+
+          <!-- the boulder (the project) -->
+          <g id="boulder">
+            <path d="M430 820 Q560 720 700 800 Q790 900 760 1030 Q720 1150 560 1160 Q400 1150 350 1020 Q320 900 430 820 Z" fill="var(--rock)" />
+            <path d="M470 900 q40 -20 70 10 M600 1020 q50 -10 70 30 M430 1050 q30 10 40 40" fill="none" stroke-width="6" />
+          </g>
+
+          <!-- Tok braced under it -->
+          <g id="tok">
+            <line x1="250" y1="1150" x2="380" y2="1040" />
+            <path d="M265 1085 L335 1035 L375 1110 L300 1160 Z" fill="var(--fur)" />
+            <line x1="250" y1="1150" x2="180" y2="1330" />
+            <line x1="250" y1="1150" x2="260" y2="1340" />
+            <line x1="345" y1="1065" x2="395" y2="980" />
+            <line x1="345" y1="1065" x2="380" y2="1090" />
+            <circle cx="400" cy="985" r="48" fill="var(--skin)" />
+            <path d="M388 972 l18 6 M412 968 l14 10" stroke-width="6" />
+            <path d="M386 1006 q16 -8 34 2" fill="none" stroke-width="6" />
+            <g id="sweat" fill="#5dade2" stroke-width="5">
+              <path id="drop1" d="M350 940 q-8 14 0 20 q8 -6 0 -20 Z" />
+              <path id="drop2" d="M362 925 q-8 14 0 20 q8 -6 0 -20 Z" />
+            </g>
+          </g>
+        </g>
+      </svg>
+      <div id="hook" class="clip" data-start="0" data-duration="3" data-track-index="1">When your boss joins at 99%</div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      // 0.0-0.4 s: the boulder slips back down-slope and Tok's heels skid
+      tl.to("#boulder", { x: -45, y: 32, duration: 0.4, ease: "power2.in" }, 0);
+      tl.to("#tok", { x: -45, y: 32, duration: 0.4, ease: "power2.in" }, 0);
+      tl.fromTo("#drop1", { x: 0, y: 0, opacity: 1 }, { x: -90, y: -60, opacity: 0, duration: 0.5 }, 0);
+      tl.fromTo("#drop2", { x: 0, y: 0, opacity: 1 }, { x: -60, y: -110, opacity: 0, duration: 0.5 }, 0.15);
+      // 0.4 s: Dun's single finger lands and the slide stops dead
+      tl.fromTo("#dunArm", { rotation: -35, svgOrigin: "880 615" }, { rotation: 0, svgOrigin: "880 615", duration: 0.22, ease: "back.out(2)" }, 0.18);
+      tl.to("#boulder", { x: -41, y: 29, duration: 0.05, yoyo: true, repeat: 3, ease: "none" }, 0.4);
+      // the hook text punches in
+      tl.fromTo("#hook", { scale: 0.85, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.25, ease: "back.out(2)" }, 0.05);
+      // 0.6-3.0 s: Tok keeps trembling under all the weight
+      tl.to("#tok", { x: -43, duration: 0.06, yoyo: true, repeat: 39, ease: "none" }, 0.6);
+      // boil: about 8 new line wobbles per second
+      tl.to("#turb", { attr: { seed: 25 }, duration: 3, ease: "steps(24)" }, 0);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
