@@ -1,0 +1,142 @@
+You are Final-board reviewer #6, Sound Designer (issues only), for "The Cave Talk" (YouTube Shorts; Kokoro TTS voices + synthesized/Kenney SFX, no licensed music).
+Check: every cue has time/layer/level/reason; silence before reveals; VO intelligible; voice casting; loudness; the loop seam. Under 250 words.
+Return ONLY JSON: {"role":"sound_designer","scores":{},"evidence":{},"issues":[{"severity":"blocker|major|minor","type":"A-H","where":"...","problem":"...","fix":"..."}],"disqualifiers":[],"veto":false}
+
+=== reviewers.md (excerpt) ===
+# Review board — 11 independent reviewers (10 roles + continuity) + the Creative Breakthrough agent
+
+Run every reviewer as its **own subagent, in parallel, in one message** (Agent tool, `run_in_background: false`).
+Each gets ONLY: its role brief below, the shared rules, the draft package path, and the research file paths.
+Reviewers must not see each other's output in round 1. In round 2 they see the revised draft plus a list of
+the round-1 issues, and must say which are fixed, which are not, and what new problems the revision caused.
+
+If the Agent tool is unavailable or an agent fails twice: run that role as a separate, clearly labelled review
+pass yourself and write `"independent": false` in its record. Never fill in a missing review.
+
+## Shared rules (paste into every reviewer prompt)
+
+- Your job is to find weaknesses. Praise is worth nothing; a missed problem costs the channel a video.
+- Quote the exact line/scene you criticise. Give a concrete fix, not "make it punchier".
+- Score only your criteria, with one evidence sentence each. Use the full range; 15/15 means you could not improve it.
+- If you cannot verify something, say "unverified" — never assume it is true.
+- Return ONLY this JSON (no prose around it):
+  `{"role": "...", "scores": {criterion: points}, "evidence": {criterion: "..."}, "issues": [{"severity": "blocker|major|minor", "type": "A-H", "where": "...", "problem": "...", "fix": "..."}], "disqualifiers": [], "veto": false}`
+  `disqualifiers` may only use: plagiarism, serious_factual_error, misleading_central_claim, weak_or_misleading_hook, unworkable_production, unsupported_claim_as_fact.
+
+## Roles and what each scores
+
+| # | Role | Scores (max) | Looks for |
+|---|---|---|---|
+| 1 | YouTube Viral Strategist | topic_demand (15) | Is the trend data real and recent? Is the stage (Emerging/Growing…) right? Is the angle fresh vs the top 10 results? |
+| 2 | Professional Scriptwriter | story_originality (10) | Spoken rhythm, filler words, setup→payoff logic, any line that copies a competitor's wording. Read it aloud. |
+| 3 | Audience Retention Specialist | retention (15) | Second-by-second: where would a thumb swipe? Every 3–5 s in a Short (15–30 s long-form) must add new info, a visual change or a question. Loop ending for Shorts. |
+| 4 | Audience Psychologist | emotion_shareability (15) | Which emotion, when, and is it earned? The one "send this to a friend" moment. Relatability to the exact target viewer. |
+| 5 | Cinematic Director | (no score; issues only) | Shot list is specific (shot size, angle, move, speed, why). Moves are motivated; stillness is used on purpose. |
+| 6 | Sound Designer | (no score; issues only) | Every cue has a time, a layer and a reason; silence before reveals; VO intelligibility over effects; loudness target. |
+| 7 | YouTube Growth Specialist | interaction (5) | Natural comment prompt (a debate or prediction, not "like and subscribe"); fits the channel's series/brand; next-video path. |
+| 8 | Thumbnail & Packaging Specialist | packaging (15) | Title ≤ 60 chars, search phrase up front, title+thumbnail say different things that add up; the 3 concepts are genuinely different; no deceptive promise. |
+| 9 | Fact-Checking Researcher | (no score; gatekeeper) | Every factual claim has a source URL in the evidence log; numbers match sources; opinion labelled as opinion. Sets disqualifiers. |
+| 10 | Critical QC Director | hook (15), production_feasibility (10) | Reads everything last. Runs the hook stress test (gates.md §2) and the pre-production simulation check (§9): does the simulation match the beat sheet, are the moves achievable in the engine? Judges the production estimate (§8) against the real code — re-quote if it is optimistic. Holds the veto — use it when the work is mediocre even if numbers pass. Returns `"checks": {"hook_stress": {"pass","evidence"}, "simulation": {"pass","evidence"}}`. |
+| 11 | Continuity Reviewer | (no score; gatekeeper) | gates.md §4–5: every VO line and caption vs what is drawn — names (introduced before use), appearances, character count, objects, quantities, locations, actions, timeline, clues, story details. Fills the reveal-timeline table independently and says when a viewer could first guess the twist. Sets `continuity_problems`; any contradiction is a blocker. |
+
+## #12 Creative Breakthrough agent (not a reviewer — an amplifier)
+Runs at concept stage (gates.md §1c) and again after review round 1 on the chosen script. Its job is NOT to criticise:
+it makes ordinary ideas extraordinary. For each idea it gets, it asks: how could this be far more visual? how could
+the opening be impossible to ignore? is there an unexpected angle, character relationship or contradiction? can it
+be more relatable, funnier or more moving? what surprising-but-satisfying payoff fits? what would make someone send
+it to a friend? It must challenge the obvious version (reverse the roles, change the point of view, raise the
+stakes, swap the setting, end on the opposite of what was promised) and return 1 bold upgrade per idea:
+`{"upgrades": [{"from": "<angle name>", "name": "...", "approach": "<concept.py approach>", "premise": "...",
+"frame0": "...", "question": "...", "payoff": "...", "why_it_is_better": "...", "risk": "..."}]}`
+It never scores and cannot approve anything. Its upgrades are judged blind like any other angle, and the QC Director
+keeps the final veto.
+
+The orchestrator merges: scores from the role that owns each criterion; disqualifiers = union; veto = QC Director;
+checks = QC Director. Every reviewer also states which failure types (A–H, gates.md §11) its issues belong to, so
+rejections can be diagnosed.
+Disagreements (e.g. Strategist loves the topic, Psychologist says no one will feel anything) go into the package
+under "Reviewer disagreements" with how the revision resolved them.
+
+=== production.md (excerpt) ===
+# Production direction standard + what this team can actually make
+
+## Scene block (one per scene; every field filled or "none — because …")
+
+```
+SCENE n · t=start–end s · purpose (setup/escalate/reveal/payoff)
+CAMERA   shot size (ECU/CU/MCU/MS/WS/EWS) · angle (eye/low/high/top/dutch) · framing & subject position (thirds, headroom)
+         move (static/push-in/pull-out/pan/tilt/track/whip/crash-zoom/shake) · speed & easing (e.g. 1.0→1.4 zoom over 0.6 s, ease-out)
+         lens feel (wide 18mm exaggeration / 50mm natural / 85mm compression) · depth (foreground layer? blur?) · focus change
+         WHY this move (or why it's static)
+LIGHT    key direction, mood, colour temperature; what changes during the scene
+VISUAL   set, props, characters' poses/expressions, VFX/particles, motion graphics, on-screen text (exact words, size, position, timing)
+SOUND    VO line + voice/delivery · SFX with time stamps and layers (e.g. 0.00 low boom + 0.02 cloth whoosh + 0.10 ding) ·
+         ambience bed · music (cue in/out, energy, key change) · silence (where and how long) · ducking & mix notes
+EDIT     shot length, cut type (hard/match/smash/J-cut/L-cut), rhythm, pattern interrupt, what the cut reveals
+AI PROMPTS (only if a scene is generated): image prompt, video prompt — style-locked to the brand guide
+```
+
+Bad (rejected): "zoom in", "add music", "show footage", "dramatic sound". Good: "0.6 s crash-zoom 1.0→1.5 on Bru's
+face, ease-out, timed to the 'cha-ching'; hold 0.4 s static so the reaction reads."
+
+Restraint is a skill: a static shot on a punchline often beats a move; silence before a reveal beats a riser.
+Mix target for Shorts: -14 LUFS integrated, true peak -1.5 dB, VO always intelligible over SFX (duck music 6–9 dB).
+
+## Feasibility — Cave Talk's real toolset (check every instruction against this)
+
+| Tool | What it can do | Limits |
+|---|---|---|
+| Stickman engine (`~/stickman-20s`, `make_short.mjs`, `render.mjs`, `shorts.mjs`) | Hand-drawn boiling-line 2D at 1080×1920/24fps; cast: tok, bru, ona, kip, dun (cavemen) + boy, guy, crush, mum, teacher, lady; poses (arms/legs angles, lean, rot), faces (eyes dot/wide/lid/squint/closed, brows, mouths smile/grin/o/frown/grimace/chew/wobbly), props (fire, spear, lizard, rabbit, haunch, slab, boulder), `cam()` pan/zoom, popText, stars, split-screen panels | Every new prop/background is hand-coded (~20–60 lines each); no lip-sync, no 3D, no real footage; complex crowds are expensive |
+| Kokoro TTS (local) | Voices am_michael (announcer), am_puck (young), am_onyx (deep, pitch-shifted), bm_lewis (old) | Robotic edge on long lines; keep lines < 3 s |
+| Audio library + `shorts_audio.py` | Kenney packs, swishes, slide whistle, squeaks, evil laugh, synthesized dings/slaps/whooshes/sweeps | No licensed music library — music must be CC (credit in description) or synthesized |
+| vidIQ | trend/keyword/video metadata, channel analytics, AI video/image/voice generation (paid credits) | ~150 credits/month; AI video costs a lot — quote before using |
+| Buffer | schedules to YouTube/TikTok/Instagram | YouTube max 2/day; free plan 10 queued |
+
+Feasibility verdict per scene: **easy** (reuses existing code) / **medium** (new prop or background) / **hard** (new
+character rig, crowds, complex physics) + time estimate. Full estimate rules (per-task hours, budget 8 h, simpler alternative): gates.md §8.
+Licensing: no copyrighted music, footage, characters, logos, or real people's likeness/name implying endorsement.
+
+=== package §15 ===
+## 15. Sound & music plan
+No music (brand.md overrides voice.md's format line). Cue sheet (time · layer · level · reason): 0.0 wet charcoal scrape · foreground −12 dB · the theft ·
+2.6 chomp · −16 dB · the reward lands on the wrong man · 3.5 gulp · 4.1/4.4 scrapes · escalation · 5.0 fire crackle bed −32 LUFS · night ·
+6.1 breath "pff" + 6.3 mist hiss · technique · 8.6 birdsong (bed swap) · morning · 11.0 slap, then 0.6 s near-silence · the mismatch reads ·
+14.3 soft tick · the fit · 15.7 crowd "ooh" · 16.4 haunch slide · verdict · 19.0 gallery hush (room tone) · 23.1 tiny ding · loop.
+Voices: Bru am_onyx −2 st (formant-preserving), Ona bm_lewis, Tok am_puck (whispered "Tok." both times; the museum line is VO). Mix −14 LUFS, TP −1.5 dB, SFX ducked 6–9 dB under VO.
+
+=== beats.json (source of truth) ===
+{"runtime": 24.0,
+ "scale_rule": "Bru's hand = 2.5x Tok's palm in EVERY shot (wides included); Tok's stencil is palm-size relative to the figures, >= 20% of frame height only in its close shots",
+ "hook_elements": [{"what": "Bru's fist (clear knuckles, charcoal tip) cutting a full 'BR' through Tok's wet mammoth on a slab", "size_frac": 0.35, "on_screen_s": 1.3},
+                   {"what": "Tok's forearm and brush, still on the wet stroke, drip running", "size_frac": 0.22, "on_screen_s": 1.3}],
+ "cast": {"Bru": {"introduced_at": 0.0, "how": "his giant fist in frame 0; full figure presenting the slab at 1.3 s"},
+          "Ona": {"introduced_at": 1.3, "how": "elder on the left in the 1.3 s wide, handing Bru the haunch"},
+          "Tok": {"introduced_at": 0.0, "how": "his arm and brush in frame 0; gaping in the 1.3 s foreground"}},
+ "beats": [
+  {"t": 0.0, "end": 1.3, "shot": "ECU low angle: a painting slab (edges visible) leans on the wall; Bru's fist, knuckles and charcoal tip clear, enters from frame-left cutting a full 'BR' through Tok's wet ochre mammoth; Tok's forearm and brush in the foreground, a drip running", "sfx": [{"t": 0.0, "name": "wet charcoal scrape"}], "silence": "the picture carries the theft; scrape only"},
+  {"t": 1.3, "end": 2.4, "shot": "snap-zoom out 1.6 to 1.0: Bru holds the slab at chest height to Ona; Ona hands Bru a haunch as reward; Tok gaping in the foreground (Bru's hand drawn 2.5x Tok's)", "vo": "Bru: Mine."},
+  {"t": 2.4, "end": 3.4, "shot": "same MS: Bru bites the haunch; Tok's jaw drops further", "sfx": [{"t": 2.6, "name": "chomp"}], "silence": "reaction beat; the reward lands on the wrong man"},
+  {"t": 3.4, "end": 4.0, "shot": "MCU Tok, eyes darting to his next painting, an unmarked bison slab", "sfx": [{"t": 3.5, "name": "gulp"}], "silence": "set-up for the hide"},
+  {"t": 4.0, "end": 5.0, "shot": "hard cut, 3/4 back view: Tok hides the bison slab behind his back; Bru's fist reaches over his shoulder and signs BRU on it", "sfx": [{"t": 4.1, "name": "scrape"}, {"t": 4.4, "name": "scrape"}], "silence": "escalation told in picture"},
+  {"t": 5.0, "end": 6.0, "shot": "night CU: firelit Tok holds his palm up beside his face at eye level, eyes going from palm to wall", "sfx": [{"t": 5.0, "name": "fire crackle bed starts"}], "silence": "the idea arrives silently"},
+  {"t": 6.0, "end": 7.5, "shot": "profile: Tok's palm flat on the wall, fingers up; bone pipe at his lips; ochre mist cone runs from the pipe tip over the hand edge", "sfx": [{"t": 6.1, "name": "breath pff"}, {"t": 6.3, "name": "mist hiss"}], "silence": "the technique reads in picture"},
+  {"t": 7.5, "end": 8.5, "shot": "push-in 1.0 to 1.15: Tok lifts his hand - a crisp small negative stencil, fingers up", "vo": "Tok: Tok."},
+  {"t": 8.5, "end": 9.0, "shot": "dawn light wipe across the same wall", "sfx": [{"t": 8.6, "name": "birdsong"}], "silence": "time cut to morning"},
+  {"t": 9.0, "end": 10.0, "shot": "WS: Ona points at the stencil (palm-sized next to the figures)", "vo": "Ona: Whose?"},
+  {"t": 10.0, "end": 11.0, "shot": "MS Bru steps in, smug", "vo": "Bru: Mine."},
+  {"t": 11.0, "end": 14.0, "shot": "overhead locked MCU: Bru's mitt slaps down over the stencil, then lifts 30% like a lid - the small stencil peeks out from under a hand 2.5x its size", "sfx": [{"t": 11.0, "name": "slap"}], "static": true, "silence": "0.6 s silence after the slap so the size mismatch reads"},
+  {"t": 14.0, "end": 15.5, "shot": "insert: Tok's palm slides onto the stencil - a thin bare-rock rim around every finger", "sfx": [{"t": 14.3, "name": "soft tick"}], "silence": "the fit is the punchline; hold 12 frames"},
+  {"t": 15.5, "end": 17.0, "shot": "WS: Ona raises Tok's arm to the tribe; she slides the half-eaten haunch from Bru to Tok", "sfx": [{"t": 15.7, "name": "crowd ooh"}, {"t": 16.4, "name": "haunch slide"}], "silence": "public verdict in picture"},
+  {"t": 17.0, "end": 19.0, "shot": "MCU eye level: Bru, deadpan, scrawls a fat BRU on the wall right next to Tok's stencil anyway", "vo": "Bru: Mine was bigger."},
+  {"t": 19.0, "end": 21.5, "shot": "hard cut, gallery light: the same wall in a museum - Tok's small negative stencil and, beside it, a faded charcoal BRU; three-line label below", "text": "Hand stencil. Very old. Purpose: ?", "sfx": [{"t": 19.0, "name": "gallery hush"}], "silence": "time to read the label"},
+  {"t": 21.5, "end": 23.0, "shot": "insert cut: stencil and label, slow push 1.0 to 1.08", "vo": "Tok: Tok.", "text": "Hand stencil. Very old. Purpose: ?"},
+  {"t": 23.0, "end": 24.0, "shot": "a museum guard's hand (navy cuff, marker) enters at the frame-0 fist position toward the label, the stencil partly visible under it; match cut to frame 0", "text": "Hand stencil. Very old. Purpose: ?", "sfx": [{"t": 23.1, "name": "tiny ding"}], "silence": "loop beat: the hand match carries the cut"}
+ ]}
+
+=== beatcheck.py output ===
+{
+ "errors": [],
+ "warnings": [
+  "hook: no spoken or written words in the first 1 s"
+ ]
+}

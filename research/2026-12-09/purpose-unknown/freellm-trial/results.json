@@ -1,0 +1,74 @@
+{
+ "mistral-large-3-675b": {
+  "error": "HTTP Error 404: Not Found",
+  "body": "{\"error\":{\"message\":\"Model 'mistral-large-3-675b' is disabled. Use 'auto' (or omit the 'model' field) to auto-route, or call /v1/models for the available list.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"},\"execution_id\":\"ecd9b124-08e1-44eb-92a5-05ee22d43de1\"}"
+ },
+ "gpt-oss-120b": {
+  "routed_via": "groq/openai/gpt-oss-120b",
+  "usage": {
+   "queue_time": 0.138710585,
+   "prompt_tokens": 4663,
+   "prompt_time": 0.232300444,
+   "completion_tokens": 1511,
+   "completion_time": 3.177236224,
+   "total_tokens": 6174,
+   "total_time": 3.409536668,
+   "completion_tokens_details": {
+    "reasoning_tokens": 820
+   }
+  },
+  "secs": 3.8,
+  "review": {
+   "role": "sound_designer",
+   "scores": {},
+   "evidence": {},
+   "issues": [
+    {
+     "severity": "major",
+     "type": "A",
+     "where": "Cue sheet entries 8.6, 11.0, 14.3, 15.7, 16.4, 19.0, 23.1",
+     "problem": "Several SFX cues list time and reason but omit a level (dB) and/or layer designation, violating the required time·layer·level·reason format.",
+     "fix": "Add explicit layer (e.g., foreground, ambience, effect) and a calibrated level (e.g., –18 dB) for each missing entry."
+    },
+    {
+     "severity": "major",
+     "type": "C",
+     "where": "VO line at 7.5‑8.5 s (Tok: \"Tok.\") whispered with am_puck",
+     "problem": "The whispered delivery is likely unintelligible over the surrounding ambience and SFX, breaching the intelligibility requirement.",
+     "fix": "Re‑record Tok’s line at a normal volume or add a subtle pre‑duck of ambient SFX (‑6 dB) during the line; alternatively, replace the whisper with a clearer delivery."
+    },
+    {
+     "severity": "minor",
+     "type": "B",
+     "where": "Silence before the final reveal at 19.0‑21.5 s (gallery hush → label reading)",
+     "problem": "Only a brief hush is listed; there is no dedicated silence gap to let the viewer read the on‑screen label, reducing the impact of the reveal.",
+     "fix": "Insert a 0.5 s pure silence (no SFX, no ambience) immediately after the gallery hush before the label appears."
+    },
+    {
+     "severity": "major",
+     "type": "E",
+     "where": "Loop point at 23.0‑0.0 s (match‑cut of guard’s hand to opening frame)",
+     "problem": "No transition (cross‑fade or level ramp) is specified, risking an audible click or level jump at the loop seam.",
+     "fix": "Add a 0.1 s fade‑out on the final tiny ding and a matching 0.1 s fade‑in on the opening charcoal scrape, and ensure both are at identical LUFS levels."
+    },
+    {
+     "severity": "minor",
+     "type": "D",
+     "where": "Overall mix target –14 LUFS integrated, true‑peak –1.5 dB",
+     "problem": "The cue sheet lists several SFX at –12 dB to –16 dB but provides no VO level; without a VO reference the –14 LUFS target cannot be verified.",
+     "fix": "Specify VO level (e.g., –6 dB) and run a loudness meter to confirm the final mix meets –14 LUFS integrated and –1.5 dB true‑peak."
+    }
+   ],
+   "disqualifiers": [],
+   "veto": false
+  }
+ },
+ "nemotron-3-ultra-550b": {
+  "error": "HTTP Error 404: Not Found",
+  "body": "{\"error\":{\"message\":\"Model 'nemotron-3-ultra-550b' is disabled. Use 'auto' (or omit the 'model' field) to auto-route, or call /v1/models for the available list.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"},\"execution_id\":\"3b98d1f1-ad1a-405a-9c29-a4c1ed4b2fb0\"}"
+ },
+ "nemotron-3-ultra": {
+  "error": "HTTP Error 503: Service Unavailable",
+  "body": "{\"error\":{\"message\":\"No provider key is set up for any provider that has this model. Add keys from more providers in Keys.\",\"type\":\"service_unavailable\",\"code\":\"no_providers_configured\"},\"execution_id\":\"32cd1177-3668-41af-bf48-cda28dbea4fa\"}"
+ }
+}
