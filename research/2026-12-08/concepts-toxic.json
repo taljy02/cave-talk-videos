@@ -1,0 +1,231 @@
+{
+ "topic": "toxic boss",
+ "iteration": 1,
+ "angles": [
+  {
+   "name": "The Target Gets Heavier",
+   "approach": "visual_comedy",
+   "origin": "breakthrough",
+   "premise": "Each time Tok beats his target, Bru carves the new, higher number on a BIGGER stone - tablet, slab, boulder - and Tok has to drag the target too; Dun brings one fish a day and never gets a new stone. Bru climbs his own boulder to carve the biggest number yet and it rolls away with him on top.",
+   "scores": {
+    "interesting": 3,
+    "premise_clarity": 3,
+    "scroll_stop": 3,
+    "reason_to_finish": 3,
+    "differentiation": 3,
+    "visual": 4,
+    "feasibility": 2
+   },
+   "evidence": {
+    "interesting": "Retellable gag; core point a worn meme",
+    "premise_clarity": "Bigger stone reads, but three ideas stacked",
+    "scroll_stop": "Clear but not strange; stone-size gag starts after frame 0",
+    "reason_to_finish": "'How big' pull + boulder surprise; spoken payoff repeats the frame; extra gag dilutes",
+    "differentiation": "Target creep like z0Ux5XnGZFQ, cXcuQB6QewQ, 9KehctRWKv4, hH3RrLe4J8s, 1oH_8ZcKGtg; growing stone is new",
+    "visual": "Tablet, slab, boulder escalation big and simple",
+    "feasibility": "Five mammoths, rider boulder, fish beats overrun 30 s"
+   },
+   "salvage": "Each new target carved on a bigger stone; the boulder rolls away with Bru"
+  },
+  {
+   "name": "Why Cave Art Has Handprints",
+   "approach": "unexpected_angle",
+   "origin": "breakthrough",
+   "premise": "Bru scrawls BRU over every painting Tok makes, so Tok invents proof nobody can fake: he blows red ochre over his own hand and leaves a hand stencil. Bru tries to match it with his huge mitt and the size gives him away. End card: a wall of 40,000-year-old-style hand stencils - 'That's why cave art has handprints' (a playful invented origin).",
+   "scores": {
+    "interesting": 4,
+    "premise_clarity": 4,
+    "scroll_stop": 4,
+    "reason_to_finish": 4,
+    "differentiation": 4,
+    "visual": 4,
+    "feasibility": 3
+   },
+   "evidence": {
+    "interesting": "Tok inventing the hand stencil to stop credit theft is a retellable mini origin story",
+    "premise_clarity": "Credit theft reads in one glance; stencil needs a beat",
+    "scroll_stop": "Giant hand writing fat BRU over a glowing painting is bold sound-off",
+    "reason_to_finish": "Real question; the size-mismatch payoff is set up by frame 0's giant hand",
+    "differentiation": "Credit theft crowded (2KspcM3sixc, Xro0wU03f2M, 22Vrp1WYUCk, ZmG_f4dumEM, I_szmc8LGek, ho5h8dN-dCU) but none caveman or stencil proof",
+    "visual": "Red stencil vs giant mitt: one big comparison",
+    "feasibility": "New paint, spray effect, stencil-wall end card; cut montage to two to fit 30 s"
+   },
+   "salvage": "Giant hand slapped next to Tok's small red stencil; drop or caption the '40,000 years' origin card as a joke"
+  },
+  {
+   "name": "T2 The Bar Moves",
+   "approach": "contradiction",
+   "origin": "author",
+   "premise": "Every time Tok beats his target, Bru scratches it out and carves a bigger one (1 mammoth, 2, 4); Dun brings one small fish a day, 'meets expectations' and gets promoted. Tok learns the reward for great work is more work.",
+   "scores": {
+    "interesting": 3,
+    "premise_clarity": 4,
+    "scroll_stop": 3,
+    "reason_to_finish": 3,
+    "differentiation": 2,
+    "visual": 3,
+    "feasibility": 4
+   },
+   "evidence": {
+    "interesting": "Bitter true sting but familiar",
+    "premise_clarity": "Self-explaining",
+    "scroll_stop": "Static; small carved text",
+    "reason_to_finish": "Predictable numbers; fish inversion logical; Dun crown guessable",
+    "differentiation": "Close to z0Ux5XnGZFQ, cXcuQB6QewQ, 9KehctRWKv4, hH3RrLe4J8s, 1oH_8ZcKGtg",
+    "visual": "Numbers to read, not a shape",
+    "feasibility": "Simple"
+   },
+   "salvage": "Tok holds up one fish; Bru: 'Finally. Consistent.'"
+  },
+  {
+   "name": "T6 POV: your caveman boss",
+   "approach": "proven_format",
+   "origin": "author",
+   "premise": "The 'toxic boss be like' POV list, Stone Age edition: four quick tropes - smoke signal on your day off, takes the biggest mammoth leg, 'my door is always open' (he has no door), 'we'll talk raises next moon' (it's always next moon).",
+   "scores": {
+    "interesting": 1,
+    "premise_clarity": 4,
+    "scroll_stop": 2,
+    "reason_to_finish": 1,
+    "differentiation": 1,
+    "visual": 2,
+    "feasibility": 4
+   },
+   "evidence": {
+    "interesting": "List with no story",
+    "premise_clarity": "Instant",
+    "scroll_stop": "Generic caption-led",
+    "reason_to_finish": "Engagement prompt, not a question",
+    "differentiation": "Same list format as BZITfYj2U_E, 3n3QA35tglQ, AAWlqPE6MkI; already done with cavemen in 4ti9H6sSFPQ and 5tYlWbHSm84",
+    "visual": "No core image",
+    "feasibility": "Easy"
+   },
+   "salvage": "'My door is always open' with a doorless cave"
+  },
+  {
+   "name": "T4 Leaving already?",
+   "approach": "relatable_situation",
+   "origin": "author",
+   "premise": "Every evening Tok tries to leave the hunt on time and Bru says 'Leaving already?' - so Tok's exits get more elaborate (bush disguise, fake mammoth), until he finds Bru sneaking out disguised as a bush too.",
+   "scores": {
+    "interesting": 3,
+    "premise_clarity": 4,
+    "scroll_stop": 3,
+    "reason_to_finish": 4,
+    "differentiation": 3,
+    "visual": 4,
+    "feasibility": 3
+   },
+   "evidence": {
+    "interesting": "Two bushes freezing as they pass is retellable",
+    "premise_clarity": "Instantly understood",
+    "scroll_stop": "Clear but the hook is a line to read",
+    "reason_to_finish": "Escalating disguises; Bru sneaking out too is surprising and logical",
+    "differentiation": "Line is MYz2S0QD-YQ; disguise escalation and bush-vs-bush new; no caveman version logged",
+    "visual": "Two bushes with feet face to face",
+    "feasibility": "Bush easy; fake-mammoth costume adds an asset"
+   },
+   "salvage": "Two bush-disguised cavemen freeze passing each other; Bush-Bru: 'Leaving already?'"
+  },
+  {
+   "name": "T5 'We're a family here'",
+   "approach": "visual_comedy",
+   "origin": "author",
+   "premise": "Bru tells Tok 'we're a family here' - and in the Stone Age he means it literally: by sunset Tok is babysitting Bru's kids, washing his mother's furs and feeding his grandad, all unpaid.",
+   "scores": {
+    "interesting": 2,
+    "premise_clarity": 4,
+    "scroll_stop": 3,
+    "reason_to_finish": 2,
+    "differentiation": 1,
+    "visual": 3,
+    "feasibility": 3
+   },
+   "evidence": {
+    "interesting": "First joke everyone makes",
+    "premise_clarity": "Immediate",
+    "scroll_stop": "Cluttered",
+    "reason_to_finish": "Predictable",
+    "differentiation": "Very crowded: 7KMCLoCBlKk, 49ysteHSQgs, AscZY3MA9y0, fo0NwS4-lS0, zk8yqk6u1X0 (same escalation)",
+    "visual": "Busy",
+    "feasibility": "Many new assets"
+   },
+   "salvage": ""
+  },
+  {
+   "name": "T1 The boss is a sabre-tooth",
+   "approach": "unexpected_angle",
+   "origin": "author",
+   "premise": "The toxic boss is literally a sabre-tooth tiger in a bone necktie, and every time someone complains, HR (Ona) defends him: 'He brings in a lot of mammoth.'",
+   "scores": {
+    "interesting": 3,
+    "premise_clarity": 3,
+    "scroll_stop": 4,
+    "reason_to_finish": 2,
+    "differentiation": 3,
+    "visual": 4,
+    "feasibility": 2
+   },
+   "evidence": {
+    "interesting": "Striking metaphor, one joke repeated",
+    "premise_clarity": "HR stone needs text; Ona as HR clashes with her role",
+    "scroll_stop": "Strong weird first frame",
+    "reason_to_finish": "Expected HR punchline",
+    "differentiation": "mqVKV2ZwanA, eZDnrzi9wz4; animal boss in Stone Age 2PbL0Ng9Y3E; necktie tiger distinct",
+    "visual": "Iconic",
+    "feasibility": "New creature; grim implied deaths"
+   },
+   "salvage": "Sabre-tooth boss in a bone necktie"
+  },
+  {
+   "name": "T3 He Signs Everything",
+   "approach": "surprising_twist",
+   "origin": "author",
+   "premise": "Bru signs every painting Tok makes without looking - so Tok paints Bru asleep while the mammoth walks off; Bru signs that one too, in front of the chief, and takes all the blame.",
+   "scores": {
+    "interesting": 3,
+    "premise_clarity": 4,
+    "scroll_stop": 4,
+    "reason_to_finish": 3,
+    "differentiation": 2,
+    "visual": 3,
+    "feasibility": 4
+   },
+   "evidence": {
+    "interesting": "Neat trap, no honest lesson",
+    "premise_clarity": "One glance",
+    "scroll_stop": "Same strong frame as the handprint angle",
+    "reason_to_finish": "Trap visible once Tok paints Bru asleep",
+    "differentiation": "Same credit-reveal structure as 22Vrp1WYUCk, ZmG_f4dumEM, I_szmc8LGek, hNKcV2uQdaE, XzeLFuV70xk",
+    "visual": "Key image is a painting inside a painting",
+    "feasibility": "Simple"
+   },
+   "salvage": "Bru signing a painting of himself asleep, in front of the chief"
+  },
+  {
+   "name": "Wrong Teeth",
+   "approach": "surprising_twist",
+   "origin": "breakthrough",
+   "premise": "New hire Tok assumes the toxic boss is the giant sabre-tooth behind the BOSS slab and is terrified - but the tiger is a lovely manager; the real problem is smiling Bru the middle manager, who keeps saying 'quick one' and eats Tok's evenings. The toxic boss rarely has fangs; usually he has a smile.",
+   "scores": {
+    "interesting": 4,
+    "premise_clarity": 3,
+    "scroll_stop": 5,
+    "reason_to_finish": 3,
+    "differentiation": 3,
+    "visual": 4,
+    "feasibility": 2
+   },
+   "evidence": {
+    "interesting": "Fanged boss is lovely, smiling one is the problem: retellable reversal",
+    "premise_clarity": "Real premise arrives halfway in",
+    "scroll_stop": "Strongest sound-off first frame of the set",
+    "reason_to_finish": "Nice-tiger reveal surprising, but the 'quick one' twist isn't set up; tiger rescue blunts the lesson; moral to camera",
+    "differentiation": "Echoes uUsD-JulUcY, fVdgDld6XGg; 'quick one' crowded (1NaZZIHSiaQ, VSkWK0PdhxI, mvSwlM_RJ6Y, CZxbU2l_r14); kind animal boss new",
+    "visual": "Tiger head over tiny Tok",
+    "feasibility": "New creature + 4 scenes in 30 s"
+   },
+   "salvage": "Terrifying sabre-tooth boss who turns out kind ('Eat first. Work later.')"
+  }
+ ]
+}

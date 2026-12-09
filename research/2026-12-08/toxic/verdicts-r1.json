@@ -1,0 +1,172 @@
+{
+ "topic": "toxic boss",
+ "angles": [
+  {
+   "name": "Why Cave Art Has Handprints",
+   "approach": "unexpected_angle",
+   "total": 27,
+   "verdict": "improve",
+   "failure_reasons": [
+    "execution_difficulty"
+   ],
+   "problems": [
+    "total 27/35 < 28"
+   ],
+   "salvage": "Giant hand slapped next to Tok's small red stencil; drop or caption the '40,000 years' origin card as a joke"
+  },
+  {
+   "name": "T4 Leaving already?",
+   "approach": "relatable_situation",
+   "total": 24,
+   "verdict": "improve",
+   "failure_reasons": [
+    "audience_appeal",
+    "competition",
+    "execution_difficulty"
+   ],
+   "problems": [
+    "scroll_stop 3/5 < 4 (critical)",
+    "total 24/35 < 28"
+   ],
+   "salvage": "Two bush-disguised cavemen freeze passing each other; Bush-Bru: 'Leaving already?'"
+  },
+  {
+   "name": "Wrong Teeth",
+   "approach": "surprising_twist",
+   "total": 24,
+   "verdict": "improve",
+   "failure_reasons": [
+    "competition",
+    "execution_difficulty",
+    "premise",
+    "storytelling"
+   ],
+   "problems": [
+    "premise_clarity 3/5 < 4 (critical)",
+    "total 24/35 < 28"
+   ],
+   "salvage": "Terrifying sabre-tooth boss who turns out kind ('Eat first. Work later.')"
+  },
+  {
+   "name": "T3 He Signs Everything",
+   "approach": "surprising_twist",
+   "total": 23,
+   "verdict": "reinvent",
+   "failure_reasons": [
+    "audience_appeal",
+    "competition",
+    "execution_difficulty",
+    "storytelling"
+   ],
+   "problems": [
+    "differentiation 2/5 < 3",
+    "total 23/35 < 28"
+   ],
+   "salvage": "Bru signing a painting of himself asleep, in front of the chief"
+  },
+  {
+   "name": "T2 The Bar Moves",
+   "approach": "contradiction",
+   "total": 22,
+   "verdict": "reinvent",
+   "failure_reasons": [
+    "audience_appeal",
+    "competition",
+    "execution_difficulty",
+    "storytelling"
+   ],
+   "problems": [
+    "scroll_stop 3/5 < 4 (critical)",
+    "differentiation 2/5 < 3",
+    "total 22/35 < 28"
+   ],
+   "salvage": "Tok holds up one fish; Bru: 'Finally. Consistent.'"
+  },
+  {
+   "name": "The Target Gets Heavier",
+   "approach": "visual_comedy",
+   "total": 21,
+   "verdict": "reinvent",
+   "failure_reasons": [
+    "audience_appeal",
+    "competition",
+    "execution_difficulty",
+    "premise",
+    "storytelling"
+   ],
+   "problems": [
+    "premise_clarity 3/5 < 4 (critical)",
+    "scroll_stop 3/5 < 4 (critical)",
+    "total 21/35 < 28"
+   ],
+   "salvage": "Each new target carved on a bigger stone; the boulder rolls away with Bru"
+  },
+  {
+   "name": "T1 The boss is a sabre-tooth",
+   "approach": "unexpected_angle",
+   "total": 21,
+   "verdict": "reinvent",
+   "failure_reasons": [
+    "audience_appeal",
+    "competition",
+    "execution_difficulty",
+    "premise",
+    "storytelling"
+   ],
+   "problems": [
+    "premise_clarity 3/5 < 4 (critical)",
+    "reason_to_finish 2/5 < 3",
+    "total 21/35 < 28"
+   ],
+   "salvage": "Sabre-tooth boss in a bone necktie"
+  },
+  {
+   "name": "T6 POV: your caveman boss",
+   "approach": "proven_format",
+   "total": 15,
+   "verdict": "reinvent",
+   "failure_reasons": [
+    "audience_appeal",
+    "competition",
+    "execution_difficulty",
+    "storytelling"
+   ],
+   "problems": [
+    "interesting 1/5 < 3",
+    "scroll_stop 2/5 < 4 (critical)",
+    "reason_to_finish 1/5 < 3",
+    "differentiation 1/5 < 3",
+    "visual 2/5 < 3",
+    "total 15/35 < 28"
+   ],
+   "salvage": "'My door is always open' with a doorless cave"
+  },
+  {
+   "name": "T5 'We're a family here'",
+   "approach": "visual_comedy",
+   "total": 18,
+   "verdict": "reject",
+   "failure_reasons": [
+    "audience_appeal",
+    "competition",
+    "execution_difficulty",
+    "storytelling"
+   ],
+   "problems": [
+    "interesting 2/5 < 3",
+    "scroll_stop 3/5 < 4 (critical)",
+    "reason_to_finish 2/5 < 3",
+    "differentiation 1/5 < 3",
+    "total 18/35 < 28"
+   ],
+   "salvage": ""
+  }
+ ],
+ "winner": null,
+ "max": 35,
+ "pass_mark": 28,
+ "warnings": [
+  "near-duplicate premises: \"The Target Gets Heavier\" / \"T2 The Bar Moves\""
+ ],
+ "next_step": "one iteration: Creative Breakthrough agent upgrades the \"improve\" angles, fresh judge re-scores"
+}

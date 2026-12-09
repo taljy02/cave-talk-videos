@@ -1,0 +1,47 @@
+{
+ "A": {
+  "name": "The Target Gets Heavier",
+  "approach": "visual_comedy",
+  "origin": "breakthrough"
+ },
+ "B": {
+  "name": "Why Cave Art Has Handprints",
+  "approach": "unexpected_angle",
+  "origin": "breakthrough"
+ },
+ "C": {
+  "name": "T2 The Bar Moves",
+  "approach": "contradiction",
+  "origin": "author"
+ },
+ "D": {
+  "name": "T6 POV: your caveman boss",
+  "approach": "proven_format",
+  "origin": "author"
+ },
+ "E": {
+  "name": "T4 Leaving already?",
+  "approach": "relatable_situation",
+  "origin": "author"
+ },
+ "F": {
+  "name": "T5 'We're a family here'",
+  "approach": "visual_comedy",
+  "origin": "author"
+ },
+ "G": {
+  "name": "T1 The boss is a sabre-tooth",
+  "approach": "unexpected_angle",
+  "origin": "author"
+ },
+ "H": {
+  "name": "T3 He Signs Everything",
+  "approach": "surprising_twist",
+  "origin": "author"
+ },
+ "I": {
+  "name": "Wrong Teeth",
+  "approach": "surprising_twist",
+  "origin": "breakthrough"
+ }
+}

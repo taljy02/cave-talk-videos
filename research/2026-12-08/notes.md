@@ -167,3 +167,15 @@ Stage 3 (5 specialists) → v2 revision → stage 4 (11 fresh reviewers) → sco
 are below their floors; simulation check failed; unsupported_claim_as_fact). Diagnosis A + F: the hook image is already used by UhoDbp6dsyY, and the meeting
 niche is weak (market.py "meeting": median 462, 0/97 breakouts). Both were in my own logs and I missed them. No second loop. Details: meeting-missed-mammoth.md §26–27.
 Agent calls this ad-hoc run: 2 concept + 5 stage-3 + 11 stage-4 = 18 (tokens in research/runs.jsonl).
+
+## Toxic boss concept round (paused by the owner, 2026-12-09)
+- Market (market.py "toxic", the subject's own keyword): Shorts 64 from 4 queries, emerging_opportunity, median 11,500, 9 of 38 recent Shorts ≥ 10k/day
+  (estimated). The broader "boss manager" run: 247 Shorts, competitive_healthy, median 1,400.
+- 12 angle-specific queries were logged (toxic boss/manager, weekend texts, caveman/stone-age boss, bad boss stickman, "we're a family", feedback sandwich,
+  goalposts, raising targets, sabre-tooth boss, HR protects). All rows were read. 16 competitors logged as "toxic/…". Direct hits: PbPiOVTgvjk (a Stone Age "feedback
+  sandwich", so that idea was dropped), 5tYlWbHSm84 (caveman boss texts on your day off), 4ti9H6sSFPQ (cavemen deal with bad bosses), "we're a family" (≥ 25 Shorts, saturated).
+- Round 1 (6 authored angles + 3 Breakthrough upgrades, judged blind; concepts-toxic.json): improve: Why Cave Art Has Handprints 27, Leaving already? 24,
+  Wrong Teeth 24. Reinvent: He Signs Everything 23, The Bar Moves 22, The Target Gets Heavier 21, sabre-tooth boss 21, POV list 15. Reject: "We're a family" 18.
+- Iteration: the Breakthrough agent upgraded the 3 "improve" angles (toxic/breakthrough-r2.json: "Purpose: Unknown", "Sun Still Up", "Tiny Thing").
+  **The fresh blind judge did not run**: the account hit its usage limit mid-call (logged as failed). Blind set ready: toxic/blind-angles-r2.json.
+- Paused here by the owner. Next: the new priority brief (.claude/skills/yt-studio/references/priority.md) takes over this topic.

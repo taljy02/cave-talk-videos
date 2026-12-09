@@ -39,3 +39,7 @@
 {"event": "agent", "kind": "daily", "stage": "final_review", "role": "continuity", "tokens": 120334, "status": "ok", "at": "2026-12-08T22:47:15+00:00"}
 {"event": "agent", "kind": "daily", "stage": "final_review", "role": "qc_director", "tokens": 137105, "status": "ok", "at": "2026-12-08T22:47:41+00:00"}
 {"event": "agent", "kind": "daily", "stage": "final_review", "role": "cinematic_director", "tokens": 125190, "status": "ok", "at": "2026-12-08T22:47:41+00:00"}
+{"event": "agent", "kind": "daily", "stage": "concept", "role": "creative_breakthrough", "tokens": 110866, "status": "ok", "at": "2026-12-08T22:51:52+00:00"}
+{"event": "agent", "kind": "daily", "stage": "concept", "role": "concept_judge", "tokens": 135146, "status": "ok", "at": "2026-12-08T22:53:53+00:00"}
+{"event": "agent", "kind": "daily", "stage": "concept", "role": "creative_breakthrough", "tokens": 117820, "status": "ok", "at": "2026-12-08T22:55:33+00:00"}
+{"event": "agent", "kind": "daily", "stage": "concept", "role": "concept_judge", "tokens": null, "status": "failed", "at": "2026-12-09T08:43:26+00:00"}

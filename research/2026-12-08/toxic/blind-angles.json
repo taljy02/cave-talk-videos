@@ -1,0 +1,65 @@
+[
+ {
+  "id": "A",
+  "premise": "Each time Tok beats his target, Bru carves the new, higher number on a BIGGER stone - tablet, slab, boulder - and Tok has to drag the target too; Dun brings one fish a day and never gets a new stone. Bru climbs his own boulder to carve the biggest number yet and it rolls away with him on top.",
+  "frame0": "Tok, bent double, drags a mammoth on a sled toward camera; behind him Bru holds a small tablet carved '1' with a mammoth pictogram, chisel raised.",
+  "question": "What does Tok get for beating the target?",
+  "payoff": "Tok drops TWO mammoths; Bru: 'Good!' carves a bigger slab '3'. Three mammoths plus the slab; 'Great!' waist-high stone '5'; Dun walks past with one fish: 'Thanks, Dun.' Five mammoths and a boulder; Bru climbs it to carve '10'; it rolls downhill with him: 'Ten! Ten! Teeeen...' Tok sits by the fire with Dun, who hands him half the fish: 'One fish. Every day.' Tok: 'Best work. Gets more work.' Distant thunk: tiny Bru holds up an even bigger stone."
+ },
+ {
+  "id": "B",
+  "premise": "Bru scrawls BRU over every painting Tok makes, so Tok invents proof nobody can fake: he blows red ochre over his own hand and leaves a hand stencil. Bru tries to match it with his huge mitt and the size gives him away. End card: a wall of 40,000-year-old-style hand stencils - 'That's why cave art has handprints' (a playful invented origin).",
+  "frame0": "Bru's enormous hand fills ~40% of the frame, dragging charcoal across Tok's glowing mammoth painting writing a fat 'BRU'; Tok's small hand frozen in the corner with the brush.",
+  "question": "How does Tok prove the painting is his?",
+  "payoff": "Bru: 'Nice work, me.' Montage: three paintings, three BRUs. Night: Tok blows ochre over his hand - a crisp red stencil. Morning, Ona: 'Show hand.' Bru slaps his giant hand next to it - it covers it three times over. Tok holds up his small hand. Bru: '...Team effort.' Caption '40,000 years later': a wall of red hand stencils, one fat BRU smudge in the corner. 'Sign your work. With you.'"
+ },
+ {
+  "id": "C",
+  "premise": "Every time Tok beats his target, Bru scratches it out and carves a bigger one (1 mammoth, 2, 4); Dun brings one small fish a day, 'meets expectations' and gets promoted. Tok learns the reward for great work is more work.",
+  "frame0": "A big stone tablet held by Bru reads 'TARGET: 1' with a mammoth pictogram; exhausted Tok drags in TWO mammoths.",
+  "question": "What does Tok get for doing double?",
+  "payoff": "Targets climb; Dun is crowned for 'reliability'; Tok drops the sled and holds up one fish. Bru: 'Finally. Consistent.'"
+ },
+ {
+  "id": "D",
+  "premise": "The 'toxic boss be like' POV list, Stone Age edition: four quick tropes - smoke signal on your day off, takes the biggest mammoth leg, 'my door is always open' (he has no door), 'we'll talk raises next moon' (it's always next moon).",
+  "frame0": "Big caption 'POV: your caveman boss' over Bru grinning with a mammoth leg.",
+  "question": "Which one is your boss?",
+  "payoff": "Last trope: 'raises next moon' - moon montage of 12 moons; Tok now an old man. Comment prompt: which one is yours?"
+ },
+ {
+  "id": "E",
+  "premise": "Every evening Tok tries to leave the hunt on time and Bru says 'Leaving already?' - so Tok's exits get more elaborate (bush disguise, fake mammoth), until he finds Bru sneaking out disguised as a bush too.",
+  "frame0": "Sunset; Tok tiptoeing out of the cave with his spear; Bru's head popping up from behind a rock: 'Leaving already?'",
+  "question": "Can Tok ever leave on time?",
+  "payoff": "Two bushes tiptoe past each other at the cave mouth, both freeze. Bush-Bru: 'Leaving already?'"
+ },
+ {
+  "id": "F",
+  "premise": "Bru tells Tok 'we're a family here' - and in the Stone Age he means it literally: by sunset Tok is babysitting Bru's kids, washing his mother's furs and feeding his grandad, all unpaid.",
+  "frame0": "Tok holding three screaming cave-babies, a spear and a laundry fur, while Bru gives a thumbs up: 'Family!'",
+  "question": "How far does 'family' go?",
+  "payoff": "Payday: Bru hands Tok a pebble: 'Family doesn't charge family.'"
+ },
+ {
+  "id": "G",
+  "premise": "The toxic boss is literally a sabre-tooth tiger in a bone necktie, and every time someone complains, HR (Ona) defends him: 'He brings in a lot of mammoth.'",
+  "frame0": "A sabre-tooth in a tiny bone necktie sitting behind the boss rock, a caveman sandal sticking out of its mouth; Tok in front, hand raised toward Ona at an 'HR' stone.",
+  "question": "What does it take for HR to act?",
+  "payoff": "Complaints pile up as the team shrinks; finally the sabre-tooth eats Ona's complaint tablet, and Ona says: 'We'll take this very seriously.' He is promoted."
+ },
+ {
+  "id": "H",
+  "premise": "Bru signs every painting Tok makes without looking - so Tok paints Bru asleep while the mammoth walks off; Bru signs that one too, in front of the chief, and takes all the blame.",
+  "frame0": "Bru's huge hand drags charcoal across Tok's glowing mammoth painting writing 'BRU' in fat letters; Tok's small hand frozen in the corner.",
+  "question": "How does Tok get his name back?",
+  "payoff": "Bru proudly signs the 'asleep at the hunt' painting; the chief looks: 'Yours?' Bru: 'All mine.'"
+ },
+ {
+  "id": "I",
+  "premise": "New hire Tok assumes the toxic boss is the giant sabre-tooth behind the BOSS slab and is terrified - but the tiger is a lovely manager; the real problem is smiling Bru the middle manager, who keeps saying 'quick one' and eats Tok's evenings. The toxic boss rarely has fangs; usually he has a smile.",
+  "frame0": "Extreme close-up: the sabre-tooth's head, fangs and tiny bone necktie fill ~60% of the frame, paw on a slab carved BOSS; Tok's small trembling face in the lower third, spear upside down.",
+  "question": "How bad can a boss with fangs be?",
+  "payoff": "Tiger leans in; Tok: 'First day.' Tiger slides him a haunch: 'Eat first. Work later.' Sunset; tiger points to the cave mouth: 'Go home. Family.' Bru pops up smiling: 'Quick one before you go!' Smash cut: moon high, Tok still carving, Bru: 'Quick one... quick one...' The tiger puts a paw on Bru's shoulder; Bru shrinks: '...Tomorrow is fine.' Tok to camera: 'Scary boss. Easy boss.' Nods at Bru: 'Smiley one. Watch.'"
+ }
+]
