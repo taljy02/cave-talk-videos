@@ -79,3 +79,5 @@
 {"event": "step", "kind": "daily", "name": "review_r1", "status": "fail", "note": "72/100 rejected: hook 10, prod 5, hook_stress+simulation fail, 5 blockers", "at": "2026-12-09T09:10:54+00:00"}
 {"event": "step", "kind": "daily", "name": "report", "status": "ok", "note": "toxic-boss-report.md written; none passed", "at": "2026-12-09T09:36:10+00:00"}
 {"event": "finish", "kind": "daily", "status": "partial", "note": " | missing steps: saved", "at": "2026-12-09T09:36:10+00:00"}
+{"event": "step", "kind": "daily", "name": "saved", "status": "ok", "note": "pushed e2d21f2", "at": "2026-12-09T09:36:17+00:00"}
+{"event": "finish", "kind": "daily", "status": "no_script", "note": "", "at": "2026-12-09T09:36:17+00:00"}
