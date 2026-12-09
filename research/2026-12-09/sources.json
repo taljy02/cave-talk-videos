@@ -1,0 +1,14 @@
+{
+ "day": "2026-12-09",
+ "sources": {
+  "youtube_search": "ok",
+  "youtube_channel_pages": "ok",
+  "youtube_watch_pages": "ok",
+  "youtube_trending_page": "unavailable",
+  "youtube_data_api": "missing: needs an API key (request_credential) and googleapis.com allowed in the environment",
+  "google_trends": "missing: trends.google.com not allowed by the environment network policy",
+  "reddit_discussions": "missing: reddit.com not allowed by the environment network policy",
+  "vidiq": "check in-session with vidiq_balance (MCP; absent in scheduled sessions without connectors)",
+  "youtube_analytics_own_channel": "only via vidIQ channel_analytics when the account is authorised"
+ }
+}

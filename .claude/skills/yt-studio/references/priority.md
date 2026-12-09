@@ -4,7 +4,7 @@ Set by the owner on 2026-12-09. **Every run (scheduled or by hand) works on this
 script, or in a documented "none passed" with a recommended next research direction.** When it is done, mark it
 `Status: DONE (<date>, <outcome>)` below and the normal daily topic choice resumes.
 
-Status: **OPEN**. Starting point: research/2026-12-08/notes.md, section "Toxic boss concept round (paused…)".
+Status: **DONE (none passed, 2026-12-09)** — see research/2026-12-09/toxic-boss-report.md. Starting point: research/2026-12-08/notes.md, section "Toxic boss concept round (paused…)".
 
 **The goal is not to write a script quickly.** It is to find an original, highly engaging concept with genuine audience
 demand. Never manufacture an approval: the 85/100 bar, every automatic disqualifier and the QC Director veto stay exactly as they are.
