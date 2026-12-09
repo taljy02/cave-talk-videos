@@ -1,0 +1,34 @@
+{
+ "role": "viral_strategist",
+ "scores": {
+  "topic_demand": 10
+ },
+ "evidence": {
+  "topic_demand": "credit n=75/4q median 952, 6/61 recent >=10k/day competitive_healthy (package stale 50/3,987,4/40); toxic 87/6 median 4,300 emerging_opportunity. Demand real/recent (R0ASfM_gWpc 99k/3d, xfYN1KSeWDc 312k/21d). Caveman framing no own demand. Median ~ channel baseline."
+ },
+ "issues": [
+  {
+   "severity": "major",
+   "type": "F",
+   "where": "§1/§4 'underexplored'; '~310 rows'",
+   "problem": "Missed 3rkgYmrkrz0 'CREDIT THE ANCIENT GIRLIES #cavepaintings #hands' 65k/5d and OL-ylVMz4hU Banksy caveman museum 188k/0.7d",
+   "fix": "Log both; narrow claim; add derivative-of-Banksy risk"
+  },
+  {
+   "severity": "minor",
+   "type": "F",
+   "where": "§0",
+   "problem": "stale credit stats",
+   "fix": "update"
+  },
+  {
+   "severity": "minor",
+   "type": "H",
+   "where": "§7 title 1",
+   "problem": "saturated 'My Boss Took Credit' template",
+   "fix": "unique tail e.g. 'Boss Took Credit for My Cave Painting… So I Used My Hand 🪨'"
+  }
+ ],
+ "disqualifiers": [],
+ "veto": false
+}

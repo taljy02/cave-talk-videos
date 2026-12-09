@@ -1,0 +1,27 @@
+{
+ "role": "growth",
+ "scores": {
+  "interaction": 4
+ },
+ "evidence": {
+  "interaction": "§22 pinned debate ('Bru did nothing wrong. Change my mind.') + relatable reply prompt; share line on theme; end screen to 11_j3; 24 s loop. -1: one-sided debate; series slot unresolved (j1-j5 used)."
+ },
+ "issues": [
+  {
+   "severity": "major",
+   "type": "G",
+   "where": "§22 series",
+   "problem": "Jobs series 5/5 full; 'series slot to confirm' leaves next-video path open",
+   "fix": "New jobs run Part 1/5 or standalone; end screen 11_j3 + 15_j4"
+  },
+  {
+   "severity": "minor",
+   "type": "F",
+   "where": "§22 pinned",
+   "problem": "Ironic bait, obvious answer",
+   "fix": "'Museum says Purpose: ?. Who gets the credit, the hand or the signature? Tok or Bru 👇'"
+  }
+ ],
+ "disqualifiers": [],
+ "veto": false
+}

@@ -1,0 +1,41 @@
+{
+ "role": "packaging",
+ "scores": {
+  "packaging": 11
+ },
+ "evidence": {
+  "packaging": "Titles 58/53/40 chars; title 1 leads with proven phrase; 3 covers distinct. Covers unrendered (face>=35% unverified); titles 2-3 don't lead with a searched phrase."
+ },
+ "issues": [
+  {
+   "severity": "major",
+   "type": "F",
+   "where": "title 3",
+   "problem": "'boss signs your work' not searched",
+   "fix": "'When Your Boss Takes Credit for Your Work 🪨 #shorts'"
+  },
+  {
+   "severity": "major",
+   "type": "F",
+   "where": "title 2",
+   "problem": "leads 'Caveman'; 'Big Mistake' overpromises revenge",
+   "fix": "'Boss Stole My Credit… Wrong Hand 🪨 #shorts'"
+  },
+  {
+   "severity": "minor",
+   "type": "D",
+   "where": "title 1 + cover 1",
+   "problem": "repeat 'signed it'; Tok signs a new wall",
+   "fix": "cover text 'MINE.'"
+  },
+  {
+   "severity": "minor",
+   "type": "D",
+   "where": "§8",
+   "problem": "covers unrendered",
+   "fix": "render and measure"
+  }
+ ],
+ "disqualifiers": [],
+ "veto": false
+}

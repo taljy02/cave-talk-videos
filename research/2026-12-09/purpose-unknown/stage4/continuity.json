@@ -1,0 +1,76 @@
+{
+ "role": "continuity",
+ "scores": {},
+ "evidence": {
+  "beatcheck": "0 errors",
+  "stage3_fixed": "8/9"
+ },
+ "first_guess_t": 10.0,
+ "continuity_problems": [
+  "15.5 Bru smaller than Tok",
+  "23 s marker aims at BRU not label",
+  "0 s B occluded",
+  "§0 reveal row stale",
+  "§13 times stale"
+ ],
+ "issues": [
+  {
+   "severity": "blocker",
+   "type": "A",
+   "where": "15.5",
+   "problem": "Bru smaller than Tok; no hands for 2.5x",
+   "fix": "Bru tallest, mitt 2.5x"
+  },
+  {
+   "severity": "blocker",
+   "type": "A",
+   "where": "23",
+   "problem": "marker on BRU not label",
+   "fix": "aim at label"
+  },
+  {
+   "severity": "blocker",
+   "type": "A",
+   "where": "0",
+   "problem": "'full BR' but B occluded",
+   "fix": "fist past B"
+  },
+  {
+   "severity": "blocker",
+   "type": "A",
+   "where": "§0 reveal table",
+   "problem": "stale 20-24 'Purpose: known.'",
+   "fix": "19-24, 'Tok.' 21.5"
+  },
+  {
+   "severity": "major",
+   "type": "C",
+   "where": "10.0",
+   "problem": "mitt beside stencil spoils gag",
+   "fix": "mitt out of frame until 11"
+  },
+  {
+   "severity": "major",
+   "type": "A",
+   "where": "§13",
+   "problem": "times contradict beats",
+   "fix": "S3 9-19, S4 19-24"
+  },
+  {
+   "severity": "minor",
+   "type": "A",
+   "where": "9->10",
+   "problem": "stencil jumps sides",
+   "fix": "keep side"
+  },
+  {
+   "severity": "minor",
+   "type": "A",
+   "where": "15.5",
+   "problem": "no tribe for 'ooh'",
+   "fix": "silhouettes"
+  }
+ ],
+ "disqualifiers": [],
+ "veto": false
+}

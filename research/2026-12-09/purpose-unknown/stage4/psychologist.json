@@ -1,0 +1,48 @@
+{
+ "role": "psychologist",
+ "scores": {
+  "emotion_shareability": 10
+ },
+ "evidence": {
+  "emotion_shareability": "Injustice earned fast (0-4 s); share moment 11-15.5 palm fit. Relatability weaker: Bru reads as coworker not boss; no truth line, office frame only in title; hand-fit proof is wish-fulfilment, not recognition; museum close reads bittersweet and dampens triumph."
+ },
+ "issues": [
+  {
+   "severity": "major",
+   "type": "H",
+   "where": "19-24 + whole",
+   "problem": "No one-line truth; takeaway ambiguous",
+   "fix": "Burned caption/line e.g. label edits to 'Purpose: proof.'"
+  },
+  {
+   "severity": "major",
+   "type": "H",
+   "where": "1.3 / cast",
+   "problem": "Bru not a boss; Dun is the boss; title mismatch",
+   "fix": "Recast Dun or retitle coworker/manager"
+  },
+  {
+   "severity": "minor",
+   "type": "H",
+   "where": "§22",
+   "problem": "debate needs Bru sympathy",
+   "fix": "Lead with 'Has someone presented your work as theirs?'"
+  },
+  {
+   "severity": "minor",
+   "type": "D",
+   "where": "15.5",
+   "problem": "three similar figures unclear",
+   "fix": "Ona grips small Tok; haunch slides clearly"
+  },
+  {
+   "severity": "minor",
+   "type": "G",
+   "where": "§0 vs beats 21.5",
+   "problem": "'Purpose: known.' vs 'Tok.'",
+   "fix": "Use 'Tok.'"
+  }
+ ],
+ "disqualifiers": [],
+ "veto": false
+}

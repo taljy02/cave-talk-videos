@@ -1,0 +1,34 @@
+{
+ "role": "retention",
+ "scores": {
+  "retention": 14
+ },
+ "evidence": {
+  "retention": "New info every 0.5-3 s across both v4 boards; guard's hand matches frame-0 fist for loop. 4/5 stage-3 issues fixed; 3.4 s eye-dart still unboarded. Weakest: 11-14 locked shot, 19-21.5 label read."
+ },
+ "issues": [
+  {
+   "severity": "minor",
+   "type": "G",
+   "where": "2.4-4.0",
+   "problem": "bite/eye-dart to bison slab unboarded",
+   "fix": "Add 3.4 s MCU with slab in eyeline"
+  },
+  {
+   "severity": "minor",
+   "type": "B",
+   "where": "11-14",
+   "problem": "3 s locked shot may sit static",
+   "fix": "Mitt lifts by 12.0"
+  },
+  {
+   "severity": "minor",
+   "type": "B",
+   "where": "19-21.5",
+   "problem": "2.5 s static label card",
+   "fix": "Start push at 19 s or footstep cue ~20.3"
+  }
+ ],
+ "disqualifiers": [],
+ "veto": false
+}

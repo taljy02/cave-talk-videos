@@ -1,0 +1,36 @@
+{
+ "role": "fact_checker",
+ "scores": {},
+ "evidence": {
+  "evidence_py": "pass",
+  "market": "toxic matches; credit now 75/4 952 6/61 (package stale); handprint stencil 68/4 785 competitive_healthy (package stale)",
+  "competitors": "14 logged rows match",
+  "video_claims": "none; label vague and true",
+  "stage3_fixed": "#2-#5 fixed; #1 partly"
+ },
+ "issues": [
+  {
+   "severity": "major",
+   "type": "F",
+   "where": "§4",
+   "problem": "3rkgYmrkrz0 and OL-ylVMz4hU unlogged yet 'underexplored' claimed",
+   "fix": "Log both; qualify claim"
+  },
+  {
+   "severity": "minor",
+   "type": "F",
+   "where": "§0",
+   "problem": "stale stats",
+   "fix": "paste current market.py"
+  },
+  {
+   "severity": "minor",
+   "type": "F",
+   "where": "§4,§24",
+   "problem": "~310 rows overstated",
+   "fix": "~290"
+  }
+ ],
+ "disqualifiers": [],
+ "veto": false
+}

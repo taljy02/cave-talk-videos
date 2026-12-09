@@ -1,0 +1,86 @@
+{
+ "scores": {
+  "retention": 14,
+  "packaging": 11,
+  "emotion_shareability": 10,
+  "topic_demand": 10,
+  "story_originality": 8,
+  "hook": 10,
+  "production_feasibility": 5,
+  "interaction": 4
+ },
+ "evidence": {
+  "retention": "New info every 0.5-3 s across both v4 boards; guard's hand matches frame-0 fist for loop. 4/5 stage-3 issues fixed; 3.4 s eye-dart still unboarded. Weakest: 11-14 locked shot, 19-21.5 label read.",
+  "packaging": "Titles 58/53/40 chars; title 1 leads with proven phrase; 3 covers distinct. Covers unrendered (face>=35% unverified); titles 2-3 don't lead with a searched phrase.",
+  "emotion_shareability": "Injustice earned fast (0-4 s); share moment 11-15.5 palm fit. Relatability weaker: Bru reads as coworker not boss; no truth line, office frame only in title; hand-fit proof is wish-fulfilment, not recognition; museum close reads bittersweet and dampens triumph.",
+  "topic_demand": "credit n=75/4q median 952, 6/61 recent >=10k/day competitive_healthy (package stale 50/3,987,4/40); toxic 87/6 median 4,300 emerging_opportunity. Demand real/recent (R0ASfM_gWpc 99k/3d, xfYN1KSeWDc 312k/21d). Caveman framing no own demand. Median ~ channel baseline.",
+  "story_originality": "8 spoken words; 'Mine.' escalates x3; every setup pays (haunch, BR/BRU, 'Tok.' answers 'Purpose: ?'). No wording overlap with \u00a74 titles (two competitors unwatched). -: Boss vs cast mismatch; voice.md narrator dropped.",
+  "hook": "Measured from draw_boards_v4.py f1: fist 10% of frame, Tok arm 8.2% (declared 35%/22%); 'BR' 75% hidden; frame 0 two anonymous tan blocks until 1.3-2.4 s",
+  "production_feasibility": "~17 new hand-coded assets, rig change for Bru 2.5x hands; engine not in container",
+  "interaction": "\u00a722 pinned debate ('Bru did nothing wrong. Change my mind.') + relatable reply prompt; share line on theme; end screen to 11_j3; 24 s loop. -1: one-sided debate; series slot unresolved (j1-j5 used)."
+ },
+ "disqualifiers": [],
+ "qc_director_veto": false,
+ "concept": "research/2026-12-08/concepts-toxic-r2.json",
+ "beats": "research/2026-12-09/purpose-unknown.beats.json",
+ "package": "research/2026-12-09/purpose-unknown.md",
+ "research_dir": "research/2026-12-09",
+ "checks": {
+  "hook_stress": {
+   "pass": false,
+   "evidence": "Q2 fails as boarded (10%/8%, B hidden); Q3 borderline (theft reads ~1.5 s)"
+  },
+  "simulation": {
+   "pass": false,
+   "evidence": "1.3 s snap-zoom-out impossible with cam() (slab moves wall->hands); 23 s guard hand copies Bru's 2.5x fist"
+  }
+ },
+ "estimate": {
+  "premium": {
+   "tasks": {
+    "research": 0,
+    "scriptwriting": 0.5,
+    "image_generation": 8,
+    "video_generation": 0,
+    "voiceover": 0.5,
+    "editing": 5.5,
+    "sound_design": 1.5,
+    "quality_control": 1
+   },
+   "hours": 17.0,
+   "quality": "all hand drawings + rig, grades (QC requote 17 h)"
+  },
+  "optimised": {
+   "tasks": {
+    "research": 0,
+    "scriptwriting": 0.5,
+    "image_generation": 5.5,
+    "video_generation": 0,
+    "voiceover": 0.5,
+    "editing": 4.5,
+    "sound_design": 1.5,
+    "quality_control": 1
+   },
+   "hours": 13.5,
+   "quality": "shared hand rig (QC requote 13 h)"
+  },
+  "simplified": {
+   "tasks": {
+    "research": 0,
+    "scriptwriting": 0.5,
+    "image_generation": 4,
+    "video_generation": 0,
+    "voiceover": 0.5,
+    "editing": 3.5,
+    "sound_design": 1,
+    "quality_control": 1
+   },
+   "hours": 10.5,
+   "quality": "fewer hand variants, flat museum card (QC requote 10 h)",
+   "concept_intact": true
+  },
+  "chosen": "optimised"
+ },
+ "budget_h": 8,
+ "budget_approved_h": null
+}

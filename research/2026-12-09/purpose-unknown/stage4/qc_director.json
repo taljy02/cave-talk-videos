@@ -1,0 +1,52 @@
+{
+ "role": "qc_director",
+ "scores": {
+  "hook": 10,
+  "production_feasibility": 5
+ },
+ "evidence": {
+  "hook": "Measured from draw_boards_v4.py f1: fist 10% of frame, Tok arm 8.2% (declared 35%/22%); 'BR' 75% hidden; frame 0 two anonymous tan blocks until 1.3-2.4 s",
+  "production_feasibility": "~17 new hand-coded assets, rig change for Bru 2.5x hands; engine not in container"
+ },
+ "checks": {
+  "hook_stress": {
+   "pass": false,
+   "evidence": "Q2 fails as boarded (10%/8%, B hidden); Q3 borderline (theft reads ~1.5 s)"
+  },
+  "simulation": {
+   "pass": false,
+   "evidence": "1.3 s snap-zoom-out impossible with cam() (slab moves wall->hands); 23 s guard hand copies Bru's 2.5x fist"
+  }
+ },
+ "requote": {
+  "premium": 17,
+  "optimised": 13,
+  "simplified": 10,
+  "notes": "17 assets x0.4 h + rig 1 h + ~25 timed events 2 h + 3 renders 1 h; all >8 h"
+ },
+ "issues": [
+  {
+   "severity": "blocker",
+   "type": "C",
+   "where": "0-1.3 s",
+   "problem": "stage-3 frame-0 fix claimed but not done; size_frac overstated",
+   "fix": "fist >=25%, BR clear, forearm >=20%; re-measure"
+  },
+  {
+   "severity": "major",
+   "type": "E",
+   "where": "1.3 s",
+   "problem": "snap-zoom impossible with cam()",
+   "fix": "hard cut"
+  },
+  {
+   "severity": "minor",
+   "type": "D",
+   "where": "23 s",
+   "problem": "guard hand = Bru fist",
+   "fix": "normal scale + cuff"
+  }
+ ],
+ "disqualifiers": [],
+ "veto": false
+}

@@ -1,0 +1,66 @@
+{
+ "role": "cinematic_director",
+ "scores": {},
+ "evidence": {},
+ "clarity": {
+  "1": "yes",
+  "2": "yes",
+  "3": "yes",
+  "4": "yes",
+  "5": "no - 19-21.5 wide and 21.5 insert show same stencil+label; 4 s no new image",
+  "6": "yes"
+ },
+ "issues": [
+  {
+   "severity": "blocker",
+   "type": "D",
+   "where": "21.5-23.0",
+   "problem": "repeats 19 s image",
+   "fix": "child visitor's palm raised beside stencil while VO 'Tok.'"
+  },
+  {
+   "severity": "major",
+   "type": "D",
+   "where": "10,15.5,17",
+   "problem": "Bru/Tok same silhouette; 15.5 Bru smallest",
+   "fix": "lock silhouettes; redraw 15.5"
+  },
+  {
+   "severity": "major",
+   "type": "D",
+   "where": "9.0",
+   "problem": "stencil floats, wall not established",
+   "fix": "put on wall plane"
+  },
+  {
+   "severity": "major",
+   "type": "E",
+   "where": "all",
+   "problem": "no speed/easing",
+   "fix": "duration+ease per move"
+  },
+  {
+   "severity": "minor",
+   "type": "E",
+   "where": "§13",
+   "problem": "motion blur/particles not engine features",
+   "fix": "sprites"
+  },
+  {
+   "severity": "minor",
+   "type": "D",
+   "where": "11",
+   "problem": "'overhead' of a wall",
+   "fix": "frontal locked"
+  },
+  {
+   "severity": "minor",
+   "type": "D",
+   "where": "1.3,17",
+   "problem": "Bru hand 1.3-2x not 2.5x",
+   "fix": "redraw"
+  }
+ ],
+ "disqualifiers": [],
+ "veto": false
+}
