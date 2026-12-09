@@ -5,7 +5,7 @@
  "agents": "ok (27 calls, 2 failed)",
  "files_saved": "ok",
  "report": "ok",
- "github_sync": "ok",
+ "github_sync": "FAIL research/ differs from origin/main (not pushed)",
  "duplicates_prevented": "ok (0 refused)",
  "final_status": "no_script"
 }

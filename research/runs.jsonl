@@ -81,3 +81,4 @@
 {"event": "finish", "kind": "daily", "status": "partial", "note": " | missing steps: saved", "at": "2026-12-09T09:36:10+00:00"}
 {"event": "step", "kind": "daily", "name": "saved", "status": "ok", "note": "pushed e2d21f2", "at": "2026-12-09T09:36:17+00:00"}
 {"event": "finish", "kind": "daily", "status": "no_script", "note": "", "at": "2026-12-09T09:36:17+00:00"}
+{"event": "preflight", "kind": "daily", "status": "ok", "checks": {"research_writable": "ok", "youtube_search": "ok (25 results)", "git_remote": "ok"}, "at": "2026-12-09T16:47:54+00:00"}
