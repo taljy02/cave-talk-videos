@@ -5,6 +5,23 @@ description: Daily YouTube viral-intelligence and script-production pipeline for
 
 # YT Studio — research → script → review → approve
 
+## North star (owner's final direction, 2026-12-09 — overrides anything below that conflicts)
+The goal is **excellent videos that get made and published**, not research volume. Success = videos shipped, retention,
+shares, engagement, channel growth — never searches, agents, reports or tokens.
+- **Create first, analyse second.** Start each run by inventing ideas from the cast, brand and everyday 20-something life;
+  use research only to sanity-check demand and avoid copying (≤ 6 searches). Be original, not trend-chasing.
+- **The first 2 seconds decide everything.** An idea needs a frame-0 image that makes a stranger stop, feel, laugh or wonder.
+- **Simple beats complicated.** One clear idea, executed with real care in picture, sound and timing. Cheap to make is a feature.
+- **Kill average ideas fast.** If no concept is clearly strong after one round, stop and save the salvage — don't revise an
+  average idea through more rounds. At most one revise loop on a script, ever.
+- **Spend little.** Target ≤ 1M subagent tokens per run: one concept judge, the stage-3 five, one final board. Skip the
+  stage-2b panel unless the concept is borderline. Don't buy certainty about virality — it doesn't exist.
+- **Once an idea is strong and approved, stop analysing and make it.** A run that leaves an approved, makeable script beats
+  three runs of research.
+- **Learn from real viewers.** After publishing, pull our own analytics where authorised (step 4) and let real retention,
+  shares and growth outrank reviewer predictions in the ledger lessons.
+- **No more architecture.** Don't add scripts, gates or agents; improve the videos.
+
 Quality over quantity: **if nothing reaches 85/100, deliver no script** and say why.
 Never fabricate data, sources, quotes, stats or reviews. Label every number *verified* (read from a source) or *estimate*.
 
