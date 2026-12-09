@@ -29,4 +29,15 @@ Use these skills in every session. They are installed in `.claude/skills/`.
 
 8. **impeccable**: design quality for anything built in HTML: HyperFrames scenes, title cards, covers, report pages. Video craft rules (brand.md, North star) still come first.
 
+9. **OmniRoute** (`omni-*` and `cli-*` skills): when a cheap model call is useful, route it through OmniRoute instead of spawning extra Claude agents.
+   - Use it only if a server is reachable at `$OMNIROUTE_BASE_URL` (default `http://localhost:20128`). None runs in the cloud container by default. If none is up, say so in one line and carry on.
+   - Never use OmniRoute output for scoring, gatekeeping or the 85/100 decision. Label it as free-model output.
+   - Starting one in a cloud session (tested 2026-12-09):
+     ```bash
+     npm install --prefix "$SCRATCH/omni" --ignore-scripts --include=optional omniroute
+     # run in the background; Node needs these two variables to use the container's proxy
+     NODE_USE_ENV_PROXY=1 NODE_EXTRA_CA_CERTS=/root/.ccr/ca-bundle.crt "$SCRATCH/omni/node_modules/.bin/omniroute" serve --no-open --no-tray
+     ```
+   - The owner removed the Groq and NVIDIA connections on 2026-12-09. Don't add any provider without the owner asking. Keys go only in the environment's network secrets, never pasted.
+
 The video work itself follows `.claude/skills/yt-studio/SKILL.md`, North star first.
