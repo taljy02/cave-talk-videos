@@ -15,4 +15,8 @@ Use these skills in every session. They are installed in `.claude/skills/`.
    - Only hosts allowed by the environment's network load (www.youtube.com yes; images on i.ytimg.com no).
    - Never log in, post, or submit a form on the owner's behalf without asking.
 
+5. **last30days**: use it when recent audience talk about a topic helps a video idea.
+   - In scheduled runs, one last30days run counts as one of the run's six searches. Use `--quick`.
+   - No API keys are configured. Reddit and Hacker News only work if their hosts are allowed in the environment's network. If a run returns no data, say so and move on.
+
 The video work itself follows `.claude/skills/yt-studio/SKILL.md`, North star first.

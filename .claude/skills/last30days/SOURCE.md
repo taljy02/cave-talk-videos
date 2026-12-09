@@ -1,0 +1,1 @@
+Source: https://github.com/mvanhorn/last30days-skill (commit 7b4eb89, v4.9.0), MIT (LICENSE). Installed skills/last30days without assets/ (14 MB of demo images/audio, not used by the engine). No API keys are configured.
