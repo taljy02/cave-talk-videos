@@ -1,0 +1,49 @@
+{
+ "role": "retention",
+ "scores": {
+  "retention": 13
+ },
+ "evidence": {
+  "retention": "Something changes at least every 1.5 s to 12 s; the 12 s reveal, 15 s fit, 16.5 s verdict, 18 s line and 20 s museum re-hook keep paying off; guard hand matches the frame-0 fist for the loop. Two r3 fixes are in the beats but not redrawn; 20-24 s is the softest stretch."
+ },
+ "issues": [
+  {
+   "severity": "minor",
+   "type": "G",
+   "where": "20-24 s board",
+   "problem": "Large grey handprint still drawn over the stencil",
+   "fix": "Only a faded grey 'BRU' smear beside a fully visible stencil"
+  },
+  {
+   "severity": "minor",
+   "type": "G",
+   "where": "4.0 s board",
+   "problem": "Tok drawn front-on, slab in front",
+   "fix": "Back of head to camera, slab at the small of his back, mitt over shoulder"
+  },
+  {
+   "severity": "minor",
+   "type": "C",
+   "where": "5.0 s board",
+   "problem": "Palm on head reads as a hat",
+   "fix": "Palm beside face at eye level, eyes on palm"
+  },
+  {
+   "severity": "minor",
+   "type": "B",
+   "where": "20-24 s",
+   "problem": "4 s near-static; VO at 22.5 s; swipe ~21.5 s",
+   "fix": "VO at 21.5 s or insert cut at 21.5 s"
+  },
+  {
+   "severity": "minor",
+   "type": "G",
+   "where": "3.4-4.0 s",
+   "problem": "No board for the eye-dart set-up",
+   "fix": "Add a frame with the next painting in Tok's eyeline"
+  }
+ ],
+ "disqualifiers": [],
+ "veto": false,
+ "independent": true
+}
