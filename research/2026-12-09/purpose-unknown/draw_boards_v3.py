@@ -70,7 +70,7 @@ def negative_stencil(d, cx, cy, s):
 def f1(d):  # 0.0 s ECU: fist with charcoal cuts BR through Tok's wet mammoth; Tok's arm + brush bottom-left
     d.rectangle([0, 0, W, H], fill=WALL); mammoth(d, 170, 420, 560)
     d.line([(560, 1240), (720, 1120)], fill=OCH, width=14); d.line([(700, 1135), (705, 1290)], fill=OCH, width=10)  # wet stroke + drip
-    d.rectangle([-20, 1330, 520, 1470], fill=SKIN, outline=INK, width=10)  # Tok's forearm from frame-left
+    d.polygon([(300, 1920), (470, 1920), (600, 1330), (500, 1290)], fill=SKIN, outline=INK)  # Tok's forearm from the bottom edge
     palm(d, 560, 1300, 230, SKIN, rot=60, fist=True); d.line([(600, 1280), (720, 1130)], fill='#7a4b2a', width=22)  # Tok's brush
     d.text((150, 760), 'BR', font=font(300), fill=CHAR)
     d.line([(-60, 760), (140, 980)], fill=SKIN, width=200)  # Bru's wrist entering from x<0
@@ -87,14 +87,16 @@ def f2(d):  # 1.3 s staggered MS
     caption(d, 'MINE.', 160)
     return '1.3 s', "snap-zoom out: Bru presents (face above slab), Ona 'Mm.', Tok gapes (foreground)"
 
-def f3(d):  # 4.0 s Tok hides painting behind his back; fist signs it anyway
+def f3(d):  # 4.0 s Tok 3/4 from behind, painting held behind his back; mitt reaches over his shoulder and signs it
     d.rectangle([0, 0, W, H], fill=WALL)
-    d.ellipse([360, 330, 620, 590], fill=SKIN, outline=INK, width=12)  # back of Tok's head
-    d.rounded_rectangle([330, 590, 650, 1100], radius=60, fill=TAN, outline=INK, width=12)
-    d.rectangle([300, 980, 700, 1240], fill=CREAM, outline=INK, width=10); mammoth(d, 330, 1040, 170, lw=6)
-    d.text((470, 1080), 'BRU', font=font(110), fill=CHAR)
-    palm(d, 760, 1060, 330, SKIN, rot=-20, fist=True); d.line([(740, 990), (690, 1100)], fill=CHAR, width=26)
-    return '4.0 s', "Dutch tilt: Tok hides the next painting behind his back - BRU lands on it anyway"
+    d.ellipse([330, 330, 590, 590], fill=SKIN, outline=INK, width=12); d.ellipse([340, 420, 380, 470], fill=SKIN, outline=INK, width=6)
+    d.rounded_rectangle([300, 590, 640, 1120], radius=60, fill=TAN, outline=INK, width=12)
+    d.rectangle([280, 860, 680, 1110], fill=CREAM, outline=INK, width=10); mammoth(d, 310, 910, 160, lw=6)
+    d.line([(300, 990), (250, 920)], fill=SKIN, width=40); d.line([(640, 990), (700, 920)], fill=SKIN, width=40)
+    d.text((450, 940), 'BRU', font=font(110), fill=CHAR)
+    d.line([(900, 380), (720, 840)], fill=SKIN, width=120); palm(d, 690, 900, 330, SKIN, rot=-25, fist=True)
+    d.line([(640, 860), (590, 960)], fill=CHAR, width=26)
+    return '4.0 s', "15 deg tilt, Tok 3/4 from behind hides the painting behind his back - Bru's mitt reaches over his shoulder and signs it"
 
 def f4(d):  # 5.0 s night: firelit face behind raised palm
     d.rectangle([0, 0, W, H], fill=NIGHT); d.ellipse([700, 1250, 980, 1560], fill=OCH)
@@ -104,7 +106,7 @@ def f4(d):  # 5.0 s night: firelit face behind raised palm
 
 def f5(d):  # 6.0 s profile: palm flat on the wall, bone pipe, mist cone aside
     d.rectangle([0, 0, W, H], fill=NIGHT); d.rectangle([700, 150, 940, 1550], fill=WALL)
-    d.polygon([(560, 760), (700, 520), (700, 1000)], fill=RED)
+    d.polygon([(600, 760), (700, 640), (700, 880)], fill=RED)
     face(d, 330, 760, 170, 'o', fill='#e0a060'); d.line([(470, 770), (600, 760)], fill=CREAM, width=26)
     d.line([(420, 930), (650, 900)], fill='#e0a060', width=70); palm(d, 690, 900, 230, '#e0a060', rot=90)
     return '6.0 s', "profile: palm flat on wall, bone pipe 'pff', red mist cone beside the hand"
@@ -138,7 +140,8 @@ def f10(d):  # 16.5 s WS: Ona raises Tok's arm; haunch slides to him
     face(d, 300, 760, 100, 'smile', fill=CREAM); body(d, 300, 860, 560, fill=CREAM, arms=[(360, 960, 470, 560)])
     face(d, 560, 820, 110, 'smile'); body(d, 560, 930, 560, arms=[(520, 1000, 480, 520)])
     palm(d, 480, 470, 140, SKIN)
-    d.ellipse([700, 1360, 920, 1500], fill=OCH, outline=INK, width=10); d.line([(860, 1430), (980, 1430)], fill=INK, width=8)
+    d.ellipse([560, 1330, 860, 1520], fill='#a8452a', outline=INK, width=10); d.line([(820, 1425), (930, 1400)], fill=CREAM, width=34)
+    d.ellipse([905, 1380, 950, 1420], fill=CREAM); d.line([(880, 1460), (780, 1460)], fill=INK, width=6)  # haunch sliding toward Tok
     return '16.5 s', "WS: Ona raises Tok's arm to the tribe; haunch slides to him"
 
 def f11(d):  # 18 s MCU Bru deadpan, looking at his own mitt
@@ -150,7 +153,7 @@ def f11(d):  # 18 s MCU Bru deadpan, looking at his own mitt
 def f12(d):  # 20-24 s museum: small negative stencil + hand-shaped charcoal smear (2.5x) + faded BRU + label
     d.rectangle([0, 0, W, H], fill=MUS); d.rectangle([80, 220, 860, 1180], fill=WALL)
     negative_stencil(d, 260, 760, 260)
-    palm(d, 600, 720, 560, '#8f857a', outline='#8f857a', lw=2); d.text((500, 1030), 'BRU', font=font(90), fill='#8f857a')
+    palm(d, 560, 720, 520, '#8f857a', outline='#8f857a', lw=2, rot=-12); d.text((470, 1030), 'BRU', font=font(90), fill='#8f857a')
     d.rectangle([90, 1230, 850, 1520], fill=CREAM, outline=INK, width=6)
     for i, t in enumerate(('Hand stencil.', 'Very old.', 'Purpose: ?')): d.text((130, 1250 + i*88), t, font=font(76), fill=INK)
     return '20-24 s', "museum: small negative stencil, faded BRU smear; label; VO 'Purpose: known.' 22.5 s"

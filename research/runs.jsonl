@@ -54,3 +54,8 @@
 {"event": "agent", "kind": "daily", "stage": "creative_panel", "role": "retention_r2", "tokens": 115273, "status": "ok", "model": "claude-opus-5-5", "in_tokens": null, "out_tokens": null, "at": "2026-12-09T08:58:55+00:00"}
 {"event": "agent", "kind": "daily", "stage": "creative_panel", "role": "cinematic_director_r2", "tokens": 113867, "status": "ok", "model": "claude-opus-5-5", "in_tokens": null, "out_tokens": null, "at": "2026-12-09T08:59:26+00:00"}
 {"event": "agent", "kind": "daily", "stage": "creative_panel", "role": "retention_r3", "tokens": 103129, "status": "ok", "model": "claude-opus-5-5", "in_tokens": null, "out_tokens": null, "at": "2026-12-09T09:01:14+00:00"}
+{"event": "agent", "kind": "daily", "stage": "creative_panel", "role": "cinematic_director_r3", "tokens": 106637, "status": "ok", "model": "claude-opus-5-5", "in_tokens": null, "out_tokens": null, "at": "2026-12-09T09:02:02+00:00"}
+{"event": "step", "kind": "daily", "name": "research", "status": "ok", "note": "toxic-boss subject research: 8 new logged queries, market runs per subject keyword, all rows read", "at": "2026-12-09T09:03:49+00:00"}
+{"event": "step", "kind": "daily", "name": "market", "status": "ok", "note": "credit competitive_healthy 50/3 med 987; toxic 87/6 med 4,300", "at": "2026-12-09T09:03:49+00:00"}
+{"event": "step", "kind": "daily", "name": "concepts", "status": "ok", "note": "resumed r2 judge: Purpose: Unknown 28/35 approve; stage-2b panel passed after 3 rounds", "at": "2026-12-09T09:03:49+00:00"}
+{"event": "step", "kind": "daily", "name": "script", "status": "ok", "note": "beats 25.0 s beatcheck 0 errors; package evidence 0 errors", "at": "2026-12-09T09:03:49+00:00"}

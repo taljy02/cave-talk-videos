@@ -1,0 +1,60 @@
+{
+ "role": "cinematic_director",
+ "round": 3,
+ "earlier_issues": {
+  "A2 theft": "fixed",
+  "night stencil making": "fixed",
+  "payoff match": "fixed",
+  "museum print/smear": "mostly fixed (thumb in UI band)",
+  "night hand owner": "fixed",
+  "guard hand": "fixed"
+ },
+ "clarity": {
+  "1": "yes",
+  "2": "yes",
+  "3": "yes: giant fist defacing a wet painting",
+  "4": "yes: lid lift, palm fits, Ona raises Tok's arm",
+  "5": "yes (4.0 s closest to a repeat)",
+  "6": "yes: low angle, Dutch, profile, overhead, insert, match-cut loop"
+ },
+ "issues": [
+  {
+   "severity": "major",
+   "type": "B",
+   "where": "4.0 s",
+   "problem": "'Hides behind his back' doesn't read",
+   "fix": "3/4 back view, slab behind back, mitt over shoulder, 15° tilt"
+  },
+  {
+   "severity": "major",
+   "type": "C",
+   "where": "museum",
+   "problem": "Smear thumb in the UI band",
+   "fix": "Thumb inward / x+w<860"
+  },
+  {
+   "severity": "minor",
+   "type": "F",
+   "where": "0 s",
+   "problem": "Tok's hand floats",
+   "fix": "Forearm from the bottom edge >= 20% height"
+  },
+  {
+   "severity": "minor",
+   "type": "C",
+   "where": "6 s",
+   "problem": "Mist cone not from the pipe",
+   "fix": "Cone from pipe tip over the hand edge"
+  },
+  {
+   "severity": "minor",
+   "type": "F",
+   "where": "16.5 s",
+   "problem": "Haunch tiny blob",
+   "fix": "Bone-and-meat, 2x, moving toward Tok"
+  }
+ ],
+ "pass": true,
+ "veto": false,
+ "independent": true
+}
