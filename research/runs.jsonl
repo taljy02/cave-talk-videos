@@ -64,3 +64,4 @@
 {"event": "agent", "kind": "daily", "stage": "script", "role": "fact_checker", "tokens": 117982, "status": "ok", "model": "claude-opus-5-5", "in_tokens": null, "out_tokens": null, "at": "2026-12-09T09:05:02+00:00"}
 {"event": "agent", "kind": "daily", "stage": "script", "role": "continuity", "tokens": 114951, "status": "ok", "model": "claude-opus-5-5", "in_tokens": null, "out_tokens": null, "at": "2026-12-09T09:06:05+00:00"}
 {"event": "agent", "kind": "daily", "stage": "script", "role": "qc_director", "tokens": 121567, "status": "ok", "model": "claude-opus-5-5", "in_tokens": null, "out_tokens": null, "at": "2026-12-09T09:06:05+00:00"}
+{"event": "step", "kind": "daily", "name": "revise", "status": "ok", "note": "v2 beats 24 s + v4 boards + package v2", "at": "2026-12-09T09:07:57+00:00"}
