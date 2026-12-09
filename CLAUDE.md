@@ -38,6 +38,9 @@ Use these skills in every session. They are installed in `.claude/skills/`.
      # run in the background; Node needs these two variables to use the container's proxy
      NODE_USE_ENV_PROXY=1 NODE_EXTRA_CA_CERTS=/root/.ccr/ca-bundle.crt "$SCRATCH/omni/node_modules/.bin/omniroute" serve --no-open --no-tray
      ```
-   - The owner removed the Groq and NVIDIA connections on 2026-12-09. Don't add any provider without the owner asking. Keys go only in the environment's network secrets, never pasted.
+   - The owner approved Groq and NVIDIA (reconnected 2026-12-09). Their keys live in the environment's network secrets and the proxy injects them, so pass `proxy-injected` as the key:
+     `omniroute setup --add-provider --provider groq --api-key proxy-injected --non-interactive` (same for `nvidia`).
+     Then e.g. `omniroute chat "prompt" --model groq/openai/gpt-oss-120b` or `--model nvidia/mistralai/mistral-large-4-1t-a52b`.
+   - Add no other provider unless the owner asks. Keys go only in the network secrets, never pasted.
 
 The video work itself follows `.claude/skills/yt-studio/SKILL.md`, North star first.
