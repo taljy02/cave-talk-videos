@@ -1,0 +1,1 @@
+Source: https://github.com/arjun988/blender-skills (commit 904f095, v1.3.0), MIT (LICENSE). Installed 11 animation-related skills plus the shared references/ folder: blender-director animation camera-cinematography lighting cartoon-style stylized-style character-artist rigging stop-motion-craft-style compositing rendering references.

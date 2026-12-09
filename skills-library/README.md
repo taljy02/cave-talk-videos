@@ -6,7 +6,7 @@ Every skill this project uses, in one place.
 - **One-file backup** of all of them: `skills-library/all-skills.zip`. Unzip into any project's `.claude/skills/` to reuse them.
 - Each pack's source, version and licence: the `SOURCE.md` / `LICENSE` inside its folder.
 
-Total: 101 skills.
+Total: 112 skills.
 
 ## Video pipeline (this channel) (2)
 
@@ -140,6 +140,24 @@ Total: 101 skills.
 | [`claudex-route`](../.claude/skills/claudex-route/SKILL.md) | Recommend a model and a scoped handoff for a task in Claude Code or Codex. Use when choosing who should handle a task, seeking a second opin |
 | [`codex-build`](../.claude/skills/codex-build/SKILL.md) | Have Codex implement a concrete work order and have Claude independently inspect the final changes. Preserves the explicit Codex builder cho |
 | [`codex-review`](../.claude/skills/codex-review/SKILL.md) | Have Codex independently review an existing implementation plan while Claude coordinates a bounded revision loop. For automatic reviewer sel |
+
+## Blender (3D) (11)
+
+Plus the shared `references/` folder.
+
+| Skill | What it does |
+|---|---|
+| [`blender-director`](../.claude/skills/blender-director/SKILL.md) | Use when starting any Blender asset task, planning a production pipeline, coordinating multiple disciplines, or matching a reference photo/c |
+| [`animation`](../.claude/skills/animation/SKILL.md) | Game-ready animation in Blender including walk/run/idle cycles, combat, mechanical animation, camera animation, constraints, Graph Editor, a |
+| [`camera-cinematography`](../.claude/skills/camera-cinematography/SKILL.md) | Cinematic camera work in Blender including framing, lenses, composition, camera animation, and shot language beyond basic rendering setup vi |
+| [`lighting`](../.claude/skills/lighting/SKILL.md) | Cinematic and game lighting in Blender including three-point lighting, HDRI, horror lighting, volumetrics, rim lighting, and mood-driven ill |
+| [`cartoon-style`](../.claude/skills/cartoon-style/SKILL.md) | Cartoon art direction for Blender with squash-stretch readable shapes, bold colors, and graphic silhouettes for games and animation. |
+| [`stylized-style`](../.claude/skills/stylized-style/SKILL.md) | Stylized art direction for Blender with shape language, exaggeration, color harmony, NPR rendering, and hand-painted asset workflows. Use fo |
+| [`character-artist`](../.claude/skills/character-artist/SKILL.md) | AAA character modeling for human anatomy, stylization, facial topology, clothing, hair, and animation-ready meshes. Use for game characters, |
+| [`rigging`](../.claude/skills/rigging/SKILL.md) | Production rigging in Blender with armatures, IK/FK, constraints, weight painting, mechanical rigs, facial rigs, and drivers. Use before ani |
+| [`stop-motion-craft-style`](../.claude/skills/stop-motion-craft-style/SKILL.md) | Stop-motion and craft aesthetics for Blender including claymation, paper craft, and handmade physical-material cues. |
+| [`compositing`](../.claude/skills/compositing/SKILL.md) | Blender compositor workflows for beauty stacks, render passes, color grade, glare, and delivery outputs via MCP. |
+| [`rendering`](../.claude/skills/rendering/SKILL.md) | Blender rendering with Cycles and Eevee including sampling, denoising, camera setup, render passes, color management, and render optimizatio |
 
 ## Other (3)
 
