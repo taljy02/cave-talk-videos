@@ -19,4 +19,8 @@ Use these skills in every session. They are installed in `.claude/skills/`.
    - In scheduled runs, one last30days run counts as one of the run's six searches. Use `--quick`.
    - No API keys are configured. Reddit and Hacker News only work if their hosts are allowed in the environment's network. If a run returns no data, say so and move on.
 
+6. **HyperFrames** (`hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `media-use`, `style-sampling`, `reverse-any-video`, `remotion-to-hyperframes`, `slideshow`, `figma`): HeyGen's HTML-to-video toolkit. Use it when a scene or a whole Short is easier to build or render as HTML than in the stickman engine.
+   - Skip the HyperFrames usage beacon (`npx hyperframes events`): the owner hasn't opted in, and scheduled runs have nobody to ask.
+   - Never use `reverse-any-video` or `style-sampling` to copy another creator's video. Only rebuild our own videos or open styles.
+
 The video work itself follows `.claude/skills/yt-studio/SKILL.md`, North star first.
