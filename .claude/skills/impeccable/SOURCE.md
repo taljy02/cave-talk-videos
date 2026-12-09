@@ -1,0 +1,1 @@
+Source: https://github.com/pbakaus/impeccable (commit 06588f9, v4.13.1), Apache-2.0 (LICENSE). Installed .claude/skills/impeccable. Its scripts download a prebuilt engine from the project's GitHub releases on first use.

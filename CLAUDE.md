@@ -27,4 +27,6 @@ Use these skills in every session. They are installed in `.claude/skills/`.
    - Use it only when the Codex CLI is installed and signed in. It isn't in the cloud container: if it's missing, say so in one line and continue without it.
    - It sends the plan or code to OpenAI. Never send owner personal details.
 
+8. **impeccable**: design quality for anything built in HTML: HyperFrames scenes, title cards, covers, report pages. Video craft rules (brand.md, North star) still come first.
+
 The video work itself follows `.claude/skills/yt-studio/SKILL.md`, North star first.
