@@ -225,6 +225,26 @@ with tempfile.TemporaryDirectory() as d:
     for _ in range(3): assert runlog.start('daily')[0] == 0; runlog.log(dict(event='finish', kind='daily', status='failed'))
     assert runlog.start('daily')[0] == 3                                                # 3 failed attempts: wait for tomorrow
 
+# Storyboard: key element under the Shorts UI or too small is an error; intended crop allowed; cost sums tokens per stage
+sb = mod('storyboard', HERE / 'scripts/storyboard.py')
+fr = lambda els: dict(frames=[dict(t='0', elements=els)])
+ok = sb.check(fr([dict(name='mammoth', shape='ellipse', x=100, y=600, w=600, h=700, key=True)]))
+assert ok['errors'] == [], ok
+assert sb.check(fr([dict(name='Bru', shape='rect', x=900, y=900, w=180, h=600, key=True)]))['errors']            # under the action column
+assert sb.check(fr([dict(name='fish', shape='rect', x=400, y=800, w=100, h=100, key=True)]))['errors']            # 5% of frame height
+assert sb.check(fr([dict(name='m', shape='rect', x=-700, y=600, w=900, h=700, key=True)]))['errors']               # mostly off-frame
+assert not sb.check(fr([dict(name='m', shape='rect', x=-700, y=600, w=900, h=700, key=True, crop=True)]))['errors']
+assert sb.check(fr([dict(name='cap', shape='text', x=100, y=300, w=500, h=40, text='hi')]))['warnings']
+with tempfile.TemporaryDirectory() as d2:
+    sb.render(fr([dict(name='mammoth', shape='ellipse', x=100, y=600, w=600, h=700, key=True)]), Path(d2) / 'b.png')
+    assert (Path(d2) / 'b.png').stat().st_size > 1000
+    runlog.LOG = Path(d2) / 'runs.jsonl'; runlog.COSTS = Path(d2) / 'costs.json'
+    runlog.log(dict(event='agent', kind='daily', stage='concept', role='judge', tokens=100000, status='ok'))
+    runlog.log(dict(event='agent', kind='daily', stage='concept', role='judge', tokens=None, status='failed'))
+    c = runlog.cost('all'); assert c['tokens'] == 100000 and c['by_stage']['concept']['failed'] == 1 and 'not set' in c['approx_usd']
+    runlog.COSTS.write_text(json.dumps(dict(usd_per_mtok=10, source='test')))
+    assert runlog.cost('all')['approx_usd'] == 1.0
+
 # Sources: cache prevents a second fetch; channel baseline uses same-format peers and labels numbers; missing stays missing
 src = mod('sources', HERE / 'scripts/sources.py')
 with tempfile.TemporaryDirectory() as d:

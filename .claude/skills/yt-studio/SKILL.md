@@ -12,6 +12,7 @@ Files (all paths relative to the repo root):
 - `scripts/trends.py` trend scan + velocity + opportunity score/stage · `scripts/score.py` approval gate · `scripts/ledger.py` history, duplicate check, rejection database, lessons
 - `scripts/market.py` niche classification + outliers vs baselines · `scripts/opportunities.py` creative opportunity database · `scripts/runlog.py` preflight, duplicate/retry guard, steps, agent usage, health · `scripts/weekly.py` weekly intelligence draft
 - `scripts/sources.py` source status + fallbacks + per-day cache + channel baselines · `scripts/report.py` daily report · `scripts/monthly.py` monthly review
+- `scripts/storyboard.py` 9:16 storyboard boards with Shorts UI safe zones (before any estimate) · `references/priority.md` the current standing priority
 - `scripts/concept.py` concept verdicts (approve / improve / reinvent / reject) · `scripts/beatcheck.py` hook size / continuity / reveal / pacing · `scripts/evidence.py` traceable IDs + no unsupported uniqueness claims
 - `references/gates.md` **the quality gates — read before every run**
 - `references/craft.md` hooks/retention/psychology/script rules · `references/production.md` scene-direction standard + feasibility of our real tools
@@ -21,6 +22,10 @@ Files (all paths relative to the repo root):
 S = `.claude/skills/yt-studio/scripts`
 
 ## Daily workflow
+
+**Standing priority:** if `references/priority.md` says `Status: **OPEN**`, every run works on that brief (it replaces steps 1–2's open
+topic choice and adds a deeper research pass, ≥ 7 concepts, a shareability gate, 3 openings as storyboards and the stage-2b creative panel).
+Same bars, same gates; see its §9 for the deliverable.
 
 0. **Start** — `git pull --rebase -q origin main` · `python3 $S/runlog.py preflight` (fail → report, stop) · `python3 $S/runlog.py start daily` (exit 3 = already ran / running / 3 failed attempts → stop without a report) · `python3 $S/sources.py status` (gates.md §15). On Mondays first run the weekly report (§14); on the 1st of a month the monthly review for the previous month (§18). Agents are staged (§16): log every call with `runlog.py agent`; log every step with `runlog.py step` (§17). Read `ledger.py lessons`, gates.md and this week's `research/weekly/` report; don't repeat a listed mistake.
 1. **Trend scan** — `python3 $S/trends.py research/seeds.json` → `research/<today>/trends.md`. Exit 2 = YouTube unreachable: stop, report it, deliver nothing. Partial errors are listed in the file; mention them.
@@ -42,6 +47,7 @@ S = `.claude/skills/yt-studio/scripts`
 15. **Gate** — merge round-2 into `research/<today>/review.json` (scores by owner role, disqualifiers = union, veto + checks = QC Director, plus paths to concepts.json, beats, package, research dir, and the estimate); run `python3 $S/score.py research/<today>/review.json`. Exit 1 = rejected; exit 2 = approved on quality, chosen production version over budget → ask the user to approve hours or pick another version. Do not adjust scores to make it pass; at most ONE more revise+review loop, then reject. `step gate ok` (the gate ran, whatever it decided).
 16. **Package** — fill `references/package-template.md` → `research/<today>/<slug>.md` (approved or rejected).
 17. **Log** — approved: `ledger.py add` with a prediction + `opportunities.py add successful_concept`. Rejected: `ledger.py add` AND `ledger.py reject` (diagnosis, reusable parts, lessons, §11) AND `opportunities.py add` for the rejected concept and each salvageable hook / visual / angle / competitor gap (§13).
+17b. **Spend** — `python3 $S/runlog.py cost` → agent calls and subagent tokens per stage (approximate USD when research/costs.json has a rate); put it in notes.md and the report.
 18. **Report** — write `research/<today>/notes.md` (§18 sections, labelled numbers; if no script: why, and what would change that), run `python3 $S/report.py` (exit 0 required) → `step report ok`.
 19. **Save & finish** — commit + push `research/` (the container is wiped) → `step saved ok` → `runlog.py finish daily ok|no_script|failed "<one line>"` (it refuses ok if a step is missing) → commit + push again → `runlog.py health` (any FAIL goes first in the report). On any crash: `finish daily failed "<error>"`, push, report.
 20. **Tell the user** in ≤ 10 lines (link research/<today>/report.md): top 3 opportunities with the reasoned case (never "will go viral"), the concept verdicts, the final decision + score (+ budget question if pending), link to the package, data gaps.

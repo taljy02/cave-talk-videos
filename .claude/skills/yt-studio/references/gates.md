@@ -167,9 +167,15 @@ Agents are spent only on work that survived the previous stage. Record every cal
 | Stage | When | Agents |
 |---|---|---|
 | 1 Research | every run | 0–1: scripts do the scraping/market maths; one Viral Strategist (#1) challenges the shortlist only if ≥ 2 topics are close |
-| 2 Concept | best topic only | 2: Creative Breakthrough (#12) + one blind concept judge (scores all angles in one call) |
-| 3 Script development | only a concept rated approve_for_development | 5: Scriptwriter (#2), Retention (#3), Fact-checker (#9), Continuity (#11), QC Director (#10: hook stress + feasibility, may veto now) |
+| 2 Concept | best topic only | 2: Creative Breakthrough (#12) + one blind concept judge (scores all angles in one call; answers the shareability gate, priority.md §3); ≤ 1 improve iteration (Breakthrough + fresh judge) |
+| 2b Creative panel | top ≤ 2 concepts rated approve_for_development, each with 3 openings + storyboard boards (storyboard.py) | 4: Viral Strategist (#1, demand from the subject-keyword market runs), Retention (#3, openings + story), Cinematic Director (#5, boards), QC Director (#10, may veto). Compact JSON replies. Only a concept the panel passes goes to stage 3 |
+| 3 Script development | only a concept that passed the stage-2b panel | 5: Scriptwriter (#2), Retention (#3), Fact-checker (#9), Continuity (#11), QC Director (#10: hook stress + feasibility, may veto now) |
 | 4 Final review | only a revised script with no A diagnosis and no stage-3 veto | full board: all 11 roles, fresh agents, + Breakthrough on the script if a blocker needs a new idea |
+Lessons built in (2026-12-08): read **every** logged row for an angle, not only the top-viewed ones; run market.py on the video's
+**own subject keyword** as well as any superset and report both; search the idiom an image literally depicts before calling it
+fresh; render storyboard boards (`storyboard.py`, 9:16 + Shorts UI zones) **before** quoting hours.
+Spend: `runlog.py cost [day]` after every stage. Reference point: the 2026-12-08 corporate script attempt took 18 calls / ~2.13M
+subagent tokens (concept to stage 4). Reuse reliable logged research and unchanged reviewer outputs; prompts point to files instead of pasting them.
 Rules: score.py is run on the **stage-4** scores (same gate as before: 85+, floors, checks, QC veto). One agent per role
 per stage; a failed agent is retried once (`retry`), then that pass is done in-session and labelled `independent: false`.
 Save every agent's output to research/<day>/ before using it; on a same-day retry reuse saved outputs whose input has
