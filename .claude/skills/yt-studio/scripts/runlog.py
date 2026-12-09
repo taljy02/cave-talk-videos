@@ -53,6 +53,7 @@ def since_start(kind):
     rs, i = runs(), 0
     for j, r in enumerate(rs):
         if r['event'] == 'start' and r['kind'] == kind: i = j
+    while i > 0 and rs[i - 1]['event'] == 'preflight': i -= 1   # the workflow runs preflight just before start
     return rs[i:]
 
 def preflight_before_start(kind):

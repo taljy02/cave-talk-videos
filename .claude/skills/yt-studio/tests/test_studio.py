@@ -189,8 +189,8 @@ with tempfile.TemporaryDirectory() as d:
 
     # Never report success for a half-run; retries capped; duplicates logged
     runlog.LOG = Path(d) / 'runs2.jsonl'
+    runlog.log(dict(event='preflight', kind='daily', status='ok'))                     # preflight runs before start
     assert runlog.start('daily')[0] == 0
-    runlog.log(dict(event='preflight', kind='daily', status='ok'))
     for st in ('research', 'market', 'concepts'): runlog.log(dict(event='step', kind='daily', name=st, status='ok'))
     code, msg = runlog.finish('daily', 'no_script', 'x'); assert code == 1 and 'report' in msg and 'saved' in msg, msg
     assert runlog.runs()[-1]['status'] == 'partial'
