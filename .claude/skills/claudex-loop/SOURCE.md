@@ -1,0 +1,1 @@
+Source: https://github.com/chaseai-yt/claudex-loop (commit 53cddc4, v2.1.0), MIT (LICENSE). Installed skills/: claudex-loop, claudex-route, codex-build, codex-review (legacy/ skipped). Needs the OpenAI Codex CLI installed and signed in; it is not installed here.

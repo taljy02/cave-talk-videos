@@ -23,4 +23,8 @@ Use these skills in every session. They are installed in `.claude/skills/`.
    - Skip the HyperFrames usage beacon (`npx hyperframes events`): the owner hasn't opted in, and scheduled runs have nobody to ask.
    - Never use `reverse-any-video` or `style-sampling` to copy another creator's video. Only rebuild our own videos or open styles.
 
+7. **Claudex Loop** (`claudex-loop`, `claudex-route`, `codex-build`, `codex-review`): cross-check a plan or code change with OpenAI's Codex.
+   - Use it only when the Codex CLI is installed and signed in. It isn't in the cloud container: if it's missing, say so in one line and continue without it.
+   - It sends the plan or code to OpenAI. Never send owner personal details.
+
 The video work itself follows `.claude/skills/yt-studio/SKILL.md`, North star first.
