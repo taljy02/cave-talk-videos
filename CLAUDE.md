@@ -8,4 +8,11 @@ Use these skills in every session. They are installed in `.claude/skills/`.
    - `brand-voice` must agree with `voice.md`; if they conflict, `voice.md` wins.
    - Never publish or schedule a post (`social-publisher`) without the owner's explicit go-ahead.
 
+4. **agent-browser**: use it for any browser task (opening pages, screenshots, scraping a page).
+   - The CLI is not preinstalled. Install it once per session: `npm install --prefix "$SCRATCH/ab" agent-browser`.
+   - Run it with the container's Chromium: `AGENT_BROWSER_EXECUTABLE_PATH=/opt/pw-browsers/chromium "$SCRATCH/ab/node_modules/.bin/agent-browser" open <url>` (tested 2026-12-09).
+   - Before the first command, load its real guide: `agent-browser skills get core`.
+   - Only hosts allowed by the environment's network load (www.youtube.com yes; images on i.ytimg.com no).
+   - Never log in, post, or submit a form on the owner's behalf without asking.
+
 The video work itself follows `.claude/skills/yt-studio/SKILL.md`, North star first.

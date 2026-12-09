@@ -1,0 +1,1 @@
+Source: https://github.com/vercel-labs/agent-browser (commit 95bad4a), Apache-2.0 (LICENSE). Only skills/agent-browser/SKILL.md (a stub) is installed; the agent-browser CLI must be installed per session (see CLAUDE.md).
