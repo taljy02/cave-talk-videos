@@ -1,0 +1,46 @@
+{
+ "topic": "credit theft (toxic boss)",
+ "iteration": 1,
+ "mode": "create-first",
+ "angles": [
+  {
+   "name": "Let Him Hold It",
+   "approach": "visual_metaphor",
+   "premise": "Tok pushes the project-boulder uphill for a month; boss Dun adds one finger at the top, presents it, carves his name; Tok lets go — Dun is dragged round by his own signature; mirror ending.",
+   "scores": {
+    "interesting": 3,
+    "premise_clarity": 4,
+    "scroll_stop": 3,
+    "reason_to_finish": 3,
+    "differentiation": 3,
+    "visual": 4,
+    "feasibility": 4
+   },
+   "evidence": {
+    "interesting": "see let-him-hold-it/review.json",
+    "premise_clarity": "see let-him-hold-it/review.json",
+    "scroll_stop": "see let-him-hold-it/review.json",
+    "reason_to_finish": "see let-him-hold-it/review.json",
+    "differentiation": "see let-him-hold-it/review.json",
+    "visual": "see let-him-hold-it/review.json",
+    "feasibility": "see let-him-hold-it/review.json"
+   }
+  }
+ ],
+ "not_developed": [
+  {
+   "name": "The Presenter",
+   "approach": "escalation",
+   "premise": "Every time Tok's rubbed sticks make a flame, Dun steps in front to take the bow.",
+   "scores": null,
+   "note": "not developed (create-first: weaker repeat beat)"
+  },
+  {
+   "name": "Sun Still Up",
+   "approach": "visual_comedy",
+   "premise": "Dun walks home while every bush freezes.",
+   "scores": null,
+   "note": "salvage from 2026-12-08 (27/35), not developed"
+  }
+ ]
+}

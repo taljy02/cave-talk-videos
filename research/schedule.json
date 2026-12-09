@@ -14,5 +14,9 @@
   "trigger_id": "trig_014ktBo7ZkCCMStkQPhs2Tde",
   "fired": "2026-12-08T22:17:28Z",
   "note": "one-shot end-to-end test"
- }
+ },
+ "trigger_id": "trig_01UBpwTENYHNDNrkwFBcot3n",
+ "cron": "CRON_TZ=Europe/London 47 10 * * 1,3,5",
+ "mode": "create-first lightweight (3 ideas, <=6 searches, 1 review + 1 QC); Monday: own-channel analytics review",
+ "updated": "2026-12-09"
 }

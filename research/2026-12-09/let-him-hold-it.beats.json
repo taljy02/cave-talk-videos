@@ -1,0 +1,25 @@
+{
+ "runtime": 22.0,
+ "version": "v2 (one fix pass after the combined review)",
+ "scale_rule": "Boulder = 1.6x Tok's height in every shot; slope ~30 degrees in every wide; Dun taller, heavier brow, feathered boss headband in every shot",
+ "hook_elements": [
+  {"what": "boulder: a huge boulder slipping back down a steep hill onto Tok", "size_frac": 0.40, "on_screen_s": 2.6},
+  {"what": "Tok: heels skidding, whole body braced, face squashed against the stone, sweat flying", "size_frac": 0.22, "on_screen_s": 2.6}
+ ],
+ "cast": {
+  "Tok": {"introduced_at": 0.0, "how": "skidding under the boulder in frame 0; named in VO line 1"},
+  "Dun": {"introduced_at": 0.0, "how": "at the summit in his feathered boss headband in frame 0; named in VO line 2"}
+ },
+ "beats": [
+  {"t": 0.0, "end": 2.6, "shot": "FRAME 0, low-angle wide on a steep hill: the boulder (40% of frame) is SLIPPING back downhill, Tok's heels skid, sweat flies, his face squashed against the stone; at 0.4 s Dun (feathered boss headband, spotless) at the summit drops ONE finger on top with a tik and the boulder stops, as if he saved it", "vo": "Narrator: Tok pushes this project uphill all month.", "text": "When your boss joins at 99%", "clue": "weak", "sfx": [{"t": 0.0, "name": "stone slide + heel skid", "under": true}, {"t": 0.6, "name": "tik as the finger lands; slide stops dead", "under": true}]},
+  {"t": 2.6, "end": 4.4, "shot": "same wide, hard cut tighter on the summit: Dun wipes imaginary sweat off his dry brow with his free hand, finger still on the boulder; Tok's trembling arm at frame-bottom", "vo": "Narrator: Dun joins at the end."},
+  {"t": 4.4, "end": 7.2, "shot": "hard cut, flat wide at the summit: Ona and Kip pop over the crest and cheer; Dun raises his free arm, finger still on the boulder; popText DUN'S PROJECT!; Tok's sweaty head peeks up behind the boulder", "vo": "Narrator: Then he presents it to the tribe.", "text": "DUN'S PROJECT!", "sfx": [{"t": 4.8, "name": "two-voice cheer 'ooh!'", "under": true}]},
+  {"t": 7.2, "end": 10.0, "shot": "MCU on the boulder face: Dun chisels D-U-N, three taps, then jabs his finger into the U as a flourish and leaves it there; below, Tok's arms shake harder, one sweat drop falls", "vo": "Narrator: He even carves his name on it.", "clue": "weak", "sfx": [{"t": 7.6, "name": "chisel tap", "under": true}, {"t": 8.2, "name": "chisel tap", "under": true}, {"t": 8.8, "name": "chisel tap", "under": true}, {"t": 9.6, "name": "soft stone 'thock' as the finger jams into the U", "under": true}]},
+  {"t": 10.0, "end": 10.6, "shot": "CU Tok's face pressed to the stone: he stops straining and slides his eyes to camera", "static": true, "silence": "0.6 s held beat: everything drops out except one sweat drip, before the turn"},
+  {"t": 10.6, "end": 11.8, "shot": "same CU: one eyebrow up", "vo": "Narrator: Here's the secret:"},
+  {"t": 11.8, "end": 14.6, "shot": "side-profile wide of the slope: on 'let him hold it' Tok simply steps out from under the boulder and dusts his palms; Dun, finger stuck in the U, gives an experimental tug", "vo": "Narrator: If it's his boulder, let him hold it.", "sfx": [{"t": 14.3, "name": "stone creak", "under": true}]},
+  {"t": 14.6, "end": 17.4, "shot": "same wide: the boulder tips back over and rolls downhill (translate + rotation on the boulder prop); Dun, finger stuck in his own carved name, is yanked over the top and goes round with every rotation, headband flapping, down out of frame-bottom; Ona's and Kip's heads swivel; Tok watches, deadpan", "reveal": true, "sfx": [{"t": 14.7, "name": "rolling rumble, rising"}, {"t": 15.2, "name": "Dun 'wha-' cut off each rotation (3x, pitch falling)"}, {"t": 17.1, "name": "distant thud"}], "silence": "no narration: the picture pays off the line"},
+  {"t": 17.4, "end": 19.8, "shot": "hard cut to the frame-0 composition, roles mirrored: Dun at the bottom braced under the boulder, finger still stuck in the U, sweat flying, pushing it back up; DUN carving faces camera", "sfx": [{"t": 17.5, "name": "stone grind (frame-0 loop)"}], "silence": "the mirror image lands without words"},
+  {"t": 19.8, "end": 22.0, "shot": "0.3 s push-in 1.0 to 1.4 (ease-out) to the summit: Tok steps in and rests ONE finger on top in Dun's exact frame-0 pose; Ona and Kip cheer him; popText TOK'S PROJECT!; hard cut back to frame 0 for the loop", "text": "TOK'S PROJECT!", "sfx": [{"t": 20.1, "name": "tik"}, {"t": 20.4, "name": "two-voice cheer"}], "silence": "button gag; the cheer tail crossfades 80 ms into the frame-0 slide"}
+ ]
+}

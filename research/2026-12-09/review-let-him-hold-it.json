@@ -1,0 +1,86 @@
+{
+ "scores": {
+  "topic_demand": 10,
+  "story_originality": 6,
+  "retention": 10,
+  "emotion_shareability": 9,
+  "interaction": 3,
+  "packaging": 10,
+  "hook": 11,
+  "production_feasibility": 6
+ },
+ "evidence": {
+  "topic_demand": "credit competitive_healthy median 952, 6/61 >=10k/day; toxic emerging 4.3k; real but crowded",
+  "story_originality": "Same payoff as AP5JnHNqHdM; one-finger + mirror are the fresh parts",
+  "retention": "new info every 2-3 s but 2.6-4.8 repeats frame 0; 12.6-15.4 telegraphed",
+  "emotion_shareability": "3-step injustice, quotable line; laugh mild",
+  "interaction": "pinned question answerable; nothing in-video invites comment",
+  "packaging": "title 1 generic; cover 2 drops the core image; title 3 '99%' sharper",
+  "hook": "Sisyphus image + '99%' text read on mute; slip only 0.4 s; Dun small at the summit so the one-finger gag is tiny at phone size",
+  "production_feasibility": "Mostly existing rigs; rotating Dun's whole rig with the boulder is unverified in the engine (only prop rotation); 10 shots underpriced"
+ },
+ "disqualifiers": [],
+ "qc_director_veto": false,
+ "concept": "research/2026-12-09/concepts-let-him-hold-it.json",
+ "beats": "research/2026-12-09/let-him-hold-it.beats.json",
+ "package": "research/2026-12-09/let-him-hold-it.md",
+ "research_dir": "research/2026-12-09",
+ "checks": {
+  "hook_stress": {
+   "pass": true,
+   "evidence": "motion at 0.0, stop at 0.4, top-third text make the conflict clear without sound; weak point is Dun's size"
+  },
+  "simulation": {
+   "pass": false,
+   "evidence": "11.8: in 2D side view Tok is downhill of the boulder and 'steps out' has no axis; 14.6: rotating a whole character rig unverified; carved DUN as popText won't rotate"
+  }
+ },
+ "estimate": {
+  "premium": {
+   "tasks": {
+    "research": 0,
+    "scriptwriting": 0.25,
+    "image_generation": 2.5,
+    "video_generation": 0,
+    "voiceover": 0.25,
+    "editing": 3.5,
+    "sound_design": 1.0,
+    "quality_control": 1.0
+   },
+   "hours": 8.5,
+   "quality": "dust, tribe silhouettes, second Dun pose set"
+  },
+  "optimised": {
+   "tasks": {
+    "research": 0,
+    "scriptwriting": 0.25,
+    "image_generation": 2.5,
+    "video_generation": 0,
+    "voiceover": 0.25,
+    "editing": 2.5,
+    "sound_design": 0.75,
+    "quality_control": 0.75
+   },
+   "hours": 7.0,
+   "quality": "rig-rotation fallback prop, 10 shots"
+  },
+  "simplified": {
+   "tasks": {
+    "research": 0,
+    "scriptwriting": 0.25,
+    "image_generation": 1.75,
+    "video_generation": 0,
+    "voiceover": 0.25,
+    "editing": 2.0,
+    "sound_design": 0.5,
+    "quality_control": 0.5
+   },
+   "hours": 5.25,
+   "quality": "no chisel beat; DUN pre-painted",
+   "concept_intact": true
+  },
+  "chosen": "optimised"
+ },
+ "budget_h": 8,
+ "budget_approved_h": null
+}

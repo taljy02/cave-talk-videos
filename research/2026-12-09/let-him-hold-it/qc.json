@@ -1,0 +1,62 @@
+{
+ "role": "qc_director",
+ "version_reviewed": "v2",
+ "scores": {
+  "hook": 11,
+  "production_feasibility": 6
+ },
+ "evidence": {
+  "hook": "Sisyphus image + '99%' text read on mute; slip only 0.4 s; Dun small at the summit so the one-finger gag is tiny at phone size",
+  "production_feasibility": "Mostly existing rigs; rotating Dun's whole rig with the boulder is unverified in the engine (only prop rotation); 10 shots underpriced"
+ },
+ "checks": {
+  "hook_stress": {
+   "pass": true,
+   "evidence": "motion at 0.0, stop at 0.4, top-third text make the conflict clear without sound; weak point is Dun's size"
+  },
+  "simulation": {
+   "pass": false,
+   "evidence": "11.8: in 2D side view Tok is downhill of the boulder and 'steps out' has no axis; 14.6: rotating a whole character rig unverified; carved DUN as popText won't rotate"
+  }
+ },
+ "requote": {
+  "premium": 8.25,
+  "optimised": 6.75,
+  "simplified": 5.0,
+  "notes": "+1.0 h rig rotation, +0.5 h editing, +0.25 h QC; premium over budget; simplified wipe-pan loses the stuck-finger payoff"
+ },
+ "issues": [
+  {
+   "severity": "major",
+   "where": "11.8-14.6",
+   "problem": "Tok in the roll path",
+   "fix": "Tok steps toward camera / hops uphill aside, boulder layered behind"
+  },
+  {
+   "severity": "major",
+   "where": "14.6-17.4",
+   "problem": "Dun rig rotation not a known feature",
+   "fix": "day-1 test; fallback ~40-line Dun-silhouette prop rotating with the boulder"
+  },
+  {
+   "severity": "minor",
+   "where": "7.2+",
+   "problem": "DUN popText won't rotate",
+   "fix": "draw carving inside the boulder prop"
+  },
+  {
+   "severity": "minor",
+   "where": "0.4/0.6",
+   "problem": "tik at 0.6 vs finger at 0.4",
+   "fix": "both 0.4"
+  },
+  {
+   "severity": "minor",
+   "where": "0.0",
+   "problem": "Dun small",
+   "fix": ">=12% of frame"
+  }
+ ],
+ "disqualifiers": [],
+ "veto": false
+}

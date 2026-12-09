@@ -60,3 +60,15 @@ Patching boards would not credibly close it, and the brief says not to manufactu
 - The coordinator session's own tokens are not counted.
 - There is no USD rate in research/costs.json.
 - Free-model trial (not part of the score): one sound-designer review ran through FreeLLMAPI via Groq's gpt-oss-120b, using 6,174 tokens. It found about 4 of the official reviewer's 6 issues and missed the voice-casting error. See `purpose-unknown/freellm-trial/comparison.md`.
+
+## Addendum: create-first script "Let Him Hold It" (owner request, lightweight mode)
+- **Ideas:** I wrote three ideas before any searching: Let Him Hold It, The Presenter, Sun Still Up. Only the first was developed.
+- **Searches:** 2 targeted searches.
+- **Reviews:** one combined review (v1), one fix pass, one final QC (v2).
+- **Result:** score.py rejected it at **65/100**.
+  - Concept 24/35, which fails the gate.
+  - Hook 11, below the floor of 12.
+  - The simulation check failed: in the 2D roll, Tok is in the boulder's path, and rotating Dun's rig with the boulder is unverified.
+- **Production:** the optimised estimate is 7.0 h, within budget. Package: `let-him-hold-it.md`.
+- **Spend:** 2 subagent calls, 225,260 tokens. That is about 8% of the full-pipeline run earlier today (2.85M).
+- **Schedule:** the scheduled task is now Mon/Wed/Fri at 10:47 London, in create-first lightweight mode.

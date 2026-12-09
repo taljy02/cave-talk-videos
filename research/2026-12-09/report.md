@@ -7,8 +7,10 @@
 - script: ok — beats 25.0 s beatcheck 0 errors; package evidence 0 errors
 - revise: ok — v2 beats 24 s + v4 boards + package v2
 - review_r1: fail — 72/100 rejected: hook 10, prod 5, hook_stress+simulation fail, 5 blockers
+- report: ok — toxic-boss-report.md written; none passed
+- saved: ok — pushed e2d21f2
 
-**Videos analysed:** 399 unique (verified: views/age as YouTube displays them) from 12 queries; 14 competitor records.
+**Videos analysed:** 428 unique (verified: views/age as YouTube displays them) from 14 queries; 17 competitor records.
 
 ## Sources used
 - youtube_search: ok
@@ -24,22 +26,22 @@
 ## Concepts
 | file | concept | approach | total /35 | verdict | failure reasons |
 |---|---|---|---|---|---|
-| — | no concepts scored today | | | | |
+| concepts-let-him-hold-it.json | Let Him Hold It | visual_metaphor | 24 | reject | audience_appeal, competition, storytelling |
 
 ## Scripts
 - no script reached review today (see notes below)
 
 ## Logged today
-- opportunities added: 2 salv-0024 Hand-size proof gag; comp-0025 Cave-art credit is being picked up
-- rejections logged: 1
+- opportunities added: 3 salv-0024 Hand-size proof gag; comp-0025 Cave-art credit is being picked up; salv-0026 Mirror ending: the one-finger pose swap
+- rejections logged: 2
 
 ## Agent usage
-- 27 agent calls, 2,845,765 tokens recorded (1 without a token count), 2 failed/retried
+- 29 agent calls, 3,071,025 tokens recorded (1 without a token count), 2 failed/retried
   - concept: 2 calls, 125,109 tokens
   - creative_panel: 8 calls, 893,392 tokens
   - research: 1 calls, 10,869 tokens
-  - script: 5 calls, 567,757 tokens
-  - final_review: 11 calls, 1,248,638 tokens
+  - script: 6 calls, 681,031 tokens
+  - final_review: 12 calls, 1,360,624 tokens
 
 ---
 
@@ -105,4 +107,16 @@ Patching boards would not credibly close it, and the brief says not to manufactu
 - The coordinator session's own tokens are not counted.
 - There is no USD rate in research/costs.json.
 - Free-model trial (not part of the score): one sound-designer review ran through FreeLLMAPI via Groq's gpt-oss-120b, using 6,174 tokens. It found about 4 of the official reviewer's 6 issues and missed the voice-casting error. See `purpose-unknown/freellm-trial/comparison.md`.
+
+## Addendum: create-first script "Let Him Hold It" (owner request, lightweight mode)
+- **Ideas:** I wrote three ideas before any searching: Let Him Hold It, The Presenter, Sun Still Up. Only the first was developed.
+- **Searches:** 2 targeted searches.
+- **Reviews:** one combined review (v1), one fix pass, one final QC (v2).
+- **Result:** score.py rejected it at **65/100**.
+  - Concept 24/35, which fails the gate.
+  - Hook 11, below the floor of 12.
+  - The simulation check failed: in the 2D roll, Tok is in the boulder's path, and rotating Dun's rig with the boulder is unverified.
+- **Production:** the optimised estimate is 7.0 h, within budget. Package: `let-him-hold-it.md`.
+- **Spend:** 2 subagent calls, 225,260 tokens. That is about 8% of the full-pipeline run earlier today (2.85M).
+- **Schedule:** the scheduled task is now Mon/Wed/Fri at 10:47 London, in create-first lightweight mode.
 
