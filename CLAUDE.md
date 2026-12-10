@@ -44,7 +44,7 @@ Use these skills in every session. They are installed in `.claude/skills/`.
    - Add no other provider unless the owner asks. Keys go only in the network secrets, never pasted.
 
 10. **Blender skills** (`blender-director`, `animation`, `camera-cinematography`, `lighting`, `cartoon-style`, `stylized-style`, `character-artist`, `rigging`, `stop-motion-craft-style`, `compositing`, `rendering`): 3D scenes in Blender, when a shot needs real 3D.
-   - Blender isn't preinstalled. Install it per session: `apt-get install -y --no-install-recommends blender` (4.0.2; tested 2026-12-09).
+   - Blender (4.0.2) is installed by the environment's setup script whenever a fresh container starts. If `blender` is missing, run `apt-get install -y --no-install-recommends blender`.
    - Render headless with Cycles on the CPU, denoising off (this build has no OpenImageDenoise); Workbench and Eevee need a GPU/EGL the container lacks:
      `blender -b --factory-startup -P scene.py` with `scene.render.engine='CYCLES'; scene.cycles.device='CPU'; scene.cycles.use_denoising=False`.
    - The skills mention Blender MCP; it isn't set up here, so drive Blender with Python scripts instead.
