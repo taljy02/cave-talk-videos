@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      :root {
+        --cream: #f2e3bf; --ink: #1d140e; --tan: #c79c62; --fire: #e2632b; --gold: #ffe066;
+        --font-display: "Archivo Black", sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ink); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--ink); }
+      .shot { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      #aerial { position: absolute; inset: 0; overflow: hidden; }
+      #aerial img { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      .vig { position: absolute; inset: 0; pointer-events: none;
+        background: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(29,20,14,0.55) 100%); }
+      .font { font-family: var(--font-display); }
+      .cap { position: absolute; left: 90px; right: 150px; top: 1250px; text-align: center; }
+      .capin { display: inline-block; font-family: var(--font-display); font-size: 74px; line-height: 1.1; color: var(--cream);
+        -webkit-text-stroke: 14px var(--ink); paint-order: stroke fill; }
+      .hl { color: var(--ink); -webkit-text-stroke: 0; background: var(--gold); padding: 0 14px 4px; border-radius: 10px;
+        box-shadow: 0 6px 0 var(--ink); display: inline-block; }
+      .tag { position: absolute; font-family: var(--font-display); color: var(--ink); background: var(--cream); border: 6px solid var(--ink);
+        border-radius: 14px; padding: 8px 20px; font-size: 40px; box-shadow: 0 8px 0 var(--ink); white-space: nowrap; }
+      #header { position: absolute; top: 150px; left: 0; right: 0; text-align: center; }
+      #header .tag { position: relative; display: inline-block; font-size: 38px; }
+      #header .tag b { color: var(--fire); }
+      .big { position: absolute; left: 0; right: 0; text-align: center; font-family: var(--font-display); color: var(--gold);
+        -webkit-text-stroke: 18px var(--ink); paint-order: stroke fill; line-height: 1; }
+      .big small { display: block; font-size: 52px; color: var(--cream); margin-top: 6px; }
+      .step { position: absolute; left: 70px; font-family: var(--font-display); font-size: 46px; color: var(--cream);
+        -webkit-text-stroke: 10px var(--ink); paint-order: stroke fill; }
+      .step i { font-style: normal; display: inline-block; width: 70px; height: 70px; border-radius: 50%; background: var(--fire);
+        color: var(--cream); -webkit-text-stroke: 0; text-align: center; line-height: 70px; border: 6px solid var(--ink); margin-right: 14px; font-size: 40px; vertical-align: middle; }
+      #flash { position: absolute; inset: 0; background: var(--cream); opacity: 0; pointer-events: none; }
+      svg.ov { position: absolute; inset: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="39.8" data-width="1080" data-height="1920">
+      <video id="v-hero" class="clip shot" data-start="0.0" data-duration="4.42" data-track-index="0" src="assets/hero.mp4" muted playsinline></video>
+      <video id="v-sledge" class="clip shot" data-start="8.3" data-duration="11.00" data-track-index="0" src="assets/sledge.mp4" muted playsinline></video>
+      <video id="v-pit" class="clip shot" data-start="19.3" data-duration="6.92" data-track-index="0" src="assets/pit.mp4" muted playsinline></video>
+      <video id="v-joints" class="clip shot" data-start="26.2" data-duration="9.00" data-track-index="0" src="assets/joints.mp4" muted playsinline></video>
+      <video id="v-finale" class="clip shot" data-start="35.2" data-duration="4.60" data-track-index="0" src="assets/finale.mp4" muted playsinline></video>
+      <div id="aerial" class="clip" data-start="4.4" data-duration="3.9" data-track-index="0">
+        <img id="aerialImg" src="assets/aerial.png" alt="" />
+        <svg class="ov" viewBox="0 0 1080 1920" data-layout-allow-overflow>
+          <path id="route" d="M540 900 C 470 700, 640 520, 560 330" fill="none" stroke="#1d140e" stroke-width="22" stroke-linecap="round" />
+          <path id="route2" d="M540 900 C 470 700, 640 520, 560 330" fill="none" stroke="#ffe066" stroke-width="10" stroke-linecap="round" stroke-dasharray="1 26" />
+          <circle id="pinA" cx="560" cy="330" r="26" fill="#e2632b" stroke="#1d140e" stroke-width="8" />
+          <circle id="pinB" cx="540" cy="900" r="26" fill="#e2632b" stroke="#1d140e" stroke-width="8" />
+        </svg>
+        <div id="tagA" class="tag" style="left: 610px; top: 250px;">West Woods</div>
+        <div id="tagB" class="tag" style="left: 600px; top: 930px;">Stonehenge</div>
+        <div id="tagKm" class="big" style="top: 560px; font-size: 120px; left: 90px; right: auto;">25 km</div>
+      </div>
+      <div class="vig"></div>
+
+      <div id="header" class="clip" data-start="0.3" data-duration="39.50" data-track-index="2"><div class="tag">HOW THEY BUILT <b>STONEHENGE</b></div></div>
+
+      <div id="tons" class="big clip" data-start="2.75" data-duration="1.65" data-track-index="3" style="top: 330px; font-size: 210px;"><span id="tonsN">0</span><small>TONS EACH</small></div>
+      <div id="noWheels" class="clip" data-start="0.15" data-duration="1.9" data-track-index="3">
+        <svg class="ov" viewBox="0 0 1080 1920" data-layout-allow-overflow>
+          <g id="wheel" transform="translate(540 520)">
+            <circle r="120" fill="none" stroke="#f2e3bf" stroke-width="26" />
+            <path d="M0 -120 V120 M-120 0 H120" stroke="#f2e3bf" stroke-width="18" />
+            <path d="M-170 -170 L170 170" stroke="#e2632b" stroke-width="36" stroke-linecap="round" />
+          </g>
+        </svg>
+      </div>
+
+      <div id="people" class="big clip" data-start="15.76" data-duration="3.54" data-track-index="3" style="top: 330px; font-size: 150px;">100+<small>PEOPLE PULLING</small></div>
+      <div id="ton40" class="tag clip" data-start="16.85" data-duration="2.45" data-track-index="4" style="left: 330px; top: 650px; font-size: 56px; background: var(--gold);">40-TON SLAB</div>
+      <div id="test95" class="tag clip" data-start="14.86" data-duration="4.44" data-track-index="4" style="left: 70px; top: 260px; font-size: 34px;">1995 TEST</div>
+
+      <div id="s1" class="step clip" data-start="20.3" data-duration="5.90" data-track-index="3" style="top: 300px;"><i>1</i>DIG A PIT</div>
+      <div id="s2" class="step clip" data-start="22.62" data-duration="3.58" data-track-index="3" style="top: 400px;"><i>2</i>TIP IT IN</div>
+      <div id="s3" class="step clip" data-start="24.12" data-duration="2.08" data-track-index="3" style="top: 500px;"><i>3</i>HAUL IT UP</div>
+
+      <div id="lblM" class="clip" data-start="27.3" data-duration="3.6" data-track-index="3">
+        <svg class="ov" viewBox="0 0 1080 1920" data-layout-allow-overflow><path id="arM" d="M820 440 L820 545" stroke="#1d140e" stroke-width="16" stroke-linecap="round" /><path d="M820 440 L820 545" stroke="#ffe066" stroke-width="7" stroke-linecap="round" /></svg>
+        <div class="tag" style="left: 620px; top: 360px; background: var(--gold);">MORTISE (hole)</div>
+      </div>
+      <div id="lblT" class="clip" data-start="30.48" data-duration="3.0" data-track-index="4">
+        <svg class="ov" viewBox="0 0 1080 1920" data-layout-allow-overflow><path d="M792 1180 L792 1080" stroke="#1d140e" stroke-width="16" stroke-linecap="round" /><path d="M792 1180 L792 1080" stroke="#ffe066" stroke-width="7" stroke-linecap="round" /></svg>
+        <div class="tag" style="left: 610px; top: 1185px; background: var(--gold);">TENON (peg)</div>
+      </div>
+
+      <div id="years" class="big clip" data-start="35.3" data-duration="4.50" data-track-index="3" style="top: 330px; font-size: 170px;"><span id="yearsN">0</span><small>YEARS AND COUNTING</small></div>
+
+      <div id="cap00" class="cap clip" data-start="0.15" data-duration="1.04" data-track-index="5"><span class="capin">No wheels.</span></div>
+      <div id="cap01" class="cap clip" data-start="1.19" data-duration="0.86" data-track-index="5"><span class="capin">No metal.</span></div>
+      <div id="cap02" class="cap clip" data-start="2.05" data-duration="0.7" data-track-index="5"><span class="capin">And this stone</span></div>
+      <div id="cap03" class="cap clip" data-start="2.75" data-duration="1.7" data-track-index="5"><span class="capin">weighs <span class="hl">25 tons.</span></span></div>
+      <div id="cap04" class="cap clip" data-start="4.45" data-duration="0.75" data-track-index="5"><span class="capin"><span class="hl">Thirty</span> of them</span></div>
+      <div id="cap05" class="cap clip" data-start="5.2" data-duration="1.23" data-track-index="5"><span class="capin">came from a wood,</span></div>
+      <div id="cap06" class="cap clip" data-start="6.43" data-duration="2.0" data-track-index="5"><span class="capin"><span class="hl">25 km</span> away.</span></div>
+      <div id="cap07" class="cap clip" data-start="8.4" data-duration="1.33" data-track-index="5"><span class="capin">The best theory?</span></div>
+      <div id="cap08" class="cap clip" data-start="9.73" data-duration="1.31" data-track-index="5"><span class="capin">A wooden <span class="hl">sledge</span>,</span></div>
+      <div id="cap09" class="cap clip" data-start="11.04" data-duration="1.06" data-track-index="5"><span class="capin">sliding on greased</span></div>
+      <div id="cap10" class="cap clip" data-start="12.1" data-duration="1.53" data-track-index="5"><span class="capin"><span class="hl">timber rails.</span></span></div>
+      <div id="cap11" class="cap clip" data-start="13.63" data-duration="2.13" data-track-index="5"><span class="capin">In a 1995 test,</span></div>
+      <div id="cap12" class="cap clip" data-start="15.76" data-duration="1.09" data-track-index="5"><span class="capin">over <span class="hl">100 people</span></span></div>
+      <div id="cap13" class="cap clip" data-start="16.85" data-duration="1.4" data-track-index="5"><span class="capin">moved a <span class="hl">40-ton</span> slab</span></div>
+      <div id="cap14" class="cap clip" data-start="18.25" data-duration="1.17" data-track-index="5"><span class="capin">this way.</span></div>
+      <div id="cap15" class="cap clip" data-start="19.4" data-duration="0.9" data-track-index="5"><span class="capin">To stand it up,</span></div>
+      <div id="cap16" class="cap clip" data-start="20.3" data-duration="0.6" data-track-index="5"><span class="capin">dig a <span class="hl">pit</span></span></div>
+      <div id="cap17" class="cap clip" data-start="20.9" data-duration="1.72" data-track-index="5"><span class="capin">with one sloping side.</span></div>
+      <div id="cap18" class="cap clip" data-start="22.62" data-duration="1.5" data-track-index="5"><span class="capin"><span class="hl">Tip</span> the stone in.</span></div>
+      <div id="cap19" class="cap clip" data-start="24.12" data-duration="1.08" data-track-index="5"><span class="capin">Then <span class="hl">haul</span> it upright</span></div>
+      <div id="cap20" class="cap clip" data-start="25.2" data-duration="1.0" data-track-index="5"><span class="capin">with ropes.</span></div>
+      <div id="cap21" class="cap clip" data-start="26.2" data-duration="1.39" data-track-index="5"><span class="capin">Now the <span class="hl">twist.</span></span></div>
+      <div id="cap22" class="cap clip" data-start="27.59" data-duration="0.91" data-track-index="5"><span class="capin">The stones on top</span></div>
+      <div id="cap23" class="cap clip" data-start="28.5" data-duration="1.0" data-track-index="5"><span class="capin">are locked on with</span></div>
+      <div id="cap24" class="cap clip" data-start="29.5" data-duration="1.58" data-track-index="5"><span class="capin"><span class="hl">woodworking joints.</span></span></div>
+      <div id="cap25" class="cap clip" data-start="31.08" data-duration="1.12" data-track-index="5"><span class="capin"><span class="hl">Mortise</span> and <span class="hl">tenon.</span></span></div>
+      <div id="cap26" class="cap clip" data-start="32.2" data-duration="1.73" data-track-index="5"><span class="capin">Like a wooden table...</span></div>
+      <div id="cap27" class="cap clip" data-start="33.93" data-duration="1.22" data-track-index="5"><span class="capin">made of <span class="hl">stone.</span></span></div>
+      <div id="cap28" class="cap clip" data-start="35.3" data-duration="2.14" data-track-index="5"><span class="capin"><span class="hl">4,500 years</span> later...</span></div>
+      <div id="cap29" class="cap clip" data-start="37.44" data-duration="2.36" data-track-index="5"><span class="capin">it's still standing.</span></div>
+      <div id="flash"></div>
+      <audio id="mix" class="clip" data-start="0" data-duration="39.8" data-track-index="9" src="assets/audio/mix.wav"></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const T = {"tons": 2.75, "km": 6.43, "people": 15.76, "ton40": 16.85, "dig": 20.3, "tip": 22.62, "haul": 24.12, "mortise": 31.08, "years": 35.3};
+      // captions pop in
+      document.querySelectorAll(".cap").forEach((el) => {
+        const t = parseFloat(el.dataset.start);
+        tl.from(el.querySelector(".capin"), { scale: 0.6, opacity: 0, duration: 0.18, ease: "back.out(3)" }, t);
+      });
+      // hook: crossed-out wheel, then the ton counter
+      tl.from("#wheel", { scale: 0, rotation: -90, svgOrigin: "540 520", duration: 0.35, ease: "back.out(2)" }, 0.15);
+      tl.to("#wheel", { opacity: 0, duration: 0.2 }, 1.85);
+      const tons = { v: 0 };
+      tl.from("#tons", { scale: 0.4, opacity: 0, duration: 0.25, ease: "back.out(2.5)" }, T.tons);
+      tl.to(tons, { v: 25, duration: 0.7, ease: "power2.out", onUpdate: () => (document.getElementById("tonsN").textContent = Math.round(tons.v)) }, T.tons);
+      tl.from("#header .tag", { y: -40, opacity: 0, duration: 0.3, ease: "back.out(2)" }, 0.3);
+      // aerial map: slow push, route draws, pins pop
+      tl.fromTo("#aerialImg", { scale: 1.0 }, { scale: 1.12, duration: 3.9, ease: "none", transformOrigin: "50% 47%" }, 4.4);
+      const len = 700;
+      tl.fromTo(["#route", "#route2"], { strokeDasharray: len + " " + len, strokeDashoffset: len }, { strokeDashoffset: 0, duration: 1.4, ease: "power2.inOut", immediateRender: false }, 5.0);
+      tl.set("#route2", { strokeDasharray: "1 26" }, 6.41);
+      tl.from(["#pinA", "#pinB"], { scale: 0, transformOrigin: "50% 50%", duration: 0.3, ease: "back.out(3)", stagger: 0.2 }, 4.6);
+      tl.from(["#tagB", "#tagA"], { opacity: 0, x: -30, duration: 0.25, stagger: 0.6 }, 4.7);
+      tl.from("#tagKm", { scale: 0.4, opacity: 0, duration: 0.3, ease: "back.out(2.5)" }, T.km);
+      // sledge stats
+      tl.from("#test95", { x: -60, opacity: 0, duration: 0.25 }, T.people - 0.9);
+      tl.from("#people", { scale: 0.4, opacity: 0, duration: 0.25, ease: "back.out(2.5)" }, T.people);
+      tl.from("#ton40", { scale: 0.3, opacity: 0, rotation: -8, duration: 0.3, ease: "back.out(2.5)" }, T.ton40);
+      // pit steps
+      ["#s1", "#s2", "#s3"].forEach((s, i) => tl.from(s, { x: -80, opacity: 0, duration: 0.3, ease: "back.out(2)" }, [T.dig, T.tip, T.haul][i]));
+      // joint labels: mortise label follows the holes down as the lintel turns
+      tl.from("#lblM", { opacity: 0, y: -30, duration: 0.25 }, 27.3);
+      tl.to("#lblM", { y: 120, duration: 2.4, ease: "sine.inOut" }, 27.6);
+      tl.to("#lblM", { opacity: 0, duration: 0.2 }, 30.7);
+      tl.from("#lblT", { opacity: 0, y: 30, duration: 0.25 }, T.mortise - 0.6);
+      // finale counter
+      const yrs = { v: 0 };
+      tl.from("#years", { scale: 0.4, opacity: 0, duration: 0.25, ease: "back.out(2.5)" }, T.years);
+      tl.to(yrs, { v: 4500, duration: 1.4, ease: "power2.out", onUpdate: () => (document.getElementById("yearsN").textContent = Math.round(yrs.v / 10) * 10 >= 1000 ? (Math.round(yrs.v / 10) * 10).toLocaleString("en-US") : Math.round(yrs.v / 10) * 10) }, T.years);
+      // cream flash on every cut
+      [4.4, 8.3, 19.3, 26.2, 35.2].forEach((c) => tl.fromTo("#flash", { opacity: 0.85 }, { opacity: 0, duration: 0.25, ease: "power2.out", immediateRender: false }, c));
+      tl.set("#flash", { opacity: 0 }, 0);
+      tl.to({}, { duration: 0.01 }, 39.79);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
