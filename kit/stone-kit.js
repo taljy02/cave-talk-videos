@@ -52,8 +52,8 @@ const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
 let _tex = {};
 export const tex = {
   stone: () => _tex.stone ||= canvasTex(512, (u, v) => {
-    const n = fbm(u * 10, v * 10, 1.3, 6), pit = hash3(Math.floor(u * 180), Math.floor(v * 180), 2) > 0.86 ? -0.28 : 0;
-    const fine = hash3(u * 1024, v * 1024, 3) * 0.18;
+    const n = fbm(u * 10, v * 10, 1.3, 6), p = fbm(u * 60, v * 60, 8.7, 3);
+    const pit = p < 0.36 ? -(0.36 - p) * 1.6 : 0, fine = fbm(u * 220, v * 220, 3, 2) * 0.16;
     return mix([70, 66, 58], [196, 186, 162], Math.max(0, Math.min(1, n * 1.3 - 0.1 + pit + fine)));
   }),
   grass: () => _tex.grass ||= canvasTex(256, (u, v) => {
@@ -76,7 +76,7 @@ export function stage(canvas, { width = 1080, height = 1920, sunDir = [-0.6, 0.4
   renderer.setPixelRatio(1); renderer.setSize(width, height, false);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
-  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
 
   const scene = new THREE.Scene();
   const horizon = new THREE.Color().setHSL(0.08, 0.55, 0.72 - warmth * 0.1);
@@ -94,10 +94,10 @@ export function stage(canvas, { width = 1080, height = 1920, sunDir = [-0.6, 0.4
   }));
   scene.add(sky);
 
-  scene.add(new THREE.HemisphereLight(0xcfe0ff, 0x5a4a2a, 0.9));
-  const key = new THREE.DirectionalLight(new THREE.Color().setHSL(0.09, 0.7, 0.78), 3.0);
+  scene.add(new THREE.HemisphereLight(0xd6e2f5, 0x6a5232, 1.0));
+  const key = new THREE.DirectionalLight(new THREE.Color().setHSL(0.085, 0.85, 0.74), 3.3);
   key.position.copy(sun).multiplyScalar(60); key.castShadow = true;
-  key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -0.0004; key.shadow.normalBias = 0.03;
+  key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -0.0005; key.shadow.normalBias = 0.02; key.shadow.radius = 3;
   Object.assign(key.shadow.camera, { left: -30, right: 30, top: 30, bottom: -30, near: 1, far: 200 });
   scene.add(key, key.target);
 
@@ -114,7 +114,8 @@ export function fitShadow(st, center, radius) { // keep shadows sharp around the
 // ---------- props ----------
 const mats = {};
 export const mat = {
-  stone: () => mats.stone ||= new THREE.MeshStandardMaterial({ map: tex.stone(), bumpMap: tex.stone(), bumpScale: 6, roughness: 0.95 }),
+  stone: () => mats.stone ||= new THREE.MeshStandardMaterial({ map: tex.stone(), bumpMap: tex.stone(), bumpScale: 6, roughness: 0.95, vertexColors: true }),
+  stonePlain: () => mats.stonePlain ||= new THREE.MeshStandardMaterial({ map: tex.stone(), bumpMap: tex.stone(), bumpScale: 6, roughness: 0.95 }), // for shapes without vertex colours
   grass: () => mats.grass ||= new THREE.MeshStandardMaterial({ map: tex.grass(), roughness: 1 }),
   wood: () => mats.wood ||= new THREE.MeshStandardMaterial({ map: tex.wood(), roughness: 0.85 }),
   soil: () => mats.soil ||= new THREE.MeshStandardMaterial({ map: tex.soil(), roughness: 1 }),
@@ -143,6 +144,9 @@ export function stone(w, d, h, seed = 1, rough = 0.12) {
     p.setXYZ(i, v.x, v.y + h / 2, v.z);
   }
   geo.computeVertexNormals();
+  const col = new Float32Array(p.count * 3);
+  for (let i = 0; i < p.count; i++) { const y = p.getY(i); const c = 0.55 + 0.45 * Math.min(1, y / Math.min(1.2, h * 0.5)); col.set([c, c, c], i * 3); }
+  geo.setAttribute("color", new THREE.BufferAttribute(col, 3));
   return shadowed(new THREE.Mesh(geo, mat.stone()));
 }
 
@@ -168,6 +172,7 @@ export function stoneCircle(r = 15, n = 30, gaps = [11, 12, 19]) {
     if (gaps.includes(i)) continue;
     const a = (i / n) * Math.PI * 2; const s = stone(2.1, 1.1, 4.1, i + 1);
     s.position.set(r * Math.cos(a), 0, r * Math.sin(a)); s.rotation.y = -a + Math.PI / 2; g.add(s);
+    const b = blob(2.1, 1.1); b.position.x = s.position.x; b.position.z = s.position.z; b.rotation.z = s.rotation.y; g.add(b);
     if (i % 3 !== 0 && ![10, 13, 18, 20].includes(i)) {
       const a2 = ((i + 0.5) / n) * Math.PI * 2; const l = stone(3.2, 1.0, 0.8, 100 + i);
       l.position.set(r * Math.cos(a2), 4.05, r * Math.sin(a2)); l.rotation.y = -a2 + Math.PI / 2; g.add(l);
@@ -215,4 +220,25 @@ export function boot(st, draw, keyName = "kit3d") {
   window.__hf = window.__hf || {}; window.__hf.buildReady = window.__hf.buildReady || {};
   window.__hf.buildReady[keyName] = st.renderer.compileAsync(st.scene, st.camera).then(() => frame(0));
   window.addEventListener("hf-seek", (e) => frame(e.detail.time));
+}
+
+// soft dark patch on the ground under an object (fake ambient occlusion)
+let _blobTex;
+export function blob(w, d) {
+  _blobTex ||= (() => { const cv = document.createElement("canvas"); cv.width = cv.height = 128; const g = cv.getContext("2d");
+    const gr = g.createRadialGradient(64, 64, 8, 64, 64, 64); gr.addColorStop(0, "rgba(0,0,0,0.55)"); gr.addColorStop(1, "rgba(0,0,0,0)");
+    g.fillStyle = gr; g.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(cv); })();
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w * 1.7, d * 2.4), new THREE.MeshBasicMaterial({ map: _blobTex, transparent: true, depthWrite: false }));
+  m.rotation.x = -Math.PI / 2; m.position.y = 0.015; return m;
+}
+
+// 4. film grain: one seeded noise tile, shifted every 1/12 s (one image, so seeking stays cheap)
+export function grain(el, tl, duration, { opacity = 0.14 } = {}) {
+  const R = rng(99), cv = document.createElement("canvas"); cv.width = cv.height = 256;
+  const g = cv.getContext("2d"), img = g.createImageData(256, 256);
+  for (let i = 0; i < img.data.length; i += 4) { const v = 128 + (R() - 0.5) * 255; img.data[i] = img.data[i + 1] = img.data[i + 2] = v; img.data[i + 3] = 255; }
+  g.putImageData(img, 0, 0);
+  Object.assign(el.style, { position: "absolute", inset: "0", pointerEvents: "none", mixBlendMode: "overlay", opacity: String(opacity),
+    backgroundImage: `url(${cv.toDataURL()})`, backgroundSize: "256px 256px" });
+  for (let i = 0, t = 0; t < duration; i++, t = i / 12) tl.set(el, { backgroundPosition: `${(i * 97) % 256}px ${(i * 61) % 256}px` }, t);
 }
