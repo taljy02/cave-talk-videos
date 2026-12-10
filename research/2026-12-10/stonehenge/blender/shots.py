@@ -27,6 +27,8 @@ sc.render.fps = FPS
 sc.frame_start = int(argv[2]) if len(argv) > 2 else 1
 sc.frame_end = (int(argv[3]) if len(argv) > 3 else 0) or LEN
 sc.render.image_settings.file_format = "PNG"
+if SHOT in ("pit", "joints", "finale"):
+    sc.frame_step = 2  # render on twos to halve CPU time; frames are held twice when encoded
 sc.render.filepath = OUT + "/f_"
 sc.view_settings.view_transform = "Filmic"
 sc.view_settings.look = "Medium High Contrast"
