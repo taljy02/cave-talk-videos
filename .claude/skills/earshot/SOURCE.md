@@ -1,0 +1,1 @@
+Source: https://github.com/Leonxlnx/earshot (commit 7a7f7c5, v1.0.0), MIT (LICENSE). Installed skills/earshot and skills/real-sound. The earshot tool is installed by the environment setup script (pip, from GitHub); its MCP server is not configured.

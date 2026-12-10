@@ -49,4 +49,9 @@ Use these skills in every session. They are installed in `.claude/skills/`.
      `blender -b --factory-startup -P scene.py` with `scene.render.engine='CYCLES'; scene.cycles.device='CPU'; scene.cycles.use_denoising=False`.
    - The skills mention Blender MCP; it isn't set up here, so drive Blender with Python scripts instead.
 
+11. **earshot** (`earshot`, `real-sound`): sound effects from words (`earshot make "WORDS" -o file.wav`) and full sound design. Prefer it over hand-synthesized effects.
+   - The tool comes from the environment setup script. If `earshot` is missing: `pip install "earshot @ git+https://github.com/Leonxlnx/earshot"`.
+   - Read its first output line: when it says "earshot makes no X", the pick is only a guess. Then use `earshot build` with parts, or name an id with `sound=<id>`.
+   - Tested 2026-12-09: `crowd/cheer` fits; "chisel on stone" wrongly matched keyboard taps; there's no boulder roll (build it).
+
 The video work itself follows `.claude/skills/yt-studio/SKILL.md`, North star first.
