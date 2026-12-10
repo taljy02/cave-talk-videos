@@ -54,4 +54,9 @@ Use these skills in every session. They are installed in `.claude/skills/`.
    - Read its first output line: when it says "earshot makes no X", the pick is only a guess. Then use `earshot build` with parts, or name an id with `sound=<id>`.
    - Tested 2026-12-09: `crowd/cheer` fits; "chisel on stone" wrongly matched keyboard taps; there's no boulder roll (build it).
 
+12. **Openverse** (openly licensed media search, used through `media-use` / `real-sound`, or directly: `https://api.openverse.org/v1/audio/?q=...`): real recordings for sound effects.
+   - Allowed hosts: `api.openverse.org`, `freesound.org`, `cdn.freesound.org`, `upload.wikimedia.org` (added 2026-12-10).
+   - Use only CC0, public domain or CC BY. Never use NC (non-commercial) or ND: the channel may be monetized.
+   - Credit every CC BY sound in the video description (title, creator, licence link).
+
 The video work itself follows `.claude/skills/yt-studio/SKILL.md`, North star first.
