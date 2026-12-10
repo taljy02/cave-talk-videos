@@ -2,3 +2,5 @@ hf/.hyperframes/
 hf/renders/
 blender/frames/
 blender/test/
+hf/assets/*.mp4
+hf/assets/aerial.png
