@@ -51,9 +51,10 @@ function canvasTex(size, paint, repeat = 1) {
 const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
 let _tex = {};
 export const tex = {
-  stone: () => _tex.stone ||= canvasTex(256, (u, v) => {
-    const n = fbm(u * 8, v * 8, 1.3, 5), sp = hash3(u * 900, v * 900, 2) > 0.93 ? 0.12 : 0;
-    return mix([92, 88, 78], [178, 168, 146], Math.min(1, n * 1.25 + sp));
+  stone: () => _tex.stone ||= canvasTex(512, (u, v) => {
+    const n = fbm(u * 10, v * 10, 1.3, 6), pit = hash3(Math.floor(u * 180), Math.floor(v * 180), 2) > 0.86 ? -0.28 : 0;
+    const fine = hash3(u * 1024, v * 1024, 3) * 0.18;
+    return mix([70, 66, 58], [196, 186, 162], Math.max(0, Math.min(1, n * 1.3 - 0.1 + pit + fine)));
   }),
   grass: () => _tex.grass ||= canvasTex(256, (u, v) => {
     const n = fbm(u * 6, v * 6, 4.1, 5), fine = hash3(u * 512, v * 512, 9);
@@ -113,7 +114,7 @@ export function fitShadow(st, center, radius) { // keep shadows sharp around the
 // ---------- props ----------
 const mats = {};
 export const mat = {
-  stone: () => mats.stone ||= new THREE.MeshStandardMaterial({ map: tex.stone(), roughness: 0.95, flatShading: false }),
+  stone: () => mats.stone ||= new THREE.MeshStandardMaterial({ map: tex.stone(), bumpMap: tex.stone(), bumpScale: 6, roughness: 0.95 }),
   grass: () => mats.grass ||= new THREE.MeshStandardMaterial({ map: tex.grass(), roughness: 1 }),
   wood: () => mats.wood ||= new THREE.MeshStandardMaterial({ map: tex.wood(), roughness: 0.85 }),
   soil: () => mats.soil ||= new THREE.MeshStandardMaterial({ map: tex.soil(), roughness: 1 }),
