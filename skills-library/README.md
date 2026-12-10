@@ -6,7 +6,7 @@ Every skill this project uses, in one place.
 - **One-file backup** of all of them: `skills-library/all-skills.zip`. Unzip into any project's `.claude/skills/` to reuse them.
 - Each pack's source, version and licence: the `SOURCE.md` / `LICENSE` inside its folder.
 
-Total: 112 skills.
+Total: 114 skills.
 
 ## Video pipeline (this channel) (2)
 
@@ -158,6 +158,13 @@ Plus the shared `references/` folder.
 | [`stop-motion-craft-style`](../.claude/skills/stop-motion-craft-style/SKILL.md) | Stop-motion and craft aesthetics for Blender including claymation, paper craft, and handmade physical-material cues. |
 | [`compositing`](../.claude/skills/compositing/SKILL.md) | Blender compositor workflows for beauty stacks, render passes, color grade, glare, and delivery outputs via MCP. |
 | [`rendering`](../.claude/skills/rendering/SKILL.md) | Blender rendering with Cycles and Eevee including sampling, denoising, camera setup, render passes, color management, and render optimizatio |
+
+## earshot (sound) (2)
+
+| Skill | What it does |
+|---|---|
+| [`earshot`](../.claude/skills/earshot/SKILL.md) | Sound effects from words (922 designs), build missing sounds from parts, and listen to and critique audio |
+| [`real-sound`](../.claude/skills/real-sound/SKILL.md) | Full soundtracks for code-made videos from real licensed recordings, with QA, mixing and mastering |
 
 ## Other (3)
 
