@@ -24,7 +24,7 @@ const menkaure = steppedPyramid(105, 65, 30, 1); menkaure.position.set(-700, 0, 
 // casing that rises with a clip plane (keeps everything below `casingClip.constant`)
 const casingClip = new THREE.Plane(V(0, -1, 0), 0);
 const casingMat = mat.casing().clone(); casingMat.clippingPlanes = [casingClip]; casingMat.clipShadows = true;
-const casing = smoothPyramid(231, 146.6, casingMat); giza.add(casing);
+const casing = smoothPyramid(236, 149.2, casingMat); giza.add(casing); // one course larger than the steps so their edges stay inside
 
 // ramps on the partial pyramid (top of partial = 0.55 * 146 ~ 80 m)
 const sandBrick = new THREE.MeshStandardMaterial({ color: 0xb08a5c, roughness: 1 });
