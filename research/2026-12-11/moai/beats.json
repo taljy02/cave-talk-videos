@@ -1,0 +1,114 @@
+{
+ "runtime": 32.5,
+ "version": "v1",
+ "format": "9:16 Short, Three.js kit (no characters), Kokoro narrator am_michael",
+ "scale_rule": "Moai 4 m tall, 1.6 m wide base in every shot; road 3 m wide; ropes always run off-frame (no people shown)",
+ "hook_elements": [
+  {
+   "what": "moai: a 4 m stone statue caught mid-step, tilted onto one corner of its base, on a dirt road, walking toward camera",
+   "size_frac": 0.55,
+   "on_screen_s": 3.5
+  }
+ ],
+ "cast": {},
+ "beats": [
+  {
+   "t": 0,
+   "end": 4.1,
+   "shot": "FRAME 0, low angle at dawn: the moai fills 55% of frame, already tilted onto its left base corner; it pivots and lands one step closer with a thud and a dust puff; ropes from its head run off left and right; '12 TONNES' label pops beside it",
+   "vo": "Narrator: Twelve tonnes of stone. And the legends say it walked here.",
+   "text": "IT WALKED HERE.",
+   "clue": "weak",
+   "shows": {
+    "tonne": 12,
+    "stone": 1
+   },
+   "sfx": [
+    {
+     "t": 0.0,
+     "name": "stone grind on gravel",
+     "under": true
+    },
+    {
+     "t": 1.2,
+     "name": "deep thud + dust",
+     "under": true
+    }
+   ]
+  },
+  {
+   "t": 4.1,
+   "end": 7.7,
+   "shot": "wide aerial: a line of moai standing along the coast, one more far up the road from the quarry hill; slow push",
+   "vo": "Narrator: The Rapa Nui said their statues walked across the island."
+  },
+  {
+   "t": 7.7,
+   "end": 13.0,
+   "shot": "the same road: a ghosted sledge and log rollers slide in under a lying moai, then dissolve as the camera reveals a bare, treeless island",
+   "vo": "Narrator: Later visitors assumed sledges and rollers. But the island had almost no trees.",
+   "text": "NO TREES FOR ROLLERS"
+  },
+  {
+   "t": 13.0,
+   "end": 17.0,
+   "shot": "side view, the moai turns semi-transparent: its base glows - wide and curved at the front; a centre-of-mass dot and a forward-lean arrow appear",
+   "vo": "Narrator: Look at the base. Wide, curved at the front, and leaning forward.",
+   "text": "CURVED BASE + FORWARD LEAN"
+  },
+  {
+   "t": 17.0,
+   "end": 21.0,
+   "shot": "front view, top-down-ish: rope pulls left - statue rocks onto its left corner and swings forward; rope pulls right - rocks right and swings forward; footprint marks appear on the road, LEFT, RIGHT",
+   "vo": "Narrator: Ropes rock it side to side. And every rock is a step.",
+   "sfx": [
+    {
+     "t": 17.6,
+     "name": "rope creak + thud",
+     "under": true
+    },
+    {
+     "t": 19.3,
+     "name": "rope creak + thud",
+     "under": true
+    }
+   ]
+  },
+  {
+   "t": 21.0,
+   "end": 26.5,
+   "shot": "a fallen moai lying face-down beside the old road; close-up on the base edges with chipped flakes highlighted",
+   "vo": "Narrator: Statues that fell beside the old roads have flakes broken off the sides of their bases.",
+   "text": "CHIPPED BASE EDGES"
+  },
+  {
+   "t": 26.5,
+   "end": 32.5,
+   "shot": "the walking moai arrives on its stone platform; a chisel shaves the curved base flat in three cuts (chips fly); the statue settles, straightens, and stands still facing inland as the sun rises behind it",
+   "vo": "Narrator: And when a statue reached its platform... they carved its feet off.",
+   "text": "THE LEGEND WAS TRUE.",
+   "reveal": true,
+   "sfx": [
+    {
+     "t": 28.4,
+     "name": "chisel x3",
+     "under": true
+    },
+    {
+     "t": 30.6,
+     "name": "low settle thud",
+     "under": true
+    }
+   ]
+  }
+ ],
+ "vo_starts": [
+  0.1,
+  4.15,
+  7.8,
+  13.2,
+  17.2,
+  21.0,
+  26.65
+ ]
+}

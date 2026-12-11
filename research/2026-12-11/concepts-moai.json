@@ -1,0 +1,58 @@
+{
+ "topic": "ancient engineering: how the Moai moved",
+ "iteration": 1,
+ "mode": "create-first",
+ "angles": [
+  {
+   "name": "The Statues That Walked",
+   "approach": "surprising_twist",
+   "premise": "A 12-tonne Moai is caught mid-step on a road; the island's legend says the statues walked, the base shape shows how ropes rocked them forward, and once they arrived the walkers carved its feet off.",
+   "scores": null,
+   "evidence": {}
+  },
+  {
+   "name": "Moai POV: The Walk Home",
+   "approach": "cinematic_mini_story",
+   "premise": "Statue's-eye view: the camera rocks left, right, left as the road unrolls toward the coast; reveal it is a 12-tonne statue walking.",
+   "scores": null,
+   "evidence": {}
+  },
+  {
+   "name": "1,500 People vs a Few Ropes",
+   "approach": "contradiction",
+   "premise": "Laid on a sledge, the biggest statue would need an estimated 1,500 people; stood upright and rocked, a small rope team walks it.",
+   "scores": null,
+   "evidence": {}
+  },
+  {
+   "name": "Legend vs Lab",
+   "approach": "proven_format",
+   "premise": "Split screen: the oral legend of statues commanded to walk vs the 1986 rope experiment that walked a 9-tonne moai.",
+   "scores": null,
+   "evidence": {}
+  },
+  {
+   "name": "They Carved Its Feet Off",
+   "approach": "unexpected_angle",
+   "premise": "Open on a chisel cutting a statue's base flat - why would anyone cut the feet off a statue? Because they were only needed for the walk.",
+   "scores": null,
+   "evidence": {}
+  }
+ ],
+ "not_developed": [
+  {
+   "name": "The Concrete That Heals Itself",
+   "approach": "unexpected_angle",
+   "premise": "Roman concrete's lime lumps seal cracks with rain water.",
+   "scores": null,
+   "note": "not developed: SciShow Wc7Q2UJ3WtE (22M) owns the space"
+  },
+  {
+   "name": "The Dome That Never Fell",
+   "approach": "contradiction",
+   "premise": "The Pantheon's unreinforced dome uses lighter stone higher up and a hole in the top.",
+   "scores": null,
+   "note": "not developed: a8Fg6sO6Ero (4.5M) already covers it"
+  }
+ ]
+}
