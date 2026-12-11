@@ -2,8 +2,12 @@
 
 Format: 16:9, 1920x1080, 30 fps, about 2:01. Three.js kit scenes (no Blender), rendered at 1.4x and scaled down (no edge flicker), flat 2D workers with readable faces, Kokoro narrator (am_michael), burned-in subtitles plus `subtitles.srt` for YouTube's caption upload.
 
-## Title (chosen, from yt-viral-tags search 2026-12-11)
-How the Great Pyramid Was ACTUALLY Built (No Aliens Needed) 🔺
+## Title (chosen 2026-12-11, after the owner's screenshots of the top 'mystery / really' titles)
+The Great Pyramid Mystery: How They REALLY Built It (No Aliens) 🔺
+
+Thumbnail: `thumb/thumbnail.png` (1280x720): white-cased pyramid '2600 BC' vs stepped pyramid 'TODAY', red arrow, 'IT WAS WHITE'. Same split-image + big-claim pattern as the top results; the claim is true (Tura limestone casing).
+
+Previous pick: How the Great Pyramid Was ACTUALLY Built (No Aliens Needed) 🔺
 
 Alternatives:
 - How Were the Pyramids Actually Built? The Evidence in 2 Minutes 🔺
