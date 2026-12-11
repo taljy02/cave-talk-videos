@@ -217,7 +217,7 @@ html = f"""<!doctype html>
     <script type="module">
       import {{ grain }} from "./assets/stone-kit.js";
       import "./assets/scenes.js";
-      grain(document.getElementById("flash").parentNode.appendChild(document.createElement("div")), window.__timelines["main"], {END}, {{ opacity: 0.08 }});
+      grain(document.getElementById("flash").parentNode.appendChild(document.createElement("div")), window.__timelines["main"], {END}, {{ opacity: 0.06, still: true }});
     </script>
   </body>
 </html>

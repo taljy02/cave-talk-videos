@@ -71,9 +71,11 @@ export const tex = {
 };
 
 // ---------- stage: renderer, sky, sun ----------
-export function stage(canvas, { width = 1080, height = 1920, sunDir = [-0.6, 0.45, 0.5], warmth = 0.5, fog = 0.012 } = {}) {
+export function stage(canvas, { width = 1080, height = 1920, sunDir = [-0.6, 0.45, 0.5], warmth = 0.5, fog = 0.012, ssaa = 1 } = {}) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
-  renderer.setPixelRatio(1); renderer.setSize(width, height, false);
+  // ssaa > 1 renders a bigger buffer that the browser scales down: smooth edges, no crawling on thin shapes (costs about ssaa^2)
+  renderer.setPixelRatio(ssaa); renderer.setSize(width, height, false);
+  canvas.style.width = width + 'px'; canvas.style.height = height + 'px';
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
@@ -107,6 +109,9 @@ export function stage(canvas, { width = 1080, height = 1920, sunDir = [-0.6, 0.4
   return st;
 }
 export function fitShadow(st, center, radius) { // keep shadows sharp around the action
+  // snap the centre to whole shadow texels so moving cameras don't make shadow edges shimmer
+  const texel = (2 * radius) / st.key.shadow.mapSize.x;
+  center = center.map((v) => Math.round(v / texel) * texel);
   const k = st.key; k.target.position.set(...center);
   k.position.copy(st.sun).multiplyScalar(Math.max(60, radius * 3)).add(k.target.position);
   Object.assign(k.shadow.camera, { left: -radius, right: radius, top: radius, bottom: -radius, far: Math.max(200, radius * 7) });
@@ -244,13 +249,14 @@ export function blob(w, d) {
 }
 
 // 4. film grain: one seeded noise tile, shifted every 1/12 s (one image, so seeking stays cheap)
-export function grain(el, tl, duration, { opacity = 0.14 } = {}) {
+export function grain(el, tl, duration, { opacity = 0.14, still = false } = {}) {
   const R = rng(99), cv = document.createElement("canvas"); cv.width = cv.height = 256;
   const g = cv.getContext("2d"), img = g.createImageData(256, 256);
   for (let i = 0; i < img.data.length; i += 4) { const v = 128 + (R() - 0.5) * 255; img.data[i] = img.data[i + 1] = img.data[i + 2] = v; img.data[i + 3] = 255; }
   g.putImageData(img, 0, 0);
   Object.assign(el.style, { position: "absolute", inset: "0", pointerEvents: "none", mixBlendMode: "overlay", opacity: String(opacity),
     backgroundImage: `url(${cv.toDataURL()})`, backgroundSize: "256px 256px" });
+  if (still) return; // still grain: dithers gradients without frame-to-frame speckle
   for (let i = 0, t = 0; t < duration; i++, t = i / 12) tl.set(el, { backgroundPosition: `${(i * 97) % 256}px ${(i * 61) % 256}px` }, t);
 }
 
@@ -363,3 +369,63 @@ export function toScreen(st, v, w = st.renderer.domElement.width, h = st.rendere
   const p = new THREE.Vector3(...v).project(st.camera);
   return { x: (p.x * 0.5 + 0.5) * w, y: (-p.y * 0.5 + 0.5) * h, visible: p.z < 1 };
 }
+
+// ======================= flat 2D people (billboards with readable faces) =======================
+// person({pose, expr, skin, cloth, h}) -> THREE.Sprite standing on y=0. Swap faces with setPerson(sprite, {expr, pose}).
+const _personTex = {};
+function drawPerson(pose, expr, skin, cloth) {
+  const key = [pose, expr, skin, cloth].join("|"); if (_personTex[key]) return _personTex[key];
+  const cv = document.createElement("canvas"); cv.width = 256; cv.height = 512; const g = cv.getContext("2d");
+  const INK = "#1d140e"; g.lineCap = g.lineJoin = "round"; g.strokeStyle = INK;
+  const lean = { pull: 0.3, push: 0.28, hammer: 0, pour: 0, stand: 0, cheer: 0, row: -0.15 }[pose] || 0;
+  g.translate(128, 500); g.rotate(lean); g.translate(-128, -500);
+  const limb = (pts, w = 22, col = skin) => { g.lineWidth = w + 10; g.strokeStyle = INK; g.beginPath(); g.moveTo(...pts[0]); pts.slice(1).forEach((p) => g.lineTo(...p)); g.stroke(); g.lineWidth = w; g.strokeStyle = col; g.stroke(); };
+  // legs
+  const legs = pose === "pull" ? [[[118, 330], [90, 410], [70, 495]], [[138, 330], [150, 415], [175, 495]]] : [[[115, 330], [108, 410], [100, 495]], [[141, 330], [148, 410], [156, 495]]];
+  legs.forEach((l) => limb(l));
+  // kilt + torso
+  g.lineWidth = 8; g.fillStyle = cloth; g.beginPath(); g.moveTo(92, 290); g.lineTo(164, 290); g.lineTo(178, 360); g.lineTo(78, 360); g.closePath(); g.fill(); g.stroke();
+  g.fillStyle = skin; g.beginPath(); g.moveTo(98, 190); g.quadraticCurveTo(128, 175, 158, 190); g.lineTo(164, 292); g.lineTo(92, 292); g.closePath(); g.fill(); g.stroke();
+  // arms by pose
+  const arms = {
+    stand: [[[100, 200], [86, 260], [84, 315]], [[156, 200], [170, 260], [172, 315]]],
+    pull: [[[100, 205], [60, 215], [18, 222]], [[156, 205], [80, 232], [24, 240]]],
+    push: [[[100, 205], [160, 220], [225, 220]], [[156, 205], [200, 240], [240, 250]]],
+    hammer: [[[100, 200], [80, 255], [90, 300]], [[156, 200], [200, 150], [215, 90]]],
+    pour: [[[100, 205], [150, 175], [205, 165]], [[156, 205], [200, 205], [228, 190]]],
+    cheer: [[[100, 200], [70, 140], [60, 80]], [[156, 200], [186, 140], [196, 80]]],
+    row: [[[100, 205], [150, 250], [210, 270]], [[156, 205], [190, 255], [220, 280]]],
+  }[pose] || [];
+  arms.forEach((a) => limb(a, 20));
+  if (pose === "hammer") { g.fillStyle = "#8a6a44"; g.lineWidth = 6; g.fillRect(205, 40, 26, 60); g.strokeRect(205, 40, 26, 60); }
+  if (pose === "pour") { g.fillStyle = "#9a5a34"; g.lineWidth = 7; g.beginPath(); g.ellipse(222, 168, 34, 28, -0.9, 0, Math.PI * 2); g.fill(); g.stroke(); g.fillStyle = "#9fd4e0"; g.fillRect(244, 182, 9, 120); }
+  // head (big, so the face reads at a distance)
+  g.lineWidth = 8; g.fillStyle = skin; g.beginPath(); g.arc(128, 112, 66, 0, Math.PI * 2); g.fill(); g.stroke();
+  g.fillStyle = INK; g.beginPath(); g.arc(128, 100, 68, Math.PI * 1.02, Math.PI * 1.98); g.lineTo(196, 112); g.quadraticCurveTo(128, 70, 60, 112); g.closePath(); g.fill(); // hair
+  // face
+  const eye = (x, open) => { g.fillStyle = "#fff"; g.lineWidth = 5; g.beginPath(); g.ellipse(x, 118, 15, open, 0, 0, Math.PI * 2); g.fill(); g.stroke(); g.fillStyle = INK; g.beginPath(); g.arc(x + 2, 120, open > 8 ? 7 : 4, 0, Math.PI * 2); g.fill(); };
+  const open = { strain: 6, surprise: 17, wow: 17, smile: 11, neutral: 12, proud: 9 }[expr] ?? 12;
+  eye(104, open); eye(152, open);
+  g.lineWidth = 7; g.beginPath();
+  const brow = { strain: [[88, 92], [118, 104], [138, 104], [168, 92]], surprise: [[88, 86], [118, 80], [138, 80], [168, 86]], wow: [[88, 84], [118, 78], [138, 78], [168, 84]] }[expr] || [[88, 96], [118, 94], [138, 94], [168, 96]];
+  g.moveTo(...brow[0]); g.lineTo(...brow[1]); g.moveTo(...brow[2]); g.lineTo(...brow[3]); g.stroke();
+  g.lineWidth = 7; g.fillStyle = INK;
+  if (expr === "smile" || expr === "proud") { g.beginPath(); g.arc(128, 140, 24, 0.15 * Math.PI, 0.85 * Math.PI); g.stroke(); }
+  else if (expr === "strain") { g.fillStyle = "#fff"; g.beginPath(); g.rect(106, 146, 44, 16); g.fill(); g.stroke(); g.beginPath(); for (let x = 117; x < 150; x += 11) { g.moveTo(x, 146); g.lineTo(x, 162); } g.stroke();
+    g.fillStyle = "#9fd4e0"; g.beginPath(); g.moveTo(185, 90); g.quadraticCurveTo(196, 108, 185, 114); g.quadraticCurveTo(174, 108, 185, 90); g.fill(); }
+  else if (expr === "surprise" || expr === "wow") { g.beginPath(); g.ellipse(128, 152, 12, 16, 0, 0, Math.PI * 2); g.fill(); }
+  else { g.beginPath(); g.moveTo(112, 150); g.lineTo(144, 150); g.stroke(); }
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 1;
+  return (_personTex[key] = t);
+}
+export function person({ pose = "stand", expr = "neutral", skin = "#a86b3c", cloth = "#f4efe2", h = 1.75 } = {}) {
+  const m = new THREE.SpriteMaterial({ map: drawPerson(pose, expr, skin, cloth), transparent: true, alphaTest: 0.05, fog: true });
+  const s = new THREE.Sprite(m); s.center.set(0.5, 0); s.scale.set(h * 0.5, h, 1);
+  s.userData = { pose, expr, skin, cloth, h };
+  return s;
+}
+export function setPerson(s, { pose, expr } = {}) {
+  const d = s.userData; if (pose) d.pose = pose; if (expr) d.expr = expr;
+  const tx = drawPerson(d.pose, d.expr, d.skin, d.cloth); if (s.material.map !== tx) s.material.map = tx;
+}
+export const SKINS = ["#a86b3c", "#8a5530", "#c07f4e", "#7a4a2a", "#b5784a"];

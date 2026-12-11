@@ -1,6 +1,6 @@
 # How the Great Pyramid was built (2-minute explainer): publish sheet
 
-Format: 16:9, 1920x1080, 30 fps, about 2:01. Three.js kit scenes (no Blender), Kokoro narrator (am_michael), burned-in subtitles plus `subtitles.srt` for YouTube's caption upload.
+Format: 16:9, 1920x1080, 30 fps, about 2:01. Three.js kit scenes (no Blender), rendered at 1.4x and scaled down (no edge flicker), flat 2D workers with readable faces, Kokoro narrator (am_michael), burned-in subtitles plus `subtitles.srt` for YouTube's caption upload.
 
 ## Title
 How Did They Build the Great Pyramid? (2.3 Million Blocks, No Iron Tools) 🪨
@@ -45,7 +45,7 @@ Which part surprised you most: the wet sand, the river logbook, or the 80-tonne 
 ## Sound sources (Openverse)
 | Sound | Creator | Licence |
 |---|---|---|
-| Neutral ambient drone (music bed) | xkeril | CC0 |
+| Egypt Detective Flute Orchestra Piano Atmo (music, looped and ducked) | szegvari | CC0 |
 | Large brook, creek, stream (river) | SamsterBirdies | CC0 |
 | Hammering, pounding, breaking rocks | TRP | CC0 |
 | Pouring Water | edsward | CC0 |

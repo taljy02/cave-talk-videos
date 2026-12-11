@@ -5,7 +5,8 @@ T = json.load(open("timing.json")); K = T["k"]; END = T["end"]
 SC = {s["id"]: s for s in T["scenes"]}
 O1 = "/tmp/claude-0/s/637528003540/scratchpad/ov"; O2 = "/tmp/claude-0/s/637528003540/scratchpad/ov2"
 items = []  # file, start_in_file, length, at, gain_db, fade
-items.append((f"{O2}/drone.mp3", 0, END, 0, -21, 2.0))
+# music bed (szegvari, CC0) replaces the drone; it is ducked under the narration below
+MUSIC = "/tmp/claude-0/s/637528003540/scratchpad/mus/music.wav"
 items.append((f"{O1}/wind.mp3", 0, 54, 0, -22, 1.5))
 items.append((f"{O1}/wind.mp3", 0, SC["ramps"]["end"] - SC["sledge"]["start"], SC["sledge"]["start"], -24, 1.0))
 items.append((f"{O1}/wind.mp3", 0, END - SC["inside"]["start"], SC["inside"]["start"], -22, 1.5))
@@ -27,5 +28,14 @@ for i, (f, ss, ln, at, g, fd) in enumerate(items):
     if fd: c += f",afade=t=in:d={fd}" + (f",afade=t=out:st={ln - fd}:d={fd}" if ln else "")
     c += f",volume={g}dB,adelay={int(at * 1000)}|{int(at * 1000)}[a{i}]"; fl.append(c)
 fl.append("".join(f"[a{i}]" for i in range(len(items))) + f"amix=inputs={len(items)}:normalize=0,volume=2dB,alimiter=limit=0.7:level=false,atrim=duration={END}[out]")
-subprocess.run(args + ["-filter_complex", ";".join(fl), "-map", "[out]", "hf/assets/audio/bed.wav"], check=True)
+subprocess.run(args + ["-filter_complex", ";".join(fl), "-map", "[out]", "/tmp/claude-0/s/637528003540/scratchpad/sfx_bed.wav"], check=True)
+# narration guide track (same timing as the <audio> clips) to duck the music
+vargs = ["ffmpeg", "-v", "error", "-y"]; vf = []
+for i, l in enumerate(T["lines"]):
+    vargs += ["-i", f"hf/assets/audio/{l['file']}"]; d = int(l["start"] * 1000); vf.append(f"[{i}:a]aresample=48000,aformat=channel_layouts=stereo,adelay={d}|{d}[v{i}]")
+vf.append("".join(f"[v{i}]" for i in range(len(T["lines"]))) + f"amix=inputs={len(T['lines'])}:normalize=0,apad=whole_dur={END}[vo]")
+subprocess.run(vargs + ["-filter_complex", ";".join(vf), "-map", "[vo]", "-t", str(END), "/tmp/claude-0/s/637528003540/scratchpad/vo_guide.wav"], check=True)
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", MUSIC, "-i", "/tmp/claude-0/s/637528003540/scratchpad/vo_guide.wav", "-i", "/tmp/claude-0/s/637528003540/scratchpad/sfx_bed.wav",
+  "-filter_complex", "[0]volume=-7dB[m];[m][1]sidechaincompress=threshold=0.02:ratio=6:attack=40:release=450:makeup=1[md];[md][2]amix=inputs=2:normalize=0,alimiter=limit=0.7:level=false[out]",
+  "-map", "[out]", "-t", str(END), "hf/assets/audio/bed.wav"], check=True)
 print("bed ok", len(items), "layers")

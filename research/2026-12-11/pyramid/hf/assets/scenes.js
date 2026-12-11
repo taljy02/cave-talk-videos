@@ -2,12 +2,12 @@
 // Real scale (metres). Each set lives at its own spot on one big desert so they never see each other.
 import {
   THREE, stage, sandGround, steppedPyramid, smoothPyramid, worldBox, palm, boat, water, beam, log, rope,
-  track, ease, boot, fitShadow, mat, toScreen, rng,
+  track, ease, boot, fitShadow, mat, toScreen, rng, person, setPerson, SKINS, blob,
 } from "./stone-kit.js";
 
 const T = window.TIMING, K = T.k;
 const SC = Object.fromEntries(T.scenes.map((s) => [s.id, s]));
-const st = stage(document.getElementById("gl"), { width: 1920, height: 1080, sunDir: [-0.6, 0.45, 0.6], warmth: 0.65, fog: 0.0012 });
+const st = stage(document.getElementById("gl"), { width: 1920, height: 1080, sunDir: [-0.6, 0.45, 0.6], warmth: 0.65, fog: 0.0012, ssaa: 1.4 });
 const { scene, camera, renderer } = st;
 renderer.localClippingEnabled = true;
 scene.add(sandGround(30000));
@@ -75,6 +75,10 @@ const grooves = new THREE.Group(); quarry.add(grooves);
 const wedgeMat = mat.wood().clone();
 const wedges = [];
 for (let i = 0; i < 5; i++) { const w = worldBox(0.18, 0.45, 0.12, wedgeMat, 0.5); w.position.set(-1.2 + i * 0.6, 4.75, -3.0); quarry.add(w); wedges.push(w); }
+// quarry workers stand on a ledge level with the block
+{ const ledge = worldBox(14, 3, 6, new THREE.MeshStandardMaterial({ map: mat.blocks().map, color: 0xf0e2c8, roughness: 0.95 }), 3); ledge.position.set(0, 1.5, -0.4); quarry.add(ledge); }
+const qHammer = person({ pose: "hammer", expr: "strain", skin: SKINS[0] }); qHammer.position.set(-2.6, 3, -1.1); quarry.add(qHammer);
+const qPour = person({ pose: "stand", expr: "neutral", skin: SKINS[1] }); qPour.position.set(2.5, 3, -0.9); quarry.add(qPour);
 ANCH.grooves = () => [Q.x + 1.2, Q.y + 4.7, Q.z - 2.9];
 ANCH.wedges = () => [Q.x - 0.6, Q.y + 5.2, Q.z - 3.0];
 
@@ -93,6 +97,7 @@ function cargoBoat(cargoMat, seed) {
 const graniteBoat = cargoBoat(mat.granite(), 1); nile.add(graniteBoat);
 const limeMat = mat.casing();
 const fleet = [0, 1, 2].map((i) => { const b = cargoBoat(limeMat, i + 2); nile.add(b); return b; });
+[graniteBoat, ...fleet].forEach((b, i) => { const a = person({ pose: "row", expr: i ? "neutral" : "smile", skin: SKINS[i % 5] }); a.position.set(-8, b.userData.deck, 1); b.add(a); const c = person({ pose: "stand", expr: "neutral", skin: SKINS[(i + 3) % 5] }); c.position.set(7, b.userData.deck, -0.8); b.add(c); });
 
 // ---------------- sledge test: dry lane vs wet lane ----------------
 const SL = V(-4000, 0, 0);
@@ -106,12 +111,15 @@ function sledge() {
 }
 const dry = sledge(), wet = sledge(); dry.position.z = -3.2; wet.position.z = 3.2; sled.add(dry, wet);
 const wetSand = new THREE.Mesh(new THREE.PlaneGeometry(1, 2.4), new THREE.MeshStandardMaterial({ color: 0x8a6440, roughness: 0.55 }));
-wetSand.rotation.x = -Math.PI / 2; wetSand.position.set(0, 0.02, 3.2); wetSand.receiveShadow = true; sled.add(wetSand);
+wetSand.rotation.x = -Math.PI / 2; wetSand.position.set(0, 0.05, 3.2); wetSand.receiveShadow = true; sled.add(wetSand);
 const DROPS = 70;
 const drops = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 6, 4), new THREE.MeshStandardMaterial({ color: 0x9fd4e0, roughness: 0.1, transparent: true, opacity: 0.85 }), DROPS);
 sled.add(drops);
 const jar = (() => { const j = new THREE.Mesh(new THREE.SphereGeometry(0.35, 14, 10), new THREE.MeshStandardMaterial({ color: 0x9a5a34, roughness: 0.8 })); j.scale.set(1, 1.25, 1); j.castShadow = true; return j; })();
-sled.add(jar);
+// jar replaced by a worker pouring water
+const pourer = person({ pose: "pour", expr: "neutral", skin: SKINS[2] }); sled.add(pourer);
+const pullers = [];
+for (const [lane, z] of [["dry", -3.2], ["wet", 3.2]]) for (let i = 0; i < 4; i++) { const p = person({ pose: "pull", expr: lane === "dry" ? "strain" : "neutral", skin: SKINS[(i + (lane === "wet" ? 2 : 0)) % 5] }); p.userData.lane = lane; p.userData.i = i; p.userData.z = z + (i % 2 ? 0.45 : -0.45); sled.add(p); pullers.push(p); }
 ANCH.dry = () => [SL.x + dry.position.x, 2.6, SL.z + dry.position.z];
 ANCH.wet = () => [SL.x + wet.position.x, 2.6, SL.z + wet.position.z];
 
@@ -136,6 +144,7 @@ const hat = new THREE.Group(); hat.position.copy(H); scene.add(hat);
   }
 }
 const hatSled = sledge(); hatSled.rotation.y = Math.PI / 2; hat.add(hatSled);
+const haulers = [0, 1, 2, 3, 4, 5].map((i) => { const p = person({ pose: "pull", expr: i % 3 ? "strain" : "proud", skin: SKINS[i % 5] }); hat.add(p); return p; });
 ANCH.stairs = () => [H.x + 2.7, 13, H.z + 16];
 ANCH.posts = () => [H.x - 2.3, 9.5, H.z + 26];
 
@@ -147,8 +156,8 @@ const inside = new THREE.Group(); inside.position.copy(I); scene.add(inside);
   for (let i = 0; i < 90; i++) { const ch = 146 / 90, w = 230 * (1 - i / 90); const m = worldBox(w, ch, w / 2, mat.blocksFar(), ch * 2); m.position.set(0, ch * (i + 0.5), -w / 4); inside.add(m); }
   const sec = new THREE.Shape(); sec.moveTo(-115, 0); sec.lineTo(115, 0); sec.lineTo(0, 146); sec.closePath();
   const face = new THREE.Mesh(new THREE.ShapeGeometry(sec), new THREE.MeshStandardMaterial({ map: mat.blocks().map, color: 0xd9c7a4, roughness: 1 }));
-  face.position.z = 0.05; inside.add(face);
-  const rock = new THREE.Mesh(new THREE.PlaneGeometry(400, 60), new THREE.MeshStandardMaterial({ color: 0x8a7458, roughness: 1 })); rock.position.set(0, -30, 0.05); inside.add(rock);
+  face.position.z = 0.4; inside.add(face);
+  const rock = new THREE.Mesh(new THREE.PlaneGeometry(400, 60), new THREE.MeshStandardMaterial({ color: 0x8a7458, roughness: 1 })); rock.position.set(0, -30, 0.4); inside.add(rock);
 }
 const glowMats = {};
 function passage(name, pts, thick, color = 0x241a10) {
@@ -157,13 +166,13 @@ function passage(name, pts, thick, color = 0x241a10) {
   for (let i = 0; i < pts.length - 1; i++) {
     const a = V(...pts[i], 0), b = V(...pts[i + 1], 0), d = b.clone().sub(a);
     const seg = new THREE.Mesh(new THREE.BoxGeometry(d.length(), thick, 0.3), m);
-    seg.position.copy(a).addScaledVector(d, 0.5).setZ(0.25); seg.rotation.z = Math.atan2(d.y, d.x); g.add(seg);
+    seg.position.copy(a).addScaledVector(d, 0.5).setZ(0.8); seg.rotation.z = Math.atan2(d.y, d.x); g.add(seg);
   }
   inside.add(g);
 }
 function room(name, x, y, w, h, color = 0x241a10) {
   const m = glowMats[name] || new THREE.MeshStandardMaterial({ color, roughness: 1, emissive: 0xffc94a, emissiveIntensity: 0 });
-  glowMats[name] = m; const r = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.3), m); r.position.set(x, y, 0.25); inside.add(r); return r;
+  glowMats[name] = m; const r = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.3), m); r.position.set(x, y, 0.8); inside.add(r); return r;
 }
 passage("desc", [[-96, 17], [-2, -30]], 1.4);
 room("sub", 4, -30, 14, 3.6);
@@ -173,8 +182,8 @@ room("queen", 1, 23, 5.8, 4.8);
 passage("gallery", [[-46, 25], [-8, 43.5]], 8.6);
 room("king", 5, 46, 10.5, 5.8);
 const granite = new THREE.MeshStandardMaterial({ map: mat.granite().map, roughness: 0.6, emissive: 0xffc94a, emissiveIntensity: 0 }); glowMats.relieving = granite;
-for (let i = 0; i < 5; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(12, 1.4, 0.3), granite); b.position.set(5, 50.2 + i * 2.6, 0.25); inside.add(b); }
-for (const s of [-1, 1]) { const r = new THREE.Mesh(new THREE.BoxGeometry(9, 1.2, 0.3), granite); r.position.set(5 + s * 3.3, 64.2, 0.25); r.rotation.z = -s * 0.6; inside.add(r); }
+for (let i = 0; i < 5; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(12, 1.4, 0.3), granite); b.position.set(5, 50.2 + i * 2.6, 0.8); inside.add(b); }
+for (const s of [-1, 1]) { const r = new THREE.Mesh(new THREE.BoxGeometry(9, 1.2, 0.3), granite); r.position.set(5 + s * 3.3, 64.2, 0.8); r.rotation.z = -s * 0.6; inside.add(r); }
 ANCH.gallery = () => [I.x - 30, 38, 0.3];
 ANCH.king = () => [I.x + 5, 50, 0.3];
 ANCH.relieving = () => [I.x + 5, 68, 0.3];
@@ -183,7 +192,8 @@ ANCH.tura = () => [0, 70, faceZ(70)];
 // ---------------- camera helpers ----------------
 const fogAt = (d) => (scene.fog.density = d);
 function look(pos, tgt, fov = 35) {
-  camera.position.copy(pos); camera.lookAt(tgt); camera.fov = fov; camera.updateProjectionMatrix();
+  camera.position.copy(pos); camera.lookAt(tgt); camera.fov = fov;
+  camera.near = Math.min(4, Math.max(0.1, pos.distanceTo(tgt) * 0.02)); camera.updateProjectionMatrix();
 }
 const lerpV = (a, b, k) => a.clone().lerp(b, k);
 const prog = (t, a, b, e = ease.inOut) => e(Math.min(1, Math.max(0, (t - a) / (b - a))));
@@ -217,6 +227,8 @@ boot(st, (t) => {
       const gs = u(K.grooves - 0.2, K.grooves + 0.8); grooves.scale.set(gs || 0.001, 1, 1);
       wedges.forEach((w, i) => { const k = u(K.wedges + i * 0.15, K.wedges + i * 0.15 + 0.35, ease.out); w.position.y = 4.75 + (1 - k) * 2.5; w.visible = t > K.wedges + i * 0.15; });
       const wetK = u(K.soak, K.soak + 1.5); wedgeMat.color.setRGB(1 - 0.45 * wetK, 1 - 0.4 * wetK, 1 - 0.3 * wetK);
+      setPerson(qHammer, { pose: t < K.crack ? (Math.floor(t * 2.5) % 2 ? "hammer" : "stand") : "cheer", expr: t < K.crack ? "strain" : "wow" });
+      setPerson(qPour, { pose: t > K.soak && t < K.crack ? "pour" : t >= K.crack ? "cheer" : "stand", expr: t >= K.crack ? "smile" : "neutral" });
       const ck = u(K.crack, K.crack + 0.6, ease.out); qBlock.position.z = -2.1 + ck * 0.35; qBlock.rotation.x = ck * 0.05;
       wedges.forEach((w) => (w.position.z = -3.0 + ck * 0.1));
       const k = u(s.start, s.end);
@@ -247,15 +259,21 @@ boot(st, (t) => {
       dry.position.x = go * 0.45; wet.position.x = go * 0.9;
       [dry, wet].forEach((g) => { const [a, b] = g.userData.ropes; a.userData.set([1.3, 0.5, -0.4], [30, 0.5, -1.2]); b.userData.set([1.3, 0.5, 0.4], [30, 0.5, 1.2]); });
       const wl = Math.max(0.001, u(K.pour, K.pour + 3) * 14 + go * 0.9); wetSand.scale.x = wl; wetSand.position.x = wl / 2 + 0.9;
-      const jx = wet.position.x + 2.2 + Math.min(wl, 14) * 0.0; jar.position.set(jx, 2.6, 3.2); jar.rotation.z = t > K.pour ? -1.1 : -0.2; jar.visible = t > K.pour - 1.5;
+      jar.visible = false;
+      const px = wet.position.x + 1.7; pourer.position.set(px, 0, 4.4); pourer.visible = t > K.pour - 1.5;
+      setPerson(pourer, { expr: t > K.half - 0.6 ? "smile" : "neutral" });
+      const jx = px + 0.05;
+      pullers.forEach((p) => { const sx = (p.userData.lane === "dry" ? dry : wet).position.x; const bob = Math.abs(Math.sin(t * 3.2 + p.userData.i)) * 0.06;
+        p.position.set(sx + 4.2 + p.userData.i * 1.7, bob, p.userData.z);
+        if (p.userData.lane === "wet") setPerson(p, { expr: t > K.half - 0.6 ? "smile" : t > K.tested ? "neutral" : "neutral" }); });
       const m4 = new THREE.Matrix4();
       for (let i = 0; i < DROPS; i++) {
         const ph = (i / DROPS + (t - K.pour) * 1.6) % 1, on = t > K.pour;
-        m4.makeTranslation(jx + 0.35 + ph * 0.25 + Math.sin(i * 12.9) * 0.05, on ? 2.4 - ph * 2.4 : -5, 3.2 + Math.cos(i * 7.7) * 0.08); drops.setMatrixAt(i, m4);
+        m4.makeTranslation(jx + 0.37 + Math.sin(i * 12.9) * 0.04, on ? 1.1 - ph * 1.1 : -5, 4.4 + Math.cos(i * 7.7) * 0.06); drops.setMatrixAt(i, m4);
       }
       drops.instanceMatrix.needsUpdate = true;
       if (t < K.sledges + 3.2) { const k = u(s.start, K.sledges + 3.2); look(lerpV(V(-3, 1.6, 8.5), V(-2, 2.2, 7), k).add(SL), V(SL.x + 0.5, 0.8, 3.2), 34); }
-      else { const k = u(K.sledges + 3.2, s.end); look(lerpV(V(-6, 6.5, 15), V(-2, 8, 17), k).add(SL), V(SL.x + 4 + go * 0.4, 0.5, 0), 36); }
+      else { const k = u(K.sledges + 3.2, s.end); look(lerpV(V(-1, 3.8, 11), V(2, 4.4, 12), k).add(SL), V(SL.x + 5 + go * 0.6, 0.9, 0), 38); }
       return null;
     }
     case "ramps": {
@@ -275,13 +293,14 @@ boot(st, (t) => {
       fogAt(0.004); st.setSun([-0.55, 0.55, 0.6], { color: 0xffe1b0, intensity: 3.2 }); fitShadow(st, [H.x, 0, 20], 40);
       const p = u(cutT, s.end, ease.linear); hatSled.position.set(0, 22 * (1 - (40 - 30 * p) / 44) + 0.05, 40 - 30 * p); hatSled.rotation.x = -Math.atan2(22, 44);
       hatSled.userData.ropes.forEach((r, i) => r.userData.set([1.3, 0.5, i ? 0.4 : -0.4], [26, 0.5, i ? 0.8 : -0.8]));
+      haulers.forEach((h, i) => { const z = Math.max(1.5, 40 - 30 * p - 5 - (i >> 1) * 2.4); h.position.set((i % 2 ? 1 : -1) * 2.7, 22 * (1 - z / 44) + Math.abs(Math.sin(t * 3 + i)) * 0.05, z); });
       const k = u(cutT, s.end);
       look(lerpV(V(H.x + 26, 8, 54), V(H.x + 22, 14, 44), k), V(H.x, 9, 20), 38);
       return null;
     }
     case "inside": {
       fogAt(0.0011); st.setSun([-0.3, 0.6, 0.75], { color: 0xffe9c4, intensity: 3.0 }); fitShadow(st, [I.x, 0, -60], 200);
-      const g = (n, a) => (glowMats[n].emissiveIntensity = 0.9 * u(a, a + 0.6) * (0.75 + 0.25 * Math.sin(t * 5)));
+      const g = (n, a) => (glowMats[n].emissiveIntensity = 0.8 * u(a, a + 0.8));
       g("gallery", K.gallery); g("king", K.king); g("relieving", K.relieving);
       const k = u(s.start + 0.8, K.gallery + 0.6);
       look(lerpV(V(I.x - 10, 70, 360), V(I.x - 14, 36, 105), k), lerpV(V(I.x, 60, 0), V(I.x - 14, 36, 0), k), 32);
