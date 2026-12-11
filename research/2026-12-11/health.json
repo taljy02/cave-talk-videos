@@ -1,0 +1,11 @@
+{
+ "scheduled_job": "see research/schedule.json (checked in-session with get_trigger)",
+ "executed": "ok",
+ "research": "ok",
+ "agents": "ok (2 calls, 0 failed)",
+ "files_saved": "ok",
+ "report": "ok",
+ "github_sync": "ok",
+ "duplicates_prevented": "ok (0 refused)",
+ "final_status": "FAIL partial: Moai 'The Statues That Walked' rejected 64/100 (differentiation, treeless claim, QC veto); salvage saved | missing steps: market"
+}
