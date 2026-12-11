@@ -142,10 +142,9 @@ ANCH.posts = () => [H.x - 2.3, 9.5, H.z + 26];
 // ---------------- inside: cutaway ----------------
 const I = V(8000, 0, 0);
 const inside = new THREE.Group(); inside.position.copy(I); scene.add(inside);
-const cut = new THREE.Plane(V(0, 0, -1), I.z); // keep z <= 0 half
-const cutMat = mat.blocks().clone(); cutMat.clippingPlanes = [cut]; cutMat.clipShadows = true;
+// half pyramid built directly (each course is half as deep), no clipping: clipping 90 courses cost ~6 s a frame on software GL
 {
-  const half = steppedPyramid(230, 146, 90, 1); half.traverse((o) => { if (o.isMesh) o.material = cutMat; }); inside.add(half);
+  for (let i = 0; i < 90; i++) { const ch = 146 / 90, w = 230 * (1 - i / 90); const m = worldBox(w, ch, w / 2, mat.blocksFar(), ch * 2); m.position.set(0, ch * (i + 0.5), -w / 4); inside.add(m); }
   const sec = new THREE.Shape(); sec.moveTo(-115, 0); sec.lineTo(115, 0); sec.lineTo(0, 146); sec.closePath();
   const face = new THREE.Mesh(new THREE.ShapeGeometry(sec), new THREE.MeshStandardMaterial({ map: mat.blocks().map, color: 0xd9c7a4, roughness: 1 }));
   face.position.z = 0.05; inside.add(face);
@@ -188,6 +187,9 @@ function look(pos, tgt, fov = 35) {
 }
 const lerpV = (a, b, k) => a.clone().lerp(b, k);
 const prog = (t, a, b, e = ease.inOut) => e(Math.min(1, Math.max(0, (t - a) / (b - a))));
+// far shots use the bump-free stone (much cheaper when the texture is shrunk)
+let farNow = null;
+function far(on) { if (farNow === on) return; farNow = on; const m = on ? mat.blocksFar() : mat.blocks(); [great, partial, khafre, menkaure, nileFar].forEach((g) => g.traverse((o) => { if (o.isMesh) o.material = m; })); }
 function show(groups) { [great, partial, casing, straight, zigzag, spiral].forEach((g) => (g.visible = groups.includes(g))); }
 
 // ---------------- per-frame draw ----------------
@@ -196,21 +198,21 @@ boot(st, (t) => {
   const u = (a, b) => prog(t, a, b);
   switch (s.id) {
     case "hook": {
-      show([great]); casingClip.constant = 0; fogAt(0.0011);
+      far(t > 4.5); show([great]); casingClip.constant = 0; fogAt(0.0011);
       st.setSun([-0.85, 0.22, 0.45], { color: 0xffb46b, intensity: 3.4 }); fitShadow(st, [-200, 0, -200], 520);
       const k = u(s.start, s.end);
       look(lerpV(V(140, 2.5, 175), V(340, 70, 420), k), lerpV(V(0, 70, 0), V(-40, 50, -40), k), 38);
       return "hook";
     }
     case "scale": {
-      show([great]); fogAt(0.0011);
+      far(true); show([great]); fogAt(0.0011);
       st.setSun([-0.45, 0.7, 0.55], { color: 0xffe1b0, intensity: 3.2 }); fitShadow(st, [-200, 0, -200], 520);
       const k = u(s.start, s.end);
       look(V(0, 75, 560 - 50 * k), V(0, 75, 0), 30);
       return "scale";
     }
     case "quarry": {
-      show([partial]); fogAt(0.0016);
+      far(true); show([partial]); fogAt(0.0016);
       st.setSun([-0.5, 0.55, 0.65], { color: 0xffe1b0, intensity: 3.2 }); fitShadow(st, [Q.x, 0, Q.z], 30);
       const gs = u(K.grooves - 0.2, K.grooves + 0.8); grooves.scale.set(gs || 0.001, 1, 1);
       wedges.forEach((w, i) => { const k = u(K.wedges + i * 0.15, K.wedges + i * 0.15 + 0.35, ease.out); w.position.y = 4.75 + (1 - k) * 2.5; w.visible = t > K.wedges + i * 0.15; });
@@ -222,6 +224,7 @@ boot(st, (t) => {
       return null;
     }
     case "nile": {
+      far(true);
       fogAt(0.0022);
       st.setSun([-0.6, 0.42, 0.5], { color: 0xffc98a, intensity: 3.3 });
       river.userData.update(t);
@@ -258,7 +261,7 @@ boot(st, (t) => {
     case "ramps": {
       const cutT = K.hatnub - 3.0;
       if (t < cutT) {
-        show([partial, straight, zigzag, spiral]); fogAt(0.0011);
+        far(true); show([partial, straight, zigzag, spiral]); fogAt(0.0011);
         st.setSun([-0.5, 0.6, 0.6], { color: 0xffe1b0, intensity: 3.2 }); fitShadow(st, [0, 0, 150], 420);
         const sk = u(K.straight - 0.3, K.straight + 1.2, ease.out), sx = u(K.zigzag - 0.6, K.zigzag, ease.in);
         straight.visible = sk > 0.01 && sx < 0.99; straight.scale.set(1, 1, 1); straight.scale.x = Math.max(0.001, sk * (1 - sx));
@@ -288,7 +291,7 @@ boot(st, (t) => {
     default: {
       fogAt(0.0011);
       const rise = u(K.tura - 1.2, K.tura + 2.6), strip = u(K.stripped - 0.2, K.stripped + 1.8);
-      show([great, casing]); casingClip.constant = 147 * rise * (1 - strip) + 0.001; casing.visible = casingClip.constant > 0.5;
+      far(true); show([great, casing]); casingClip.constant = 147 * rise * (1 - strip) + 0.001; casing.visible = casingClip.constant > 0.5;
       if (t < K.standing) {
         st.setSun([-0.55, 0.45, 0.6], { color: 0xffdcaa, intensity: 3.3 }); fitShadow(st, [-200, 0, -200], 520);
         const k = u(s.start, K.standing);

@@ -45,7 +45,7 @@ function canvasTex(size, paint, repeat = 1) {
   }
   g.putImageData(img, 0, 0);
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace;
-  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(repeat, repeat); t.anisotropy = 4;
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(repeat, repeat); t.anisotropy = 1; // >1 is costly on software GL
   return t;
 }
 const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
@@ -280,6 +280,7 @@ Object.assign(tex, {
 Object.assign(mat, {
   sand: () => mats.sand ||= new THREE.MeshStandardMaterial({ map: tex.sand(), roughness: 1 }),
   blocks: () => mats.blocks ||= new THREE.MeshStandardMaterial({ map: tex.blocks(), bumpMap: tex.blocks(), bumpScale: 3, roughness: 0.95 }),
+  blocksFar: () => mats.blocksFar ||= new THREE.MeshStandardMaterial({ map: tex.blocks(), roughness: 0.95 }), // no bump: for surfaces seen from far away (bump on minified texture is the slowest thing on software GL)
   casing: () => mats.casing ||= new THREE.MeshStandardMaterial({ map: tex.casing(), roughness: 0.45 }),
   granite: () => mats.granite ||= new THREE.MeshStandardMaterial({ map: tex.granite(), roughness: 0.6 }),
   dark: () => mats.dark ||= new THREE.MeshStandardMaterial({ color: 0x24190f, roughness: 1 }),
