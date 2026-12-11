@@ -1,0 +1,88 @@
+{
+ "scores": {
+  "topic_demand": 10,
+  "hook": 11,
+  "packaging": 9,
+  "retention": 10,
+  "emotion_shareability": 9,
+  "story_originality": 5,
+  "production_feasibility": 8,
+  "interaction": 2
+ },
+ "evidence": {
+  "topic_demand": "Proven evergreen demand (verified views): yvvES47OdmY 8.2M, YpNuh-J5IgE 3.6M, J5YR0uqPAI8 1.0M, HIgZWlR2ngI 811k, bB3SBeS-Vew 692k Short (~365 days), rjHEqyoClH4 58k, J56WCPpQTQI 46k. But the Short space is crowded with fresh low performers: 25 Shorts in one query, of which KNQSPYtors8 1.3k, VMCbuBl60cY 1.3k, rRQrpxs3GYE 2.5k, kECoyyUUdV4 2k, zbsKSOGBxjY 664, MN5dv8buF-k 644, a5xUjiFO0vI 206, Kp0GOC6hwRU 146 are all under 10 days old. Only one logged query, so niche classification is insufficient_evidence (gates.md \u00a712), not 'competitive but healthy'.",
+  "hook": "Good mechanics: motion at frame 0, statue 55% of frame for 3.5 s, 'IT WALKED HERE.' readable without sound, line under 12 words. Held back because the promise ('how did they walk?') is the same one bB3SBeS-Vew, rjHEqyoClH4, i-Qy7emRmhA and WahxSix5wcw already answer, the distinctive feet-off question is not planted, and with no people or scale cue a tilting statue may read as falling at 0-1 s.",
+  "packaging": "Title 1 'These 12-tonne statues WALKED here' and cover 'IT WALKED' repeat the 'walked' framing of bB3SBeS-Vew, rjHEqyoClH4, WahxSix5wcw, i-Qy7emRmhA, V526wqa9xRk; working title 'The Statues That Walked' equals MN5dv8buF-k's title and Hunt & Lipo's book. The unusual fact (feet carved off) appears only as cover option 3. Cover frame is a real frame (good).",
+  "retention": "Changes every 3.5-5.5 s and the mechanism lands at 13 s (good), but beat 2 (4.1-7.7) repeats beat 1's 'the legends say it walked', beat 6 (21.0-26.5) is a slow 5.5 s evidence beat on a different statue, the open loop that pays off at the end (feet) is never opened, and the climax splits VO ('carved its feet off') from on-screen text ('THE LEGEND WAS TRUE.'). VO durations measured: lines fit their beats (vo3 5.16 s in 5.3 s, vo6 5.31 s in 5.5 s), last 2.2 s are a silent loop hold.",
+  "emotion_shareability": "The feet-off fact is shareable and 'oh, that's clever' lands at 17-21 s. Weakened by the overclaim 'THE LEGEND WAS TRUE.' (the legend credits divine power; Wikipedia says the debate continues), and by showing no people at all, so the planned 'respect for the people' emotion has no one to attach to.",
+  "story_originality": "Legend -> wrong theory -> mechanism -> evidence -> twist is the standard structure of the logged competitors; the base x-ray and the feet-off ending are the original parts. Lines are original (no reuse found in titles).",
+  "production_feasibility": "Kit proven (stonehenge-kit 40 s in 6.5 min verified; pyramid at 0.3 s/frame); 7 scenes in one module, optimised tier 5.75 h under the 8 h budget, VO already recorded (7 wav files). Risks: a convincing rope-walk gait with no people, and a new moai mesh; both buildable.",
+  "interaction": "Pinned comment 'Which ancient build should walk next?' is generic and does not arise from the video; no choice viewers would argue about (craft.md conversation moment)."
+ },
+ "disqualifiers": [
+  "unsupported_claim_as_fact"
+ ],
+ "qc_director_veto": true,
+ "concept": "research/2026-12-11/concepts-moai.json",
+ "beats": "research/2026-12-11/moai/beats.json",
+ "package": "research/2026-12-11/the-statues-that-walked.md",
+ "research_dir": "research/2026-12-11",
+ "checks": {
+  "hook_stress": {
+   "pass": true,
+   "evidence": "Q1 sound off: yes. A moai at 55% of frame, tilted on one base corner and landing a step closer, with the caption 'IT WALKED HERE.', tells the story without audio. Sound on: also yes, the gravel grind and thud plus 'Twelve tonnes of stone...' (vo1 is 3.46 s, ends at 3.56 s, inside the 4.1 s beat). Q2 6-inch screen: yes, one element at 55% of frame for 3.5 s, and beatcheck passes. Q3 understood in 1.5 s: yes, provided the mesh reads as a moai (heavy brow, long nose, jutting chin in silhouette) and the motion reads as a step, not a topple. That is why the first step lands at 1.2 s and a second step starts before 3.6 s. Two steps are needed so the viewer sees walking and not falling. Q4 opens a question: yes, 'how can stone walk?'. Q5 the next beat (4.1-7.7 s, the aerial and 'The Rapa Nui said their statues walked') keeps the question open and answers nothing. Q6 needs a tiny detail or outside knowledge: no. Conditions: the hero moai mesh must be recognisable at frame 0, and the frame-0 pose must show a sideways roll plus a forward yaw (a walking stance), not a pure forward pitch."
+  },
+  "simulation": {
+   "pass": false,
+   "evidence": "Beat by beat, as a first-time phone viewer and as the kit builder. 0-4.1 s: works (see the hook test). Kit: the gait is buildable as world = T(contact) * Ry(yaw) * Rz(roll) * T(-contactLocal), with the contact corner switching each step. This is the same pivot-group idea as the Stonehenge pit scene, but it is new code (about 60-80 lines) and the hardest piece. 4.1-7.7 s: readable aerial. The kit has water(). Moai on an ahu must face inland, backs to the sea, to match the ending. The walking moai on the road is too small to read from the air, but nothing depends on it. 7.7-13.0 s: FACTUAL PROBLEM. 'Later visitors assumed sledges and rollers. But the island had almost no trees.' plus the caption 'NO TREES FOR ROLLERS' tells the viewer that there was no timber when the statues were moved. The island was largely treeless when Europeans arrived (1722), but palm forest still stood during the main moai-moving era (about 1250-1500). The rollers-used-up-the-trees idea is a well-known competing theory. The package's own source wording ('treeless when Europeans visited') does not support the causal claim in the VO and caption. The kit side is fine: the sledge is in the pyramid scenes and the ghosting is just material opacity. 13-17 s: readable. Locked side view, transparent clone, emissive base outline, CoM sphere and a cone+cylinder arrow are all easy in the kit. Use transparent + depthWrite false on the ghost and turn off castShadow. 17-21 s: readable if the camera is three-quarter front. The beat sheet says 'front view, top-down-ish', which foreshortens the forward swing; the package \u00a713 says three-quarter overhead, and the builder should use that. Footprints are flat planes like blob() (easy). They are a graphic device, so make them look like markers (LEFT / RIGHT chevrons), not literal footprints. 21-26.5 s: buildable (a rotated moai plus lighter chip patches with a pulsing emissive edge), but its meaning is missing. VO and caption never say why chipped edges matter, so a first-time viewer thinks 'so what?'. Link it to rocking. 26.5-32.5 s: buildable. The chisel is a floating wedge (no people, consistent with the pyramid wedges), the chips are an InstancedMesh, and the base can be flattened with three precomputed base pieces or a separate base mesh scaled in steps. Two problems. (a) 'carved its feet off' pays off a word, 'feet', that the video never sets up. The base is never called its feet, so the punchline lands as confusion, and the caption shown at the same moment ('THE LEGEND WAS TRUE.') adds a second idea. (b) 'sun rises behind it' backlights the statue just as the chisel cuts must be read. Audio: all VO fits its beats (vo3 5.16 s ends at 12.96 s against a 13.0 s cut, which is tight but fine), there is no silence over 3 s, and the 2.2 s tail after vo7 carries the loop. No storyboard boards were rendered (gates \u00a716 lesson), so the hero moai mesh is unproven."
+  }
+ },
+ "estimate": {
+  "premium": {
+   "tasks": {
+    "research": 0.25,
+    "scriptwriting": 0.25,
+    "image_generation": 0,
+    "video_generation": 0,
+    "voiceover": 0.25,
+    "editing": 5.5,
+    "sound_design": 1.0,
+    "quality_control": 1.0
+   },
+   "hours": 8.25,
+   "quality": "sculpted moai detail, sea foam, dust on every step (QC: +1 h)"
+  },
+  "optimised": {
+   "tasks": {
+    "research": 0.25,
+    "scriptwriting": 0.25,
+    "image_generation": 0,
+    "video_generation": 0,
+    "voiceover": 0.25,
+    "editing": 4.5,
+    "sound_design": 0.75,
+    "quality_control": 0.75
+   },
+   "hours": 6.75,
+   "quality": "kit-built moai and all 7 beats (QC-corrected hours)"
+  },
+  "simplified": {
+   "tasks": {
+    "research": 0.25,
+    "scriptwriting": 0.25,
+    "image_generation": 0,
+    "video_generation": 0,
+    "voiceover": 0.25,
+    "editing": 3.25,
+    "sound_design": 0.5,
+    "quality_control": 0.5
+   },
+   "hours": 5.0,
+   "quality": "5 scenes, concept intact",
+   "concept_intact": true
+  },
+  "chosen": "optimised"
+ },
+ "budget_h": 8,
+ "budget_approved_h": null
+}

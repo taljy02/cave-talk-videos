@@ -7,36 +7,121 @@
    "name": "The Statues That Walked",
    "approach": "surprising_twist",
    "premise": "A 12-tonne Moai is caught mid-step on a road; the island's legend says the statues walked, the base shape shows how ropes rocked them forward, and once they arrived the walkers carved its feet off.",
-   "scores": null,
-   "evidence": {}
+   "scores": {
+    "interesting": 4,
+    "premise_clarity": 4,
+    "scroll_stop": 4,
+    "reason_to_finish": 4,
+    "differentiation": 2,
+    "visual": 5,
+    "feasibility": 4
+   },
+   "evidence": {
+    "interesting": "Stone that walks is retellable, but the mechanism is already widely known: yvvES47OdmY 'Easter Island moai walked' 8.2M, YpNuh-J5IgE 3.6M, bB3SBeS-Vew 692k (verified, searches.jsonl).",
+    "premise_clarity": "A statue tilting and stepping reads in one glance; the legend + mechanism + feet-off premise needs three ideas, so not a 5.",
+    "scroll_stop": "Motion at frame 0, statue 55% of frame; but a 'walking moai' is the stock image of this niche, and a tilting statue can read as falling for the first second without people or scale.",
+    "reason_to_finish": "'How can stone walk?' is a real question and the feet-off fact is a payoff the viewer does not expect.",
+    "differentiation": "Same premise as bB3SBeS-Vew 'How Moai Statues Walked' (692k), rjHEqyoClH4 'How Easter Island Statues Actually Walked' (58k), i-Qy7emRmhA (27k), V526wqa9xRk (9.6k), WahxSix5wcw, and MN5dv8buF-k is literally titled 'The Statues That Walked' (also Hunt & Lipo's book title). Only the ending differs, and no angle-specific search checked whether competitors use it.",
+    "visual": "A big statue stepping toward camera is a large, simple, drawable image.",
+    "feasibility": "Kit proven on Stonehenge and pyramid; needs a new moai mesh, gait function, x-ray and chip decals (optimised tier 5.75 h)."
+   },
+   "salvage": "The 3D x-ray of the curved base with a centre-of-mass dot and lean arrow; the feet-off ending."
   },
   {
    "name": "Moai POV: The Walk Home",
    "approach": "cinematic_mini_story",
    "premise": "Statue's-eye view: the camera rocks left, right, left as the road unrolls toward the coast; reveal it is a 12-tonne statue walking.",
-   "scores": null,
-   "evidence": {}
+   "scores": {
+    "interesting": 3,
+    "premise_clarity": 2,
+    "scroll_stop": 2,
+    "reason_to_finish": 3,
+    "differentiation": 3,
+    "visual": 3,
+    "feasibility": 4
+   },
+   "evidence": {
+    "interesting": "A statue's-eye view is a novelty, but the retellable fact is the same 'they walked' mechanism.",
+    "premise_clarity": "A rocking camera on a road reads as a shaky or drunk POV until the reveal; nothing tells the viewer it is a statue.",
+    "scroll_stop": "Frame 0 is a road and sky with a sway; no big subject in frame.",
+    "reason_to_finish": "'Who is walking?' holds a few seconds, but the reveal (a moai) is guessable from the title/emoji.",
+    "differentiation": "No logged result uses a POV framing (39 rows, one query; unverified beyond that).",
+    "visual": "Camera motion is the idea, not an object; weak on a 6-inch screen.",
+    "feasibility": "Easy in the kit: camera rig with a gait offset over the road scene."
+   },
+   "salvage": "A 1-2 s statue's-eye insert (camera rocks left/right) as a pattern interrupt inside the step beat."
   },
   {
    "name": "1,500 People vs a Few Ropes",
    "approach": "contradiction",
    "premise": "Laid on a sledge, the biggest statue would need an estimated 1,500 people; stood upright and rocked, a small rope team walks it.",
-   "scores": null,
-   "evidence": {}
+   "scores": {
+    "interesting": 4,
+    "premise_clarity": 3,
+    "scroll_stop": 3,
+    "reason_to_finish": 3,
+    "differentiation": 3,
+    "visual": 4,
+    "feasibility": 3
+   },
+   "evidence": {
+    "interesting": "A 1,500-to-a-handful contrast is a strong, repeatable number.",
+    "premise_clarity": "Two numbers to hold; and the 1,500 is for the largest erected moai on a prone sledge (Wikipedia) while the walking tests used 8-18 people on 5-9 t statues, so the comparison needs care.",
+    "scroll_stop": "A crowd vs a small rope team can stop a scroll, but 'a few ropes' still needs people and the owner's direction is no characters.",
+    "reason_to_finish": "'Which is it?' is answered as soon as the statue walks; little held for the end.",
+    "differentiation": "Closest logged row is LlJ3UnlLMZA 'How did 18 people walk a 4.35-ton moai?' (4 views); no high-view row uses the contrast.",
+    "visual": "Huge crowd vs small team is a big, simple image (InstancedMesh crowd).",
+    "feasibility": "Crowds of figures are buildable as instanced silhouettes, but conflict with the no-characters series rule."
+   },
+   "salvage": "The 1,500-people number as a single on-screen stat during the sledge beat (with 'largest statue' qualifier)."
   },
   {
    "name": "Legend vs Lab",
    "approach": "proven_format",
    "premise": "Split screen: the oral legend of statues commanded to walk vs the 1986 rope experiment that walked a 9-tonne moai.",
-   "scores": null,
-   "evidence": {}
+   "scores": {
+    "interesting": 3,
+    "premise_clarity": 3,
+    "scroll_stop": 2,
+    "reason_to_finish": 3,
+    "differentiation": 2,
+    "visual": 3,
+    "feasibility": 3
+   },
+   "evidence": {
+    "interesting": "Legend-meets-science is a familiar frame; the 1986 test was ended early because the bases chipped (Wikipedia), so the 'lab' side is weaker than it sounds.",
+    "premise_clarity": "Split screen of a legend and an experiment needs both halves explained.",
+    "scroll_stop": "Split screens shrink each half on a phone; no single big image.",
+    "reason_to_finish": "The outcome (it walks) is known from the first second.",
+    "differentiation": "YpNuh-J5IgE 'Scientists Make Easter Island Statue Walk' (Nat Geo 3.6M) and yvvES47OdmY (8.2M) own the experiment side.",
+    "visual": "Two mid-sized images instead of one big one.",
+    "feasibility": "Recreating the experiment needs a rope team of people, against the no-characters direction."
+   },
+   "salvage": ""
   },
   {
    "name": "They Carved Its Feet Off",
    "approach": "unexpected_angle",
    "premise": "Open on a chisel cutting a statue's base flat - why would anyone cut the feet off a statue? Because they were only needed for the walk.",
-   "scores": null,
-   "evidence": {}
+   "scores": {
+    "interesting": 5,
+    "premise_clarity": 3,
+    "scroll_stop": 3,
+    "reason_to_finish": 5,
+    "differentiation": 4,
+    "visual": 3,
+    "feasibility": 4
+   },
+   "evidence": {
+    "interesting": "'They walked it home, then cut its feet off' is the kind of fact a stranger retells.",
+    "premise_clarity": "Moai have no legs; 'feet' only makes sense once the curved base is shown as the walking part, so it needs setup.",
+    "scroll_stop": "A chisel on a base is a small detail; it only stops a scroll if the question is written big over a big statue.",
+    "reason_to_finish": "A genuine puzzle ('why cut the feet off?') answered by the walk; the loop is closed at the end.",
+    "differentiation": "No logged title (39 rows) mentions the base being carved down; unverified because no angle-specific search was run.",
+    "visual": "The chisel moment is small; the walk that explains it is the big image.",
+    "feasibility": "Same kit build as angle 1."
+   },
+   "salvage": "Put the feet-off question in frame 0 as an open loop over the walking statue ('WHY DID THEY CUT ITS FEET OFF?'), then explain the walk; this is the strongest differentiator in the set."
   }
  ],
  "not_developed": [

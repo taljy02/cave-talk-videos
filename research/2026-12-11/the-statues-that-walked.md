@@ -130,10 +130,10 @@ Render time *estimate*: about 6-8 minutes for 32 s at 1080x1920 (Stonehenge kit 
 Removed: "two elephants" comparison (not checked).
 
 ## 25. Reviewer reports
-See `moai/review.json` (combined reviewer) and `moai/qc.json` (final QC).
+Combined reviewer (independent, `moai/review.json`): 64/100; disqualifier unsupported_claim_as_fact (treeless island while statues moved); differentiation 2/5 (bB3SBeS-Vew 692k and others share the premise); "THE LEGEND WAS TRUE" overclaims; beat 2 repeats the hook. QC director (independent, `moai/qc.json`): hook stress pass (only if the kit moai reads; no frame-0 storyboard yet); simulation fail; estimate about 1 h low per version; VETO on the treeless claim. Agreement: both flagged the treeless line. No fix loop was run because the concept itself failed (see §27).
 
 ## 26. Final score
-See `moai/score.json` (score.py output).
+score.py (`score-moai.json`): **64/100, rejected**. Concept 17/30, script 30/45, production 17/25; hook 11/15 (< 12); story_originality 5/10 and interaction 2/5 below floors; disqualified (unsupported_claim_as_fact); QC veto.
 
 ## 27. Decision
-Filled after score.py.
+**Rejected.** Diagnosis A (weak concept: the known mechanism leads, so it reads like existing Shorts) and E (misleading treeless claim). Retire this framing. Salvage saved (salv-0028): "They Carved Its Feet Off": open on the chisel cutting the base flat and ask why; set up the base as feet; hedge the legend line. Lessons logged in rejections.jsonl.

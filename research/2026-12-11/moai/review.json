@@ -1,0 +1,118 @@
+{
+ "independent": true,
+ "reviewer": "combined reviewer (concept judge + script board), blind to authorship",
+ "date": "2026-12-11",
+ "sources_checked": ["the-statues-that-walked.md", "moai/beats.json", "moai/lines.txt", "moai/audio/vo1-7.wav (durations)", "concepts-moai.json", "competitors.jsonl", "searches.jsonl (query 'how did they move the moai', 39 rows)", "gates.md", "craft.md", "score.py", "concept.py", "Wikipedia Moai raw wikitext fetched 2026-12-11"],
+ "concept_scores": {
+  "The Statues That Walked": {
+   "scores": {"interesting": 4, "premise_clarity": 4, "scroll_stop": 4, "reason_to_finish": 4, "differentiation": 2, "visual": 5, "feasibility": 4},
+   "evidence": {
+    "interesting": "Stone that walks is retellable, but the mechanism is already widely known: yvvES47OdmY 'Easter Island moai walked' 8.2M, YpNuh-J5IgE 3.6M, bB3SBeS-Vew 692k (verified, searches.jsonl).",
+    "premise_clarity": "A statue tilting and stepping reads in one glance; the legend + mechanism + feet-off premise needs three ideas, so not a 5.",
+    "scroll_stop": "Motion at frame 0, statue 55% of frame; but a 'walking moai' is the stock image of this niche, and a tilting statue can read as falling for the first second without people or scale.",
+    "reason_to_finish": "'How can stone walk?' is a real question and the feet-off fact is a payoff the viewer does not expect.",
+    "differentiation": "Same premise as bB3SBeS-Vew 'How Moai Statues Walked' (692k), rjHEqyoClH4 'How Easter Island Statues Actually Walked' (58k), i-Qy7emRmhA (27k), V526wqa9xRk (9.6k), WahxSix5wcw, and MN5dv8buF-k is literally titled 'The Statues That Walked' (also Hunt & Lipo's book title). Only the ending differs, and no angle-specific search checked whether competitors use it.",
+    "visual": "A big statue stepping toward camera is a large, simple, drawable image.",
+    "feasibility": "Kit proven on Stonehenge and pyramid; needs a new moai mesh, gait function, x-ray and chip decals (optimised tier 5.75 h)."
+   },
+   "salvage": "The 3D x-ray of the curved base with a centre-of-mass dot and lean arrow; the feet-off ending."
+  },
+  "Moai POV: The Walk Home": {
+   "scores": {"interesting": 3, "premise_clarity": 2, "scroll_stop": 2, "reason_to_finish": 3, "differentiation": 3, "visual": 3, "feasibility": 4},
+   "evidence": {
+    "interesting": "A statue's-eye view is a novelty, but the retellable fact is the same 'they walked' mechanism.",
+    "premise_clarity": "A rocking camera on a road reads as a shaky or drunk POV until the reveal; nothing tells the viewer it is a statue.",
+    "scroll_stop": "Frame 0 is a road and sky with a sway; no big subject in frame.",
+    "reason_to_finish": "'Who is walking?' holds a few seconds, but the reveal (a moai) is guessable from the title/emoji.",
+    "differentiation": "No logged result uses a POV framing (39 rows, one query; unverified beyond that).",
+    "visual": "Camera motion is the idea, not an object; weak on a 6-inch screen.",
+    "feasibility": "Easy in the kit: camera rig with a gait offset over the road scene."
+   },
+   "salvage": "A 1-2 s statue's-eye insert (camera rocks left/right) as a pattern interrupt inside the step beat."
+  },
+  "1,500 People vs a Few Ropes": {
+   "scores": {"interesting": 4, "premise_clarity": 3, "scroll_stop": 3, "reason_to_finish": 3, "differentiation": 3, "visual": 4, "feasibility": 3},
+   "evidence": {
+    "interesting": "A 1,500-to-a-handful contrast is a strong, repeatable number.",
+    "premise_clarity": "Two numbers to hold; and the 1,500 is for the largest erected moai on a prone sledge (Wikipedia) while the walking tests used 8-18 people on 5-9 t statues, so the comparison needs care.",
+    "scroll_stop": "A crowd vs a small rope team can stop a scroll, but 'a few ropes' still needs people and the owner's direction is no characters.",
+    "reason_to_finish": "'Which is it?' is answered as soon as the statue walks; little held for the end.",
+    "differentiation": "Closest logged row is LlJ3UnlLMZA 'How did 18 people walk a 4.35-ton moai?' (4 views); no high-view row uses the contrast.",
+    "visual": "Huge crowd vs small team is a big, simple image (InstancedMesh crowd).",
+    "feasibility": "Crowds of figures are buildable as instanced silhouettes, but conflict with the no-characters series rule."
+   },
+   "salvage": "The 1,500-people number as a single on-screen stat during the sledge beat (with 'largest statue' qualifier)."
+  },
+  "Legend vs Lab": {
+   "scores": {"interesting": 3, "premise_clarity": 3, "scroll_stop": 2, "reason_to_finish": 3, "differentiation": 2, "visual": 3, "feasibility": 3},
+   "evidence": {
+    "interesting": "Legend-meets-science is a familiar frame; the 1986 test was ended early because the bases chipped (Wikipedia), so the 'lab' side is weaker than it sounds.",
+    "premise_clarity": "Split screen of a legend and an experiment needs both halves explained.",
+    "scroll_stop": "Split screens shrink each half on a phone; no single big image.",
+    "reason_to_finish": "The outcome (it walks) is known from the first second.",
+    "differentiation": "YpNuh-J5IgE 'Scientists Make Easter Island Statue Walk' (Nat Geo 3.6M) and yvvES47OdmY (8.2M) own the experiment side.",
+    "visual": "Two mid-sized images instead of one big one.",
+    "feasibility": "Recreating the experiment needs a rope team of people, against the no-characters direction."
+   },
+   "salvage": ""
+  },
+  "They Carved Its Feet Off": {
+   "scores": {"interesting": 5, "premise_clarity": 3, "scroll_stop": 3, "reason_to_finish": 5, "differentiation": 4, "visual": 3, "feasibility": 4},
+   "evidence": {
+    "interesting": "'They walked it home, then cut its feet off' is the kind of fact a stranger retells.",
+    "premise_clarity": "Moai have no legs; 'feet' only makes sense once the curved base is shown as the walking part, so it needs setup.",
+    "scroll_stop": "A chisel on a base is a small detail; it only stops a scroll if the question is written big over a big statue.",
+    "reason_to_finish": "A genuine puzzle ('why cut the feet off?') answered by the walk; the loop is closed at the end.",
+    "differentiation": "No logged title (39 rows) mentions the base being carved down; unverified because no angle-specific search was run.",
+    "visual": "The chisel moment is small; the walk that explains it is the big image.",
+    "feasibility": "Same kit build as angle 1."
+   },
+   "salvage": "Put the feet-off question in frame 0 as an open loop over the walking statue ('WHY DID THEY CUT ITS FEET OFF?'), then explain the walk; this is the strongest differentiator in the set."
+  }
+ },
+ "concept_gate_note": "By concept.py rules no angle reaches approve_for_development: 'The Statues That Walked' 27/35 (differentiation 2 < 3) and 'They Carved Its Feet Off' 27/35 (premise and scroll-stop 3 < 4) are both 'improve'; POV 20 and 1,500 People 23 are 'reinvent'; Legend vs Lab 19 is 'reject'. Next step per gates.md 1d: one improve iteration (Breakthrough + fresh judge), most promising a merge of angle 1's frame 0 with angle 5's question.",
+ "scores": {
+  "topic_demand": 10,
+  "hook": 11,
+  "packaging": 9,
+  "retention": 10,
+  "emotion_shareability": 9,
+  "story_originality": 5,
+  "production_feasibility": 8,
+  "interaction": 2
+ },
+ "evidence": {
+  "topic_demand": "Proven evergreen demand (verified views): yvvES47OdmY 8.2M, YpNuh-J5IgE 3.6M, J5YR0uqPAI8 1.0M, HIgZWlR2ngI 811k, bB3SBeS-Vew 692k Short (~365 days), rjHEqyoClH4 58k, J56WCPpQTQI 46k. But the Short space is crowded with fresh low performers: 25 Shorts in one query, of which KNQSPYtors8 1.3k, VMCbuBl60cY 1.3k, rRQrpxs3GYE 2.5k, kECoyyUUdV4 2k, zbsKSOGBxjY 664, MN5dv8buF-k 644, a5xUjiFO0vI 206, Kp0GOC6hwRU 146 are all under 10 days old. Only one logged query, so niche classification is insufficient_evidence (gates.md §12), not 'competitive but healthy'.",
+  "hook": "Good mechanics: motion at frame 0, statue 55% of frame for 3.5 s, 'IT WALKED HERE.' readable without sound, line under 12 words. Held back because the promise ('how did they walk?') is the same one bB3SBeS-Vew, rjHEqyoClH4, i-Qy7emRmhA and WahxSix5wcw already answer, the distinctive feet-off question is not planted, and with no people or scale cue a tilting statue may read as falling at 0-1 s.",
+  "packaging": "Title 1 'These 12-tonne statues WALKED here' and cover 'IT WALKED' repeat the 'walked' framing of bB3SBeS-Vew, rjHEqyoClH4, WahxSix5wcw, i-Qy7emRmhA, V526wqa9xRk; working title 'The Statues That Walked' equals MN5dv8buF-k's title and Hunt & Lipo's book. The unusual fact (feet carved off) appears only as cover option 3. Cover frame is a real frame (good).",
+  "retention": "Changes every 3.5-5.5 s and the mechanism lands at 13 s (good), but beat 2 (4.1-7.7) repeats beat 1's 'the legends say it walked', beat 6 (21.0-26.5) is a slow 5.5 s evidence beat on a different statue, the open loop that pays off at the end (feet) is never opened, and the climax splits VO ('carved its feet off') from on-screen text ('THE LEGEND WAS TRUE.'). VO durations measured: lines fit their beats (vo3 5.16 s in 5.3 s, vo6 5.31 s in 5.5 s), last 2.2 s are a silent loop hold.",
+  "emotion_shareability": "The feet-off fact is shareable and 'oh, that's clever' lands at 17-21 s. Weakened by the overclaim 'THE LEGEND WAS TRUE.' (the legend credits divine power; Wikipedia says the debate continues), and by showing no people at all, so the planned 'respect for the people' emotion has no one to attach to.",
+  "story_originality": "Legend -> wrong theory -> mechanism -> evidence -> twist is the standard structure of the logged competitors; the base x-ray and the feet-off ending are the original parts. Lines are original (no reuse found in titles).",
+  "production_feasibility": "Kit proven (stonehenge-kit 40 s in 6.5 min verified; pyramid at 0.3 s/frame); 7 scenes in one module, optimised tier 5.75 h under the 8 h budget, VO already recorded (7 wav files). Risks: a convincing rope-walk gait with no people, and a new moai mesh; both buildable.",
+  "interaction": "Pinned comment 'Which ancient build should walk next?' is generic and does not arise from the video; no choice viewers would argue about (craft.md conversation moment)."
+ },
+ "issues": [
+  {"severity": "blocker", "category": "E", "where": "beat 3, 7.7-13.0 s (VO 'But the island had almost no trees.' + text 'NO TREES FOR ROLLERS')", "problem": "Wikipedia only says the island was largely treeless 'by the time the Europeans first visited' (1722); it says forests were logged 800-1200 and again 'in the decades or centuries before 1700', while statues were carved 1250-1500, and that lack of timber is something 'some researchers' note as a 'possibility'. Roller/sledge tests (Van Tilburg 1999, Love) did move statues. Stating 'no trees for rollers' as fact misuses a 1722 fact as proof for the transport period. The package's fact-check marks it 'verified' without the time qualifier.", "fix": "VO: 'Researchers once assumed sledges and rollers. But the statues themselves tell a different story.' Text: 'THE STATUES LEFT CLUES'. Or keep trees with the qualifier: 'By the time Europeans arrived, the island was almost treeless.' Remove 'NO TREES FOR ROLLERS'."},
+  {"severity": "blocker", "category": "A", "where": "concept gate (concepts-moai.json)", "problem": "No angle passes concept.py: the developed angle scores 27/35 with differentiation 2 (same premise as bB3SBeS-Vew 692k, rjHEqyoClH4 58k, i-Qy7emRmhA 27k; same title as MN5dv8buF-k). score.py's concept_gate check will fail.", "fix": "Run the one allowed improve iteration: frame 0 stays the stepping statue, but the big text/VO plants the distinctive question ('Why did they cut this statue's feet off?'); the walk becomes the answer. Run angle-specific searches (e.g. 'moai base carved down', 'moai feet') before claiming the ending is different. Re-judge with a fresh judge."},
+  {"severity": "major", "category": "E", "where": "beat 7, 26.5-32.5 s (text 'THE LEGEND WAS TRUE.') and beats 4-6 (mechanism told as settled)", "problem": "The oral histories say statues were commanded to walk by divine power (Wikipedia); 'the legend was true' overstates. The walking method is what 'scholars currently support', but Wikipedia also says 'the debate continues' and that other scholars read the 1986 base chipping as evidence against walking. The script presents Hunt & Lipo's argument (including 'base carved down') as fact.", "fix": "Add one hedge in VO at 13.0: 'Archaeologists now think the base is the secret.' Change end text to 'THE LEGEND HAD A POINT.' or 'THEY REALLY DID \"WALK\".'"},
+  {"severity": "major", "category": "C", "where": "beat 2, 4.1-7.7 s", "problem": "'The Rapa Nui said their statues walked across the island' repeats beat 1's 'the legends say it walked here'; 3.6 s with no new information right after the hook.", "fix": "Replace with new information over the aerial, e.g. 'More than nine hundred statues, almost all from one quarry.' (Wikipedia: >900, all but 53 from Rano Raraku tuff), or cut the beat and run ~29 s."},
+  {"severity": "major", "category": "G", "where": "title, cover, working title", "problem": "'WALKED' title and 'IT WALKED' cover match at least five logged Shorts (bB3SBeS-Vew, rjHEqyoClH4, WahxSix5wcw, i-Qy7emRmhA, V526wqa9xRk); 'The Statues That Walked' is MN5dv8buF-k's title and Hunt & Lipo's book title. The one distinctive fact is buried in cover option 3.", "fix": "Lead with the unusual fact: title e.g. 'Why they cut the feet off a 12-tonne statue 🗿 #shorts'; cover: frame-0 stepping statue with 'THEN THEY CUT ITS FEET OFF'. Rename the package."},
+  {"severity": "major", "category": "D", "where": "beat 5, 17.0-21.0 s -> beat 7, 26.5-30.3 s", "problem": "The payoff word 'feet' is never set up: moai have no legs and the script calls it 'the base' throughout, so 'they carved its feet off' needs a mental translation at the climax (gates.md §4: a name in the ending must be introduced earlier).", "fix": "At 17.0 label the curved base corners 'ITS \"FEET\"' and say 'Ropes rock it onto one foot, then the other.'"},
+  {"severity": "major", "category": "D", "where": "whole video, esp. 0.0-4.1 s and 17.0-21.0 s", "problem": "No people and no scale cue: ropes run off frame, so 4 m / 12 t has no reference and the statue appears to move by itself; at 0-1 s a tilted statue can read as falling. The 'respect for the people' emotion has no one on screen.", "fix": "Keep the no-characters rule but add a scale cue: dark rope-team silhouettes in the aerial and step shots (InstancedMesh), or at least a '4 m' height bar in frame 0 and taut ropes visibly pulled in rhythm."},
+  {"severity": "major", "category": "E", "where": "research (competitors.jsonl, searches.jsonl)", "problem": "Only one search query for the topic and no angle-specific query (gates.md §7); competitors.jsonl omits relevant direct rows from that same search: rjHEqyoClH4 58k, J56WCPpQTQI 46k, i-Qy7emRmhA 27k, V526wqa9xRk 9.6k, ypNH1uV8Wu4 7.6k, WahxSix5wcw, MN5dv8buF-k, and long-form yvvES47OdmY 8.2M, HIgZWlR2ngI 811k, 70Q1C5KX1xQ 630k. 'Competitive but healthy' is stated on insufficient evidence.", "fix": "Log 2+ angle-specific searches, add every relevant row to competitors.jsonl, run market.py on 'moai', and relabel the niche stage."},
+  {"severity": "minor", "category": "C", "where": "beat 7, 26.5-32.5 s", "problem": "Text 'THE LEGEND WAS TRUE.' appears while VO says 'they carved its feet off': two payoffs compete in the same seconds.", "fix": "Show 'FEET: CARVED OFF' with the chisel, then the end line only in the final 1.5 s hold."},
+  {"severity": "minor", "category": "C", "where": "beat 6, 21.0-26.5 s", "problem": "5.5 s evidence beat on a different, fallen statue; its highlighted chips look like the chisel chips at 28.4 s, so viewers may think the fallen statue is ours or that chips came from the chisel.", "fix": "Trim to about 4 s ('Statues that fell on the old roads are chipped exactly where they rocked.'), use a distinct highlight colour, and label it 'FALLEN ON THE ROAD'."},
+  {"severity": "minor", "category": "E", "where": "beat 3, 7.7 s", "problem": "'Later visitors assumed sledges and rollers': Wikipedia says 'Earlier researchers assumed'.", "fix": "'Researchers once assumed sledges and rollers.'"},
+  {"severity": "minor", "category": "H", "where": "beat 1, 1.2 s", "problem": "Step thud at 1.2 s falls inside vo1 (0.1-3.56 s), likely on the word 'stone'; ducked, but may mask the key word (gates.md §6).", "fix": "Move the landing thud into the gap after 'stone.' (check the waveform) or land the step at 0.9 s before the word."},
+  {"severity": "minor", "category": "H", "where": "beat 7, 30.34-32.5 s", "problem": "2.2 s with no voice; intended loop hold but the reason is not written in the beat sheet.", "fix": "Add the reason ('loop hold') to the beat, and let the settle thud at 30.6 s plus wind carry it."},
+  {"severity": "minor", "category": "G", "where": "pinned comment", "problem": "'Which ancient build should walk next?' is generic and does not come out of the video.", "fix": "Ask a real choice: 'Sledges or walking: which would you have bet on? 👇'"}
+ ],
+ "disqualifiers": ["unsupported_claim_as_fact"],
+ "disqualifier_notes": {
+  "unsupported_claim_as_fact": "'But the island had almost no trees' + 'NO TREES FOR ROLLERS' (7.7-13.0 s) presented as the reason rollers could not be used; the source supports treelessness only at European contact (1722) and calls timber shortage a possibility. Fixable with a one-line rewrite (issue 1).",
+  "considered_not_applied": "misleading_central_claim for 'THE LEGEND WAS TRUE.': framed as the channel's conclusion and the walking theory is what scholars currently support, so logged as a major issue instead."
+ },
+ "total": 64,
+ "groups": {"concept": "17/30", "script": "30/45", "production": "17/25"},
+ "summary": "A well-built, feasible kit Short with a strong frame 0 and a genuinely good ending fact, but the developed angle repeats a premise that at least five logged Shorts already own (differentiation 2), so no angle passes the concept gate. The script states 'no trees for rollers' as fact (source only supports treeless by 1722) and overclaims 'the legend was true', and it wastes beat 2 repeating the hook. Scores 64/100: rejected as is; the best fix is to rebuild the hook and packaging around the feet-off question and correct the tree line."
+}

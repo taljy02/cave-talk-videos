@@ -88,3 +88,9 @@
 {"event": "start", "kind": "daily", "attempt": 1, "at": "2026-12-11T10:48:00+00:00"}
 {"event": "step", "kind": "daily", "name": "research", "status": "ok", "note": "", "at": "2026-12-11T10:51:11+00:00"}
 {"event": "step", "kind": "daily", "name": "concepts", "status": "ok", "note": "", "at": "2026-12-11T10:51:11+00:00"}
+{"event": "agent", "kind": "daily", "stage": "review", "role": "combined_reviewer", "tokens": 158771, "status": "ok", "model": null, "in_tokens": null, "out_tokens": null, "at": "2026-12-11T10:57:16+00:00"}
+{"event": "agent", "kind": "daily", "stage": "review", "role": "qc_director", "tokens": 151648, "status": "ok", "model": null, "in_tokens": null, "out_tokens": null, "at": "2026-12-11T10:57:16+00:00"}
+{"event": "step", "kind": "daily", "name": "script", "status": "ok", "note": "", "at": "2026-12-11T10:57:16+00:00"}
+{"event": "step", "kind": "daily", "name": "review_r1", "status": "ok", "note": "", "at": "2026-12-11T10:57:16+00:00"}
+{"event": "step", "kind": "daily", "name": "gate", "status": "ok", "note": "", "at": "2026-12-11T10:57:16+00:00"}
+{"event": "step", "kind": "daily", "name": "report", "status": "ok", "note": "", "at": "2026-12-11T10:57:57+00:00"}
