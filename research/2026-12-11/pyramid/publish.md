@@ -2,11 +2,17 @@
 
 Format: 16:9, 1920x1080, 30 fps, about 2:01. Three.js kit scenes (no Blender), rendered at 1.4x and scaled down (no edge flicker), flat 2D workers with readable faces, Kokoro narrator (am_michael), burned-in subtitles plus `subtitles.srt` for YouTube's caption upload.
 
-## Title
-How Did They Build the Great Pyramid? (2.3 Million Blocks, No Iron Tools) 🪨
+## Title (chosen, from yt-viral-tags search 2026-12-11)
+How the Great Pyramid Was ACTUALLY Built (No Aliens Needed) 🔺
+
+Alternatives:
+- How Were the Pyramids Actually Built? The Evidence in 2 Minutes 🔺
+- The Wet-Sand Trick That Built the Great Pyramid 🔺
+
+Why: top results lead with the exact search phrase plus "actually/really" (TNtpUQbW4mg "This Is How The Pyramids Were Built" 460M; vJucA4FOTSI "How Were the Pyramids Actually Built?" 5.15M; _zGnlbyX4QM 4.1M; mpqnOusNifk "...REALLY built??" 6.8M) and "NOT aliens" works as a hook (nlchEBh7RHM 540k; yFmPtZXBGhI). View counts verified from search pages; tags of those videos not readable (vidIQ credits: 1).
 
 ## Description
-2.3 million blocks. No iron tools. No cranes. Here's how the Egyptians actually built the Great Pyramid of Giza: the quarry, the Nile boats, the wet-sand trick, the ramp debate, the hidden chambers inside, and the white casing that once made it shine.
+How was the Great Pyramid ACTUALLY built? 2.3 million blocks, no iron tools, no cranes, and no aliens. Here's the real evidence: the quarry next door, the Nile boats in a 4,500-year-old logbook, the wet-sand trick from a tomb painting, the ramp debate, the hidden chambers inside, and the white casing that once made it shine. 🪨
 
 0:00 2.3 million blocks
 0:09 How tall it was
@@ -17,13 +23,13 @@ How Did They Build the Great Pyramid? (2.3 Million Blocks, No Iron Tools) 🪨
 1:33 Inside the pyramid
 1:45 The white casing
 
-#greatpyramid #ancientegypt #history #engineering #pyramids
+#greatpyramid #ancientegypt #pyramids #history #engineering
 
 Sound: "wind fields bare trees 1126AM 230302_0565.wav" by klankbeeld, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), https://freesound.org/people/klankbeeld/sounds/677841
-All other sounds are CC0 (freesound.org via Openverse).
+Music: "Egypt Detective Flute Orchestra Piano Atmo" by szegvari (CC0). All other sounds CC0 (freesound.org via Openverse).
 
 ## Tags
-how was the great pyramid built, great pyramid of giza, how were the pyramids built, ancient egypt, pyramid construction, egyptian engineering, diary of merer, pyramid ramps, wet sand sledge, khufu, history explained, ancient engineering
+how were the pyramids built, how the great pyramid was built, how were the pyramids actually built, how did egyptians build the pyramids, great pyramid of giza, pyramids of giza, egyptian pyramids, ancient egypt, pyramid construction, diary of merer, ancient engineering, history explained
 
 ## Pinned comment
 Which part surprised you most: the wet sand, the river logbook, or the 80-tonne granite beams? 👇
