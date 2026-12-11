@@ -273,8 +273,9 @@ boot(st, (t) => {
         m4.makeTranslation(jx + 0.37 + Math.sin(i * 12.9) * 0.04, on ? 1.1 - ph * 1.1 : -5, 4.4 + Math.cos(i * 7.7) * 0.06); drops.setMatrixAt(i, m4);
       }
       drops.instanceMatrix.needsUpdate = true;
-      if (t < K.sledges + 3.2) { const k = u(s.start, K.sledges + 3.2); look(lerpV(V(-3, 1.6, 8.5), V(-2, 2.2, 7), k).add(SL), V(SL.x + 0.5, 0.8, 3.2), 34); }
-      else { const k = u(K.sledges + 3.2, s.end); look(lerpV(V(-1, 3.8, 11), V(2, 4.4, 12), k).add(SL), V(SL.x + 5 + go * 0.6, 0.9, 0), 38); }
+      // locked-off cameras: a moving camera this close to the sledges shimmered (measured); the cut between the two shots carries the motion
+      if (t < K.sledges + 3.2) look(V(-2.5, 1.9, 7.8).add(SL), V(SL.x + 0.5, 0.8, 3.2), 34);
+      else look(V(1, 4.2, 11.5).add(SL), V(SL.x + 6, 0.9, 0), 38);
       return null;
     }
     case "ramps": {

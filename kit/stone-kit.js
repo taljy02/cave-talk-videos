@@ -60,9 +60,10 @@ export const tex = {
     const n = fbm(u * 6, v * 6, 4.1, 5), fine = hash3(u * 512, v * 512, 9);
     return mix([48, 72, 22], [112, 140, 52], Math.min(1, n * 0.9 + fine * 0.25));
   }, 60),
-  wood: () => _tex.wood ||= canvasTex(128, (u, v) => {
-    const ring = Math.sin((u * 30 + fbm(u * 3, v * 20, 7, 3) * 6)) * 0.5 + 0.5;
-    return mix([74, 44, 22], [140, 92, 52], ring * 0.7 + 0.15);
+  // wood: few, soft grain stripes in a big texture (fine stripes in a small texture made moire that flickered frame to frame)
+  wood: () => _tex.wood ||= canvasTex(512, (u, v) => {
+    const ring = Math.sin(u * Math.PI * 2 * 6 + fbm(u * 2, v * 6, 7, 3) * 3) * 0.5 + 0.5;
+    return mix([88, 54, 28], [138, 92, 54], ring * 0.45 + fbm(u * 8, v * 30, 2, 3) * 0.35);
   }),
   soil: () => _tex.soil ||= canvasTex(256, (u, v) => {
     const n = fbm(u * 10, v * 10, 3, 5), pebble = hash3(Math.floor(u * 60), Math.floor(v * 60), 5) > 0.92 ? 0.25 : 0;
@@ -157,7 +158,7 @@ export function stone(w, d, h, seed = 1, rough = 0.12) {
   return shadowed(new THREE.Mesh(geo, mat.stone()));
 }
 
-export function beam(len, w = 0.25, h = 0.2) { return shadowed(new THREE.Mesh(new THREE.BoxGeometry(len, h, w), mat.wood())); }
+export function beam(len, w = 0.25, h = 0.2) { return worldBox(len, h, w, mat.wood(), 1.5); }
 export function log(len, r = 0.12) {
   const m = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(r, r, len, 12), mat.wood())); m.rotation.z = Math.PI / 2; return m;
 }
