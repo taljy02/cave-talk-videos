@@ -1,2 +1,5 @@
 hf/.hyperframes/
 hf/renders/
+.raw.hf-transaction-*/
+work-*/
+raw.mp4
