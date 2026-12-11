@@ -1,0 +1,49 @@
+{
+  "independent": true,
+  "role": "QC Director (#10), final quality check, stage 3",
+  "date": "2026-12-11",
+  "hook_stress": {
+    "pass": true,
+    "evidence": "Q1 sound off: yes. A moai at 55% of frame, tilted on one base corner and landing a step closer, with the caption 'IT WALKED HERE.', tells the story without audio. Sound on: also yes, the gravel grind and thud plus 'Twelve tonnes of stone...' (vo1 is 3.46 s, ends at 3.56 s, inside the 4.1 s beat). Q2 6-inch screen: yes, one element at 55% of frame for 3.5 s, and beatcheck passes. Q3 understood in 1.5 s: yes, provided the mesh reads as a moai (heavy brow, long nose, jutting chin in silhouette) and the motion reads as a step, not a topple. That is why the first step lands at 1.2 s and a second step starts before 3.6 s. Two steps are needed so the viewer sees walking and not falling. Q4 opens a question: yes, 'how can stone walk?'. Q5 the next beat (4.1-7.7 s, the aerial and 'The Rapa Nui said their statues walked') keeps the question open and answers nothing. Q6 needs a tiny detail or outside knowledge: no. Conditions: the hero moai mesh must be recognisable at frame 0, and the frame-0 pose must show a sideways roll plus a forward yaw (a walking stance), not a pure forward pitch."
+  },
+  "simulation": {
+    "pass": false,
+    "evidence": "Beat by beat, as a first-time phone viewer and as the kit builder. 0-4.1 s: works (see the hook test). Kit: the gait is buildable as world = T(contact) * Ry(yaw) * Rz(roll) * T(-contactLocal), with the contact corner switching each step. This is the same pivot-group idea as the Stonehenge pit scene, but it is new code (about 60-80 lines) and the hardest piece. 4.1-7.7 s: readable aerial. The kit has water(). Moai on an ahu must face inland, backs to the sea, to match the ending. The walking moai on the road is too small to read from the air, but nothing depends on it. 7.7-13.0 s: FACTUAL PROBLEM. 'Later visitors assumed sledges and rollers. But the island had almost no trees.' plus the caption 'NO TREES FOR ROLLERS' tells the viewer that there was no timber when the statues were moved. The island was largely treeless when Europeans arrived (1722), but palm forest still stood during the main moai-moving era (about 1250-1500). The rollers-used-up-the-trees idea is a well-known competing theory. The package's own source wording ('treeless when Europeans visited') does not support the causal claim in the VO and caption. The kit side is fine: the sledge is in the pyramid scenes and the ghosting is just material opacity. 13-17 s: readable. Locked side view, transparent clone, emissive base outline, CoM sphere and a cone+cylinder arrow are all easy in the kit. Use transparent + depthWrite false on the ghost and turn off castShadow. 17-21 s: readable if the camera is three-quarter front. The beat sheet says 'front view, top-down-ish', which foreshortens the forward swing; the package §13 says three-quarter overhead, and the builder should use that. Footprints are flat planes like blob() (easy). They are a graphic device, so make them look like markers (LEFT / RIGHT chevrons), not literal footprints. 21-26.5 s: buildable (a rotated moai plus lighter chip patches with a pulsing emissive edge), but its meaning is missing. VO and caption never say why chipped edges matter, so a first-time viewer thinks 'so what?'. Link it to rocking. 26.5-32.5 s: buildable. The chisel is a floating wedge (no people, consistent with the pyramid wedges), the chips are an InstancedMesh, and the base can be flattened with three precomputed base pieces or a separate base mesh scaled in steps. Two problems. (a) 'carved its feet off' pays off a word, 'feet', that the video never sets up. The base is never called its feet, so the punchline lands as confusion, and the caption shown at the same moment ('THE LEGEND WAS TRUE.') adds a second idea. (b) 'sun rises behind it' backlights the statue just as the chisel cuts must be read. Audio: all VO fits its beats (vo3 5.16 s ends at 12.96 s against a 13.0 s cut, which is tight but fine), there is no silence over 3 s, and the 2.2 s tail after vo7 carries the loop. No storyboard boards were rendered (gates §16 lesson), so the hero moai mesh is unproven."
+  },
+  "estimate_ok": false,
+  "estimate_notes": "Render time is realistic: 32.5 s x 30 fps = 975 frames x about 0.3 s is about 5 min, in line with Stonehenge (40 s in 6.5 min). Build hours are understated by about 1 h in every version. The kit has no figure or moai helper, so the hero moai (a side-profile extrude crossed with a front silhouette, with noise and tuff/lichen texture) is the core asset: 1-1.5 h to make it readable at 55% of frame. The corner-pivot gait with no sliding or sinking takes about 1 h. On top of that come 7 sets (road, aerial with 12 moai and an ahu, ghost sledge, x-ray, steps, fallen statue, platform with chisel and base flattening) plus an animated sun and sky the kit does not have yet (stage() fixes the sun). That is about 250-350 lines, the size of the pyramid scenes.js. Timeline, captions and 2-3 render and fix passes come after. Realistic editing time is about 4.5 h for Optimised (not 3.5 h), 5.5-6 h for Premium (not 4.5 h; sculpted detail, sea foam and per-step dust particles are slow on software GL) and about 3 h for Simplified (not 2.25 h; it still needs the moai, the gait, the x-ray and the chisel). Sound: chisel-on-stone is a known earshot mismatch (CLAUDE.md), so build it or source it from Openverse; 0.75-1 h. Voiceover is already recorded (audio/vo1-7.wav), so its 0.25 h is spent. Corrected Optimised total is about 6.75 h, which still fits the 8 h budget. Corrected Premium is about 8.5 h, which would be approved_pending_budget. The chosen version (Optimised) fits, with about 1 h of margin.",
+  "veto": true,
+  "veto_reason": "Misleading claim in VO and caption at 7.7-13.0 s. 'But the island had almost no trees' plus 'NO TREES FOR ROLLERS' uses the treeless island Europeans found in 1722 to rule out rollers at the time the statues were moved (about 1250-1500), when palm forest still stood. The cited source supports only 'treeless when Europeans visited'. This is the step that removes the wrong answer, so the whole argument rests on it. It is a cheap fix (one VO line re-recorded with Kokoro plus a caption change); diagnosis F/B, not A, so keep the concept. Lift the veto once it is fixed.",
+  "blockers": [
+    {
+      "time": 7.7,
+      "issue": "VO 'But the island had almost no trees.' plus the caption 'NO TREES FOR ROLLERS' imply there was no timber when the statues were moved. This is false for about 1250-1500; the island was treeless only by the time Europeans arrived. Misleading (veto).",
+      "fix": "Re-record vo3 at 5.2 s or less, e.g. 'Europeans found an island with almost no trees. So no rollers... how?' or 'Later visitors guessed sledges and rollers. But the statues themselves tell a different story.' Change the caption to 'NO TREES LEFT BY 1722' or drop it. Keep the dissolve of the ghost sledge."
+    },
+    {
+      "time": 26.5,
+      "issue": "'they carved its feet off' depends on a word, 'feet', that the video never sets up. A first-time viewer has no idea what feet a moai has. The caption 'THE LEGEND WAS TRUE.' appears at the same moment and competes with it.",
+      "fix": "Name the base as its feet earlier: caption 'ITS FEET' with an arrow on the glowing base at 13-17 s, or at 17-21 s with 'LEFT / RIGHT'. In the end beat, show 'FEET: OFF' (or a strike-through on the base label) during the chisel cuts 28.4-30.6 s, and move 'THE LEGEND WAS TRUE.' to the 30.6-32.5 s hold."
+    },
+    {
+      "time": 21.0,
+      "issue": "The chipped-base beat never says why the chips matter, so a first-time viewer cannot link 'flakes broken off the sides' to walking. The evidence beat reads as a random fact.",
+      "fix": "Make the caption carry the link: 'CHIPPED BASE EDGES' becomes 'CHIPPED WHERE IT ROCKED'. Hunt and Lipo read the side flakes as wear from rocking. Or briefly overlay the rocking-corner diagram from the 17 s beat on the fallen base."
+    },
+    {
+      "time": 0.0,
+      "issue": "The hook depends on the kit-built moai being recognisable and the motion reading as a step, not a fall. The kit has no figure helper and no storyboard board was rendered.",
+      "fix": "Before building other scenes, render the frame-0 board (storyboard.py, 9:16 with the Shorts UI zones) with the hero moai mesh. Pose it with a sideways roll plus a forward yaw on one base corner. Proceed only if a stranger names it as an Easter Island statue."
+    },
+    {
+      "time": 17.0,
+      "issue": "Beat sheet camera 'front view, top-down-ish' foreshortens the forward swing, so the 'every rock is a step' idea will not read. It also conflicts with package §13 (three-quarter overhead).",
+      "fix": "Use a three-quarter front camera, about 35 degrees off axis and 25 degrees down, so both the side roll and the forward progress show. Use chevron markers rather than literal footprints."
+    },
+    {
+      "time": 29.0,
+      "issue": "'Sun rises behind it' backlights the moai while the chisel cuts and base flattening must be read. The stage() sun is also fixed, so the sunrise is new code.",
+      "fix": "Keep the key light front-side through 26.5-30.6 s, and only brighten and warm the sky and rim behind the statue in the final 30.6-32.5 s hold (animate the light colour and intensity, not the direction)."
+    }
+  ]
+}
