@@ -7,7 +7,9 @@ import {
 
 const T = window.TIMING, K = T.k;
 const SC = Object.fromEntries(T.scenes.map((s) => [s.id, s]));
-const st = stage(document.getElementById("gl"), { width: 1920, height: 1080, sunDir: [-0.6, 0.45, 0.6], warmth: 0.65, fog: 0.0012, ssaa: 2 });
+// window.VERT = 9:16 TikTok/Shorts render of the same scenes
+const VERT = !!window.VERT, SW = VERT ? 1080 : 1920, SH_ = VERT ? 1920 : 1080;
+const st = stage(document.getElementById("gl"), { width: SW, height: SH_, sunDir: [-0.6, 0.45, 0.6], warmth: 0.65, fog: 0.0012, ssaa: 2 });
 const { scene, camera, renderer } = st;
 renderer.localClippingEnabled = true;
 scene.add(sandGround(30000));
@@ -193,7 +195,7 @@ ANCH.tura = () => [0, 70, faceZ(70)];
 // ---------------- camera helpers ----------------
 const fogAt = (d) => (scene.fog.density = d);
 function look(pos, tgt, fov = 35) {
-  camera.position.copy(pos); camera.lookAt(tgt); camera.fov = fov;
+  camera.position.copy(pos); camera.lookAt(tgt); camera.fov = VERT ? (2 * Math.atan(Math.tan((fov * Math.PI) / 360) * 1.9) * 180) / Math.PI : fov;
   camera.near = Math.min(4, Math.max(0.1, pos.distanceTo(tgt) * 0.02)); camera.updateProjectionMatrix();
 }
 const lerpV = (a, b, k) => a.clone().lerp(b, k);
@@ -331,10 +333,10 @@ boot(st, (t) => {
 st.after = [() => {
   document.querySelectorAll("[data-anchor]").forEach((el) => {
     const f = ANCH[el.dataset.anchor]; if (!f) return;
-    const p = toScreen(st, f(), 1920, 1080); el.style.left = p.x + "px"; el.style.top = p.y - 40 + "px";
+    const p = toScreen(st, f(), SW, SH_); el.style.left = Math.min(SW - 200, Math.max(200, p.x)) + "px"; // keep labels on screen el.style.top = p.y - 40 + "px";
   });
   // height bar beside the pyramid in the scale scene
   const hl = document.getElementById("hline");
-  if (hl) { const a = toScreen(st, [115, 146, 0], 1920, 1080), b = toScreen(st, [115, 0, 0], 1920, 1080);
-    hl.style.top = a.y + "px"; hl.style.bottom = "auto"; hl.style.height = b.y - a.y + "px"; hl.style.left = b.x + 70 + "px"; }
+  if (hl) { const a = toScreen(st, [115, 146, 0], SW, SH_), b = toScreen(st, [115, 0, 0], SW, SH_);
+    hl.style.top = a.y + "px"; hl.style.bottom = "auto"; hl.style.height = b.y - a.y + "px"; hl.style.left = Math.min(SW - 60, b.x + 70) + "px"; }
 }];
