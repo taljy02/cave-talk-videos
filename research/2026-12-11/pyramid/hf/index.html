@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="assets/gsap.min.js"></script>
+    <script src="assets/three.module.min.js" type="module"></script>
+    <style>
+      :root { --cream: #f2e3bf; --ink: #1d140e; --tan: #c79c62; --fire: #e2632b; --gold: #ffe066; --font: "Archivo Black", sans-serif; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--ink); }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+      #gl { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+      .vig { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 60%, rgba(20,12,6,0.5) 100%); }
+      .bars { position: absolute; left: 0; right: 0; height: 0; background: #000; }
+      .sub { position: absolute; left: 260px; right: 260px; bottom: 70px; text-align: center; }
+      .sub span { display: inline-block; font-family: var(--font); font-size: 44px; line-height: 1.2; color: #fff; background: rgba(20,12,6,0.72); padding: 8px 22px 10px; border-radius: 10px; }
+      .chapter { position: absolute; left: 80px; top: 70px; }
+      .chapter span { display: inline-block; font-family: var(--font); font-size: 34px; letter-spacing: 3px; color: var(--ink); background: var(--gold); padding: 8px 20px; border-radius: 8px; box-shadow: 0 6px 0 var(--ink); }
+      .anchor { position: absolute; left: 0; top: 0; transform: translate(-50%, -100%); }
+      .anchor span { display: block; font-family: var(--font); font-size: 30px; color: var(--ink); background: var(--cream); border: 5px solid var(--ink); border-radius: 12px; padding: 6px 16px; white-space: nowrap; box-shadow: 0 6px 0 var(--ink); }
+      .anchor::after { content: ""; position: absolute; left: 50%; bottom: -34px; width: 6px; height: 30px; margin-left: -3px; background: var(--ink); }
+      .big { position: absolute; left: 0; right: 0; text-align: center; font-family: var(--font); color: var(--gold); -webkit-text-stroke: 16px var(--ink); paint-order: stroke fill; line-height: 1; }
+      .big small { display: block; font-size: 46px; color: var(--cream); margin-top: 10px; letter-spacing: 4px; }
+      .card { position: absolute; font-family: var(--font); color: var(--ink); background: var(--cream); border: 6px solid var(--ink); border-radius: 18px; box-shadow: 0 10px 0 var(--ink); padding: 22px 28px; }
+      .card h3 { font-size: 34px; letter-spacing: 2px; } .card p { font-size: 26px; margin-top: 8px; font-family: Georgia, serif; font-style: italic; }
+      .bar { position: absolute; height: 54px; border: 5px solid var(--ink); border-radius: 10px; box-shadow: 0 6px 0 var(--ink); }
+      .barlbl { position: absolute; font-family: var(--font); font-size: 30px; color: var(--cream); -webkit-text-stroke: 8px var(--ink); paint-order: stroke fill; }
+      #flash { position: absolute; inset: 0; background: var(--cream); opacity: 0; pointer-events: none; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="120.79" data-width="1920" data-height="1080">
+      <canvas id="gl" class="clip" data-start="0" data-duration="120.79" data-track-index="0" width="1920" height="1080"></canvas>
+      <div class="vig"></div>
+
+      <div id="blocks" class="big clip" data-start="1.59" data-duration="4.47" data-track-index="3" style="top: 230px; font-size: 150px;"><span id="blocksN">0</span><small>BLOCKS OF STONE</small></div>
+      <div id="title" class="big clip" data-start="6.057" data-duration="3.44" data-track-index="3" style="top: 250px; font-size: 120px; color: var(--cream);">THE GREAT PYRAMID<small style="color: var(--gold);">HOW WAS IT BUILT?</small></div>
+
+      <div id="hbar" class="clip" data-start="14.68" data-duration="7.19" data-track-index="3">
+        <div id="hline" style="position:absolute; left: 1540px; bottom: 286px; width: 12px; height: 520px; background: var(--gold); border: 4px solid var(--ink); transform-origin: 50% 100%;"></div>
+        <div class="big" style="left: 1580px; right: auto; top: 470px; font-size: 96px; text-align: left;"><span id="hN">0</span> m<small style="font-size: 30px; text-align:left;">ORIGINAL HEIGHT</small></div>
+      </div>
+      <div id="yearsCard" class="card clip" data-start="17.51" data-duration="4.36" data-track-index="4" style="left: 120px; top: 200px;"><h3>TALLEST STRUCTURE ON EARTH</h3><p>for more than <b id="yN">0</b> years</p></div>
+
+      <div id="nileMap" class="card clip" data-start="41.910000000000004" data-duration="5.9" data-track-index="4" style="left: 1450px; top: 150px; width: 360px; padding: 18px;">
+        <svg viewBox="0 0 300 420" width="300" height="420" data-layout-allow-overflow>
+          <path id="nilePath" d="M150 400 C 120 330, 190 290, 160 220 S 120 120, 150 40" fill="none" stroke="#2f6a6e" stroke-width="14" stroke-linecap="round" />
+          <circle cx="150" cy="40" r="14" fill="#e2632b" stroke="#1d140e" stroke-width="5" /><circle cx="150" cy="400" r="14" fill="#e2632b" stroke="#1d140e" stroke-width="5" />
+          <text x="175" y="50" font-family="Archivo Black" font-size="28" fill="#1d140e">GIZA</text>
+          <text x="175" y="410" font-family="Archivo Black" font-size="28" fill="#1d140e">ASWAN</text>
+          <text x="20" y="235" font-family="Archivo Black" font-size="34" fill="#e2632b">900+ km</text>
+        </svg>
+      </div>
+      <div id="merer" class="card clip" data-start="48.11" data-duration="7.26" data-track-index="4" style="left: 120px; top: 200px; max-width: 560px;"><h3>DIARY OF MERER</h3><p>Found in 2013 at Wadi al-Jarf: a logbook of boats carrying limestone from Tura to Giza.</p></div>
+
+      <div id="force" class="clip" data-start="67.69" data-duration="4.54" data-track-index="4">
+        <div class="barlbl" style="left: 1140px; top: 170px;">PULLING FORCE</div>
+        <div class="barlbl" style="left: 1140px; top: 242px; font-size: 26px;">DRY</div>
+        <div id="fDry" class="bar" style="left: 1240px; top: 230px; width: 560px; background: var(--fire);"></div>
+        <div class="barlbl" style="left: 1140px; top: 322px; font-size: 26px;">WET</div>
+        <div id="fWet" class="bar" style="left: 1240px; top: 310px; width: 560px; background: #2f8a8e;"></div>
+      </div>
+      <div id="hatnub" class="card clip" data-start="83.625" data-duration="9.34" data-track-index="4" style="left: 120px; top: 200px;"><h3>HATNUB QUARRY · 2018</h3><p>A 4,500-year-old haul ramp</p></div>
+      <div id="beams" class="card clip" data-start="102.11" data-duration="3.0" data-track-index="4" style="left: 120px; top: 200px;"><h3>GRANITE BEAMS</h3><p>up to 80 tonnes each</p></div>
+      <div id="age" class="big clip" data-start="115.05" data-duration="5.74" data-track-index="3" style="top: 190px; font-size: 130px;"><span id="ageN">0</span><small>YEARS AND STILL STANDING</small></div>
+
+      <div id="a-grooves" class="anchor clip" data-anchor="grooves" data-start="28.15" data-duration="8.93" data-track-index="4"><span>Copper tools cut grooves</span></div>
+      <div id="a-wedges" class="anchor clip" data-anchor="wedges" data-start="31.7" data-duration="5.38" data-track-index="4"><span>Wooden wedges</span></div>
+      <div id="a-dry" class="anchor clip" data-anchor="dry" data-start="56.666" data-duration="15.56" data-track-index="4"><span>DRY SAND</span></div>
+      <div id="a-wet" class="anchor clip" data-anchor="wet" data-start="56.666" data-duration="15.56" data-track-index="4"><span>WET SAND</span></div>
+      <div id="a-straight" class="anchor clip" data-anchor="straight" data-start="76.65" data-duration="4.52" data-track-index="4"><span>STRAIGHT RAMP</span></div>
+      <div id="a-zigzag" class="anchor clip" data-anchor="zigzag" data-start="81.27" data-duration="0.53" data-track-index="4"><span>ZIGZAG RAMP</span></div>
+      <div id="a-spiral" class="anchor clip" data-anchor="spiral" data-start="81.9" data-duration="1.32" data-track-index="4"><span>WRAP-AROUND RAMP</span></div>
+      <div id="a-stairs" class="anchor clip" data-anchor="stairs" data-start="88.94" data-duration="4.02" data-track-index="4"><span>Stairs</span></div>
+      <div id="a-posts" class="anchor clip" data-anchor="posts" data-start="89.74000000000001" data-duration="3.22" data-track-index="4"><span>Post holes for ropes</span></div>
+      <div id="a-gallery" class="anchor clip" data-anchor="gallery" data-start="95.88" data-duration="9.23" data-track-index="4"><span>GRAND GALLERY</span></div>
+      <div id="a-king" class="anchor clip" data-anchor="king" data-start="97.78" data-duration="7.33" data-track-index="4"><span>KING'S CHAMBER</span></div>
+      <div id="a-relieving" class="anchor clip" data-anchor="relieving" data-start="99.87" data-duration="5.24" data-track-index="4"><span>5 RELIEVING CHAMBERS</span></div>
+      <div id="a-tura" class="anchor clip" data-anchor="tura" data-start="108.87" data-duration="2.72" data-track-index="4"><span>Tura limestone casing</span></div>
+      <div id="ch-scale" class="chapter clip" data-start="9.60" data-duration="3.2" data-track-index="5"><span>THE SCALE</span></div>
+      <div id="ch-quarry" class="chapter clip" data-start="22.17" data-duration="3.2" data-track-index="5"><span>1 · THE QUARRY</span></div>
+      <div id="ch-nile" class="chapter clip" data-start="37.38" data-duration="3.2" data-track-index="5"><span>2 · THE RIVER</span></div>
+      <div id="ch-sledge" class="chapter clip" data-start="55.67" data-duration="3.2" data-track-index="5"><span>3 · THE SLEDGE</span></div>
+      <div id="ch-ramps" class="chapter clip" data-start="72.53" data-duration="3.2" data-track-index="5"><span>4 · THE RAMPS</span></div>
+      <div id="ch-inside" class="chapter clip" data-start="93.26" data-duration="3.2" data-track-index="5"><span>5 · INSIDE</span></div>
+      <div id="ch-casing" class="chapter clip" data-start="105.41" data-duration="3.2" data-track-index="5"><span>6 · THE FINISH</span></div>
+      <div id="subs" class="sub clip" data-start="0" data-duration="120.79" data-track-index="6"><span id="subText"></span></div>
+      <div id="flash"></div>
+      <audio id="vo-hook-0" class="clip" data-start="0.6" data-duration="2.475" data-track-index="8" src="assets/audio/hook_1.wav"></audio>
+      <audio id="vo-hook-1" class="clip" data-start="3.425" data-duration="2.283" data-track-index="8" src="assets/audio/hook_2.wav"></audio>
+      <audio id="vo-hook-2" class="clip" data-start="6.057" data-duration="2.837" data-track-index="8" src="assets/audio/hook_3.wav"></audio>
+      <audio id="vo-scale-0" class="clip" data-start="9.795" data-duration="6.549" data-track-index="8" src="assets/audio/scale_1.wav"></audio>
+      <audio id="vo-scale-1" class="clip" data-start="16.694" data-duration="4.779" data-track-index="8" src="assets/audio/scale_2.wav"></audio>
+      <audio id="vo-quarry-0" class="clip" data-start="22.373" data-duration="4.715" data-track-index="8" src="assets/audio/quarry_1.wav"></audio>
+      <audio id="vo-quarry-1" class="clip" data-start="27.437" data-duration="6.336" data-track-index="8" src="assets/audio/quarry_2.wav"></audio>
+      <audio id="vo-quarry-2" class="clip" data-start="34.123" data-duration="2.56" data-track-index="8" src="assets/audio/quarry_3.wav"></audio>
+      <audio id="vo-nile-0" class="clip" data-start="37.583" data-duration="1.877" data-track-index="8" src="assets/audio/nile_1.wav"></audio>
+      <audio id="vo-nile-1" class="clip" data-start="39.811" data-duration="5.141" data-track-index="8" src="assets/audio/nile_2.wav"></audio>
+      <audio id="vo-nile-2" class="clip" data-start="45.302" data-duration="9.664" data-track-index="8" src="assets/audio/nile_3.wav"></audio>
+      <audio id="vo-sledge-0" class="clip" data-start="55.866" data-duration="2.731" data-track-index="8" src="assets/audio/sledge_1.wav"></audio>
+      <audio id="vo-sledge-1" class="clip" data-start="58.947" data-duration="3.52" data-track-index="8" src="assets/audio/sledge_2.wav"></audio>
+      <audio id="vo-sledge-2" class="clip" data-start="62.817" data-duration="4.523" data-track-index="8" src="assets/audio/sledge_3.wav"></audio>
+      <audio id="vo-sledge-3" class="clip" data-start="67.689" data-duration="4.139" data-track-index="8" src="assets/audio/sledge_4.wav"></audio>
+      <audio id="vo-ramps-0" class="clip" data-start="72.728" data-duration="2.944" data-track-index="8" src="assets/audio/ramps_1.wav"></audio>
+      <audio id="vo-ramps-1" class="clip" data-start="76.022" data-duration="7.253" data-track-index="8" src="assets/audio/ramps_2.wav"></audio>
+      <audio id="vo-ramps-2" class="clip" data-start="83.625" data-duration="8.939" data-track-index="8" src="assets/audio/ramps_3.wav"></audio>
+      <audio id="vo-inside-0" class="clip" data-start="93.464" data-duration="5.269" data-track-index="8" src="assets/audio/inside_1.wav"></audio>
+      <audio id="vo-inside-1" class="clip" data-start="99.083" data-duration="5.632" data-track-index="8" src="assets/audio/inside_2.wav"></audio>
+      <audio id="vo-casing-0" class="clip" data-start="105.615" data-duration="4.395" data-track-index="8" src="assets/audio/casing_1.wav"></audio>
+      <audio id="vo-casing-1" class="clip" data-start="110.36" data-duration="3.221" data-track-index="8" src="assets/audio/casing_2.wav"></audio>
+      <audio id="vo-casing-2" class="clip" data-start="113.931" data-duration="4.459" data-track-index="8" src="assets/audio/casing_3.wav"></audio>
+      <audio id="bed" class="clip" data-start="0" data-duration="120.79" data-track-index="9" src="assets/audio/bed.wav"></audio>
+    </div>
+
+    <script>
+      window.TIMING = {"end": 120.79, "scenes": [{"id": "hook", "chapter": "", "start": 0, "end": 9.295}, {"id": "scale", "chapter": "THE SCALE", "start": 9.295, "end": 21.873}, {"id": "quarry", "chapter": "1 \u00b7 THE QUARRY", "start": 21.873, "end": 37.083}, {"id": "nile", "chapter": "2 \u00b7 THE RIVER", "start": 37.083, "end": 55.366}, {"id": "sledge", "chapter": "3 \u00b7 THE SLEDGE", "start": 55.366, "end": 72.228}, {"id": "ramps", "chapter": "4 \u00b7 THE RAMPS", "start": 72.228, "end": 92.964}, {"id": "inside", "chapter": "5 \u00b7 INSIDE", "start": 92.964, "end": 105.115}, {"id": "casing", "chapter": "6 \u00b7 THE FINISH", "start": 105.115, "end": 120.79}], "k": {"blocks": 1.59, "title": 6.057, "h146": 14.68, "years": 17.51, "grooves": 28.15, "wedges": 31.7, "soak": 32.41, "crack": 35.93, "aswan": 42.21, "merer": 48.11, "sledges": 55.866, "pour": 60.65, "tested": 66.06, "half": 71.52, "wetsand": 67.689, "straight": 76.65, "zigzag": 81.27, "wrap": 81.9, "hatnub": 88.34, "ramp2018": 83.625, "gallery": 95.88, "king": 97.78, "relieving": 99.87, "beams": 102.11, "tura": 108.47, "stripped": 111.79, "standing": 115.05}};
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const K = window.TIMING.k;
+      const pop = (sel, at) => tl.from(sel, { scale: 0.5, opacity: 0, duration: 0.3, ease: "back.out(2.4)" }, at);
+      const SUBS = [[0.6, 3.32, "Two point three million blocks of stone."], [3.42, 4.76, "No iron tools."], [4.76, 5.96, "No cranes."], [6.06, 9.14, "So how did the Egyptians build the Great Pyramid?"], [9.79, 10.98, "When it was finished,"], [10.98, 13.79, "around 2600 BC,"], [13.79, 16.59, "it stood 146 metres tall."], [16.69, 19.51, "For more than three thousand seven hundred years,"], [19.51, 21.72, "nothing humans built was taller."], [22.37, 25.08, "Most of the stone came from right next door,"], [25.08, 27.34, "a quarry just south of the pyramid."], [27.44, 30.68, "Workers cut grooves into the rock with copper tools,"], [30.68, 32.42, "hammered in wooden wedges,"], [32.42, 34.02, "and soaked them with water."], [34.12, 36.68, "As the wood swelled,"], [36.68, 36.93, "the stone cracked free."], [37.58, 39.71, "The best stone travelled by river."], [39.81, 42.74, "Granite for the King's Chamber came from Aswan,"], [42.74, 45.2, "more than nine hundred kilometres south."], [45.3, 47.25, "And in 2013,"], [47.25, 51.33, "archaeologists found the diary of an official named Merer,"], [51.33, 51.33, "a logbook of boats carrying"], [51.33, 55.22, "white limestone to the pyramid."], [55.87, 58.6, "On land,"], [58.6, 58.85, "blocks rode on wooden sledges."], [58.95, 62.47, "A tomb painting shows a man"], [62.47, 62.72, "pouring water in front of one."], [62.82, 65.74, "For years,"], [65.74, 65.74, "people thought it was just a ritual."], [65.74, 67.59, "Then physicists tested it."], [67.69, 68.9, "Wet sand is firmer,"], [68.9, 70.05, "and it can cut the"], [70.05, 72.08, "pulling force by up to half."], [72.73, 75.92, "Getting the blocks up the pyramid is still debated."], [76.02, 78.93, "One giant straight ramp would have been enormous,"], [78.93, 81.74, "so many experts favour ramps that"], [81.74, 83.53, "zigzag or wrap around the sides."], [83.63, 84.2, "In 2018,"], [84.2, 86.44, "a four and a half thousand year"], [86.44, 89.32, "old ramp was found at the Hatnub quarry,"], [89.32, 92.81, "with stairs and post holes for hauling ropes."], [93.46, 97.2, "Inside,"], [97.2, 97.2, "a sloping corridor called the Grand"], [97.2, 98.98, "Gallery leads up to the King's Chamber."], [99.08, 101.68, "Above it sit five relieving chambers,"], [101.68, 104.97, "roofed with granite beams weighing up to eighty tonnes."], [105.62, 106.31, "Finally,"], [106.31, 108.28, "the whole thing was wrapped in smooth,"], [108.28, 110.26, "white limestone from Tura."], [110.36, 113.83, "Most of that casing was stripped away centuries later."], [113.93, 116.1, "But the pyramid is still standing,"], [116.1, 118.64, "about four thousand six hundred years on."]];
+      const subEl = document.getElementById("subText");
+      const showSub = (t) => { const s = SUBS.find((x) => t >= x[0] && t < x[1]); subEl.textContent = s ? s[2] : ""; subEl.style.visibility = s ? "visible" : "hidden"; };
+      const clock = { t: 0 };
+      tl.to(clock, { t: 120.79, duration: 120.79, ease: "none", onUpdate: () => showSub(clock.t) }, 0);
+      document.querySelectorAll(".chapter span").forEach((el) => { const s = parseFloat(el.parentNode.dataset.start); tl.from(el, { x: -60, opacity: 0, duration: 0.35, ease: "back.out(2)" }, s); tl.to(el, { opacity: 0, duration: 0.3 }, s + 2.9); });
+      document.querySelectorAll(".anchor span").forEach((el) => pop(el, parseFloat(el.parentNode.dataset.start)));
+      document.querySelectorAll(".card").forEach((el) => tl.from(el, { y: -30, opacity: 0, duration: 0.35, ease: "back.out(2)" }, parseFloat(el.dataset.start)));
+      const count = (id, to, at, d, fmt) => { const o = { v: 0 }; tl.to(o, { v: to, duration: d, ease: "power2.out", onUpdate: () => (document.getElementById(id).textContent = fmt(o.v)) }, at); };
+      const n0 = (v) => Math.round(v).toLocaleString("en-US");
+      pop("#blocks", K.blocks); count("blocksN", 2300000, K.blocks, 1.4, (v) => n0(Math.round(v / 1000) * 1000));
+      pop("#title", K.title);
+      tl.from("#hline", { scaleY: 0, duration: 1.2, ease: "power2.out" }, K.h146); count("hN", 146, K.h146, 1.2, n0);
+      count("yN", 3700, K.years, 1.4, (v) => n0(Math.round(v / 100) * 100));
+      tl.fromTo("#nilePath", { strokeDasharray: "520 520", strokeDashoffset: 520 }, { strokeDashoffset: 0, duration: 1.4, ease: "power2.inOut", immediateRender: false }, K.aswan);
+      tl.from(["#fDry", "#fWet"], { width: 0, duration: 0.8, ease: "power2.out", stagger: 0.15 }, K.wetsand);
+      tl.to("#fWet", { width: 280, duration: 0.8, ease: "power2.inOut" }, K.half - 0.6);
+      pop("#age", K.standing); count("ageN", 4600, K.standing, 1.6, (v) => n0(Math.round(v / 100) * 100));
+      window.TIMING.scenes.slice(1).forEach((s) => tl.fromTo("#flash", { opacity: 0.5 }, { opacity: 0, duration: 0.3, ease: "power2.out", immediateRender: false }, s.start));
+      tl.set("#flash", { opacity: 0 }, 0);
+      tl.to({}, { duration: 0.01 }, 120.78);
+      window.__timelines["main"] = tl;
+    </script>
+    <script type="module">
+      import { grain } from "./assets/stone-kit.js";
+      import "./assets/scenes.js";
+      grain(document.getElementById("flash").parentNode.appendChild(document.createElement("div")), window.__timelines["main"], 120.79, { opacity: 0.08 });
+    </script>
+  </body>
+</html>

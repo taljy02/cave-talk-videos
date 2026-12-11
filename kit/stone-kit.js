@@ -83,7 +83,7 @@ export function stage(canvas, { width = 1080, height = 1920, sunDir = [-0.6, 0.4
   const zenith = new THREE.Color().setHSL(0.58, 0.45, 0.55 - warmth * 0.12);
   scene.fog = new THREE.FogExp2(horizon, fog);
   const sun = new THREE.Vector3(...sunDir).normalize();
-  const sky = new THREE.Mesh(new THREE.SphereGeometry(900, 32, 16), new THREE.ShaderMaterial({
+  const sky = new THREE.Mesh(new THREE.SphereGeometry(1800, 32, 16), new THREE.ShaderMaterial({
     side: THREE.BackSide, depthWrite: false, fog: false,
     uniforms: { top: { value: zenith }, bot: { value: horizon }, sun: { value: sun }, warm: { value: warmth } },
     vertexShader: "varying vec3 vd; void main(){ vd = normalize(position); gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }",
@@ -101,13 +101,15 @@ export function stage(canvas, { width = 1080, height = 1920, sunDir = [-0.6, 0.4
   Object.assign(key.shadow.camera, { left: -30, right: 30, top: 30, bottom: -30, near: 1, far: 200 });
   scene.add(key, key.target);
 
-  const camera = new THREE.PerspectiveCamera(35, width / height, 0.1, 2000);
-  return { renderer, scene, camera, key, sun };
+  const camera = new THREE.PerspectiveCamera(35, width / height, 0.1, 4000);
+  const st = { renderer, scene, camera, key, sun, sky };
+  st.setSun = (dir, { color, intensity } = {}) => { sun.set(...dir).normalize(); sky.material.uniforms.sun.value.copy(sun); if (color !== undefined) key.color.set(color); if (intensity !== undefined) key.intensity = intensity; };
+  return st;
 }
 export function fitShadow(st, center, radius) { // keep shadows sharp around the action
   const k = st.key; k.target.position.set(...center);
-  k.position.copy(st.sun).multiplyScalar(60).add(k.target.position);
-  Object.assign(k.shadow.camera, { left: -radius, right: radius, top: radius, bottom: -radius });
+  k.position.copy(st.sun).multiplyScalar(Math.max(60, radius * 3)).add(k.target.position);
+  Object.assign(k.shadow.camera, { left: -radius, right: radius, top: radius, bottom: -radius, far: Math.max(200, radius * 7) });
   k.shadow.camera.updateProjectionMatrix();
 }
 
@@ -216,7 +218,16 @@ export function track(keys, e = ease.inOut) {
 // boot(st, draw): draw(t) sets the scene for time t; the kit renders and waits for the GPU.
 export function boot(st, draw, keyName = "kit3d") {
   const gl = st.renderer.getContext(); const px = new Uint8Array(4);
-  const frame = (t) => { draw(t); st.renderer.render(st.scene, st.camera); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); };
+  // draw(t) may return a string key: "nothing casting shadows moved since the last frame with this key".
+  // Then the shadow map is reused instead of redrawn (the biggest per-frame saving on software GL).
+  let lastKey = null;
+  const frame = (t) => {
+    const k = draw(t);
+    st.renderer.shadowMap.autoUpdate = !(k && k === lastKey); lastKey = k || null;
+    if (st.sky) st.sky.position.copy(st.camera.position);
+    st.renderer.render(st.scene, st.camera); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
+    (st.after || []).forEach((fn) => fn(t));
+  };
   window.__hf = window.__hf || {}; window.__hf.buildReady = window.__hf.buildReady || {};
   window.__hf.buildReady[keyName] = st.renderer.compileAsync(st.scene, st.camera).then(() => frame(0));
   window.addEventListener("hf-seek", (e) => frame(e.detail.time));
@@ -241,4 +252,113 @@ export function grain(el, tl, duration, { opacity = 0.14 } = {}) {
   Object.assign(el.style, { position: "absolute", inset: "0", pointerEvents: "none", mixBlendMode: "overlay", opacity: String(opacity),
     backgroundImage: `url(${cv.toDataURL()})`, backgroundSize: "256px 256px" });
   for (let i = 0, t = 0; t < duration; i++, t = i / 12) tl.set(el, { backgroundPosition: `${(i * 97) % 256}px ${(i * 61) % 256}px` }, t);
+}
+
+
+// ======================= desert / Egypt pieces =======================
+const mix3 = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+Object.assign(tex, {
+  sand: () => _tex.sand ||= canvasTex(256, (u, v) => {
+    const n = fbm(u * 5, v * 5, 2.2, 5), r = Math.sin((u * 40 + fbm(u * 4, v * 4, 9, 3) * 8)) * 0.5 + 0.5, f = hash3(u * 700, v * 700, 4) * 0.12;
+    return mix3([176, 138, 92], [226, 194, 146], Math.min(1, n * 0.8 + r * 0.15 + f));
+  }, 200),
+  // limestone blocks: 1 texture tile = 4 x 2 blocks, joints dark
+  blocks: () => _tex.blocks ||= canvasTex(512, (u, v) => {
+    const row = Math.floor(v * 2), off = row % 2 ? 0.125 : 0, bu = (u + off) * 4, bv = v * 2;
+    const ju = Math.abs(bu - Math.round(bu)), jv = Math.abs(bv - Math.round(bv));
+    const joint = Math.min(ju, jv) < 0.018 ? 1 : 0;
+    const blockTone = hash3(Math.floor(bu), Math.floor(bv), 11) * 0.25;
+    const n = fbm(u * 14, v * 14, 6.1, 5) * 0.6 + blockTone;
+    return joint ? [96, 78, 56] : mix3([168, 140, 102], [222, 196, 152], Math.min(1, n));
+  }),
+  casing: () => _tex.casing ||= canvasTex(256, (u, v) => { const n = fbm(u * 6, v * 6, 3.3, 4) * 0.35; return mix3([214, 204, 184], [246, 240, 226], n + 0.55); }),
+  granite: () => _tex.granite ||= canvasTex(256, (u, v) => {
+    const n = fbm(u * 30, v * 30, 1.7, 3), sp = hash3(u * 600, v * 600, 7);
+    return sp > 0.8 ? [40, 34, 34] : sp < 0.12 ? [235, 225, 220] : mix3([150, 96, 90], [200, 150, 140], n);
+  }),
+});
+Object.assign(mat, {
+  sand: () => mats.sand ||= new THREE.MeshStandardMaterial({ map: tex.sand(), roughness: 1 }),
+  blocks: () => mats.blocks ||= new THREE.MeshStandardMaterial({ map: tex.blocks(), bumpMap: tex.blocks(), bumpScale: 3, roughness: 0.95 }),
+  casing: () => mats.casing ||= new THREE.MeshStandardMaterial({ map: tex.casing(), roughness: 0.45 }),
+  granite: () => mats.granite ||= new THREE.MeshStandardMaterial({ map: tex.granite(), roughness: 0.6 }),
+  dark: () => mats.dark ||= new THREE.MeshStandardMaterial({ color: 0x24190f, roughness: 1 }),
+  cream: () => mats.cream ||= new THREE.MeshStandardMaterial({ color: 0xefe2c4, roughness: 0.9, side: THREE.DoubleSide }),
+  leaf: () => mats.leaf ||= new THREE.MeshStandardMaterial({ color: 0x4f6b2a, roughness: 0.9, side: THREE.DoubleSide }),
+  trunk: () => mats.trunk ||= new THREE.MeshStandardMaterial({ color: 0x6b5236, roughness: 1 }),
+});
+export function sandGround(size = 8000) {
+  const g = new THREE.Mesh(new THREE.PlaneGeometry(size, size), mat.sand()); g.rotation.x = -Math.PI / 2; g.receiveShadow = true; return g;
+}
+// box whose UVs are in world units / tile (so textures keep their scale on any size)
+export function worldBox(w, h, d, m, tile = 6) {
+  const g = new THREE.BoxGeometry(w, h, d), uv = g.attributes.uv, n = g.attributes.normal;
+  for (let i = 0; i < uv.count; i++) {
+    const ax = Math.abs(n.getX(i)), ay = Math.abs(n.getY(i));
+    const [a, b] = ax > 0.5 ? [d, h] : ay > 0.5 ? [w, d] : [w, h];
+    uv.setXY(i, (uv.getX(i) * a) / tile, (uv.getY(i) * b) / tile);
+  }
+  return shadowed(new THREE.Mesh(g, m));
+}
+// stepped core: `courses` stacked slabs, base side `base`, height `height`; build up to fraction `upto`
+export function steppedPyramid(base = 230, height = 146, courses = 90, upto = 1) {
+  const g = new THREE.Group(), ch = height / courses, n = Math.max(1, Math.round(courses * upto));
+  for (let i = 0; i < n; i++) {
+    const w = base * (1 - i / courses);
+    const m = worldBox(w, ch, w, mat.blocks(), ch * 2); m.position.y = ch * (i + 0.5); g.add(m);
+  }
+  g.userData = { base, height, courses, ch };
+  return g;
+}
+// smooth four-sided pyramid (casing)
+export function smoothPyramid(base = 230, height = 146, m = mat.casing()) {
+  const geo = new THREE.ConeGeometry(base / Math.SQRT2, height, 4, 1); geo.rotateY(Math.PI / 4); geo.translate(0, height / 2, 0);
+  const uv = geo.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 8, uv.getY(i) * 6);
+  geo.computeVertexNormals();
+  return shadowed(new THREE.Mesh(geo, m));
+}
+export function palm(h = 9, seed = 1) {
+  const g = new THREE.Group(), R = rng(seed), lean = (R() - 0.5) * 0.3;
+  for (let i = 0; i < 6; i++) {
+    const s = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(0.22 - i * 0.02, 0.26 - i * 0.02, h / 6, 7), mat.trunk()));
+    s.position.set(lean * i * i * 0.25, h / 12 + (i * h) / 6, 0); s.rotation.z = -lean * i * 0.15; g.add(s);
+  }
+  const top = new THREE.Vector3(lean * 25 * 0.25, h, 0);
+  for (let k = 0; k < 9; k++) {
+    const leaf = shadowed(new THREE.Mesh(new THREE.ConeGeometry(0.5, 4.2, 3, 1, true), mat.leaf()));
+    leaf.scale.set(1, 1, 0.12); leaf.geometry.translate(0, 2.1, 0);
+    leaf.position.copy(top); leaf.rotation.set(0, (k / 9) * Math.PI * 2 + R(), 1.9 + R() * 0.35, "YXZ"); g.add(leaf);
+  }
+  return g;
+}
+// Nile boat: crescent hull, mast, sail; returns group with .deck height
+export function boat(len = 18, seed = 1) {
+  const g = new THREE.Group(), sh = new THREE.Shape();
+  sh.moveTo(-len / 2, 1.6); sh.quadraticCurveTo(-len * 0.35, 0, 0, 0); sh.quadraticCurveTo(len * 0.35, 0, len / 2, 1.8);
+  sh.lineTo(len * 0.42, 1.2); sh.lineTo(-len * 0.42, 1.1); sh.closePath();
+  const hg = new THREE.ExtrudeGeometry(sh, { depth: 4, bevelEnabled: false }); hg.translate(0, -0.6, -2);
+  const hull = shadowed(new THREE.Mesh(hg, mat.wood())); g.add(hull);
+  const deck = worldBox(len * 0.8, 0.2, 3.8, mat.wood(), 2); deck.position.y = 0.55; g.add(deck);
+  const mast = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.18, 11, 8), mat.trunk())); mast.position.set(len * 0.12, 6, 0); g.add(mast);
+  const sail = shadowed(new THREE.Mesh(new THREE.PlaneGeometry(5.5, 7.5, 6, 6), mat.cream()));
+  const sp = sail.geometry.attributes.position; for (let i = 0; i < sp.count; i++) sp.setZ(i, Math.sin((sp.getX(i) / 5.5 + 0.5) * Math.PI) * 0.9);
+  sail.geometry.computeVertexNormals(); sail.position.set(len * 0.12, 7.2, 0); sail.rotation.y = Math.PI / 2; g.add(sail);
+  g.userData.deck = 0.65; return g;
+}
+// wavy water strip; call .userData.update(t) each frame
+export function water(w = 3000, d = 160, color = 0x2f6a6e) {
+  const geo = new THREE.PlaneGeometry(w, d, 240, 16); geo.rotateX(-Math.PI / 2);
+  const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color, roughness: 0.12, metalness: 0.1 }));
+  m.receiveShadow = true; const p = geo.attributes.position, base = Float32Array.from(p.array);
+  m.userData.update = (t) => {
+    for (let i = 0; i < p.count; i++) { const x = base[i * 3], z = base[i * 3 + 2];
+      p.setY(i, Math.sin(x * 0.08 + t * 1.3) * 0.18 + Math.sin(z * 0.21 - t * 0.9 + x * 0.03) * 0.14); }
+    p.needsUpdate = true; geo.computeVertexNormals();
+  };
+  return m;
+}
+// screen position (px) of a world point for HTML labels
+export function toScreen(st, v, w = st.renderer.domElement.width, h = st.renderer.domElement.height) {
+  const p = new THREE.Vector3(...v).project(st.camera);
+  return { x: (p.x * 0.5 + 0.5) * w, y: (-p.y * 0.5 + 0.5) * h, visible: p.z < 1 };
 }

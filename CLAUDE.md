@@ -43,18 +43,21 @@ Use these skills in every session. They are installed in `.claude/skills/`.
      Then e.g. `omniroute chat "prompt" --model groq/openai/gpt-oss-120b` or `--model nvidia/mistralai/mistral-large-4-1t-a52b`.
    - Add no other provider unless the owner asks. Keys go only in the network secrets, never pasted.
 
-10. **Blender skills** (`blender-director`, `animation`, `camera-cinematography`, `lighting`, `cartoon-style`, `stylized-style`, `character-artist`, `rigging`, `stop-motion-craft-style`, `compositing`, `rendering`): 3D scenes in Blender, when a shot needs real 3D.
+10. **3D engine: Three.js kit first** (owner's decision, 2026-12-11). All 3D scenes are built with `kit/stone-kit.js` (Three.js inside HyperFrames): about 0.3 s a frame, so a 2-minute 1080p video renders in about 20 minutes.
+    - Kit speed rules: return a shadow key from `draw(t)` on static shots (shadow map is reused); `InstancedMesh` for repeated objects; no image swaps per frame (the old grain swap leaked memory); one subtitle element driven by the timeline, not one clip per line.
+    - Examples: `research/2026-12-10/stonehenge-kit/` (Short) and `research/2026-12-11/pyramid/` (2-minute 16:9 explainer with `script.json` -> `build.py` -> `hf/`).
+11. **Blender skills** (`blender-director`, `animation`, `camera-cinematography`, `lighting`, `cartoon-style`, `stylized-style`, `character-artist`, `rigging`, `stop-motion-craft-style`, `compositing`, `rendering`): only for complex shots the kit can't do (real soft bounced light, fluids, cloth, detailed sculpted models). Cycles on CPU costs about 6 s a frame; avoid it otherwise.
    - Blender (4.0.2) is installed by the environment's setup script whenever a fresh container starts. If `blender` is missing, run `apt-get install -y --no-install-recommends blender`.
    - Render headless with Cycles on the CPU, denoising off (this build has no OpenImageDenoise); Workbench and Eevee need a GPU/EGL the container lacks:
      `blender -b --factory-startup -P scene.py` with `scene.render.engine='CYCLES'; scene.cycles.device='CPU'; scene.cycles.use_denoising=False`.
    - The skills mention Blender MCP; it isn't set up here, so drive Blender with Python scripts instead.
 
-11. **earshot** (`earshot`, `real-sound`): sound effects from words (`earshot make "WORDS" -o file.wav`) and full sound design. Prefer it over hand-synthesized effects.
+12. **earshot** (`earshot`, `real-sound`): sound effects from words (`earshot make "WORDS" -o file.wav`) and full sound design. Prefer it over hand-synthesized effects.
    - The tool comes from the environment setup script. If `earshot` is missing: `pip install "earshot @ git+https://github.com/Leonxlnx/earshot"`.
    - Read its first output line: when it says "earshot makes no X", the pick is only a guess. Then use `earshot build` with parts, or name an id with `sound=<id>`.
    - Tested 2026-12-09: `crowd/cheer` fits; "chisel on stone" wrongly matched keyboard taps; there's no boulder roll (build it).
 
-12. **Openverse** (openly licensed media search, used through `media-use` / `real-sound`, or directly: `https://api.openverse.org/v1/audio/?q=...`): real recordings for sound effects.
+13. **Openverse** (openly licensed media search, used through `media-use` / `real-sound`, or directly: `https://api.openverse.org/v1/audio/?q=...`): real recordings for sound effects.
    - Allowed hosts: `api.openverse.org`, `freesound.org`, `cdn.freesound.org`, `upload.wikimedia.org` (added 2026-12-10).
    - Use only CC0, public domain or CC BY. Never use NC (non-commercial) or ND: the channel may be monetized.
    - Credit every CC BY sound in the video description (title, creator, licence link).

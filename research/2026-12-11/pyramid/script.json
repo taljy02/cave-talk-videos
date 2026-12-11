@@ -1,0 +1,36 @@
+{
+  "title": "How the Great Pyramid was built",
+  "scenes": [
+    {"id": "hook", "chapter": "", "lines": [
+      "Two point three million blocks of stone.",
+      "No iron tools. No cranes.",
+      "So how did the Egyptians build the Great Pyramid?"]},
+    {"id": "scale", "chapter": "THE SCALE", "lines": [
+      "When it was finished, around 2600 BC, it stood 146 metres tall.",
+      "For more than three thousand seven hundred years, nothing humans built was taller."]},
+    {"id": "quarry", "chapter": "1 · THE QUARRY", "lines": [
+      "Most of the stone came from right next door, a quarry just south of the pyramid.",
+      "Workers cut grooves into the rock with copper tools, hammered in wooden wedges, and soaked them with water.",
+      "As the wood swelled, the stone cracked free."]},
+    {"id": "nile", "chapter": "2 · THE RIVER", "lines": [
+      "The best stone travelled by river.",
+      "Granite for the King's Chamber came from Aswan, more than nine hundred kilometres south.",
+      "And in 2013, archaeologists found the diary of an official named Merer, a logbook of boats carrying white limestone to the pyramid."]},
+    {"id": "sledge", "chapter": "3 · THE SLEDGE", "lines": [
+      "On land, blocks rode on wooden sledges.",
+      "A tomb painting shows a man pouring water in front of one.",
+      "For years, people thought it was just a ritual. Then physicists tested it.",
+      "Wet sand is firmer, and it can cut the pulling force by up to half."]},
+    {"id": "ramps", "chapter": "4 · THE RAMPS", "lines": [
+      "Getting the blocks up the pyramid is still debated.",
+      "One giant straight ramp would have been enormous, so many experts favour ramps that zigzag or wrap around the sides.",
+      "In 2018, a four and a half thousand year old ramp was found at the Hatnub quarry, with stairs and post holes for hauling ropes."]},
+    {"id": "inside", "chapter": "5 · INSIDE", "lines": [
+      "Inside, a sloping corridor called the Grand Gallery leads up to the King's Chamber.",
+      "Above it sit five relieving chambers, roofed with granite beams weighing up to eighty tonnes."]},
+    {"id": "casing", "chapter": "6 · THE FINISH", "lines": [
+      "Finally, the whole thing was wrapped in smooth, white limestone from Tura.",
+      "Most of that casing was stripped away centuries later.",
+      "But the pyramid is still standing, about four thousand six hundred years on."]}
+  ]
+}

@@ -1,0 +1,530 @@
+{
+ "end": 120.79,
+ "scenes": [
+  {
+   "id": "hook",
+   "chapter": "",
+   "start": 0,
+   "end": 9.295
+  },
+  {
+   "id": "scale",
+   "chapter": "THE SCALE",
+   "start": 9.295,
+   "end": 21.873
+  },
+  {
+   "id": "quarry",
+   "chapter": "1 \u00b7 THE QUARRY",
+   "start": 21.873,
+   "end": 37.083
+  },
+  {
+   "id": "nile",
+   "chapter": "2 \u00b7 THE RIVER",
+   "start": 37.083,
+   "end": 55.366
+  },
+  {
+   "id": "sledge",
+   "chapter": "3 \u00b7 THE SLEDGE",
+   "start": 55.366,
+   "end": 72.228
+  },
+  {
+   "id": "ramps",
+   "chapter": "4 \u00b7 THE RAMPS",
+   "start": 72.228,
+   "end": 92.964
+  },
+  {
+   "id": "inside",
+   "chapter": "5 \u00b7 INSIDE",
+   "start": 92.964,
+   "end": 105.115
+  },
+  {
+   "id": "casing",
+   "chapter": "6 \u00b7 THE FINISH",
+   "start": 105.115,
+   "end": 120.79
+  }
+ ],
+ "k": {
+  "blocks": 1.59,
+  "title": 6.057,
+  "h146": 14.68,
+  "years": 17.51,
+  "grooves": 28.15,
+  "wedges": 31.7,
+  "soak": 32.41,
+  "crack": 35.93,
+  "aswan": 42.21,
+  "merer": 48.11,
+  "sledges": 55.866,
+  "pour": 60.65,
+  "tested": 66.06,
+  "half": 71.52,
+  "wetsand": 67.689,
+  "straight": 76.65,
+  "zigzag": 81.27,
+  "wrap": 81.9,
+  "hatnub": 88.34,
+  "ramp2018": 83.625,
+  "gallery": 95.88,
+  "king": 97.78,
+  "relieving": 99.87,
+  "beams": 102.11,
+  "tura": 108.47,
+  "stripped": 111.79,
+  "standing": 115.05
+ },
+ "lines": [
+  {
+   "scene": "hook",
+   "i": 0,
+   "start": 0.6,
+   "dur": 2.475,
+   "text": "Two point three million blocks of stone.",
+   "file": "hook_1.wav"
+  },
+  {
+   "scene": "hook",
+   "i": 1,
+   "start": 3.425,
+   "dur": 2.283,
+   "text": "No iron tools. No cranes.",
+   "file": "hook_2.wav"
+  },
+  {
+   "scene": "hook",
+   "i": 2,
+   "start": 6.057,
+   "dur": 2.837,
+   "text": "So how did the Egyptians build the Great Pyramid?",
+   "file": "hook_3.wav"
+  },
+  {
+   "scene": "scale",
+   "i": 0,
+   "start": 9.795,
+   "dur": 6.549,
+   "text": "When it was finished, around 2600 BC, it stood 146 metres tall.",
+   "file": "scale_1.wav"
+  },
+  {
+   "scene": "scale",
+   "i": 1,
+   "start": 16.694,
+   "dur": 4.779,
+   "text": "For more than three thousand seven hundred years, nothing humans built was taller.",
+   "file": "scale_2.wav"
+  },
+  {
+   "scene": "quarry",
+   "i": 0,
+   "start": 22.373,
+   "dur": 4.715,
+   "text": "Most of the stone came from right next door, a quarry just south of the pyramid.",
+   "file": "quarry_1.wav"
+  },
+  {
+   "scene": "quarry",
+   "i": 1,
+   "start": 27.437,
+   "dur": 6.336,
+   "text": "Workers cut grooves into the rock with copper tools, hammered in wooden wedges, and soaked them with water.",
+   "file": "quarry_2.wav"
+  },
+  {
+   "scene": "quarry",
+   "i": 2,
+   "start": 34.123,
+   "dur": 2.56,
+   "text": "As the wood swelled, the stone cracked free.",
+   "file": "quarry_3.wav"
+  },
+  {
+   "scene": "nile",
+   "i": 0,
+   "start": 37.583,
+   "dur": 1.877,
+   "text": "The best stone travelled by river.",
+   "file": "nile_1.wav"
+  },
+  {
+   "scene": "nile",
+   "i": 1,
+   "start": 39.811,
+   "dur": 5.141,
+   "text": "Granite for the King's Chamber came from Aswan, more than nine hundred kilometres south.",
+   "file": "nile_2.wav"
+  },
+  {
+   "scene": "nile",
+   "i": 2,
+   "start": 45.302,
+   "dur": 9.664,
+   "text": "And in 2013, archaeologists found the diary of an official named Merer, a logbook of boats carrying white limestone to the pyramid.",
+   "file": "nile_3.wav"
+  },
+  {
+   "scene": "sledge",
+   "i": 0,
+   "start": 55.866,
+   "dur": 2.731,
+   "text": "On land, blocks rode on wooden sledges.",
+   "file": "sledge_1.wav"
+  },
+  {
+   "scene": "sledge",
+   "i": 1,
+   "start": 58.947,
+   "dur": 3.52,
+   "text": "A tomb painting shows a man pouring water in front of one.",
+   "file": "sledge_2.wav"
+  },
+  {
+   "scene": "sledge",
+   "i": 2,
+   "start": 62.817,
+   "dur": 4.523,
+   "text": "For years, people thought it was just a ritual. Then physicists tested it.",
+   "file": "sledge_3.wav"
+  },
+  {
+   "scene": "sledge",
+   "i": 3,
+   "start": 67.689,
+   "dur": 4.139,
+   "text": "Wet sand is firmer, and it can cut the pulling force by up to half.",
+   "file": "sledge_4.wav"
+  },
+  {
+   "scene": "ramps",
+   "i": 0,
+   "start": 72.728,
+   "dur": 2.944,
+   "text": "Getting the blocks up the pyramid is still debated.",
+   "file": "ramps_1.wav"
+  },
+  {
+   "scene": "ramps",
+   "i": 1,
+   "start": 76.022,
+   "dur": 7.253,
+   "text": "One giant straight ramp would have been enormous, so many experts favour ramps that zigzag or wrap around the sides.",
+   "file": "ramps_2.wav"
+  },
+  {
+   "scene": "ramps",
+   "i": 2,
+   "start": 83.625,
+   "dur": 8.939,
+   "text": "In 2018, a four and a half thousand year old ramp was found at the Hatnub quarry, with stairs and post holes for hauling ropes.",
+   "file": "ramps_3.wav"
+  },
+  {
+   "scene": "inside",
+   "i": 0,
+   "start": 93.464,
+   "dur": 5.269,
+   "text": "Inside, a sloping corridor called the Grand Gallery leads up to the King's Chamber.",
+   "file": "inside_1.wav"
+  },
+  {
+   "scene": "inside",
+   "i": 1,
+   "start": 99.083,
+   "dur": 5.632,
+   "text": "Above it sit five relieving chambers, roofed with granite beams weighing up to eighty tonnes.",
+   "file": "inside_2.wav"
+  },
+  {
+   "scene": "casing",
+   "i": 0,
+   "start": 105.615,
+   "dur": 4.395,
+   "text": "Finally, the whole thing was wrapped in smooth, white limestone from Tura.",
+   "file": "casing_1.wav"
+  },
+  {
+   "scene": "casing",
+   "i": 1,
+   "start": 110.36,
+   "dur": 3.221,
+   "text": "Most of that casing was stripped away centuries later.",
+   "file": "casing_2.wav"
+  },
+  {
+   "scene": "casing",
+   "i": 2,
+   "start": 113.931,
+   "dur": 4.459,
+   "text": "But the pyramid is still standing, about four thousand six hundred years on.",
+   "file": "casing_3.wav"
+  }
+ ],
+ "subs": [
+  {
+   "start": 0.6,
+   "end": 3.32,
+   "text": "Two point three million blocks of stone."
+  },
+  {
+   "start": 3.42,
+   "end": 4.76,
+   "text": "No iron tools."
+  },
+  {
+   "start": 4.76,
+   "end": 5.96,
+   "text": "No cranes."
+  },
+  {
+   "start": 6.06,
+   "end": 9.14,
+   "text": "So how did the Egyptians build the Great Pyramid?"
+  },
+  {
+   "start": 9.79,
+   "end": 10.98,
+   "text": "When it was finished,"
+  },
+  {
+   "start": 10.98,
+   "end": 13.79,
+   "text": "around 2600 BC,"
+  },
+  {
+   "start": 13.79,
+   "end": 16.59,
+   "text": "it stood 146 metres tall."
+  },
+  {
+   "start": 16.69,
+   "end": 19.51,
+   "text": "For more than three thousand seven hundred years,"
+  },
+  {
+   "start": 19.51,
+   "end": 21.72,
+   "text": "nothing humans built was taller."
+  },
+  {
+   "start": 22.37,
+   "end": 25.08,
+   "text": "Most of the stone came from right next door,"
+  },
+  {
+   "start": 25.08,
+   "end": 27.34,
+   "text": "a quarry just south of the pyramid."
+  },
+  {
+   "start": 27.44,
+   "end": 30.68,
+   "text": "Workers cut grooves into the rock with copper tools,"
+  },
+  {
+   "start": 30.68,
+   "end": 32.42,
+   "text": "hammered in wooden wedges,"
+  },
+  {
+   "start": 32.42,
+   "end": 34.02,
+   "text": "and soaked them with water."
+  },
+  {
+   "start": 34.12,
+   "end": 36.68,
+   "text": "As the wood swelled,"
+  },
+  {
+   "start": 36.68,
+   "end": 36.93,
+   "text": "the stone cracked free."
+  },
+  {
+   "start": 37.58,
+   "end": 39.71,
+   "text": "The best stone travelled by river."
+  },
+  {
+   "start": 39.81,
+   "end": 42.74,
+   "text": "Granite for the King's Chamber came from Aswan,"
+  },
+  {
+   "start": 42.74,
+   "end": 45.2,
+   "text": "more than nine hundred kilometres south."
+  },
+  {
+   "start": 45.3,
+   "end": 47.25,
+   "text": "And in 2013,"
+  },
+  {
+   "start": 47.25,
+   "end": 51.33,
+   "text": "archaeologists found the diary of an official named Merer,"
+  },
+  {
+   "start": 51.33,
+   "end": 51.33,
+   "text": "a logbook of boats carrying"
+  },
+  {
+   "start": 51.33,
+   "end": 55.22,
+   "text": "white limestone to the pyramid."
+  },
+  {
+   "start": 55.87,
+   "end": 58.6,
+   "text": "On land,"
+  },
+  {
+   "start": 58.6,
+   "end": 58.85,
+   "text": "blocks rode on wooden sledges."
+  },
+  {
+   "start": 58.95,
+   "end": 62.47,
+   "text": "A tomb painting shows a man"
+  },
+  {
+   "start": 62.47,
+   "end": 62.72,
+   "text": "pouring water in front of one."
+  },
+  {
+   "start": 62.82,
+   "end": 65.74,
+   "text": "For years,"
+  },
+  {
+   "start": 65.74,
+   "end": 65.74,
+   "text": "people thought it was just a ritual."
+  },
+  {
+   "start": 65.74,
+   "end": 67.59,
+   "text": "Then physicists tested it."
+  },
+  {
+   "start": 67.69,
+   "end": 68.9,
+   "text": "Wet sand is firmer,"
+  },
+  {
+   "start": 68.9,
+   "end": 70.05,
+   "text": "and it can cut the"
+  },
+  {
+   "start": 70.05,
+   "end": 72.08,
+   "text": "pulling force by up to half."
+  },
+  {
+   "start": 72.73,
+   "end": 75.92,
+   "text": "Getting the blocks up the pyramid is still debated."
+  },
+  {
+   "start": 76.02,
+   "end": 78.93,
+   "text": "One giant straight ramp would have been enormous,"
+  },
+  {
+   "start": 78.93,
+   "end": 81.74,
+   "text": "so many experts favour ramps that"
+  },
+  {
+   "start": 81.74,
+   "end": 83.53,
+   "text": "zigzag or wrap around the sides."
+  },
+  {
+   "start": 83.63,
+   "end": 84.2,
+   "text": "In 2018,"
+  },
+  {
+   "start": 84.2,
+   "end": 86.44,
+   "text": "a four and a half thousand year"
+  },
+  {
+   "start": 86.44,
+   "end": 89.32,
+   "text": "old ramp was found at the Hatnub quarry,"
+  },
+  {
+   "start": 89.32,
+   "end": 92.81,
+   "text": "with stairs and post holes for hauling ropes."
+  },
+  {
+   "start": 93.46,
+   "end": 97.2,
+   "text": "Inside,"
+  },
+  {
+   "start": 97.2,
+   "end": 97.2,
+   "text": "a sloping corridor called the Grand"
+  },
+  {
+   "start": 97.2,
+   "end": 98.98,
+   "text": "Gallery leads up to the King's Chamber."
+  },
+  {
+   "start": 99.08,
+   "end": 101.68,
+   "text": "Above it sit five relieving chambers,"
+  },
+  {
+   "start": 101.68,
+   "end": 104.97,
+   "text": "roofed with granite beams weighing up to eighty tonnes."
+  },
+  {
+   "start": 105.62,
+   "end": 106.31,
+   "text": "Finally,"
+  },
+  {
+   "start": 106.31,
+   "end": 108.28,
+   "text": "the whole thing was wrapped in smooth,"
+  },
+  {
+   "start": 108.28,
+   "end": 110.26,
+   "text": "white limestone from Tura."
+  },
+  {
+   "start": 110.36,
+   "end": 113.83,
+   "text": "Most of that casing was stripped away centuries later."
+  },
+  {
+   "start": 113.93,
+   "end": 116.1,
+   "text": "But the pyramid is still standing,"
+  },
+  {
+   "start": 116.1,
+   "end": 118.64,
+   "text": "about four thousand six hundred years on."
+  }
+ ]
+}
