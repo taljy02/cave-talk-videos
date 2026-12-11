@@ -94,3 +94,5 @@
 {"event": "step", "kind": "daily", "name": "review_r1", "status": "ok", "note": "", "at": "2026-12-11T10:57:16+00:00"}
 {"event": "step", "kind": "daily", "name": "gate", "status": "ok", "note": "", "at": "2026-12-11T10:57:16+00:00"}
 {"event": "step", "kind": "daily", "name": "report", "status": "ok", "note": "", "at": "2026-12-11T10:57:57+00:00"}
+{"event": "step", "kind": "daily", "name": "saved", "status": "ok", "note": "", "at": "2026-12-11T10:57:59+00:00"}
+{"event": "finish", "kind": "daily", "status": "partial", "note": "Moai 'The Statues That Walked' rejected 64/100 (differentiation, treeless claim, QC veto); salvage saved | missing steps: market", "at": "2026-12-11T10:57:59+00:00"}
