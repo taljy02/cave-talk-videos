@@ -71,7 +71,7 @@ export const tex = {
 };
 
 // ---------- stage: renderer, sky, sun ----------
-export function stage(canvas, { width = 1080, height = 1920, sunDir = [-0.6, 0.45, 0.5], warmth = 0.5, fog = 0.012, ssaa = 1 } = {}) {
+export function stage(canvas, { width = 1080, height = 1920, sunDir = [-0.6, 0.45, 0.5], warmth = 0.5, fog = 0.012, ssaa = 1 } = {}) { // ssaa must be a whole number: 1.4 flickered every third frame (measured 2026-12-11)
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
   // ssaa > 1 renders a bigger buffer that the browser scales down: smooth edges, no crawling on thin shapes (costs about ssaa^2)
   renderer.setPixelRatio(ssaa); renderer.setSize(width, height, false);
@@ -228,7 +228,8 @@ export function boot(st, draw, keyName = "kit3d") {
   let lastKey = null;
   const frame = (t) => {
     const k = draw(t);
-    st.renderer.shadowMap.autoUpdate = !(k && k === lastKey); lastKey = k || null;
+    const reuse = !!(k && k === lastKey); lastKey = k || null;
+    st.renderer.shadowMap.autoUpdate = !reuse; st.renderer.shadowMap.needsUpdate = !reuse; // explicit: redraw the shadow map unless the shot is keyed static
     if (st.sky) st.sky.position.copy(st.camera.position);
     st.renderer.render(st.scene, st.camera); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
     (st.after || []).forEach((fn) => fn(t));

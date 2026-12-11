@@ -7,7 +7,7 @@ import {
 
 const T = window.TIMING, K = T.k;
 const SC = Object.fromEntries(T.scenes.map((s) => [s.id, s]));
-const st = stage(document.getElementById("gl"), { width: 1920, height: 1080, sunDir: [-0.6, 0.45, 0.6], warmth: 0.65, fog: 0.0012, ssaa: 1.4 });
+const st = stage(document.getElementById("gl"), { width: 1920, height: 1080, sunDir: [-0.6, 0.45, 0.6], warmth: 0.65, fog: 0.0012, ssaa: 2 });
 const { scene, camera, renderer } = st;
 renderer.localClippingEnabled = true;
 scene.add(sandGround(30000));
@@ -104,9 +104,10 @@ const SL = V(-4000, 0, 0);
 const sled = new THREE.Group(); sled.position.copy(SL); scene.add(sled);
 function sledge() {
   const g = new THREE.Group();
+  // parts overlap or leave a gap; never share a face (shared faces flicker as the camera moves)
   for (const z of [-0.55, 0.55]) { const r = beam(2.6, 0.22, 0.2); r.position.set(0, 0.1, z); g.add(r); }
-  for (const x of [-0.9, 0, 0.9]) { const c = beam(0.2, 1.5, 0.12); c.position.set(x, 0.26, 0); g.add(c); }
-  const blk = worldBox(1.7, 1.1, 1.2, mat.casing(), 2); blk.position.y = 0.87; g.add(blk);
+  for (const x of [-0.9, 0, 0.9]) { const c = beam(0.2, 1.5, 0.12); c.position.set(x, 0.25, 0); g.add(c); }
+  const blk = worldBox(1.7, 1.1, 1.2, mat.casing(), 2); blk.position.y = 0.875; g.add(blk);
   const r1 = rope(), r2 = rope(); g.add(r1, r2); g.userData.ropes = [r1, r2]; return g;
 }
 const dry = sledge(), wet = sledge(); dry.position.z = -3.2; wet.position.z = 3.2; sled.add(dry, wet);
@@ -254,7 +255,7 @@ boot(st, (t) => {
     }
     case "sledge": {
       fogAt(0.006);
-      st.setSun([-0.45, 0.6, 0.7], { color: 0xffe1b0, intensity: 3.2 }); fitShadow(st, [SL.x + 4, 0, 0], 16);
+      st.setSun([-0.45, 0.6, 0.7], { color: 0xffe1b0, intensity: 3.2 }); fitShadow(st, [SL.x + 4, 0, 0], 30);
       const go = Math.max(0, t - K.tested);
       dry.position.x = go * 0.45; wet.position.x = go * 0.9;
       [dry, wet].forEach((g) => { const [a, b] = g.userData.ropes; a.userData.set([1.3, 0.5, -0.4], [30, 0.5, -1.2]); b.userData.set([1.3, 0.5, 0.4], [30, 0.5, 1.2]); });
