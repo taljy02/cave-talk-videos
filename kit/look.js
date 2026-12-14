@@ -167,3 +167,12 @@ export function rain(w = 40, d = 40, h = 18, count = 1500, seed = 5) {
 // grade(el): CSS colour grade + vignette overlays for the page (teal shadows / warm highlights)
 export function gradeCSS() { return `.tone{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,70,90,0.16),rgba(0,40,60,0.08));mix-blend-mode:soft-light}
 .vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 85% 70% at 50% 50%,rgba(0,0,0,0) 55%,rgba(0,0,0,0.5) 100%)}`; }
+
+// ---------------- glTF models (CC0 Quaternius packs, see kit/models/README.md) ----------------
+import { GLTFLoader } from "./addons/loaders/GLTFLoader.js";
+const _gltf = {}; const _loader = new GLTFLoader();
+// loadModel(url) -> Promise<Group>: a fresh clone each call, shadows on. Await all models before window.__hf.buildReady resolves.
+export function loadModel(url) {
+  _gltf[url] ||= _loader.loadAsync(url);
+  return _gltf[url].then((g) => { const c = g.scene.clone(true); c.traverse((o) => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; if (o.material.map) o.material.map.anisotropy = 1; } }); return c; });
+}
