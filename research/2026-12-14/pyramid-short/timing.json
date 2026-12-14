@@ -1,0 +1,662 @@
+{
+ "end": 28.34,
+ "scenes": [
+  {
+   "id": "hook",
+   "start": 0,
+   "end": 2.74
+  },
+  {
+   "id": "tura",
+   "start": 2.74,
+   "end": 6.006
+  },
+  {
+   "id": "today",
+   "start": 6.006,
+   "end": 9.799
+  },
+  {
+   "id": "quake",
+   "start": 9.799,
+   "end": 14.303
+  },
+  {
+   "id": "cairo",
+   "start": 14.303,
+   "end": 17.718
+  },
+  {
+   "id": "short",
+   "start": 17.718,
+   "end": 20.771
+  },
+  {
+   "id": "base",
+   "start": 20.771,
+   "end": 23.717
+  },
+  {
+   "id": "ask",
+   "start": 23.717,
+   "end": 28.34
+  }
+ ],
+ "k": {
+  "tura": 2.94,
+  "today": 6.206,
+  "where": 7.949,
+  "quake": 11.43,
+  "stripped": 12.62,
+  "cairo": 17.15,
+  "sultan": 14.503,
+  "short": 17.918,
+  "base": 20.971,
+  "ask": 23.917
+ },
+ "lines": [
+  {
+   "scene": "hook",
+   "i": 0,
+   "start": 0.25,
+   "dur": 2.24,
+   "text": "The Great Pyramid used to look like this.",
+   "file": "hook_1.wav"
+  },
+  {
+   "scene": "tura",
+   "i": 0,
+   "start": 2.94,
+   "dur": 2.816,
+   "text": "Smooth white limestone, shipped across the Nile.",
+   "file": "tura_1.wav"
+  },
+  {
+   "scene": "today",
+   "i": 0,
+   "start": 6.206,
+   "dur": 1.493,
+   "text": "Today, it looks like this.",
+   "file": "today_1.wav"
+  },
+  {
+   "scene": "today",
+   "i": 1,
+   "start": 7.949,
+   "dur": 1.6,
+   "text": "So where did the white go?",
+   "file": "today_2.wav"
+  },
+  {
+   "scene": "quake",
+   "i": 0,
+   "start": 9.999,
+   "dur": 4.053,
+   "text": "In the Middle Ages, amid earthquakes, workers stripped the stones away.",
+   "file": "quake_1.wav"
+  },
+  {
+   "scene": "cairo",
+   "i": 0,
+   "start": 14.503,
+   "dur": 2.965,
+   "text": "A sultan is said to have carted them off to build Cairo.",
+   "file": "cairo_1.wav"
+  },
+  {
+   "scene": "short",
+   "i": 0,
+   "start": 17.918,
+   "dur": 2.603,
+   "text": "The pyramid lost seven and a half metres of height.",
+   "file": "short_1.wav"
+  },
+  {
+   "scene": "base",
+   "i": 0,
+   "start": 20.971,
+   "dur": 2.496,
+   "text": "But a few white stones still sit at its base.",
+   "file": "base_1.wav"
+  },
+  {
+   "scene": "ask",
+   "i": 0,
+   "start": 23.917,
+   "dur": 2.219,
+   "text": "Did you know it was white? Yes or no?",
+   "file": "ask_1.wav"
+  }
+ ],
+ "words": [
+  [
+   0.33,
+   "The"
+  ],
+  [
+   0.54,
+   "Great"
+  ],
+  [
+   0.83,
+   "Pyramid"
+  ],
+  [
+   1.21,
+   "used"
+  ],
+  [
+   1.46,
+   "to"
+  ],
+  [
+   1.63,
+   "look"
+  ],
+  [
+   1.88,
+   "like"
+  ],
+  [
+   2.13,
+   "this."
+  ],
+  [
+   3.02,
+   "Smooth"
+  ],
+  [
+   3.4,
+   "white"
+  ],
+  [
+   3.73,
+   "limestone,"
+  ],
+  [
+   4.31,
+   "shipped"
+  ],
+  [
+   4.73,
+   "across"
+  ],
+  [
+   5.11,
+   "the"
+  ],
+  [
+   5.35,
+   "Nile."
+  ],
+  [
+   6.29,
+   "Today,"
+  ],
+  [
+   6.62,
+   "it"
+  ],
+  [
+   6.79,
+   "looks"
+  ],
+  [
+   7.08,
+   "like"
+  ],
+  [
+   7.34,
+   "this."
+  ],
+  [
+   8.03,
+   "So"
+  ],
+  [
+   8.21,
+   "where"
+  ],
+  [
+   8.51,
+   "did"
+  ],
+  [
+   8.73,
+   "the"
+  ],
+  [
+   8.95,
+   "white"
+  ],
+  [
+   9.26,
+   "go?"
+  ],
+  [
+   10.08,
+   "In"
+  ],
+  [
+   10.27,
+   "the"
+  ],
+  [
+   10.5,
+   "Middle"
+  ],
+  [
+   10.88,
+   "Ages,"
+  ],
+  [
+   11.21,
+   "amid"
+  ],
+  [
+   11.49,
+   "earthquakes,"
+  ],
+  [
+   12.15,
+   "workers"
+  ],
+  [
+   12.57,
+   "stripped"
+  ],
+  [
+   13.04,
+   "the"
+  ],
+  [
+   13.28,
+   "stones"
+  ],
+  [
+   13.65,
+   "away."
+  ],
+  [
+   14.58,
+   "A"
+  ],
+  [
+   14.71,
+   "sultan"
+  ],
+  [
+   15.03,
+   "is"
+  ],
+  [
+   15.19,
+   "said"
+  ],
+  [
+   15.44,
+   "to"
+  ],
+  [
+   15.6,
+   "have"
+  ],
+  [
+   15.85,
+   "carted"
+  ],
+  [
+   16.17,
+   "them"
+  ],
+  [
+   16.42,
+   "off"
+  ],
+  [
+   16.62,
+   "to"
+  ],
+  [
+   16.79,
+   "build"
+  ],
+  [
+   17.07,
+   "Cairo."
+  ],
+  [
+   18.0,
+   "The"
+  ],
+  [
+   18.2,
+   "pyramid"
+  ],
+  [
+   18.55,
+   "lost"
+  ],
+  [
+   18.79,
+   "seven"
+  ],
+  [
+   19.07,
+   "and"
+  ],
+  [
+   19.26,
+   "a"
+  ],
+  [
+   19.38,
+   "half"
+  ],
+  [
+   19.62,
+   "metres"
+  ],
+  [
+   19.94,
+   "of"
+  ],
+  [
+   20.09,
+   "height."
+  ],
+  [
+   21.05,
+   "But"
+  ],
+  [
+   21.26,
+   "a"
+  ],
+  [
+   21.39,
+   "few"
+  ],
+  [
+   21.6,
+   "white"
+  ],
+  [
+   21.89,
+   "stones"
+  ],
+  [
+   22.22,
+   "still"
+  ],
+  [
+   22.52,
+   "sit"
+  ],
+  [
+   22.73,
+   "at"
+  ],
+  [
+   22.89,
+   "its"
+  ],
+  [
+   23.1,
+   "base."
+  ],
+  [
+   24.0,
+   "Did"
+  ],
+  [
+   24.22,
+   "you"
+  ],
+  [
+   24.44,
+   "know"
+  ],
+  [
+   24.7,
+   "it"
+  ],
+  [
+   24.88,
+   "was"
+  ],
+  [
+   25.1,
+   "white?"
+  ],
+  [
+   25.45,
+   "Yes"
+  ],
+  [
+   25.67,
+   "or"
+  ],
+  [
+   25.85,
+   "no?"
+  ]
+ ],
+ "caps": [
+  [
+   0.33,
+   "The Great",
+   0.83
+  ],
+  [
+   0.83,
+   "Pyramid used",
+   1.46
+  ],
+  [
+   1.46,
+   "to look",
+   1.88
+  ],
+  [
+   1.88,
+   "like this.",
+   3.02
+  ],
+  [
+   3.02,
+   "Smooth white",
+   3.73
+  ],
+  [
+   3.73,
+   "limestone,",
+   4.31
+  ],
+  [
+   4.31,
+   "shipped",
+   4.73
+  ],
+  [
+   4.73,
+   "across the",
+   5.35
+  ],
+  [
+   5.35,
+   "Nile.",
+   6.29
+  ],
+  [
+   6.29,
+   "Today,",
+   6.62
+  ],
+  [
+   6.62,
+   "it looks",
+   7.08
+  ],
+  [
+   7.08,
+   "like this.",
+   8.03
+  ],
+  [
+   8.03,
+   "So where",
+   8.51
+  ],
+  [
+   8.51,
+   "did the",
+   8.95
+  ],
+  [
+   8.95,
+   "white go?",
+   10.08
+  ],
+  [
+   10.08,
+   "In the",
+   10.5
+  ],
+  [
+   10.5,
+   "Middle Ages,",
+   11.21
+  ],
+  [
+   11.21,
+   "amid",
+   11.49
+  ],
+  [
+   11.49,
+   "earthquakes,",
+   12.15
+  ],
+  [
+   12.15,
+   "workers",
+   12.57
+  ],
+  [
+   12.57,
+   "stripped the",
+   13.28
+  ],
+  [
+   13.28,
+   "stones away.",
+   14.58
+  ],
+  [
+   14.58,
+   "A sultan",
+   15.03
+  ],
+  [
+   15.03,
+   "is said",
+   15.44
+  ],
+  [
+   15.44,
+   "to have",
+   15.85
+  ],
+  [
+   15.85,
+   "carted them",
+   16.42
+  ],
+  [
+   16.42,
+   "off to",
+   16.79
+  ],
+  [
+   16.79,
+   "build Cairo.",
+   18.0
+  ],
+  [
+   18.0,
+   "The pyramid",
+   18.55
+  ],
+  [
+   18.55,
+   "lost seven",
+   19.07
+  ],
+  [
+   19.07,
+   "and a",
+   19.38
+  ],
+  [
+   19.38,
+   "half metres",
+   19.94
+  ],
+  [
+   19.94,
+   "of height.",
+   21.05
+  ],
+  [
+   21.05,
+   "But a",
+   21.39
+  ],
+  [
+   21.39,
+   "few white",
+   21.89
+  ],
+  [
+   21.89,
+   "stones still",
+   22.52
+  ],
+  [
+   22.52,
+   "sit at",
+   22.89
+  ],
+  [
+   22.89,
+   "its base.",
+   24.0
+  ],
+  [
+   29.34,
+   "Did you",
+   24.44
+  ],
+  [
+   29.34,
+   "know it",
+   24.88
+  ],
+  [
+   29.34,
+   "was white?",
+   25.45
+  ],
+  [
+   29.34,
+   "Yes or",
+   25.85
+  ],
+  [
+   29.34,
+   "no?",
+   27.14
+  ]
+ ]
+}

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      :root { --ink: #120c08; --gold: #ffd23f; --font: "Archivo Black", "Arial Black", sans-serif; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ink); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+      #gl { position: absolute; inset: 0; width: 1080px; height: 1920px; filter: saturate(1.12) contrast(1.06); }
+      .vig { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 80% 70% at 50% 45%, rgba(0,0,0,0) 55%, rgba(10,6,3,0.55) 100%); }
+      .glow { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen; background: radial-gradient(ellipse 70% 45% at 15% 8%, rgba(255,170,80,0.28), rgba(0,0,0,0) 70%); }
+      #cap { position: absolute; left: 130px; right: 230px; top: 1030px; text-align: center; font-family: var(--font); font-size: 96px; line-height: 1.05; color: #fff;
+             -webkit-text-stroke: 14px var(--ink); paint-order: stroke fill; text-shadow: 0 10px 0 rgba(0,0,0,0.45); text-transform: lowercase; }
+      #cap .y { color: var(--gold); font-weight: inherit; }
+      .num { position: absolute; left: 0; right: 0; text-align: center; font-family: var(--font); line-height: 1; }
+      .num .n { display: block; font-size: 170px; color: var(--gold); -webkit-text-stroke: 18px var(--ink); paint-order: stroke fill; text-shadow: 0 12px 0 rgba(0,0,0,0.4); }
+      .num .l { display: block; margin-top: 6px; font-size: 44px; letter-spacing: 4px; color: #fff; -webkit-text-stroke: 10px var(--ink); paint-order: stroke fill; }
+      .mark { position: absolute; left: 0; right: 0; top: 200px; text-align: center; font-family: var(--font); font-size: 30px; letter-spacing: 6px; color: #fff; -webkit-text-stroke: 6px var(--ink); paint-order: stroke fill; }
+      .src { position: absolute; left: 140px; right: 140px; top: 640px; text-align: center; font-family: Georgia, serif; font-style: italic; font-size: 30px; color: #fff; -webkit-text-stroke: 6px var(--ink); paint-order: stroke fill; }
+      #ask { position: absolute; left: 130px; right: 230px; top: 1000px; }
+      #ask .q { font-family: var(--font); font-size: 56px; line-height: 1.1; text-align: center; color: #fff; -webkit-text-stroke: 10px var(--ink); paint-order: stroke fill; margin-bottom: 26px; }
+      #ask .box { display: flex; gap: 24px; justify-content: center; }
+      #ask .box span { font-family: var(--font); font-size: 64px; padding: 10px 44px; border-radius: 24px; border: 8px solid var(--ink); box-shadow: 0 10px 0 var(--ink); }
+      #crackline { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; pointer-events: none; }
+      #flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="28.34" data-width="1080" data-height="1920">
+      <canvas id="gl" data-layout-allow-overflow class="clip" data-start="0" data-duration="28.34" data-track-index="0" width="1080" height="1920"></canvas>
+      <div class="glow"></div>
+      <div id="past" class="clip" data-start="9.799" data-duration="7.92" data-track-index="1" style="position:absolute; inset:0; background: rgba(150,100,40,0.28); mix-blend-mode: multiply; pointer-events:none;"></div>
+      <div class="vig"></div>
+      <div id="c-white" class="num clip" data-start="0" data-duration="2.74" data-track-index="4" style="top:380px"><span class="n">WHITE</span><span class="l">THE GREAT PYRAMID, c. 2600 BC</span></div>
+      <div id="c-today" class="num clip" data-start="6.206" data-duration="1.64" data-track-index="4" style="top:380px"><span class="n">TODAY</span><span class="l">GIZA, EGYPT</span></div>
+      <div id="c-1356" class="num clip" data-start="14.503" data-duration="3.21" data-track-index="4" style="top:380px"><span class="n">1356</span><span class="l">CASING CARTED TO CAIRO</span></div>
+      <div id="c-short" class="num clip" data-start="17.918" data-duration="2.85" data-track-index="4" style="top:380px"><span class="n">−7.5 m</span><span class="l">146 m → 138.5 m</span></div>
+      <div id="ask" class="clip" data-start="23.917" data-duration="4.42" data-track-index="5">
+        <div class="q">DID YOU KNOW IT WAS WHITE?</div>
+        <div class="box"><span style="background:#7ee081">YES</span><span style="background:#ff7a5c">NO</span></div>
+      </div>
+      <div id="capwrap" class="clip" data-start="0" data-duration="28.34" data-track-index="6"><div id="cap"></div></div>
+      <div id="flash"></div>
+      <audio id="vo-hook-0" class="clip" data-start="0.25" data-duration="2.24" data-track-index="8" src="assets/audio/hook_1.wav"></audio>
+      <audio id="vo-tura-0" class="clip" data-start="2.94" data-duration="2.816" data-track-index="8" src="assets/audio/tura_1.wav"></audio>
+      <audio id="vo-today-0" class="clip" data-start="6.206" data-duration="1.493" data-track-index="8" src="assets/audio/today_1.wav"></audio>
+      <audio id="vo-today-1" class="clip" data-start="7.949" data-duration="1.6" data-track-index="8" src="assets/audio/today_2.wav"></audio>
+      <audio id="vo-quake-0" class="clip" data-start="9.999" data-duration="4.053" data-track-index="8" src="assets/audio/quake_1.wav"></audio>
+      <audio id="vo-cairo-0" class="clip" data-start="14.503" data-duration="2.965" data-track-index="8" src="assets/audio/cairo_1.wav"></audio>
+      <audio id="vo-short-0" class="clip" data-start="17.918" data-duration="2.603" data-track-index="8" src="assets/audio/short_1.wav"></audio>
+      <audio id="vo-base-0" class="clip" data-start="20.971" data-duration="2.496" data-track-index="8" src="assets/audio/base_1.wav"></audio>
+      <audio id="vo-ask-0" class="clip" data-start="23.917" data-duration="2.219" data-track-index="8" src="assets/audio/ask_1.wav"></audio>
+      <audio id="bed" class="clip" data-start="0" data-duration="28.34" data-track-index="9" src="assets/audio/bed.wav"></audio>
+    </div>
+
+    <script>
+      window.TIMING = {"end": 28.34, "scenes": [{"id": "hook", "start": 0, "end": 2.74}, {"id": "tura", "start": 2.74, "end": 6.006}, {"id": "today", "start": 6.006, "end": 9.799}, {"id": "quake", "start": 9.799, "end": 14.303}, {"id": "cairo", "start": 14.303, "end": 17.718}, {"id": "short", "start": 17.718, "end": 20.771}, {"id": "base", "start": 20.771, "end": 23.717}, {"id": "ask", "start": 23.717, "end": 28.34}], "k": {"tura": 2.94, "today": 6.206, "where": 7.949, "quake": 11.43, "stripped": 12.62, "cairo": 17.15, "sultan": 14.503, "short": 17.918, "base": 20.971, "ask": 23.917}};
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const K = window.TIMING.k;
+      const CAPS = [[0.33, 0.83, "The Great"], [0.83, 1.46, "Pyramid used"], [1.46, 1.88, "to look"], [1.88, 3.02, "like this."], [3.02, 3.73, "Smooth <b class=\"y\">white</b>"], [3.73, 4.31, "limestone,"], [4.31, 4.73, "shipped"], [4.73, 5.35, "across the"], [5.35, 6.29, "<b class=\"y\">Nile.</b>"], [6.29, 6.62, "<b class=\"y\">Today,</b>"], [6.62, 7.08, "it looks"], [7.08, 8.03, "like this."], [8.03, 8.51, "So where"], [8.51, 8.95, "did the"], [8.95, 10.08, "<b class=\"y\">white</b> go?"], [10.08, 10.5, "In the"], [10.5, 11.21, "Middle Ages,"], [11.21, 11.49, "amid"], [11.49, 12.15, "<b class=\"y\">earthquakes,</b>"], [12.15, 12.57, "workers"], [12.57, 13.28, "<b class=\"y\">stripped</b> the"], [13.28, 14.58, "stones away."], [14.58, 15.03, "A <b class=\"y\">sultan</b>"], [15.03, 15.44, "is said"], [15.44, 15.85, "to have"], [15.85, 16.42, "carted them"], [16.42, 16.79, "off to"], [16.79, 18.0, "build <b class=\"y\">Cairo.</b>"], [18.0, 18.55, "The pyramid"], [18.55, 19.07, "lost <b class=\"y\">seven</b>"], [19.07, 19.38, "and a"], [19.38, 19.94, "<b class=\"y\">half</b> <b class=\"y\">metres</b>"], [19.94, 21.05, "of height."], [21.05, 21.39, "But a"], [21.39, 21.89, "few <b class=\"y\">white</b>"], [21.89, 22.52, "stones <b class=\"y\">still</b>"], [22.52, 22.89, "sit at"], [22.89, 24.0, "its base."], [29.34, 24.44, "Did you"], [29.34, 24.88, "know it"], [29.34, 25.45, "was <b class=\"y\">white?</b>"], [29.34, 25.85, "<b class=\"y\">Yes</b> or"], [29.34, 27.14, "<b class=\"y\">no?</b>"]];
+      const capEl = document.getElementById("cap"); let lastCap = null;
+      const clock = { t: 0 };
+      tl.to(clock, { t: 28.34, duration: 28.34, ease: "none", onUpdate: () => {
+        const t = clock.t, c = CAPS.find((x) => t >= x[0] && t < x[1]);
+        if (c !== lastCap) { capEl.innerHTML = c ? c[2] : ""; lastCap = c; }
+        // pop: each caption starts 12% bigger and settles in 0.12 s (pure function of t, so seeking is exact)
+        const k = c ? Math.min(1, (t - c[0]) / 0.12) : 1; capEl.style.transform = `scale(${1.12 - 0.12 * k})`;
+      } }, 0);
+      document.querySelectorAll(".num").forEach((el) => { const s = parseFloat(el.dataset.start);
+        if (s > 0) tl.from(el, { scale: 0.4, opacity: 0, duration: 0.3, ease: "back.out(2.6)" }, s); });
+      tl.from("#ask", { y: 80, opacity: 0, duration: 0.35, ease: "back.out(2)" }, K.ask);
+      tl.from("#ask .box span", { scale: 0.5, duration: 0.3, ease: "back.out(3)", stagger: 0.12 }, K.ask + 0.2);
+      // whip-blur cuts: the canvas smears sideways for 0.3 s around every scene change (scenes.js adds a matching camera yaw)
+      window.TIMING.scenes.slice(1).forEach((s) => {
+        tl.fromTo("#gl", { filter: "saturate(1.12) contrast(1.06) blur(18px)", x: -40 }, { filter: "saturate(1.12) contrast(1.06) blur(0px)", x: 0, duration: 0.3, ease: "power2.out", immediateRender: false }, s.start);
+      });
+      tl.fromTo("#flash", { opacity: 0.6 }, { opacity: 0, duration: 0.25, immediateRender: false }, K.quake);
+
+      tl.set("#flash", { opacity: 0 }, 0);
+      tl.to({}, { duration: 0.01 }, 28.33);
+      window.__timelines["main"] = tl;
+    </script>
+    <script type="module">
+      import { grain } from "./assets/stone-kit.js";
+      import "./assets/scenes.js";
+      grain(document.getElementById("root").appendChild(document.createElement("div")), window.__timelines["main"], 28.34, { opacity: 0.05, still: true });
+    </script>
+  </body>
+</html>

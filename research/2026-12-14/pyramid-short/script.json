@@ -1,0 +1,11 @@
+{"title": "The Great Pyramid Was White",
+ "scenes": [
+  {"id": "hook", "lines": ["The Great Pyramid used to look like this."]},
+  {"id": "tura", "lines": ["Smooth white limestone, shipped across the Nile."]},
+  {"id": "today", "lines": ["Today, it looks like this.", "So where did the white go?"]},
+  {"id": "quake", "lines": ["In the Middle Ages, amid earthquakes, workers stripped the stones away."]},
+  {"id": "cairo", "lines": ["A sultan is said to have carted them off to build Cairo."]},
+  {"id": "short", "lines": ["The pyramid lost seven and a half metres of height."]},
+  {"id": "base", "lines": ["But a few white stones still sit at its base."]},
+  {"id": "ask", "lines": ["Did you know it was white? Yes or no?"]}
+ ]}
