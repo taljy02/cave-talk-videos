@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      :root { --ink: #120c08; --gold: #ffd23f; --font: "Archivo Black", "Arial Black", sans-serif; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ink); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+      #gl { position: absolute; inset: 0; width: 1080px; height: 1920px; filter: saturate(1.12) contrast(1.06); }
+      .vig { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 80% 70% at 50% 45%, rgba(0,0,0,0) 55%, rgba(10,6,3,0.55) 100%); }
+      .glow { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen; background: radial-gradient(ellipse 70% 45% at 15% 8%, rgba(255,170,80,0.28), rgba(0,0,0,0) 70%); }
+      #cap { position: absolute; left: 130px; right: 230px; top: 1030px; text-align: center; font-family: var(--font); font-size: 96px; line-height: 1.05; color: #fff;
+             -webkit-text-stroke: 14px var(--ink); paint-order: stroke fill; text-shadow: 0 10px 0 rgba(0,0,0,0.45); text-transform: lowercase; }
+      #cap .y { color: var(--gold); font-weight: inherit; }
+      .num { position: absolute; left: 0; right: 0; text-align: center; font-family: var(--font); line-height: 1; }
+      .num .n { display: block; font-size: 170px; color: var(--gold); -webkit-text-stroke: 18px var(--ink); paint-order: stroke fill; text-shadow: 0 12px 0 rgba(0,0,0,0.4); }
+      .num .l { display: block; margin-top: 6px; font-size: 44px; letter-spacing: 4px; color: #fff; -webkit-text-stroke: 10px var(--ink); paint-order: stroke fill; }
+      .mark { position: absolute; left: 0; right: 0; top: 200px; text-align: center; font-family: var(--font); font-size: 30px; letter-spacing: 6px; color: #fff; -webkit-text-stroke: 6px var(--ink); paint-order: stroke fill; }
+      .src { position: absolute; left: 140px; right: 140px; top: 640px; text-align: center; font-family: Georgia, serif; font-style: italic; font-size: 30px; color: #fff; -webkit-text-stroke: 6px var(--ink); paint-order: stroke fill; }
+      #ask { position: absolute; left: 130px; right: 230px; top: 1000px; }
+      #ask .q { font-family: var(--font); font-size: 56px; line-height: 1.1; text-align: center; color: #fff; -webkit-text-stroke: 10px var(--ink); paint-order: stroke fill; margin-bottom: 26px; }
+      #ask .box { display: flex; gap: 24px; justify-content: center; }
+      #ask .box span { font-family: var(--font); font-size: 64px; padding: 10px 44px; border-radius: 24px; border: 8px solid var(--ink); box-shadow: 0 10px 0 var(--ink); }
+      #crackline { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; pointer-events: none; }
+      #flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="30.3" data-width="1080" data-height="1920">
+      <canvas id="gl" data-layout-allow-overflow class="clip" data-start="0" data-duration="30.3" data-track-index="0" width="1080" height="1920"></canvas>
+      <div class="glow"></div>
+      <div class="vig"></div>
+      <div id="c-tonnes" class="num clip" data-start="0" data-duration="4.33" data-track-index="4" style="top:380px"><span class="n">1,090</span><span class="l">TONNES OF GRANITE</span></div>
+      <div id="c-years" class="num clip" data-start="4.534" data-duration="6.52" data-track-index="4" style="top:380px"><span class="n">3,500</span><span class="l">YEARS AGO</span></div>
+      <div id="c-42" class="num clip" data-start="14.365" data-duration="3.89" data-track-index="4" style="top:380px"><span class="n">42 m</span><span class="l">LONG</span></div>
+      <div id="c-today" class="num clip" data-start="23.111" data-duration="2.81" data-track-index="4" style="top:380px"><span class="n">TODAY</span><span class="l">ASWAN, EGYPT</span></div>
+      <div id="measure" class="clip" data-start="14.365" data-duration="3.89" data-track-index="4">
+        <div id="mline" style="position:absolute; height: 14px; background: var(--gold); border: 4px solid var(--ink); border-radius: 7px; transform-origin: 0 50%;"></div>
+      </div>
+      <div id="ask" class="clip" data-start="25.921" data-duration="4.38" data-track-index="5">
+        <div class="q">WOULD YOU KEEP GOING?</div>
+        <div class="box"><span style="background:#7ee081">YES</span><span style="background:#ff7a5c">NO</span></div>
+      </div>
+      <div id="src" class="src clip" data-start="23.111" data-duration="7.19" data-track-index="5">Unfinished obelisk · Hatshepsut's reign, c. 1479–1458 BC</div>
+      <div id="capwrap" class="clip" data-start="0" data-duration="30.3" data-track-index="6"><div id="cap"></div></div>
+      <div id="flash"></div>
+      <audio id="vo-hook-0" class="clip" data-start="0.25" data-duration="2.133" data-track-index="8" src="assets/audio/hook_1.wav"></audio>
+      <audio id="vo-hook-1" class="clip" data-start="2.633" data-duration="1.451" data-track-index="8" src="assets/audio/hook_2.wav"></audio>
+      <audio id="vo-carve-0" class="clip" data-start="4.534" data-duration="5.013" data-track-index="8" src="assets/audio/carve_1.wav"></audio>
+      <audio id="vo-carve-1" class="clip" data-start="9.797" data-duration="4.117" data-track-index="8" src="assets/audio/carve_2.wav"></audio>
+      <audio id="vo-size-0" class="clip" data-start="14.365" data-duration="1.472" data-track-index="8" src="assets/audio/size_1.wav"></audio>
+      <audio id="vo-size-1" class="clip" data-start="16.087" data-duration="1.92" data-track-index="8" src="assets/audio/size_2.wav"></audio>
+      <audio id="vo-crack-0" class="clip" data-start="18.457" data-duration="1.472" data-track-index="8" src="assets/audio/crack_1.wav"></audio>
+      <audio id="vo-leave-0" class="clip" data-start="20.379" data-duration="2.283" data-track-index="8" src="assets/audio/leave_1.wav"></audio>
+      <audio id="vo-today-0" class="clip" data-start="23.111" data-duration="2.56" data-track-index="8" src="assets/audio/today_1.wav"></audio>
+      <audio id="vo-today-1" class="clip" data-start="25.921" data-duration="2.176" data-track-index="8" src="assets/audio/today_2.wav"></audio>
+      <audio id="bed" class="clip" data-start="0" data-duration="30.3" data-track-index="9" src="assets/audio/bed.wav"></audio>
+    </div>
+
+    <script>
+      window.TIMING = {"end": 30.3, "scenes": [{"id": "hook", "start": 0, "end": 4.334}, {"id": "carve", "start": 4.334, "end": 14.165}, {"id": "size", "start": 14.165, "end": 18.257}, {"id": "crack", "start": 18.257, "end": 20.179}, {"id": "leave", "start": 20.179, "end": 22.911}, {"id": "today", "start": 22.911, "end": 30.3}], "k": {"never": 3.33, "years": 4.534, "balls": 11.15, "drop": 12.5, "m42": 14.365, "sides": 16.087, "cracked": 19.46, "walked": 20.77, "today": 23.111, "ask": 25.921}};
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const K = window.TIMING.k;
+      const CAPS = [[0.33, 0.86, "This stone"], [0.86, 1.42, "weighs over"], [1.42, 1.95, "a <b class=\"y\">thousand</b>"], [1.95, 2.71, "tonnes."], [2.71, 3.12, "And it"], [3.12, 3.66, "has <b class=\"y\">never</b>"], [3.66, 4.61, "moved."], [4.61, 5.17, "Three and"], [5.17, 5.59, "a half"], [5.59, 6.05, "<b class=\"y\">thousand</b>"], [6.05, 6.65, "years ago,"], [6.65, 7.3, "Egypt began"], [7.3, 7.9, "carving it"], [7.9, 8.6, "straight out"], [8.6, 9.01, "of the"], [9.01, 9.88, "bedrock."], [9.88, 10.4, "Not with"], [10.4, 10.88, "chisels."], [10.88, 11.5, "With balls"], [11.5, 12.08, "of <b class=\"y\">harder</b>"], [12.08, 12.46, "<b class=\"y\">stone,</b>"], [12.46, 12.89, "dropped"], [12.89, 13.46, "again and"], [13.46, 14.44, "again."], [14.44, 15.0, "<b class=\"y\">Forty-two</b>"], [15.0, 16.17, "<b class=\"y\">metres</b> long."], [16.17, 16.87, "Three sides"], [16.87, 17.58, "were almost"], [17.58, 18.54, "free."], [18.54, 19.02, "Then the"], [19.02, 19.42, "granite"], [19.42, 20.46, "<b class=\"y\">cracked.</b>"], [20.46, 20.83, "So they"], [20.83, 21.38, "walked <b class=\"y\">away,</b>"], [21.38, 21.78, "and left"], [21.78, 22.08, "it in"], [22.08, 23.19, "the ground."], [23.19, 23.75, "It's <b class=\"y\">still</b>"], [23.75, 24.4, "there today,"], [24.4, 24.83, "pounding"], [24.83, 25.34, "marks and"], [25.34, 26.0, "all."], [31.3, 26.53, "Would you"], [31.3, 27.06, "have kept"], [31.3, 27.41, "going?"], [31.3, 27.81, "<b class=\"y\">Yes</b> or"], [31.3, 29.1, "<b class=\"y\">no?</b>"]];
+      const capEl = document.getElementById("cap"); let lastCap = null;
+      const clock = { t: 0 };
+      tl.to(clock, { t: 30.3, duration: 30.3, ease: "none", onUpdate: () => {
+        const t = clock.t, c = CAPS.find((x) => t >= x[0] && t < x[1]);
+        if (c !== lastCap) { capEl.innerHTML = c ? c[2] : ""; lastCap = c; }
+        // pop: each caption starts 12% bigger and settles in 0.12 s (pure function of t, so seeking is exact)
+        const k = c ? Math.min(1, (t - c[0]) / 0.12) : 1; capEl.style.transform = `scale(${1.12 - 0.12 * k})`;
+      } }, 0);
+      document.querySelectorAll(".num").forEach((el) => { const s = parseFloat(el.dataset.start);
+        if (s > 0) tl.from(el, { scale: 0.4, opacity: 0, duration: 0.3, ease: "back.out(2.6)" }, s); });
+      tl.from("#ask", { y: 80, opacity: 0, duration: 0.35, ease: "back.out(2)" }, K.ask);
+      tl.from("#ask .box span", { scale: 0.5, duration: 0.3, ease: "back.out(3)", stagger: 0.12 }, K.ask + 0.2);
+      tl.from("#src", { opacity: 0, duration: 0.4 }, K.today + 0.3);
+      // whip-blur cuts: the canvas smears sideways for 0.3 s around every scene change (scenes.js adds a matching camera yaw)
+      window.TIMING.scenes.slice(1).forEach((s) => {
+        tl.fromTo("#gl", { filter: "saturate(1.12) contrast(1.06) blur(18px)", x: -40 }, { filter: "saturate(1.12) contrast(1.06) blur(0px)", x: 0, duration: 0.3, ease: "power2.out", immediateRender: false }, s.start);
+      });
+      tl.fromTo("#flash", { opacity: 0.85 }, { opacity: 0, duration: 0.25, immediateRender: false }, K.cracked);
+      tl.set("#flash", { opacity: 0 }, 0);
+      tl.to({}, { duration: 0.01 }, 30.29);
+      window.__timelines["main"] = tl;
+    </script>
+    <script type="module">
+      import { grain } from "./assets/stone-kit.js";
+      import "./assets/scenes.js";
+      grain(document.getElementById("root").appendChild(document.createElement("div")), window.__timelines["main"], 30.3, { opacity: 0.05, still: true });
+    </script>
+  </body>
+</html>

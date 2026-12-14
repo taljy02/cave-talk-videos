@@ -1,0 +1,680 @@
+{
+ "end": 30.3,
+ "scenes": [
+  {
+   "id": "hook",
+   "start": 0,
+   "end": 4.334
+  },
+  {
+   "id": "carve",
+   "start": 4.334,
+   "end": 14.165
+  },
+  {
+   "id": "size",
+   "start": 14.165,
+   "end": 18.257
+  },
+  {
+   "id": "crack",
+   "start": 18.257,
+   "end": 20.179
+  },
+  {
+   "id": "leave",
+   "start": 20.179,
+   "end": 22.911
+  },
+  {
+   "id": "today",
+   "start": 22.911,
+   "end": 30.3
+  }
+ ],
+ "k": {
+  "never": 3.33,
+  "years": 4.534,
+  "balls": 11.15,
+  "drop": 12.5,
+  "m42": 14.365,
+  "sides": 16.087,
+  "cracked": 19.46,
+  "walked": 20.77,
+  "today": 23.111,
+  "ask": 25.921
+ },
+ "lines": [
+  {
+   "scene": "hook",
+   "i": 0,
+   "start": 0.25,
+   "dur": 2.133,
+   "text": "This stone weighs over a thousand tonnes.",
+   "file": "hook_1.wav"
+  },
+  {
+   "scene": "hook",
+   "i": 1,
+   "start": 2.633,
+   "dur": 1.451,
+   "text": "And it has never moved.",
+   "file": "hook_2.wav"
+  },
+  {
+   "scene": "carve",
+   "i": 0,
+   "start": 4.534,
+   "dur": 5.013,
+   "text": "Three and a half thousand years ago, Egypt began carving it straight out of the bedrock.",
+   "file": "carve_1.wav"
+  },
+  {
+   "scene": "carve",
+   "i": 1,
+   "start": 9.797,
+   "dur": 4.117,
+   "text": "Not with chisels. With balls of harder stone, dropped again and again.",
+   "file": "carve_2.wav"
+  },
+  {
+   "scene": "size",
+   "i": 0,
+   "start": 14.365,
+   "dur": 1.472,
+   "text": "Forty-two metres long.",
+   "file": "size_1.wav"
+  },
+  {
+   "scene": "size",
+   "i": 1,
+   "start": 16.087,
+   "dur": 1.92,
+   "text": "Three sides were almost free.",
+   "file": "size_2.wav"
+  },
+  {
+   "scene": "crack",
+   "i": 0,
+   "start": 18.457,
+   "dur": 1.472,
+   "text": "Then the granite cracked.",
+   "file": "crack_1.wav"
+  },
+  {
+   "scene": "leave",
+   "i": 0,
+   "start": 20.379,
+   "dur": 2.283,
+   "text": "So they walked away, and left it in the ground.",
+   "file": "leave_1.wav"
+  },
+  {
+   "scene": "today",
+   "i": 0,
+   "start": 23.111,
+   "dur": 2.56,
+   "text": "It's still there today, pounding marks and all.",
+   "file": "today_1.wav"
+  },
+  {
+   "scene": "today",
+   "i": 1,
+   "start": 25.921,
+   "dur": 2.176,
+   "text": "Would you have kept going? Yes or no?",
+   "file": "today_2.wav"
+  }
+ ],
+ "words": [
+  [
+   0.33,
+   "This"
+  ],
+  [
+   0.57,
+   "stone"
+  ],
+  [
+   0.86,
+   "weighs"
+  ],
+  [
+   1.18,
+   "over"
+  ],
+  [
+   1.42,
+   "a"
+  ],
+  [
+   1.54,
+   "thousand"
+  ],
+  [
+   1.95,
+   "tonnes."
+  ],
+  [
+   2.71,
+   "And"
+  ],
+  [
+   2.94,
+   "it"
+  ],
+  [
+   3.12,
+   "has"
+  ],
+  [
+   3.34,
+   "never"
+  ],
+  [
+   3.66,
+   "moved."
+  ],
+  [
+   4.61,
+   "Three"
+  ],
+  [
+   4.94,
+   "and"
+  ],
+  [
+   5.17,
+   "a"
+  ],
+  [
+   5.31,
+   "half"
+  ],
+  [
+   5.59,
+   "thousand"
+  ],
+  [
+   6.05,
+   "years"
+  ],
+  [
+   6.37,
+   "ago,"
+  ],
+  [
+   6.65,
+   "Egypt"
+  ],
+  [
+   6.98,
+   "began"
+  ],
+  [
+   7.3,
+   "carving"
+  ],
+  [
+   7.72,
+   "it"
+  ],
+  [
+   7.9,
+   "straight"
+  ],
+  [
+   8.37,
+   "out"
+  ],
+  [
+   8.6,
+   "of"
+  ],
+  [
+   8.78,
+   "the"
+  ],
+  [
+   9.01,
+   "bedrock."
+  ],
+  [
+   9.88,
+   "Not"
+  ],
+  [
+   10.12,
+   "with"
+  ],
+  [
+   10.4,
+   "chisels."
+  ],
+  [
+   10.88,
+   "With"
+  ],
+  [
+   11.17,
+   "balls"
+  ],
+  [
+   11.5,
+   "of"
+  ],
+  [
+   11.69,
+   "harder"
+  ],
+  [
+   12.08,
+   "stone,"
+  ],
+  [
+   12.46,
+   "dropped"
+  ],
+  [
+   12.89,
+   "again"
+  ],
+  [
+   13.22,
+   "and"
+  ],
+  [
+   13.46,
+   "again."
+  ],
+  [
+   14.44,
+   "Forty-two"
+  ],
+  [
+   15.0,
+   "metres"
+  ],
+  [
+   15.41,
+   "long."
+  ],
+  [
+   16.17,
+   "Three"
+  ],
+  [
+   16.52,
+   "sides"
+  ],
+  [
+   16.87,
+   "were"
+  ],
+  [
+   17.18,
+   "almost"
+  ],
+  [
+   17.58,
+   "free."
+  ],
+  [
+   18.54,
+   "Then"
+  ],
+  [
+   18.8,
+   "the"
+  ],
+  [
+   19.02,
+   "granite"
+  ],
+  [
+   19.42,
+   "cracked."
+  ],
+  [
+   20.46,
+   "So"
+  ],
+  [
+   20.61,
+   "they"
+  ],
+  [
+   20.83,
+   "walked"
+  ],
+  [
+   21.12,
+   "away,"
+  ],
+  [
+   21.38,
+   "and"
+  ],
+  [
+   21.56,
+   "left"
+  ],
+  [
+   21.78,
+   "it"
+  ],
+  [
+   21.93,
+   "in"
+  ],
+  [
+   22.08,
+   "the"
+  ],
+  [
+   22.26,
+   "ground."
+  ],
+  [
+   23.19,
+   "It's"
+  ],
+  [
+   23.45,
+   "still"
+  ],
+  [
+   23.75,
+   "there"
+  ],
+  [
+   24.05,
+   "today,"
+  ],
+  [
+   24.4,
+   "pounding"
+  ],
+  [
+   24.83,
+   "marks"
+  ],
+  [
+   25.13,
+   "and"
+  ],
+  [
+   25.34,
+   "all."
+  ],
+  [
+   26.0,
+   "Would"
+  ],
+  [
+   26.31,
+   "you"
+  ],
+  [
+   26.53,
+   "have"
+  ],
+  [
+   26.79,
+   "kept"
+  ],
+  [
+   27.06,
+   "going?"
+  ],
+  [
+   27.41,
+   "Yes"
+  ],
+  [
+   27.63,
+   "or"
+  ],
+  [
+   27.81,
+   "no?"
+  ]
+ ],
+ "caps": [
+  [
+   0.33,
+   "This stone",
+   0.86
+  ],
+  [
+   0.86,
+   "weighs over",
+   1.42
+  ],
+  [
+   1.42,
+   "a thousand",
+   1.95
+  ],
+  [
+   1.95,
+   "tonnes.",
+   2.71
+  ],
+  [
+   2.71,
+   "And it",
+   3.12
+  ],
+  [
+   3.12,
+   "has never",
+   3.66
+  ],
+  [
+   3.66,
+   "moved.",
+   4.61
+  ],
+  [
+   4.61,
+   "Three and",
+   5.17
+  ],
+  [
+   5.17,
+   "a half",
+   5.59
+  ],
+  [
+   5.59,
+   "thousand",
+   6.05
+  ],
+  [
+   6.05,
+   "years ago,",
+   6.65
+  ],
+  [
+   6.65,
+   "Egypt began",
+   7.3
+  ],
+  [
+   7.3,
+   "carving it",
+   7.9
+  ],
+  [
+   7.9,
+   "straight out",
+   8.6
+  ],
+  [
+   8.6,
+   "of the",
+   9.01
+  ],
+  [
+   9.01,
+   "bedrock.",
+   9.88
+  ],
+  [
+   9.88,
+   "Not with",
+   10.4
+  ],
+  [
+   10.4,
+   "chisels.",
+   10.88
+  ],
+  [
+   10.88,
+   "With balls",
+   11.5
+  ],
+  [
+   11.5,
+   "of harder",
+   12.08
+  ],
+  [
+   12.08,
+   "stone,",
+   12.46
+  ],
+  [
+   12.46,
+   "dropped",
+   12.89
+  ],
+  [
+   12.89,
+   "again and",
+   13.46
+  ],
+  [
+   13.46,
+   "again.",
+   14.44
+  ],
+  [
+   14.44,
+   "Forty-two",
+   15.0
+  ],
+  [
+   15.0,
+   "metres long.",
+   16.17
+  ],
+  [
+   16.17,
+   "Three sides",
+   16.87
+  ],
+  [
+   16.87,
+   "were almost",
+   17.58
+  ],
+  [
+   17.58,
+   "free.",
+   18.54
+  ],
+  [
+   18.54,
+   "Then the",
+   19.02
+  ],
+  [
+   19.02,
+   "granite",
+   19.42
+  ],
+  [
+   19.42,
+   "cracked.",
+   20.46
+  ],
+  [
+   20.46,
+   "So they",
+   20.83
+  ],
+  [
+   20.83,
+   "walked away,",
+   21.38
+  ],
+  [
+   21.38,
+   "and left",
+   21.78
+  ],
+  [
+   21.78,
+   "it in",
+   22.08
+  ],
+  [
+   22.08,
+   "the ground.",
+   23.19
+  ],
+  [
+   23.19,
+   "It's still",
+   23.75
+  ],
+  [
+   23.75,
+   "there today,",
+   24.4
+  ],
+  [
+   24.4,
+   "pounding",
+   24.83
+  ],
+  [
+   24.83,
+   "marks and",
+   25.34
+  ],
+  [
+   25.34,
+   "all.",
+   26.0
+  ],
+  [
+   31.3,
+   "Would you",
+   26.53
+  ],
+  [
+   31.3,
+   "have kept",
+   27.06
+  ],
+  [
+   31.3,
+   "going?",
+   27.41
+  ],
+  [
+   31.3,
+   "Yes or",
+   27.81
+  ],
+  [
+   31.3,
+   "no?",
+   29.1
+  ]
+ ]
+}

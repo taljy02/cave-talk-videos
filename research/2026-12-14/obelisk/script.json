@@ -1,0 +1,9 @@
+{"title": "The Obelisk They Never Moved",
+ "scenes": [
+  {"id": "hook", "lines": ["This stone weighs over a thousand tonnes.", "And it has never moved."]},
+  {"id": "carve", "lines": ["Three and a half thousand years ago, Egypt began carving it straight out of the bedrock.", "Not with chisels. With balls of harder stone, dropped again and again."]},
+  {"id": "size", "lines": ["Forty-two metres long.", "Three sides were almost free."]},
+  {"id": "crack", "lines": ["Then the granite cracked."]},
+  {"id": "leave", "lines": ["So they walked away, and left it in the ground."]},
+  {"id": "today", "lines": ["It's still there today, pounding marks and all.", "Would you have kept going? Yes or no?"]}
+ ]}
