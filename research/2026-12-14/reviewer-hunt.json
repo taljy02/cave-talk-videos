@@ -1,0 +1,109 @@
+{
+ "concept_gate": {
+  "exit": 1,
+  "winner": null,
+  "verdicts": {
+   "We Should Hunt Sometime": "improve (26/35; scroll_stop 3 < 4 critical)",
+   "The Group Chat Boulder": "reinvent (23)",
+   "Old Friends, One Step": "reinvent (23)",
+   "Seen": "reinvent (19)",
+   "Sometime, the Calendar": "reject (18)"
+  },
+  "next_step": "one iteration: Creative Breakthrough agent upgrades the 'improve' angle, fresh judge re-scores"
+ },
+ "scores": {
+  "topic_demand": 10,
+  "hook": 11,
+  "packaging": 10,
+  "retention": 11,
+  "emotion_shareability": 11,
+  "story_originality": 6,
+  "production_feasibility": 6,
+  "interaction": 3
+ },
+ "evidence": {
+  "topic_demand": "Recent demand is real but thin outside one outlier: LgqmANK0Lc0 220k and yoUQeg-JKzQ 472,680 long-form (both about 30 days, verified rounded), while most of the ~60 phrase rows are 0-6.4k Shorts (pjnqS1O-9dI 6.4k is the next-best Short); market.py was not run, so 'Growing' is inferred only.",
+  "hook": "Frame 0 (two old men waving across mist + '60 YEARS OF THIS') reads in about 1.5 s, but with sound off the line 'we should hunt sometime' is nowhere on screen, the caption answers the 'how long?' question it should plant, and two full-body figures sharing a 9:16 wide leave faces small.",
+  "packaging": "Title 1 is search-phrase-first and 54 chars (count, estimate), but '(60 Years Later)' follows the logged time-later pattern of 0Kbd5YRuwro and wlGcvZhXr3w, and cover 1 repeats '60 YEARS' instead of adding to the title; cover 2 spoils the twist.",
+  "retention": "20 s with a reveal at 13.5 s and a loop is well shaped, but 6.2-11 s is four near-identical 'Sometime!' waves whose only new element is the mammoth, and the cold open already shows the outcome (still old, still apart) so the middle is predictable.",
+  "emotion_shareability": "Recognition ('that's me and X') and the 'tag your sometime friend' share are natural, but the laugh is a smile and the ending 'So. Tomorrow?' blurs whether the payoff is growth or relapse.",
+  "story_originality": "Time-lapse + tiny-gap reveal is a fresh combination in the logged titles checked, but time-passing on this exact phrase appears in 0Kbd5YRuwro and wlGcvZhXr3w and naming a day ('Tomorrow?') sits on top of LgqmANK0Lc0's 'Pick A Day'.",
+  "production_feasibility": "Engine is not in this container (unverified); the build needs ~10 new hand-coded items (ledge+mist set, 4 beard lengths, old/hunched poses, 4 season overlays + snow, creek + splash, mammoth walk, skeleton, interlocked hug pose), so 4.75 h is optimistic (estimate 6-8 h) and the package's hours table omits the research and video_generation rows score.py requires.",
+  "interaction": "'Who's your sometime friend?' is a tag/confession prompt, not a debate or prediction, and there is no series or next-video path."
+ },
+ "disqualifiers": [],
+ "issues": [
+  {
+   "severity": "blocker",
+   "where": "Frame 0 / S1 composition vs 13.5 s reveal",
+   "problem": "In a locked 9:16 wide with each man >= 30% of frame height, a single step is about 20% of frame width, so the gap between the ledges must already look small on screen; the mist hides width that the viewer can already see, which either spoils 'ONE STEP' or contradicts it.",
+   "fix": "Make the mist sell DEPTH, not width: ledges are cliff tops with mist filling a dark drop below and between them (a pebble falls into it with no sound at ~5 s, weak clue); the reveal shows the 'chasm' is an ankle-deep ditch. Render a 9:16 still board of frame 0 and 13.5 s before anything else."
+  },
+  {
+   "severity": "blocker",
+   "where": "0-3.4 s, hook with sound off",
+   "problem": "The core line 'We should hunt sometime!' is VO only; muted viewers see two old men waving and '60 YEARS OF THIS' and do not get the premise. The caption also answers the 'how long?' question at 0 s. Hook 11/15 is below the 12 floor.",
+   "fix": "Put the line on screen as a speech bubble 'SOMETIME!' (1 word) over each man at 0-2 s, and change the caption to a question that stays open, e.g. move '60 YEARS' to the season tally and keep frame 0 to the bubbles; or cold-open on the mist edge with Tok's foot hovering."
+  },
+  {
+   "severity": "major",
+   "where": "6.2-11.0 s time-lapse (shows {year: 60})",
+   "problem": "Four seasons at 1.2 s each read as one year, not 60; beards 'a notch longer' per season is a small cue, and nothing on screen counts years.",
+   "fix": "Add a big tally/counter on the rock between them that jumps 1 -> 20 -> 40 -> 60 on each whoosh, and make each step a whole beard jump (chin -> chest -> belly -> knees), with hair going grey to white."
+  },
+  {
+   "severity": "major",
+   "where": "15.5-18 s, 'Dun: ...So. Tomorrow?'",
+   "problem": "The punchline names a day, which is the beat of LgqmANK0Lc0's title 'Pick A Day' (220k, direct), and it is ambiguous whether it is growth or relapse.",
+   "fix": "End on action, not another plan: Tok: 'Now.' Cut to the two old men slowly chasing a rabbit (prop exists) past the mammoth skeleton; Tok's 'Heh.' closer; drop or shorten 'IT WAS NEVER FAR.' to avoid preachiness."
+  },
+  {
+   "severity": "major",
+   "where": "Package §4 competitor claim / competitors.jsonl",
+   "problem": "Logged rows 0Kbd5YRuwro ('We Should Hang Out Sometime. That Was Eight Months Ago.'), wlGcvZhXr3w ('We should hang out soon!! (a year later)'), L-M_grY-lPI ('...made them wait for you?') and K6YK_cLpVVs ('Every We Should Hang Out Becomes a Chair') are time/waiting takes on the same phrase but are missing from competitors.jsonl (repeats the 2026-12-08 'scan every row' lesson).",
+   "fix": "Log them as direct/loose with differences, and reword §4: the time-passing angle is covered; only the hidden one-step gap is not seen in the titles checked (titles only, unverified)."
+  },
+  {
+   "severity": "major",
+   "where": "Package §11/§13 vs beats (push-in timing)",
+   "problem": "Package puts the push-in on Tok's frown at 11-13.5 s; the beat sheet puts it at 13.5 s with the mist clearing. The camera also stays 'locked' while Tok steps toward the mist at 12.8 s, before the reveal shows where his foot lands.",
+   "fix": "Pick one: lock 11-13.5 s (frown, step), then a 0.6 s push-in on the creek at 13.5 s timed to the mist clear and the 13.9 s splash; update both files."
+  },
+  {
+   "severity": "major",
+   "where": "§23 production versions",
+   "problem": "Hours look optimistic for ~10 new hand-coded items (mammoth walk and interlocked hug pose are the hardest) and the table has no research or video_generation rows, so score.py's estimate check will fail.",
+   "fix": "Re-quote per asset against the engine code (20-60 lines each), add research and video_generation (0) rows, and render storyboard boards before quoting."
+  },
+  {
+   "severity": "minor",
+   "where": "3.8-6.2 s young pair",
+   "problem": "Dun keeps am_onyx at both ages while Tok switches voices; young and old Dun sound identical, which weakens the time jump.",
+   "fix": "Give young Dun a lighter pitch shift of am_onyx."
+  },
+  {
+   "severity": "minor",
+   "where": "Cover concepts",
+   "problem": "Cover 1 'both old faces 40% of frame' breaks the brand rule of one face >= 35%, and repeats the title's '60 years'.",
+   "fix": "One old Tok face mid-wave at >= 35%, mist behind, text 'STILL SOMETIME' so title and cover say different things."
+  },
+  {
+   "severity": "minor",
+   "where": "18-20 s loop",
+   "problem": "Ending on the hug then looping to them apart at frame 0 is fine visually but the caption 'IT WAS NEVER FAR.' is on screen at the loop point.",
+   "fix": "Clear the caption 0.5 s before the loop so frame 0 reads clean."
+  }
+ ],
+ "checks": {
+  "hook_stress": {
+   "pass": false,
+   "evidence": "Sound-off fails: the phrase is VO only; caption answers its own question; hook 11/15."
+  },
+  "simulation": {
+   "pass": false,
+   "evidence": "Gap scale contradiction between frame 0 and the one-step reveal; 60 years shown as one cycle of seasons."
+  }
+ },
+ "verdict": "Reject this draft (estimated total 68/100, concept gate not passed); keep the concept for one improve iteration.",
+ "independent": true
+}
