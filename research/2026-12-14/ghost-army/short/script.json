@@ -1,0 +1,14 @@
+{"title": "The Army Made of Rubber",
+ "voice": {"engine": "voxcpm2", "seed": 7, "instruct": "A warm, deep, middle-aged American male documentary narrator, playful and confident, telling an amazing true story with a grin"},
+ "scenes": [
+  {"id": "hook",    "lines": ["This tank is made of rubber."]},
+  {"id": "fool",    "lines": ["And in 1944, it helped fool the German army."]},
+  {"id": "plan",    "lines": ["The plan? Fake an entire army."]},
+  {"id": "artists", "lines": ["So they recruited artists, actors and set designers."]},
+  {"id": "village", "lines": ["Eleven hundred men, with inflatable tanks, fake trucks, and even fake laundry on the line."]},
+  {"id": "sound",   "lines": ["At night, giant speakers blasted tank noises you could hear fifteen miles away."]},
+  {"id": "recon",   "lines": ["From the air, it all looked real."]},
+  {"id": "shows",   "lines": ["They put on more than twenty of these shows across Europe."]},
+  {"id": "secret",  "lines": ["And it stayed secret for fifty years."]},
+  {"id": "ask",     "lines": ["Comment GHOST if you'd never heard of this."]}
+ ]}

@@ -83,8 +83,8 @@ function drawHead(spec, expr, look, blink) {
     // headgear
     if (spec.hat === "helmet") {
       const helm = () => { g.beginPath(); g.moveTo(cx - 150 * s, cy - 50 * s); g.bezierCurveTo(cx - 150 * s, cy - 230 * s, cx + 150 * s, cy - 230 * s, cx + 150 * s, cy - 50 * s); g.quadraticCurveTo(cx, cy - 74 * s, cx - 150 * s, cy - 50 * s); g.closePath(); };
-      helm(); g.fillStyle = CLOTH.olive; g.fill();
-      shade(g, helm, CLOTH.oliveDark, () => { g.fillRect(cx + 40 * s, cy - 260 * s, 200 * s, 260 * s); });
+      helm(); g.fillStyle = spec.helmet || CLOTH.olive; g.fill();
+      shade(g, helm, mix(spec.helmet || CLOTH.olive, "#000000", 0.3), () => { g.fillRect(cx + 40 * s, cy - 260 * s, 200 * s, 260 * s); });
       g.save(); helm(); g.clip(); g.strokeStyle = "rgba(40,45,20,0.55)"; lw(g, 3 * s); // camouflage net
       for (let k = -8; k <= 8; k++) { g.beginPath(); g.moveTo(cx + k * 26 * s, cy - 220 * s); g.lineTo(cx + k * 26 * s + 90 * s, cy - 40 * s); g.stroke(); g.beginPath(); g.moveTo(cx + k * 26 * s, cy - 220 * s); g.lineTo(cx + k * 26 * s - 90 * s, cy - 40 * s); g.stroke(); }
       g.fillStyle = "rgba(255,255,255,0.22)"; g.beginPath(); g.ellipse(cx - 60 * s, cy - 150 * s, 50 * s, 22 * s, -0.4, 0, 7); g.fill(); g.restore();

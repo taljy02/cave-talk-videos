@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=540, height=960" />
+    <script type="importmap">{ "imports": { "three": "./assets/three.module.min.js" } }</script>
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      :root { --ink: #120c08; --gold: #ffd23f; --font: "Inter Display", "Inter", sans-serif; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 540px; height: 960px; overflow: hidden; background: var(--ink); }
+      #root { position: relative; width: 540px; height: 960px; overflow: hidden; }
+      #scale { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform: scale(0.5); transform-origin: 0 0; }
+      #gl { position: absolute; inset: 0; width: 540px; height: 960px; filter: contrast(1.06) saturate(1.04); }
+      .tone { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(0,80,100,0.14), rgba(0,50,70,0.08)); mix-blend-mode: soft-light; }
+      .vig { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 85% 70% at 50% 48%, rgba(0,0,0,0) 58%, rgba(0,0,0,0.42) 100%); }
+      #cap { position: absolute; left: 130px; right: 230px; top: 1030px; text-align: center; font-family: var(--font); font-weight: 900; font-size: 92px; line-height: 1.05; color: #fff;
+             -webkit-text-stroke: 13px var(--ink); paint-order: stroke fill; text-shadow: 0 9px 0 rgba(0,0,0,0.45); text-transform: lowercase; }
+      #cap .y { color: var(--gold); font-weight: inherit; }
+      .num { position: absolute; left: 0; right: 0; text-align: center; font-family: var(--font); font-weight: 900; line-height: 1; }
+      .num .n { display: block; color: var(--gold); -webkit-text-stroke: 16px var(--ink); paint-order: stroke fill; text-shadow: 0 10px 0 rgba(0,0,0,0.4); }
+      .num .l { display: block; margin-top: 8px; font-size: 40px; letter-spacing: 3px; color: #fff; -webkit-text-stroke: 9px var(--ink); paint-order: stroke fill; }
+      #ask { position: absolute; left: 130px; right: 230px; top: 960px; text-align: center; font-family: var(--font); font-weight: 900; }
+      #ask .q { font-size: 60px; color: #fff; -webkit-text-stroke: 10px var(--ink); paint-order: stroke fill; line-height: 1.1; margin-bottom: 22px; }
+      #ask .box { display: inline-block; background: #fff; border-radius: 22px; padding: 16px 34px; font-size: 70px; color: var(--ink); border: 7px solid var(--ink); box-shadow: 0 10px 0 var(--ink); }
+      #ask .box b { color: #c0392b; }
+      #flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+      #recon { position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 0 40px rgba(10,10,8,0.85); }
+      #recon .rt { position: absolute; left: 70px; top: 230px; font: 700 34px 'Courier New', monospace; color: #fff; text-shadow: 0 2px 4px #000; }
+      #recon .rc { position: absolute; left: 70px; top: 280px; font: 700 28px 'Courier New', monospace; color: #ffd23f; }
+      #recon .x { position: absolute; left: 50%; top: 46%; width: 120px; height: 120px; margin: -60px; border: 4px solid rgba(255,255,255,0.85); border-radius: 50%; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="40.16" data-width="540" data-height="960">
+      <canvas id="gl" class="clip" data-layout-allow-overflow data-start="0" data-duration="40.16" data-track-index="0" width="540" height="960"></canvas>
+      <div class="tone"></div><div class="vig"></div>
+      <div id="scale">
+        <div id="recon" class="clip" data-start="25.358" data-duration="2.948" data-track-index="3"><div class="rt">LUFTAUFKLÄRUNG · 1944</div><div class="rc">● REC</div><div class="x"></div></div>
+      <div id="c-1944" class="num clip" data-start="3.401" data-duration="4.230" data-track-index="4" style="top:380px"><span class="n" style="font-size:170px">1944</span><span class="l">NORMANDY, FRANCE</span></div>
+      <div id="c-1100" class="num clip" data-start="14.891" data-duration="1.850" data-track-index="4" style="top:380px"><span class="n" style="font-size:170px">1,100</span><span class="l">ARTISTS, ACTORS &amp; DESIGNERS</span></div>
+      <div id="c-15" class="num clip" data-start="23.691" data-duration="1.787" data-track-index="4" style="top:380px"><span class="n" style="font-size:170px">15 MI</span><span class="l">HOW FAR THE SOUND CARRIED</span></div>
+      <div id="c-20" class="num clip" data-start="29.536" data-duration="2.570" data-track-index="4" style="top:380px"><span class="n" style="font-size:170px">20+</span><span class="l">SHOWS ACROSS EUROPE</span></div>
+      <div id="c-1996" class="num clip" data-start="34.156" data-duration="1.537" data-track-index="4" style="top:380px"><span class="n" style="font-size:170px">1996</span><span class="l">DECLASSIFIED</span></div>
+        <div id="capwrap" class="clip" data-start="0" data-duration="40.16" data-track-index="6"><div id="cap"></div></div>
+        <div id="ask" class="clip" data-start="35.623" data-duration="4.537" data-track-index="5"><div class="q">NEVER HEARD OF THIS?</div><div class="box">Comment <b>GHOST</b> 👻</div></div>
+      </div>
+      <div id="flash"></div>
+      <audio id="vo0" class="clip" data-start="0.2" data-duration="2.271" data-track-index="8" src="assets/audio/hook_1.wav"></audio>
+      <audio id="vo1" class="clip" data-start="2.751" data-duration="4.88" data-track-index="8" src="assets/audio/fool_1.wav"></audio>
+      <audio id="vo2" class="clip" data-start="7.911" data-duration="2.88" data-track-index="8" src="assets/audio/plan_1.wav"></audio>
+      <audio id="vo3" class="clip" data-start="11.071" data-duration="3.59" data-track-index="8" src="assets/audio/artists_1.wav"></audio>
+      <audio id="vo4" class="clip" data-start="14.941" data-duration="4.96" data-track-index="8" src="assets/audio/village_1.wav"></audio>
+      <audio id="vo5" class="clip" data-start="20.181" data-duration="5.097" data-track-index="8" src="assets/audio/sound_1.wav"></audio>
+      <audio id="vo6" class="clip" data-start="25.558" data-duration="2.548" data-track-index="8" src="assets/audio/recon_1.wav"></audio>
+      <audio id="vo7" class="clip" data-start="28.386" data-duration="3.52" data-track-index="8" src="assets/audio/shows_1.wav"></audio>
+      <audio id="vo8" class="clip" data-start="32.186" data-duration="3.258" data-track-index="8" src="assets/audio/secret_1.wav"></audio>
+      <audio id="vo9" class="clip" data-start="35.723" data-duration="2.24" data-track-index="8" src="assets/audio/ask_1.wav"></audio>
+      <audio id="bed" class="clip" data-start="0" data-duration="40.16" data-track-index="9" src="assets/audio/bed.wav"></audio>
+    </div>
+    <script>
+      window.TIMING = {"end": 40.16, "scenes": [{"id": "hook", "start": 0.2, "end": 2.471}, {"id": "fool", "start": 2.751, "end": 7.631}, {"id": "plan", "start": 7.911, "end": 10.791}, {"id": "artists", "start": 11.071, "end": 14.661}, {"id": "village", "start": 14.941, "end": 19.901}, {"id": "sound", "start": 20.181, "end": 25.278}, {"id": "recon", "start": 25.558, "end": 28.106}, {"id": "shows", "start": 28.386, "end": 31.906}, {"id": "secret", "start": 32.186, "end": 35.443}, {"id": "ask", "start": 35.723, "end": 37.963}], "k": {"hook.rubber": 1.72, "fool.1944": 3.451, "fool.fool": 5.731, "fool.army": 6.851, "plan.fake": 9.051, "artists.artists": 11.911, "artists.actors": 12.831, "artists.set": 13.491, "village.eleven": 14.941, "village.inflatable": 16.141, "village.trucks": 17.501, "village.laundry": 18.661, "sound.speakers": 21.541, "sound.blasted": 21.961, "sound.fifteen": 23.741, "recon.air": 25.958, "recon.real": 27.318, "shows.twenty": 29.586, "shows.shows": 30.506, "secret.secret": 33.406, "secret.fifty": 34.206, "ask.ghost": 36.063, "end": 40.16, "hook": 0.2, "hook.end": 2.471, "fool": 2.751, "fool.end": 7.631, "plan": 7.911, "plan.end": 10.791, "artists": 11.071, "artists.end": 14.661, "village": 14.941, "village.end": 19.901, "sound": 20.181, "sound.end": 25.278, "recon": 25.558, "recon.end": 28.106, "shows": 28.386, "shows.end": 31.906, "secret": 32.186, "secret.end": 35.443, "ask": 35.723, "ask.end": 37.963}};
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const K = window.TIMING.k;
+      const CAPS = [[0.2, 0.9, "This tank"], [0.9, 1.48, "is made"], [1.48, 2.53, "of <b class=\"y\">rubber.</b>"], [2.751, 3.451, "And in"], [3.451, 4.941, "<b class=\"y\">1944,</b>"], [5.231, 5.731, "it helped"], [5.731, 6.551, "<b class=\"y\">fool</b> the"], [6.551, 7.701, "German <b class=\"y\">army.</b>"], [7.911, 8.841, "The plan?"], [9.051, 9.551, "<b class=\"y\">Fake</b> an"], [9.551, 10.901, "entire <b class=\"y\">army.</b>"], [11.071, 11.451, "So they"], [11.451, 11.911, "recruited"], [11.911, 12.831, "<b class=\"y\">artists,</b>"], [12.831, 13.491, "<b class=\"y\">actors</b> and"], [13.491, 13.751, "set"], [13.751, 14.681, "<b class=\"y\">designers.</b>"], [14.941, 15.181, "<b class=\"y\">Eleven</b>"], [15.181, 16.061, "<b class=\"y\">hundred</b> men,"], [16.061, 16.141, "with"], [16.141, 16.581, "<b class=\"y\">inflatable</b>"], [16.581, 17.361, "tanks,"], [17.361, 18.101, "<b class=\"y\">fake</b> trucks,"], [18.101, 18.341, "and even"], [18.341, 19.081, "<b class=\"y\">fake</b> <b class=\"y\">laundry</b>"], [19.081, 19.401, "on the"], [19.401, 20.111, "line."], [20.181, 21.211, "At night,"], [21.541, 21.541, "giant"], [21.541, 21.961, "<b class=\"y\">speakers</b>"], [21.961, 22.861, "blasted tank"], [22.861, 23.421, "noises you"], [23.421, 23.741, "could hear"], [23.741, 24.221, "<b class=\"y\">fifteen</b>"], [24.221, 25.451, "<b class=\"y\">miles</b> away."], [25.558, 25.958, "From the"], [25.958, 26.638, "air,"], [26.638, 26.978, "it all"], [26.978, 28.148, "looked <b class=\"y\">real.</b>"], [28.386, 28.866, "They put"], [28.866, 29.346, "on more"], [29.346, 29.906, "than <b class=\"y\">twenty</b>"], [29.906, 30.506, "of these"], [30.506, 31.226, "shows across"], [31.226, 32.096, "Europe."], [32.186, 33.066, "And it"], [33.066, 33.406, "stayed"], [33.406, 34.206, "<b class=\"y\">secret</b> for"], [34.206, 35.536, "<b class=\"y\">fifty</b> years."]];
+      const capEl = document.getElementById("cap"); let last = null; const clock = { t: 0 };
+      tl.to(clock, { t: 40.16, duration: 40.16, ease: "none", onUpdate: () => {
+        const t = clock.t, c = CAPS.find((x) => t >= x[0] && t < x[1]);
+        if (c !== last) { capEl.innerHTML = c ? c[2] : ""; last = c; }
+        const k = c ? Math.min(1, (t - c[0]) / 0.1) : 1; capEl.style.transform = `scale(${1.14 - 0.14 * k})`;
+      } }, 0);
+      document.querySelectorAll(".num").forEach((el) => tl.from(el, { scale: 0.3, opacity: 0, duration: 0.28, ease: "back.out(2.8)" }, parseFloat(el.dataset.start)));
+      tl.from("#ask", { y: 90, opacity: 0, duration: 0.35, ease: "back.out(2)" }, K.ask);
+      tl.from("#ask .box", { scale: 0.5, duration: 0.3, ease: "back.out(3)" }, K.ask + 0.25);
+      // camera-shutter flashes in the recon shot, and the stamp slam
+      [K["recon.air"] + 0.1, K["recon.real"] - 0.1].forEach((x) => tl.fromTo("#flash", { opacity: 0.7 }, { opacity: 0, duration: 0.18, immediateRender: false }, x));
+      tl.fromTo("#flash", { opacity: 0.35 }, { opacity: 0, duration: 0.2, immediateRender: false }, K["secret.secret"]);
+      tl.set("#flash", { opacity: 0 }, 0);
+      tl.to({}, { duration: 0.01 }, 40.15);
+      window.__timelines["main"] = tl;
+    </script>
+    <script type="module" src="./assets/scenes.js"></script>
+  </body>
+</html>
