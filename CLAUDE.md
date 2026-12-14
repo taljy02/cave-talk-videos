@@ -66,3 +66,10 @@ Use these skills in every session. They are installed in `.claude/skills/`.
    - Credit every CC BY sound in the video description (title, creator, licence link).
 
 The video work itself follows `.claude/skills/yt-studio/SKILL.md`, North star first.
+
+14. **VoiceStudio** (`voicestudio` skill, added 2026-12-14): the narrator voice, replacing Kokoro for videos.
+    - Backend checkout: `/home/user/debpalash/voicestudio` (clone `https://github.com/debpalash/voicestudio`). Setup: `OMNIVOICE_TORCH_VARIANT=cpu bun run setup:api`, then `uv pip install "voxcpm>=2.0.3"`.
+    - Run: `OMNIVOICE_DEVICE=cpu OMNIVOICE_TTS_BACKEND=voxcpm2 uv run --no-sync uvicorn main:app --app-dir backend --host 127.0.0.1 --port 3900` (prefix `SSL_CERT_FILE=/root/.ccr/ca-bundle.crt`).
+    - Use the **VoxCPM2** engine only (Apache-2.0). Never use the default OmniVoice model: its weights are CC-BY-NC (non-commercial).
+    - Narrator: `POST /generate` with `engine=voxcpm2`, `language=en`, `seed=7`, `instruct="A warm, deep, middle-aged American male documentary narrator, calm and confident, slight smile in the voice"`.
+    - Speed on CPU: about 4.7 s of compute per second of audio. The first run downloads the weights from Hugging Face (hosts allowed 2026-12-14).
