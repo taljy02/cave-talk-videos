@@ -8,3 +8,4 @@ animatic*.mp4
 hf/assets/m/
 hf/assets/vm/
 render_*.log
+.*.hf-transaction-*/
