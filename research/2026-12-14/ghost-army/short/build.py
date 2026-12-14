@@ -70,13 +70,13 @@ html = f"""<!doctype html>
       #gl {{ position: absolute; inset: 0; width: {Wd}px; height: {Ht}px; filter: contrast(1.06) saturate(1.04); }}
       .tone {{ position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(0,80,100,0.14), rgba(0,50,70,0.08)); mix-blend-mode: soft-light; }}
       .vig {{ position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 85% 70% at 50% 48%, rgba(0,0,0,0) 58%, rgba(0,0,0,0.42) 100%); }}
-      #cap {{ position: absolute; left: 130px; right: 230px; top: 1030px; text-align: center; font-family: var(--font); font-weight: 900; font-size: 92px; line-height: 1.05; color: #fff;
+      #cap {{ position: absolute; left: 130px; right: 230px; top: 1330px; text-align: center; font-family: var(--font); font-weight: 900; font-size: 92px; line-height: 1.05; color: #fff;
              -webkit-text-stroke: 13px var(--ink); paint-order: stroke fill; text-shadow: 0 9px 0 rgba(0,0,0,0.45); text-transform: lowercase; }}
       #cap .y {{ color: var(--gold); font-weight: inherit; }}
       .num {{ position: absolute; left: 0; right: 0; text-align: center; font-family: var(--font); font-weight: 900; line-height: 1; }}
       .num .n {{ display: block; color: var(--gold); -webkit-text-stroke: 16px var(--ink); paint-order: stroke fill; text-shadow: 0 10px 0 rgba(0,0,0,0.4); }}
       .num .l {{ display: block; margin-top: 8px; font-size: 40px; letter-spacing: 3px; color: #fff; -webkit-text-stroke: 9px var(--ink); paint-order: stroke fill; }}
-      #ask {{ position: absolute; left: 130px; right: 230px; top: 960px; text-align: center; font-family: var(--font); font-weight: 900; }}
+      #ask {{ position: absolute; left: 130px; right: 230px; top: 300px; text-align: center; font-family: var(--font); font-weight: 900; }}
       #ask .q {{ font-size: 60px; color: #fff; -webkit-text-stroke: 10px var(--ink); paint-order: stroke fill; line-height: 1.1; margin-bottom: 22px; }}
       #ask .box {{ display: inline-block; background: #fff; border-radius: 22px; padding: 16px 34px; font-size: 70px; color: var(--ink); border: 7px solid var(--ink); box-shadow: 0 10px 0 var(--ink); }}
       #ask .box b {{ color: #c0392b; }}
