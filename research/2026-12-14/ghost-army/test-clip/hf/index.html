@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script type="importmap">{ "imports": { "three": "./assets/three.module.min.js" } }</script>
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      :root { --ink: #120c08; --gold: #ffd23f; --font: "Archivo Black", "Arial Black", sans-serif; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ink); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+      #gl { position: absolute; inset: 0; width: 1080px; height: 1920px; filter: saturate(0.88) contrast(1.08); }
+      .vig { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 80% 70% at 50% 45%, rgba(0,0,0,0) 55%, rgba(10,6,3,0.55) 100%); }
+      .tone { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(0,70,90,0.16), rgba(0,40,60,0.08)); mix-blend-mode: soft-light; }
+      #cap { position: absolute; left: 130px; right: 230px; top: 1030px; text-align: center; font-family: var(--font); font-size: 96px; line-height: 1.05; color: #fff;
+             -webkit-text-stroke: 14px var(--ink); paint-order: stroke fill; text-shadow: 0 10px 0 rgba(0,0,0,0.45); text-transform: lowercase; }
+      #cap .y { color: var(--gold); font-weight: inherit; }
+      .num { position: absolute; left: 0; right: 0; text-align: center; font-family: var(--font); line-height: 1; }
+      .num .n { display: block; font-size: 170px; color: var(--gold); -webkit-text-stroke: 18px var(--ink); paint-order: stroke fill; text-shadow: 0 12px 0 rgba(0,0,0,0.4); }
+      .num .l { display: block; margin-top: 6px; font-size: 44px; letter-spacing: 4px; color: #fff; -webkit-text-stroke: 10px var(--ink); paint-order: stroke fill; }
+      .mark { position: absolute; left: 0; right: 0; top: 200px; text-align: center; font-family: var(--font); font-size: 30px; letter-spacing: 6px; color: #fff; -webkit-text-stroke: 6px var(--ink); paint-order: stroke fill; }
+      .src { position: absolute; left: 140px; right: 140px; top: 640px; text-align: center; font-family: Georgia, serif; font-style: italic; font-size: 30px; color: #fff; -webkit-text-stroke: 6px var(--ink); paint-order: stroke fill; }
+      #ask { position: absolute; left: 130px; right: 230px; top: 1000px; }
+      #ask .q { font-family: var(--font); font-size: 56px; line-height: 1.1; text-align: center; color: #fff; -webkit-text-stroke: 10px var(--ink); paint-order: stroke fill; margin-bottom: 26px; }
+      #ask .box { display: flex; gap: 24px; justify-content: center; }
+      #ask .box span { font-family: var(--font); font-size: 64px; padding: 10px 44px; border-radius: 24px; border: 8px solid var(--ink); box-shadow: 0 10px 0 var(--ink); }
+      #crackline { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; pointer-events: none; }
+      #flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="10.05" data-width="1080" data-height="1920">
+      <canvas id="gl" data-layout-allow-overflow class="clip" data-start="0" data-duration="10.05" data-track-index="0" width="1080" height="1920"></canvas>
+      <div class="tone"></div>
+      <div class="vig"></div>
+      <div id="c-1944" class="num clip" data-start="0" data-duration="2.13" data-track-index="4" style="top:380px"><span class="n" style="font-size:170px">1944</span><span class="l">NORMANDY, FRANCE</span></div>
+      <div id="c-1100" class="num clip" data-start="3.971" data-duration="2.79" data-track-index="4" style="top:380px"><span class="n" style="font-size:170px">1,100</span><span class="l">MEN IN THE UNIT</span></div>
+      <div id="c-ghost" class="num clip" data-start="8.03" data-duration="2.02" data-track-index="4" style="top:380px"><span class="n" style="font-size:120px">GHOST ARMY</span><span class="l">23RD HQ SPECIAL TROOPS</span></div>
+      <div id="capwrap" class="clip" data-start="0" data-duration="10.05" data-track-index="6"><div id="cap"></div></div>
+      <div id="flash"></div>
+      <audio id="vo-hook-0" class="clip" data-start="0.3" data-duration="3.221" data-track-index="8" src="assets/audio/hook_1.wav"></audio>
+      <audio id="vo-army-0" class="clip" data-start="3.971" data-duration="2.539" data-track-index="8" src="assets/audio/army_1.wav"></audio>
+      <audio id="vo-name-0" class="clip" data-start="6.96" data-duration="1.685" data-track-index="8" src="assets/audio/name_1.wav"></audio>
+      <audio id="bed" class="clip" data-start="0" data-duration="10.05" data-track-index="9" src="assets/audio/bed.wav"></audio>
+    </div>
+
+    <script>
+      window.TIMING = {"end": 10.05, "scenes": [{"id": "hook", "start": 0, "end": 3.771}, {"id": "army", "start": 3.771, "end": 6.76}, {"id": "name", "start": 6.76, "end": 10.05}], "k": {"tank": 1.13, "air": 3.15, "army": 3.971, "whole": 5.78, "ghost": 8.03}, "cuts": [2.13, 5.27]}; window.CUTS = window.TIMING.cuts;
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const K = window.TIMING.k;
+      const CAPS = [[0.38, 1.15, "In <b class=\"y\">1944,</b>"], [1.15, 1.99, "this tank"], [1.99, 2.75, "was full"], [2.75, 4.05, "of <b class=\"y\">air.</b>"], [4.05, 4.78, "Artists and"], [4.78, 5.56, "actors <b class=\"y\">faked</b>"], [5.56, 6.08, "a whole"], [6.08, 7.04, "<b class=\"y\">army.</b>"], [7.04, 7.62, "They called"], [7.62, 7.99, "it the"], [7.99, 8.85, "<b class=\"y\">Ghost</b> <b class=\"y\">Army.</b>"]];
+      const capEl = document.getElementById("cap"); let lastCap = null;
+      const clock = { t: 0 };
+      tl.to(clock, { t: 10.05, duration: 10.05, ease: "none", onUpdate: () => {
+        const t = clock.t, c = CAPS.find((x) => t >= x[0] && t < x[1]);
+        if (c !== lastCap) { capEl.innerHTML = c ? c[2] : ""; lastCap = c; }
+        // pop: each caption starts 12% bigger and settles in 0.12 s (pure function of t, so seeking is exact)
+        const k = c ? Math.min(1, (t - c[0]) / 0.12) : 1; capEl.style.transform = `scale(${1.12 - 0.12 * k})`;
+      } }, 0);
+      document.querySelectorAll(".num").forEach((el) => { const s = parseFloat(el.dataset.start);
+        if (s > 0) tl.from(el, { scale: 0.4, opacity: 0, duration: 0.3, ease: "back.out(2.6)" }, s); });
+      // whip-blur cuts: the canvas smears sideways for 0.3 s around every scene change (scenes.js adds a matching camera yaw)
+      window.TIMING.scenes.slice(1).forEach((s) => {
+        tl.fromTo("#gl", { filter: "saturate(0.88) contrast(1.08) blur(18px)", x: -40 }, { filter: "saturate(0.88) contrast(1.08) blur(0px)", x: 0, duration: 0.3, ease: "power2.out", immediateRender: false }, s.start);
+      });
+      // extra whip cuts inside scenes (window.CUTS is shared with scenes.js)
+      window.CUTS.forEach((c) => tl.fromTo("#gl", { filter: "saturate(0.88) contrast(1.08) blur(16px)", x: -40 }, { filter: "saturate(0.88) contrast(1.08) blur(0px)", x: 0, duration: 0.28, ease: "power2.out", immediateRender: false }, c));
+      tl.set("#flash", { opacity: 0 }, 0);
+      tl.to({}, { duration: 0.01 }, 10.040000000000001);
+      window.__timelines["main"] = tl;
+    </script>
+    <script type="module">
+      import { grain } from "./assets/stone-kit.js";
+      import "./assets/scenes.js";
+      grain(document.getElementById("root").appendChild(document.createElement("div")), window.__timelines["main"], 10.05, { opacity: 0.05, still: true });
+    </script>
+  </body>
+</html>

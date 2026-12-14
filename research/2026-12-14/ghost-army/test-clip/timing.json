@@ -1,0 +1,200 @@
+{
+ "end": 10.05,
+ "scenes": [
+  {
+   "id": "hook",
+   "start": 0,
+   "end": 3.771
+  },
+  {
+   "id": "army",
+   "start": 3.771,
+   "end": 6.76
+  },
+  {
+   "id": "name",
+   "start": 6.76,
+   "end": 10.05
+  }
+ ],
+ "k": {
+  "tank": 1.13,
+  "air": 3.15,
+  "army": 3.971,
+  "whole": 5.78,
+  "ghost": 8.03
+ },
+ "cuts": [
+  2.13,
+  5.27
+ ],
+ "lines": [
+  {
+   "scene": "hook",
+   "i": 0,
+   "start": 0.3,
+   "dur": 3.221,
+   "text": "In 1944, this tank was full of air.",
+   "file": "hook_1.wav"
+  },
+  {
+   "scene": "army",
+   "i": 0,
+   "start": 3.971,
+   "dur": 2.539,
+   "text": "Artists and actors faked a whole army.",
+   "file": "army_1.wav"
+  },
+  {
+   "scene": "name",
+   "i": 0,
+   "start": 6.96,
+   "dur": 1.685,
+   "text": "They called it the Ghost Army.",
+   "file": "name_1.wav"
+  }
+ ],
+ "words": [
+  [
+   0.38,
+   "In"
+  ],
+  [
+   0.66,
+   "1944,"
+  ],
+  [
+   1.15,
+   "this"
+  ],
+  [
+   1.57,
+   "tank"
+  ],
+  [
+   1.99,
+   "was"
+  ],
+  [
+   2.33,
+   "full"
+  ],
+  [
+   2.75,
+   "of"
+  ],
+  [
+   3.03,
+   "air."
+  ],
+  [
+   4.05,
+   "Artists"
+  ],
+  [
+   4.52,
+   "and"
+  ],
+  [
+   4.78,
+   "actors"
+  ],
+  [
+   5.19,
+   "faked"
+  ],
+  [
+   5.56,
+   "a"
+  ],
+  [
+   5.71,
+   "whole"
+  ],
+  [
+   6.08,
+   "army."
+  ],
+  [
+   7.04,
+   "They"
+  ],
+  [
+   7.29,
+   "called"
+  ],
+  [
+   7.62,
+   "it"
+  ],
+  [
+   7.79,
+   "the"
+  ],
+  [
+   7.99,
+   "Ghost"
+  ],
+  [
+   8.28,
+   "Army."
+  ]
+ ],
+ "caps": [
+  [
+   0.38,
+   "In 1944,",
+   1.15
+  ],
+  [
+   1.15,
+   "this tank",
+   1.99
+  ],
+  [
+   1.99,
+   "was full",
+   2.75
+  ],
+  [
+   2.75,
+   "of air.",
+   4.05
+  ],
+  [
+   4.05,
+   "Artists and",
+   4.78
+  ],
+  [
+   4.78,
+   "actors faked",
+   5.56
+  ],
+  [
+   5.56,
+   "a whole",
+   6.08
+  ],
+  [
+   6.08,
+   "army.",
+   7.04
+  ],
+  [
+   7.04,
+   "They called",
+   7.62
+  ],
+  [
+   7.62,
+   "it the",
+   7.99
+  ],
+  [
+   7.99,
+   "Ghost Army.",
+   8.85
+  ]
+ ]
+}
