@@ -232,7 +232,7 @@ export function boot(st, draw, keyName = "kit3d") {
     const reuse = !!(k && k === lastKey); lastKey = k || null;
     st.renderer.shadowMap.autoUpdate = !reuse; st.renderer.shadowMap.needsUpdate = !reuse; // explicit: redraw the shadow map unless the shot is keyed static
     if (st.sky) st.sky.position.copy(st.camera.position);
-    st.renderer.render(st.scene, st.camera); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
+    if (st.render) st.render(); else st.renderer.render(st.scene, st.camera); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
     (st.after || []).forEach((fn) => fn(t));
   };
   window.__hf = window.__hf || {}; window.__hf.buildReady = window.__hf.buildReady || {};
