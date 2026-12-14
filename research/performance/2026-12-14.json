@@ -1,0 +1,5 @@
+{"channel": "UC36saXPIdMKHYqTd-WPPciQ", "date": "2026-12-14",
+ "source": "vidIQ user_channels (free); channel_analytics not fetched",
+ "channel_totals_verified": {"subscriberCount": 11, "viewCount": 19826, "videoCount": 24},
+ "per_video_analytics": "missing: vidIQ balance 1 credit, channel_analytics costs 5 (refill 2027-01-03). Latest per-video data is research/performance/2026-12-08.json (window 2026-11-20..2026-12-08).",
+ "lessons_basis": "2026-12-08.json rows (verified, 6 days old)"}

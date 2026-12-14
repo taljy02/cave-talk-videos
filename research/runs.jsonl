@@ -96,3 +96,9 @@
 {"event": "step", "kind": "daily", "name": "report", "status": "ok", "note": "", "at": "2026-12-11T10:57:57+00:00"}
 {"event": "step", "kind": "daily", "name": "saved", "status": "ok", "note": "", "at": "2026-12-11T10:57:59+00:00"}
 {"event": "finish", "kind": "daily", "status": "partial", "note": "Moai 'The Statues That Walked' rejected 64/100 (differentiation, treeless claim, QC veto); salvage saved | missing steps: market", "at": "2026-12-11T10:57:59+00:00"}
+{"event": "preflight", "kind": "daily", "status": "ok", "checks": {"research_writable": "ok", "youtube_search": "ok (25 results)", "git_remote": "ok"}, "at": "2026-12-14T10:48:58+00:00"}
+{"event": "start", "kind": "daily", "attempt": 1, "at": "2026-12-14T10:48:58+00:00"}
+{"event": "step", "kind": "daily", "name": "performance", "status": "ok", "note": "", "at": "2026-12-14T10:50:23+00:00"}
+{"event": "step", "kind": "daily", "name": "research", "status": "ok", "note": "lean: 5 of 6 searches, demand/copy check only", "at": "2026-12-14T10:55:07+00:00"}
+{"event": "step", "kind": "daily", "name": "market", "status": "ok", "note": "lean mode: demand checked from logged search rows; market.py not run", "at": "2026-12-14T10:55:07+00:00"}
+{"event": "step", "kind": "daily", "name": "script", "status": "ok", "note": "beats 20.0 s beatcheck 0 errors/0 warnings; evidence 0 errors", "at": "2026-12-14T10:55:07+00:00"}

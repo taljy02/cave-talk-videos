@@ -1,0 +1,128 @@
+{
+ "topic": "friends who always say 'we should hang out sometime'",
+ "iteration": 1,
+ "mode": "create-first",
+ "angles": [
+  {
+   "name": "We Should Hunt Sometime",
+   "approach": "surprising_twist",
+   "premise": "Two old cavemen wave across a misty gap calling 'we should hunt sometime'; a locked-frame time-lapse shows 60 years of the same call; one finally steps forward and the gap is an ankle-deep creek one step wide.",
+   "scores": {
+    "interesting": 4,
+    "premise_clarity": 4,
+    "scroll_stop": 3,
+    "reason_to_finish": 4,
+    "differentiation": 3,
+    "visual": 4,
+    "feasibility": 4
+   },
+   "evidence": {
+    "interesting": "'They waved and said sometime for 60 years and the gap was one step' is a retellable one-line story with a real-life sting.",
+    "premise_clarity": "Two ancient bearded men waving across mist plus '60 YEARS OF THIS' reads fast, but with sound off the core phrase 'we should hunt sometime' is never on screen, so 'this' is only 'waving'.",
+    "scroll_stop": "A calm locked wide of two full-body stick figures (declared 0.32 of frame) is odd rather than arresting, and the caption answers the 'how long?' question it is meant to plant.",
+    "reason_to_finish": "'Will they ever actually cross / what is behind the mist?' holds to 13.5 s and is paid off by the creek.",
+    "differentiation": "Direct phrase competitor LgqmANK0Lc0 (220k) plus a crowd of small direct Shorts; the time-passing angle also shows in logged titles 0Kbd5YRuwro ('That Was Eight Months Ago') and wlGcvZhXr3w ('(a year later)'), so only the one-step-gap mechanism is new as far as titles show.",
+    "visual": "Beards growing in one locked frame and a mist that lifts off a tiny creek are big, simple images, but in 9:16 the two men are already close on screen, so the mist must sell depth, not width.",
+    "feasibility": "Existing Tok/Dun rigs plus about 8-10 new hand-coded assets (ledge+mist set, beards, season overlays, creek, mammoth, skeleton, hug pose); the simplified version without the mammoth keeps the idea."
+   },
+   "salvage": "Locked-frame time-lapse (beards grow, seasons cycle, mammoth walks past then is a skeleton) and the 'mist hid a one-step gap' reveal."
+  },
+  {
+   "name": "The Group Chat Boulder",
+   "approach": "visual_comedy",
+   "premise": "Kip carves 'dinner?' on a stone and passes it round the circle; everyone adds a mark and nobody answers, until the stone is a boulder that pins Kip, still with no plan.",
+   "scores": {
+    "interesting": 3,
+    "premise_clarity": 3,
+    "scroll_stop": 3,
+    "reason_to_finish": 3,
+    "differentiation": 3,
+    "visual": 4,
+    "feasibility": 4
+   },
+   "evidence": {
+    "interesting": "A message stone that grows into a boulder is a nice literal joke but not a story people retell.",
+    "premise_clarity": "A carved 'dinner?' stone passed round needs a beat of setup before it reads as a group chat.",
+    "scroll_stop": "Frame 0 as written is a small carved stone; only a cold open on Kip pinned under the boulder would stop a thumb.",
+    "reason_to_finish": "The escalation (more marks, bigger stone) is guessable by the second pass and the ending has no answer, only 'still no plan'.",
+    "differentiation": "Group-chat-can't-pick-a-restaurant is crowded in the logs (O9aTkuR5NLI 46k, y87Xnqk4STk, 7gQuZQ5WLkQ, QArrdG2C26k); only the stone-age literalisation differs.",
+    "visual": "A boulder pinning the sender is a big, drawable image.",
+    "feasibility": "Boulder prop and Kip rig already exist in the engine; the growing stone is a scale tween."
+   },
+   "salvage": "Image of a message stone that grows into a boulder and pins its sender."
+  },
+  {
+   "name": "Seen",
+   "approach": "relatable_situation",
+   "premise": "Tok paints a message on Dun's wall; Dun's footprints walk past it (the cave read receipt) and no reply comes; Tok checks the wall every hour until moss grows on him.",
+   "scores": {
+    "interesting": 3,
+    "premise_clarity": 2,
+    "scroll_stop": 2,
+    "reason_to_finish": 3,
+    "differentiation": 2,
+    "visual": 3,
+    "feasibility": 4
+   },
+   "evidence": {
+    "interesting": "Moss growing on a man waiting for a reply is mildly funny, a familiar left-on-read feeling.",
+    "premise_clarity": "Footprints walking past a wall message as a 'read receipt' needs translating and will not read in one glance.",
+    "scroll_stop": "A painted wall and footprints are small details; nothing in frame 0 is big or strange.",
+    "reason_to_finish": "'Will Dun reply?' is a weak question with an expected answer (no).",
+    "differentiation": "Left-on-read is saturated in the logs (38 rows for one query, many 'LEFT ON READ | An Animated Short Film'), and e89ee8RgBAY 'Seen' (3.7M) owns the word.",
+    "visual": "Moss on Tok is drawable; the read-receipt footprints are not a big image.",
+    "feasibility": "Existing rigs, a wall, footprints and a moss overlay are cheap."
+   },
+   "salvage": "Moss slowly growing over a character who waits too long."
+  },
+  {
+   "name": "Sometime, the Calendar",
+   "approach": "humour",
+   "premise": "Ona keeps a cave calendar; every day has a scratch for 'sometime' and none for a day; she carves a new column called 'Tuesday' and the friends panic.",
+   "scores": {
+    "interesting": 3,
+    "premise_clarity": 2,
+    "scroll_stop": 2,
+    "reason_to_finish": 3,
+    "differentiation": 2,
+    "visual": 2,
+    "feasibility": 4
+   },
+   "evidence": {
+    "interesting": "Friends panicking at a real weekday is a decent joke, not a retellable story.",
+    "premise_clarity": "A calendar of 'sometime' scratches must be read closely to be understood.",
+    "scroll_stop": "Scratch marks on stone are small text-like detail, not a frame-0 stopper.",
+    "reason_to_finish": "The 'Tuesday' reveal is the only beat; there is little to wait for.",
+    "differentiation": "Naming a concrete day as the punchline is the same beat as LgqmANK0Lc0's title 'Pick A Day' (220k, direct).",
+    "visual": "Tallies and a carved word are small and depend on reading.",
+    "feasibility": "Ona rig exists; a calendar slab and scratches are simple props."
+   },
+   "salvage": ""
+  },
+  {
+   "name": "Old Friends, One Step",
+   "approach": "emotional_story",
+   "premise": "Same as the winner but played sincerely: no jokes, just the seasons and the hug; the creek reveal as a quiet sting.",
+   "scores": {
+    "interesting": 3,
+    "premise_clarity": 4,
+    "scroll_stop": 3,
+    "reason_to_finish": 3,
+    "differentiation": 2,
+    "visual": 4,
+    "feasibility": 4
+   },
+   "evidence": {
+    "interesting": "Without the jokes it is a gentle moment, less retellable than the comic version.",
+    "premise_clarity": "Same frame 0 as the winner: two old men across a mist, clear in one glance.",
+    "scroll_stop": "A quiet, sincere wide with no comic contradiction is weaker than the comic cut.",
+    "reason_to_finish": "With no gag rhythm the 6-11 s seasons drag and the question is softer.",
+    "differentiation": "Sentimental friendship animations are common in the logs (3Wt1rlfKDyc, yArlnWXpMu4, mxl5eL6UYmM) and the sincere tone leaves the brand's deadpan edge.",
+    "visual": "Same big locked-frame image as the winner.",
+    "feasibility": "Same build as the winner minus the gag beats."
+   },
+   "salvage": "The 0.4 s silence before the creek reveal as a quiet sting."
+  }
+ ],
+ "judge": "independent combined reviewer, 2026-12-14"
+}

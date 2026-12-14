@@ -1,0 +1,175 @@
+{
+ "runtime": 20.0,
+ "version": "v1",
+ "format": "9:16 Short, Cave Talk stickman engine (Tok + Dun rigs), Kokoro voices, no music",
+ "scale_rule": "Tok and Dun each fill >= 30% of frame height in every wide; the camera is locked to one frame for 0-13.5 s so only seasons, beards and light change; the mist band always hides the gap until 13.5 s",
+ "hook_elements": [
+  {
+   "what": "two hunched, white-bearded old cavemen on facing ledges, each waving a spear at the other across a band of mist",
+   "size_frac": 0.32,
+   "on_screen_s": 2.0
+  },
+  {
+   "what": "caption '60 YEARS OF THIS'",
+   "size_frac": 0.22,
+   "on_screen_s": 2.0
+  }
+ ],
+ "cast": {
+  "Tok": {
+   "introduced_at": 0.0,
+   "how": "old man on the left ledge, speaks first (never named aloud)"
+  },
+  "Dun": {
+   "introduced_at": 0.0,
+   "how": "old big man on the right ledge, answers (never named aloud)"
+  }
+ },
+ "beats": [
+  {
+   "t": 0.0,
+   "end": 2.0,
+   "shot": "FRAME 0, locked wide at dusk: old Tok (left) and old Dun (right), white beards to the knees, lean on spears on two ledges; a thick mist band between them hides how far apart they are; both wave",
+   "vo": "Tok: We should hunt sometime!",
+   "text": "60 YEARS OF THIS",
+   "clue": "weak",
+   "sfx": [
+    {
+     "t": 0.0,
+     "name": "wind",
+     "under": true
+    }
+   ],
+   "shows": {
+    "year": 60
+   }
+  },
+  {
+   "t": 2.0,
+   "end": 3.4,
+   "shot": "same frame: Dun waves back with a creaky shoulder",
+   "vo": "Dun: Yeah! Sometime!",
+   "sfx": [
+    {
+     "t": 2.2,
+     "name": "bone creak",
+     "under": true
+    }
+   ]
+  },
+  {
+   "t": 3.4,
+   "end": 3.8,
+   "shot": "paper-white flash",
+   "text": "60 WINTERS EARLIER",
+   "sfx": [
+    {
+     "t": 3.4,
+     "name": "stone clack + whoosh"
+    }
+   ],
+   "shows": {
+    "winter": 60
+   }
+  },
+  {
+   "t": 3.8,
+   "end": 6.2,
+   "shot": "same locked frame, bright spring: young Tok and Dun, no beards, same ledges, same mist band; Tok waves",
+   "vo": "Tok: We should hunt sometime! Dun: Sometime!",
+   "text": "60 WINTERS EARLIER",
+   "shows": {
+    "winter": 60
+   }
+  },
+  {
+   "t": 6.2,
+   "end": 7.4,
+   "shot": "same locked frame, time-lapse season 1/4: summer; beards a notch longer; both wave",
+   "vo": "Dun: Sometime!",
+   "sfx": [
+    {
+     "t": 6.2,
+     "name": "season whoosh",
+     "under": true
+    }
+   ],
+   "clue": "medium"
+  },
+  {
+   "t": 7.4,
+   "end": 8.6,
+   "shot": "same locked frame, time-lapse season 2/4: autumn leaves; beards a notch longer; both wave; a mammoth wanders past below the mist",
+   "vo": "Tok: Sometime!",
+   "sfx": [
+    {
+     "t": 7.6,
+     "name": "mammoth call, far",
+     "under": true
+    }
+   ]
+  },
+  {
+   "t": 8.6,
+   "end": 9.8,
+   "shot": "same locked frame, time-lapse season 3/4: snow, a mammoth skeleton now lies below the mist; beards a notch longer; both wave",
+   "vo": "Dun: Sometime!"
+  },
+  {
+   "t": 9.8,
+   "end": 11.0,
+   "shot": "same locked frame, time-lapse season 4/4: spring again; beards a notch longer; both wave",
+   "vo": "Tok: Sometime!"
+  },
+  {
+   "t": 11.0,
+   "end": 13.5,
+   "shot": "back to the frame-0 dusk: old Tok stops waving, frowns, plants his spear and takes one step toward the mist",
+   "vo": "Tok: ...Hmm.",
+   "clue": "medium",
+   "sfx": [
+    {
+     "t": 12.8,
+     "name": "foot on gravel",
+     "under": true
+    }
+   ]
+  },
+  {
+   "t": 13.5,
+   "end": 15.5,
+   "shot": "push-in as the mist clears: the 'gap' is an ankle-deep creek one step wide; Tok's foot lands on the other side with a small splash",
+   "text": "ONE STEP.",
+   "reveal": true,
+   "sfx": [
+    {
+     "t": 13.9,
+     "name": "small splash"
+    }
+   ],
+   "shows": {
+    "step": 1
+   }
+  },
+  {
+   "t": 15.5,
+   "end": 18.0,
+   "shot": "two-shot, both old faces 40% of frame: Dun blinks, then opens his arms; they hug, beards tangle",
+   "vo": "Dun: ...So. Tomorrow?",
+   "sfx": [
+    {
+     "t": 16.0,
+     "name": "soft hug thump",
+     "under": true
+    }
+   ]
+  },
+  {
+   "t": 18.0,
+   "end": 20.0,
+   "shot": "hold on the hug, dusk sky; Tok smiles over Dun's shoulder; 0.5 s hold loops into frame 0",
+   "vo": "Tok: Heh.",
+   "text": "IT WAS NEVER FAR."
+  }
+ ]
+}
