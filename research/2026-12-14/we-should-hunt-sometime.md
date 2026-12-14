@@ -183,7 +183,14 @@ There are no factual claims. All market numbers are labelled and come from logge
 See review-hunt.json (one combined reviewer and one QC director, both fresh agents).
 
 ## 26. Final score
-See score-hunt.json.
+score.py: **rejected, 68/100** (score-hunt.json). Group scores: concept 19/30, script 33/45, production 16/25, all below 80%. Hook 11/15, below the 12 floor. The concept gate failed (best angle 26/35, scroll_stop 3). The simulation failed. There was no QC veto.
 
 ## 27. Decision
-Filled in after the gate.
+**Rejected.** Diagnosis A (weak concept: scroll-stop below the floor) and D (the reveal mechanics don't hold).
+- At readable figure size, a one-stride gap is visible from frame 0, so the reveal is spoiled.
+- With the sound off, the hook loses "sometime".
+- Four seasons read as one year, not 60.
+- "So. Tomorrow?" echoes LgqmANK0Lc0.
+- The QC director re-estimated the optimised version at 8.0 h (the package said 4.75 h).
+
+Following the North star, there was no revise loop on a concept that failed the gate. The locked-frame decades time-lapse is saved as salvage (salv-0030), with fixes: hide depth, not width; add a year counter; add a "SOMETIME!" speech bubble; and no pick-a-day line.
