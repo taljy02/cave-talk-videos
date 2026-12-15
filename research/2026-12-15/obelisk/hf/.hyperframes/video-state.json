@@ -638,13 +638,14 @@
   },
   "renders": {
     "latest": {
-      "id": "453a4231-debc-422d-8490-bbad89f381f8",
-      "completedAt": 1797338418584,
+      "id": "96f06b43-8c6b-4c24-9630-f035b3d83739",
+      "completedAt": 1797346243766,
       "output": "/home/user/cave-talk-videos/research/2026-12-15/obelisk/raw.mp4",
       "status": "completed",
-      "revision": "66fe6cb4-be25-456d-a94b-8ae05f8c25ae"
+      "revision": "2754eec1-e302-4114-b229-861029e9ec6b"
     },
     "retainedRevisions": [
+      "2754eec1-e302-4114-b229-861029e9ec6b",
       "66fe6cb4-be25-456d-a94b-8ae05f8c25ae"
     ]
   },

@@ -1,8 +1,8 @@
 # The Obelisk They Never Moved (v2, 2026-12-15): publish notes
 
-v2 remakes the 2026-12-14 Short in the Ghost Army style: illustrated puppet cast (a foreman guide and linen-clad workers), the VoxCPM2 narrator, word-timed whip-pans and zoom punches, steady captions, number cards, and THE CAVE TALK outro. The file is obelisk.mp4 (about 23 s).
+v2 remakes the 2026-12-14 Short in the Ghost Army style: illustrated puppet cast (a foreman guide and linen-clad workers), the Chatterbox narrator (MIT licence, built-in voice), word-timed whip-pans and zoom punches, steady captions, number cards, and THE CAVE TALK outro. The file is obelisk.mp4 (about 25 s).
 
-Vertical Short, 1080x1920, 30 fps, about 23 s (v1 was 30 s). Built in the Three.js kit with HyperFrames, using the lessons from research/reference/segmentzero-study.md:
+Vertical Short, 1080x1920, 30 fps, about 25 s (v1 was 30 s). Built in the Three.js kit with HyperFrames, using the lessons from research/reference/segmentzero-study.md:
 - the claim is on frame 0;
 - one mystery;
 - a new shot every 2–4 s;
