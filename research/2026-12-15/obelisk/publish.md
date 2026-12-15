@@ -1,6 +1,8 @@
-# The Obelisk They Never Moved: publish notes
+# The Obelisk They Never Moved (v2, 2026-12-15): publish notes
 
-Vertical Short, 1080x1920, 30 fps, about 30 s. Built in the Three.js kit with HyperFrames, using the lessons from research/reference/segmentzero-study.md:
+v2 remakes the 2026-12-14 Short in the Ghost Army style: illustrated puppet cast (a foreman guide and linen-clad workers), the VoxCPM2 narrator, word-timed whip-pans and zoom punches, steady captions, number cards, and THE CAVE TALK outro. The file is obelisk.mp4 (about 23 s).
+
+Vertical Short, 1080x1920, 30 fps, about 23 s (v1 was 30 s). Built in the Three.js kit with HyperFrames, using the lessons from research/reference/segmentzero-study.md:
 - the claim is on frame 0;
 - one mystery;
 - a new shot every 2–4 s;
@@ -18,7 +20,7 @@ The Unfinished Obelisk: 1,090 Tonnes That Never Moved 🗿 #shorts
 
 #ancientegypt #obelisk #history #engineering #shorts
 
-Sounds: wind by klankbeeld (CC BY 4.0, Openverse/Freesound). Music by szegvari (CC0). Other effects are CC0.
+Music: "Fox Hunting (Action Drums)" by NightWolfCFM, https://freesound.org/people/NightWolfCFM/sounds/439379/ , licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Sound effects were made with earshot or are CC0 (Openverse).
 
 ## Pinned comment
 YES or NO: would you have kept carving after the crack? 🪨

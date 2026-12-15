@@ -202,9 +202,48 @@
     }
   },
   "checks": {
-    "latest": null,
+    "latest": {
+      "revision": null,
+      "id": "0621b399-84b5-4298-b9de-188c0e00c9cd"
+    },
     "revisions": {},
-    "unversioned": []
+    "unversioned": [
+      {
+        "id": "0621b399-84b5-4298-b9de-188c0e00c9cd",
+        "scope": "project",
+        "report": "/home/user/cave-talk-videos/research/2026-12-15/obelisk/hf/.hyperframes/artifacts/checks/0621b399-84b5-4298-b9de-188c0e00c9cd.json",
+        "metadata": {
+          "ok": false,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "cache": true,
+            "contrast": true,
+            "craft": true,
+            "strict": false,
+            "snapshots": false,
+            "safeZones": [
+              "tiktok",
+              "reels",
+              "shorts"
+            ],
+            "browserGpuMode": "auto",
+            "includeUnmounted": false
+          }
+        },
+        "createdAt": 1797336188518,
+        "contentHash": "bc4f3a6b8612dd5674543616034447edaf174fbaa85943f8a42cec3542975e57",
+        "revision": null,
+        "inputFingerprint": "8773e9029debadd30a47bf54727aabda36a0b774064fa86d310b07724e8cb1c3",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      }
+    ]
   },
   "snapshots": {
     "latest": {
@@ -537,5 +576,18 @@
         "attribution": "unversioned"
       }
     ]
-  }
+  },
+  "renders": {
+    "latest": {
+      "id": "453a4231-debc-422d-8490-bbad89f381f8",
+      "completedAt": 1797338418584,
+      "output": "/home/user/cave-talk-videos/research/2026-12-15/obelisk/raw.mp4",
+      "status": "completed",
+      "revision": "66fe6cb4-be25-456d-a94b-8ae05f8c25ae"
+    },
+    "retainedRevisions": [
+      "66fe6cb4-be25-456d-a94b-8ae05f8c25ae"
+    ]
+  },
+  "pendingArtifactCleanup": []
 }
