@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=540, height=960" />
+    <script type="importmap">{ "imports": { "three": "./assets/three.module.min.js" } }</script>
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      :root { --ink: #120c08; --gold: #ffd23f; --font: "Inter Display", "Inter", sans-serif; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 540px; height: 960px; overflow: hidden; background: var(--ink); }
+      #root { position: relative; width: 540px; height: 960px; overflow: hidden; }
+      #scale { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform: scale(0.5); transform-origin: 0 0; }
+      #gl { position: absolute; inset: 0; width: 540px; height: 960px; filter: contrast(1.06) saturate(1.04); }
+      .tone { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(0,80,100,0.14), rgba(0,50,70,0.08)); mix-blend-mode: soft-light; }
+      .vig { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 85% 70% at 50% 48%, rgba(0,0,0,0) 58%, rgba(0,0,0,0.42) 100%); }
+      #cap { position: absolute; left: 60px; right: 60px; top: 1330px; height: 120px; display: flex; align-items: center; justify-content: center; white-space: nowrap; transform-origin: 50% 50%; font-family: var(--font); font-weight: 900; font-size: 92px; line-height: 1; letter-spacing: 1px; word-spacing: 6px; color: #fff;
+             -webkit-text-stroke: 13px var(--ink); paint-order: stroke fill; text-shadow: 0 9px 0 rgba(0,0,0,0.45); text-transform: lowercase; }
+      #cap .y { color: var(--gold); font-weight: inherit; }
+      .num { position: absolute; left: 0; right: 0; text-align: center; font-family: var(--font); font-weight: 900; line-height: 1; }
+      .num .n { display: block; color: var(--gold); -webkit-text-stroke: 16px var(--ink); paint-order: stroke fill; text-shadow: 0 10px 0 rgba(0,0,0,0.4); }
+      .num .l { display: inline-block; margin-top: 14px; padding: 10px 24px; border-radius: 14px; background: rgba(18,12,8,0.82); font-size: 38px; letter-spacing: 3px; color: #fff; }
+      #ask { position: absolute; left: 60px; right: 60px; top: 300px; text-align: center; font-family: var(--font); font-weight: 900; }
+      #ask .q { font-size: 60px; color: #fff; -webkit-text-stroke: 10px var(--ink); paint-order: stroke fill; line-height: 1.1; margin-bottom: 22px; }
+      #ask .box { display: inline-block; background: #fff; border-radius: 22px; padding: 16px 34px; font-size: 70px; color: var(--ink); border: 7px solid var(--ink); box-shadow: 0 10px 0 var(--ink); }
+      #ask .box b { color: #c0392b; }
+      #brand { position: absolute; left: 0; right: 0; top: 590px; text-align: center; font-family: var(--font); font-weight: 900; }
+      #brand .pill { display: inline-flex; align-items: center; gap: 20px; background: #f2e3bf; color: #1d140e; border: 7px solid #1d140e; border-radius: 999px; padding: 18px 44px 18px 26px; font-size: 64px; letter-spacing: 2px; box-shadow: 0 10px 0 #1d140e; }
+      #brand .rock { width: 78px; height: 78px; border-radius: 46% 54% 50% 50%; background: radial-gradient(circle at 35% 30%, #c79c62, #6d4f3a); border: 6px solid #1d140e; display: inline-block; }
+      #brand .sub { margin-top: 26px; font-size: 40px; letter-spacing: 6px; color: #ffe066; -webkit-text-stroke: 8px #1d140e; paint-order: stroke fill; }
+      #flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+      #mline { position: absolute; height: 14px; background: var(--gold); border: 4px solid var(--ink); border-radius: 7px; transform-origin: 0 50%; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="23.37" data-width="540" data-height="960">
+      <canvas id="gl" class="clip" data-layout-allow-overflow data-start="0" data-duration="23.37" data-track-index="0" width="540" height="960"></canvas>
+      <div class="tone"></div><div class="vig"></div>
+      <div id="scale">
+        <div id="measure" class="clip" data-start="10.762" data-duration="1.100" data-track-index="3"><div id="mline"></div></div>
+      <div id="c-t" class="num clip" data-start="1.110" data-duration="2.406" data-track-index="4" style="top:300px"><span class="n" style="font-size:170px">1,090 T</span><span class="l">OF SOLID GRANITE</span></div>
+      <div id="c-y" class="num clip" data-start="3.736" data-duration="3.520" data-track-index="4" style="top:300px"><span class="n" style="font-size:170px">3,500</span><span class="l">YEARS AGO · ASWAN, EGYPT</span></div>
+      <div id="c-42" class="num clip" data-start="10.712" data-duration="2.708" data-track-index="4" style="top:300px"><span class="n" style="font-size:170px">42 M</span><span class="l">LONG</span></div>
+      <div id="c-today" class="num clip" data-start="17.019" data-duration="2.193" data-track-index="4" style="top:300px"><span class="n" style="font-size:170px">TODAY</span><span class="l">STILL IN THE GROUND</span></div>
+        <div id="capwrap" class="clip" data-start="0" data-duration="23.37" data-track-index="6"><div id="cap"></div></div>
+        <div id="ask" class="clip" data-start="19.132" data-duration="4.238" data-track-index="5"><div class="q">WOULD YOU KEEP GOING?</div><div class="box">Comment <b>YES</b> or <b>NO</b></div></div>
+      </div>
+        <div id="brand" class="clip" data-start="20.974" data-duration="2.396" data-track-index="7"><div class="pill"><span class="rock"></span>THE CAVE TALK</div><div class="sub">FOLLOW FOR MORE</div></div>
+      <div id="flash"></div>
+      <svg width="0" height="0" style="position:absolute"><filter id="whip" x="-5%" y="0" width="110%" height="100%" color-interpolation-filters="sRGB"><feGaussianBlur id="wb" stdDeviation="0 0" edgeMode="duplicate" /></filter></svg>
+      <audio id="vo0" class="clip" data-start="0.1" data-duration="2.103" data-track-index="8" src="assets/audio/hook_1.wav"></audio>
+      <audio id="vo1" class="clip" data-start="2.323" data-duration="1.194" data-track-index="8" src="assets/audio/never_1.wav"></audio>
+      <audio id="vo2" class="clip" data-start="3.636" data-duration="3.702" data-track-index="8" src="assets/audio/carve_1.wav"></audio>
+      <audio id="vo3" class="clip" data-start="7.458" data-duration="3.183" data-track-index="8" src="assets/audio/balls_1.wav"></audio>
+      <audio id="vo4" class="clip" data-start="10.762" data-duration="2.559" data-track-index="8" src="assets/audio/size_1.wav"></audio>
+      <audio id="vo5" class="clip" data-start="13.44" data-duration="1.131" data-track-index="8" src="assets/audio/crack_1.wav"></audio>
+      <audio id="vo6" class="clip" data-start="14.691" data-duration="1.878" data-track-index="8" src="assets/audio/leave_1.wav"></audio>
+      <audio id="vo7" class="clip" data-start="16.689" data-duration="2.423" data-track-index="8" src="assets/audio/today_1.wav"></audio>
+      <audio id="vo8" class="clip" data-start="19.232" data-duration="1.941" data-track-index="8" src="assets/audio/ask_1.wav"></audio>
+      <audio id="bed" class="clip" data-start="0" data-duration="23.37" data-track-index="9" src="assets/audio/bed.wav"></audio>
+    </div>
+    <script>
+      window.TIMING = {"end": 23.37, "scenes": [{"id": "hook", "start": 0.1, "end": 2.203}, {"id": "never", "start": 2.323, "end": 3.516}, {"id": "carve", "start": 3.636, "end": 7.338}, {"id": "balls", "start": 7.458, "end": 10.642}, {"id": "size", "start": 10.762, "end": 13.32}, {"id": "crack", "start": 13.44, "end": 14.571}, {"id": "leave", "start": 14.691, "end": 16.569}, {"id": "today", "start": 16.689, "end": 19.112}, {"id": "ask", "start": 19.232, "end": 21.174}], "k": {"hook.thousand": 1.16, "never.never": 2.603, "carve.bedrock": 6.756, "balls.dropped": 9.518, "size.42": 10.762, "size.three": 11.862, "crack.cracked": 14.0, "today.still": 17.069, "ask.yes": 20.432, "end": 23.37, "hook": 0.1, "hook.end": 2.203, "never": 2.323, "never.end": 3.516, "carve": 3.636, "carve.end": 7.338, "balls": 7.458, "balls.end": 10.642, "size": 10.762, "size.end": 13.32, "crack": 13.44, "crack.end": 14.571, "leave": 14.691, "leave.end": 16.569, "today": 16.689, "today.end": 19.112, "ask": 19.232, "ask.end": 21.174}};
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const K = window.TIMING.k;
+      const CAPS = [[0.1, 0.54, "This stone"], [0.54, 1.04, "weighs over"], [1.04, 1.46, "a <b class=\"y\">thousand</b>"], [1.46, 2.25, "<b class=\"y\">tonnes.</b>"], [2.323, 2.603, "And it"], [2.603, 3.636, "<b class=\"y\">never</b> <b class=\"y\">moved.</b>"], [3.636, 4.216, "<b class=\"y\">Three</b> and"], [4.216, 4.396, "a <b class=\"y\">half</b>"], [4.396, 4.676, "<b class=\"y\">thousand</b>"], [4.676, 5.236, "years ago,"], [5.236, 5.396, "Egypt"], [5.396, 5.676, "started"], [5.676, 6.196, "carving it"], [6.196, 6.596, "straight out"], [6.596, 6.756, "of the"], [6.756, 7.458, "<b class=\"y\">bedrock.</b>"], [7.458, 8.338, "No <b class=\"y\">chisels.</b>"], [8.338, 8.678, "Just <b class=\"y\">balls</b>"], [8.678, 9.078, "of <b class=\"y\">harder</b>"], [9.078, 9.518, "stone,"], [9.518, 9.678, "<b class=\"y\">dropped</b>"], [9.678, 10.118, "again and"], [10.118, 10.762, "again."], [10.762, 11.202, "<b class=\"y\">Forty-two</b>"], [11.202, 11.862, "<b class=\"y\">metres</b> long."], [11.862, 12.222, "<b class=\"y\">Three</b> sides"], [12.222, 13.252, "almost <b class=\"y\">free.</b>"], [13.44, 13.74, "Then the"], [13.74, 14.0, "granite"], [14.0, 14.691, "<b class=\"y\">cracked.</b>"], [14.691, 14.991, "So they"], [14.991, 15.491, "<b class=\"y\">walked</b> <b class=\"y\">away,</b>"], [15.491, 15.731, "and left"], [15.731, 15.971, "it in"], [15.971, 16.689, "the ground."], [16.689, 17.209, "It's <b class=\"y\">still</b>"], [17.209, 18.109, "there today,"], [18.109, 18.209, "pounding"], [18.209, 18.729, "marks and"], [18.729, 19.232, "all."]];
+      const capEl = document.getElementById("cap"); let last = null; const clock = { t: 0 };
+      tl.to(clock, { t: 23.37, duration: 23.37, ease: "none", onUpdate: () => {
+        const t = clock.t, c = CAPS.find((x) => t >= x[0] && t < x[1]);
+        if (c !== last) { capEl.innerHTML = c ? `<span>${c[2]}</span>` : ""; last = c; const w = capEl.firstChild ? capEl.firstChild.offsetWidth : 0; capEl.dataset.fit = w > 860 ? 860 / w : 1; }
+        const k = c ? Math.min(1, (t - c[0]) / 0.12) : 1, e = 1 - (1 - k) * (1 - k); capEl.style.transform = `translateY(${(1 - e) * 14}px) scale(${(1.06 - 0.06 * e) * capEl.dataset.fit})`; capEl.style.opacity = 0.4 + 0.6 * e;
+      } }, 0);
+      document.querySelectorAll(".num").forEach((el) => { const a = parseFloat(el.dataset.start), b = a + parseFloat(el.dataset.duration);
+        tl.from(el, { scale: 0.3, opacity: 0, duration: 0.28, ease: "back.out(2.8)" }, a); tl.from(el.querySelector(".l"), { y: -30, opacity: 0, duration: 0.25, ease: "power2.out" }, a + 0.12);
+        tl.to(el, { scale: 0.85, opacity: 0, duration: 0.14, ease: "power2.in" }, b - 0.14); });
+      tl.from("#ask", { y: 90, opacity: 0, duration: 0.35, ease: "back.out(2)" }, K.ask);
+      tl.from("#ask .box", { scale: 0.5, duration: 0.3, ease: "back.out(3)" }, K.ask + 0.25);
+      tl.to("#ask .box", { scale: 1.06, duration: 0.25, ease: "sine.inOut", yoyo: true, repeat: 3 }, K["ask.yes"]);
+      tl.from("#brand .pill", { y: 120, opacity: 0, duration: 0.4, ease: "back.out(2)" }, 20.974);
+      tl.from("#brand .rock", { rotation: -200, scale: 0.3, duration: 0.5, ease: "back.out(2)" }, 21.074);
+      tl.from("#brand .sub", { opacity: 0, y: 20, duration: 0.3, ease: "power2.out" }, 21.324);
+      tl.to(["#brand", "#ask"], { opacity: 0, duration: 0.3, ease: "power1.in" }, 23.020);
+      // white flash as the granite cracks
+      tl.fromTo("#flash", { opacity: 0.45 }, { opacity: 0, duration: 0.22, immediateRender: false }, K["crack.cracked"]);
+      tl.set("#flash", { opacity: 0 }, 0);
+      tl.to({}, { duration: 0.01 }, 23.36);
+      window.__timelines["main"] = tl;
+    </script>
+    <script type="module" src="./assets/scenes.js"></script>
+  </body>
+</html>

@@ -1,0 +1,20 @@
+{
+ "title": "The Obelisk They Never Moved",
+ "voice": {
+  "engine": "voxcpm2",
+  "seed": 7,
+  "instruct": "A fast-talking, energetic American male storyteller in his thirties, deep baritone, conversational and excited like telling a friend a crazy true story, quick pace, no long pauses, punchy emphasis",
+  "post": "silenceremove=stop_periods=-1:stop_duration=0.22:stop_threshold=-38dB,atempo=1.06"
+ },
+ "scenes": [
+  {"id": "hook", "lines": ["This stone weighs over a thousand tonnes."]},
+  {"id": "never", "lines": ["And it never moved."]},
+  {"id": "carve", "lines": ["Three and a half thousand years ago, Egypt started carving it straight out of the bedrock."]},
+  {"id": "balls", "lines": ["No chisels. Just balls of harder stone, dropped again and again."]},
+  {"id": "size", "lines": ["Forty-two metres long. Three sides almost free."]},
+  {"id": "crack", "lines": ["Then the granite cracked."]},
+  {"id": "leave", "lines": ["So they walked away, and left it in the ground."]},
+  {"id": "today", "lines": ["It's still there today, pounding marks and all."]},
+  {"id": "ask", "lines": ["Would you have kept going? Comment yes or no."]}
+ ]
+}
