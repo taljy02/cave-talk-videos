@@ -67,7 +67,7 @@ const workers = [];
   workers.push({ p, ball, dust, x, side, ph: (i * 0.37) % 1, home: p.position.clone(), lifted: false });
 });
 const hero = workers[3]; // x = 20, north rim: the close-up worker
-const foreman = man({ skin: "#b07a4c", sash: "#d8b040", expr: "proud", pose: "point", mustache: true, hair: "#120c08" }, V(39.0, TOP, 0.3)); // our guide, on the obelisk near its tip
+const foreman = man({ skin: "#b07a4c", sash: "#d8b040", expr: "proud", pose: "point", mustache: true, hair: "#120c08" }, V(38.5, TOP, 0.5)); // our guide, on the obelisk near its tip
 const spotter = man({ skin: SKN[4], expr: "neutral" }, V(28.4, TOP, -0.5));
 const leftover = new THREE.Group(); scene.add(leftover);
 { const R = rng(21); for (let i = 0; i < 9; i++) { const b = new THREE.Mesh(new THREE.SphereGeometry(0.15, 12, 8), dioriteM); const x = 3 + R() * 30, s = R() > 0.5 ? 1 : -1; b.position.set(x, FLOOR + 0.15, s * (hw(x) + 0.55)); b.castShadow = true; leftover.add(b); } }
@@ -133,11 +133,11 @@ const S = [
   { a: K.balls, b: K["balls.dropped"], set: "B1" }, { a: K["balls.dropped"], b: K.size, set: "B2" }, { a: K.size, b: K["size.three"], set: "D1" }, { a: K["size.three"], b: K.crack, set: "D2" },
   { a: K.crack, b: K.leave, set: "C1" }, { a: K.leave, b: K.today, set: "L1" }, { a: K.today, b: K.ask, set: "Y1" }, { a: K.ask, b: END + 1, set: "A1" },
 ];
-const HOOK = [V(44.6, -0.6, 3.3), V(43.4, -0.55, 3.0)], HOOK_T = V(35, 1.6, 0.2);
+const HOOK = [V(45.2, 2.0, 4.2), V(44.3, 1.9, 3.7)], HOOK_T = V(38.0, 1.5, 0.3);
 function draw(t) {
   FX = camFx(t); const s = S.find((x) => t >= x.a && t < x.b) || S[S.length - 1]; const u = (a, b, e) => prog(t, a, b, e), k = u(s.a, s.b, ease.linear), ke = u(s.a, s.b, ease.out);
   crack.children.forEach((c, i) => (c.visible = t > K["crack.cracked"] - 0.15 + i * 0.05));
-  leftover.visible = s.set === "Y1"; foreman.position.set(39.0, TOP, 0.3); motes.visible = true; aperture = 0.0004;
+  leftover.visible = s.set === "Y1"; foreman.position.set(38.5, TOP, 0.5); motes.visible = true; aperture = 0.0004;
   const crew = [...workers.map((w) => w.p), foreman, spotter];
   switch (s.set) {
     case "H1": { // low at the tip: the foreman shows off the giant stone, the crew pounds behind him
@@ -164,7 +164,7 @@ function draw(t) {
       return null; }
     case "B2": { // "dropped again and again": over the rim, straight down into the trench as the balls land
       light([-0.65, 0.4, 0.55], 0xffc17a, 3.4, 0.0015); fitShadow(st, [21, 0, 3], 10); only(workers.map((w) => w.p)); pounding(t, true); aperture = 0.0008;
-      const z = hw(21) + 0.55; look(lerpV(V(23.2, 3.6, z + 3.2), V(22.9, 3.3, z + 2.9), ke), V(20.5, FLOOR + 0.3, z), 52, V(20.5, FLOOR, z));
+      const z = hw(17) + 0.55; look(lerpV(V(16.4, FLOOR + 0.9, z), V(16.9, FLOOR + 0.95, z), ke), V(26, FLOOR + 2.4, hw(26) + 0.55), 54, V(20, FLOOR + 1, z));
       return null; }
     case "D1": { // drone straight down, obelisk running up the screen, 42 m bar
       light([-0.6, 0.5, 0.5], 0xffd39a, 3.4, 0.0008); fitShadow(st, [21, 0, 0], 34); only(crew); pounding(t, true); idle(foreman, t, 1, "cheer", "proud"); aperture = 0.0001;
@@ -188,7 +188,7 @@ function draw(t) {
       return null; }
     case "Y1": { // match cut to the opening angle, midday light, nobody left, pounders still in the trench
       light([-0.35, 0.8, 0.35], 0xfff0d8, 3.1, 0.0012); fitShadow(st, [24, 0, 0], 30); only([]); pounding(t, false);
-      look(lerpV(HOOK[0], V(45.6, 1.4, 4.4), ke), HOOK_T, 48);
+      look(lerpV(HOOK[0], V(46.2, 2.5, 4.8), ke), HOOK_T, 48);
       return t > s.a + 0.35 ? "today" : null; }
     default: { // A1: back to the opening angle (loops to frame 1): the foreman asks you
       light([-0.75, 0.3, 0.6], 0xffb46b, 3.6, 0.0015); fitShadow(st, [30, 0, 0], 24); only(crew); pounding(t, true);
