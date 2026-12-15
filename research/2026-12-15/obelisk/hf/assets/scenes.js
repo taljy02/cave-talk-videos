@@ -193,7 +193,7 @@ function draw(t) {
     default: { // A1: back to the opening angle (loops to frame 1): the foreman asks you
       light([-0.75, 0.3, 0.6], 0xffb46b, 3.6, 0.0015); fitShadow(st, [30, 0, 0], 24); only(crew); pounding(t, true);
       idle(foreman, t, 1, t < K["ask.yes"] ? "shrug" : "hands", t < K["ask.yes"] ? "sly" : "smile");
-      look(lerpV(HOOK[1], HOOK[0], u(s.a, END, ease.inOut)), HOOK_T, 48, foreman.position.clone().add(V(0, 1.4, 0)));
+      look(lerpV(HOOK[1], HOOK[0], u(s.a, END, ease.inOut)), lerpV(HOOK_T, V(38.0, 2.5, 0.3), u(s.a, s.a + 0.6, ease.inOut)), 48, foreman.position.clone().add(V(0, 1.4, 0)));
       return null; }
   }
 }
