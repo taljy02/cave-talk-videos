@@ -26,7 +26,8 @@ let lookNow = null; const glowMats = [];
 function setLook(n) { if (lookNow === n) return; lookNow = n; const L = LOOKS[n];
   st.setSun(L.sun, { color: L.key, intensity: L.keyI }); hemi.color.set(L.hs); hemi.groundColor.set(L.hg); hemi.intensity = L.hi;
   sky.top.value.set(L.top); sky.bot.value.set(L.bot); sky.warm.value = L.warm; scene.fog.color.set(L.fog); scene.fog.density = L.fd; renderer.toneMappingExposure = L.exp;
-  glowMats.forEach((m) => (m.emissiveIntensity = L.glow)); }
+  glowMats.forEach((m) => (m.emissiveIntensity = L.glow));
+  const F = LOOKFX[n]; cloudM.color.set(F[0]); cloudM.opacity = F[1]; motes.visible = F[2]; stars.visible = moonS.visible = n === "night"; hillM.color.set(n === "night" ? 0x1c2638 : 0x56704c); }
 
 // ---------------- helpers ----------------
 const put = async (n, p, s = 1, r = 0, dir = "m") => { const m = await loadModel(`./assets/${dir}/${n}.gltf`); m.position.copy(p); m.scale.setScalar(s); m.rotation.y = r; scene.add(m); return m; };
@@ -200,6 +201,45 @@ const giD = person("gi", { pose: "shrug", expr: "surprise", facing: -1 }, V(D.x 
 const sentry = person("sentry", { pose: "stand", expr: "neutral" }, V(D.x + 39.4, 0, D.z - 17.9));
 for (let i = 0; i < 4; i++) { const t = sherman(); t.position.set(D.x - 14 + i * 8, 0, D.z - 16 - (i % 2) * 5); t.rotation.y = -0.4; scene.add(t); }
 
+// ================= depth & detail (2026-12-15 polish pass) =================
+const cvTex = (w, h, fn) => { const c = document.createElement("canvas"); c.width = w; c.height = h; fn(c.getContext("2d"), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
+const softDot = cvTex(64, 64, (x) => { const g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, "rgba(255,255,255,1)"); g.addColorStop(1, "rgba(255,255,255,0)"); x.fillStyle = g; x.fillRect(0, 0, 64, 64); });
+// sky: soft clouds around every outdoor set (tinted per look), distant hills in the haze, stars + moon at night
+const cloudT = cvTex(512, 200, (x) => { const RR = rng(8); for (let i = 0; i < 26; i++) { const cx = 70 + RR() * 372, cy = 120 - RR() * 50 * Math.sin((cx / 512) * Math.PI), r = 30 + RR() * 45; const g = x.createRadialGradient(cx, cy, 0, cx, cy, r); g.addColorStop(0, "rgba(255,255,255,0.85)"); g.addColorStop(1, "rgba(255,255,255,0)"); x.fillStyle = g; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.fill(); } });
+const cloudM = new THREE.SpriteMaterial({ map: cloudT, transparent: true, depthWrite: false, fog: false });
+const RC = rng(21);
+for (const c of [A, C, D]) for (let i = 0; i < 11; i++) { const a = (i / 11) * Math.PI * 2 + RC() * 0.4, r = 280 + RC() * 160, s = new THREE.Sprite(cloudM); s.position.set(c.x + Math.cos(a) * r, 45 + RC() * 85, c.z + Math.sin(a) * r); const w = 140 + RC() * 120; s.scale.set(w, w * 0.39, 1); scene.add(s); }
+const hillM = new THREE.MeshStandardMaterial({ color: 0x4f6a48, roughness: 1, flatShading: true });
+for (const c of [A, C, D]) for (let i = 0; i < 26; i++) { const a = (i / 26) * Math.PI * 2 + RC() * 0.2, r = 105 + RC() * 25, h = new THREE.Mesh(new THREE.ConeGeometry(28 + RC() * 22, 10 + RC() * 14, 9, 1), hillM); h.scale.z = 0.6 + RC() * 0.5; h.position.set(c.x + Math.cos(a) * r, 2, c.z + Math.sin(a) * r); h.rotation.y = RC() * 6; scene.add(h); }
+const stars = (() => { const n = 700, p = new Float32Array(n * 3), RS = rng(5); for (let i = 0; i < n; i++) { const u = RS() * Math.PI * 2, v = 0.06 + RS() * 0.94; const y = v, q = Math.sqrt(1 - y * y); p.set([Math.cos(u) * q * 1500, y * 1500, Math.sin(u) * q * 1500], i * 3); }
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(p, 3)); const s = new THREE.Points(g, new THREE.PointsMaterial({ map: softDot, color: 0xdfe8ff, size: 7, sizeAttenuation: false, transparent: true, depthWrite: false, fog: false })); scene.add(s); return s; })();
+const moonS = new THREE.Sprite(new THREE.SpriteMaterial({ map: cvTex(256, 256, (x) => { const g = x.createRadialGradient(128, 128, 30, 128, 128, 128); g.addColorStop(0, "rgba(220,230,255,0.55)"); g.addColorStop(1, "rgba(220,230,255,0)"); x.fillStyle = g; x.fillRect(0, 0, 256, 256); x.fillStyle = "#f4f1e4"; x.beginPath(); x.arc(128, 128, 34, 0, 7); x.fill(); x.fillStyle = "rgba(170,170,160,0.5)"; [[116, 118, 8], [140, 136, 6], [124, 144, 5]].forEach(([a, b, r]) => { x.beginPath(); x.arc(a, b, r, 0, 7); x.fill(); }); }), transparent: true, depthWrite: false, fog: false }));
+moonS.position.set(D.x + 212, 175, D.z - 300); moonS.scale.set(120, 120, 1); scene.add(moonS);
+// floating dust in the light: soft motes that ride along with the camera (warm by day and in the lamp, off at night)
+const motes = (() => { const n = 110, RM = rng(9), base = new Float32Array(n * 3); for (let i = 0; i < n * 3; i++) base[i] = RM();
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(n * 3), 3));
+  const m = new THREE.Points(g, new THREE.PointsMaterial({ map: softDot, color: 0xffe2b0, size: 0.035, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false, fog: false })); m.frustumCulled = false; m.userData.base = base; scene.add(m); return m; })();
+function moveMotes(t, box) { const p = motes.geometry.attributes.position, b = motes.userData.base, f = new THREE.Vector3(); camera.getWorldDirection(f); const c = camera.position.clone().addScaledVector(f, box * 0.55);
+  for (let i = 0; i < p.count; i++) { const w = (v, d) => (((v + d) % 1) + 1) % 1 - 0.5; p.setXYZ(i, c.x + w(b[i * 3], t * 0.012) * box, c.y + w(b[i * 3 + 1], t * 0.02 + Math.sin(t * 0.7 + i) * 0.01) * box * 0.6, c.z + w(b[i * 3 + 2], t * 0.008) * box); } p.needsUpdate = true; }
+// war room walls: a wall map, a morale poster, a ticking clock, a filing cabinet; markers, pencil and ruler on the table map
+{ const wallMap = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 1.12), new THREE.MeshStandardMaterial({ map: mapTex(true), roughness: 0.9 })); wallMap.position.set(-1.15, 2.6, -3.17); roomG.add(wallMap);
+  const frame = new THREE.Mesh(new THREE.BoxGeometry(1.72, 1.24, 0.03), new THREE.MeshStandardMaterial({ color: 0x3a2a1a, roughness: 0.7 })); frame.position.set(-1.15, 2.6, -3.19); roomG.add(frame);
+  const poster = new THREE.Mesh(new THREE.PlaneGeometry(0.72, 1.0), new THREE.MeshStandardMaterial({ roughness: 0.9, map: cvTex(360, 500, (x) => { x.fillStyle = "#e9dcb8"; x.fillRect(0, 0, 360, 500); x.fillStyle = "#a8322a"; x.fillRect(0, 0, 360, 120); x.fillStyle = "#f4ead0"; x.font = "bold 54px Georgia"; x.textAlign = "center"; x.fillText("SHH!", 180, 82);
+    x.fillStyle = "#2b3a4a"; x.beginPath(); x.ellipse(180, 270, 85, 95, 0, 0, 7); x.fill(); x.fillStyle = "#e9dcb8"; x.fillRect(165, 190, 30, 110); x.fillStyle = "#1f2a24"; x.font = "bold 40px Georgia"; x.fillText("THE ENEMY", 180, 420); x.fillText("IS LISTENING", 180, 468); }) }));
+  poster.position.set(0.75, 2.5, -3.17); poster.rotation.z = 0.03; roomG.add(poster);
+  const clk = new THREE.Mesh(new THREE.CircleGeometry(0.24, 40), new THREE.MeshStandardMaterial({ roughness: 0.6, map: cvTex(200, 200, (x) => { x.fillStyle = "#f2ead6"; x.beginPath(); x.arc(100, 100, 96, 0, 7); x.fill(); x.lineWidth = 8; x.strokeStyle = "#2a2018"; x.stroke(); x.fillStyle = "#2a2018"; for (let i = 0; i < 12; i++) { const a = (i / 12) * Math.PI * 2; x.fillRect(100 + Math.cos(a) * 78 - 3, 100 + Math.sin(a) * 78 - 3, 6, 6); } }) }));
+  clk.position.set(0.75, 3.55, -3.16); roomG.add(clk);
+  const hand = (l, w) => { const g = new THREE.Group(); const m = new THREE.Mesh(new THREE.BoxGeometry(w, l, 0.01), new THREE.MeshStandardMaterial({ color: 0x1a1410 })); m.position.y = l / 2; g.add(m); g.position.set(0.75, 3.55, -3.15); roomG.add(g); return g; };
+  const hh = hand(0.12, 0.025), mh = hand(0.18, 0.018); hh.rotation.z = -2.1; mh.rotation.z = -0.6; roomG.userData.sec = hand(0.2, 0.008);
+  const cab = new THREE.Mesh(new THREE.BoxGeometry(0.8, 1.4, 0.6), new THREE.MeshStandardMaterial({ color: 0x55604a, roughness: 0.5, metalness: 0.4 })); cab.position.set(-2.7, 0.7, -2.8); cab.castShadow = true; roomG.add(cab);
+  const MK = rng(41); for (let i = 0; i < 7; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.04, 0.05), new THREE.MeshStandardMaterial({ color: i < 4 ? 0x2a5aa8 : 0xb8322a, roughness: 0.5 })); b.position.set(B.x - 0.55 + MK() * 0.8, 1.29, B.z - 0.3 + MK() * 0.6); b.rotation.y = MK() * 3; b.castShadow = true; scene.add(b); mapN.userData.marks = (mapN.userData.marks || []).concat(b); }
+  const pencil = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.22, 6), new THREE.MeshStandardMaterial({ color: 0xe8b830 })); pencil.rotation.set(Math.PI / 2, 0, 0.9); pencil.position.set(B.x + 0.75, 1.282, B.z + 0.45); pencil.castShadow = true; scene.add(pencil);
+  const ruler = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.006, 0.05), new THREE.MeshStandardMaterial({ color: 0xc8a870, roughness: 0.7 })); ruler.rotation.y = -0.3; ruler.position.set(B.x - 0.45, 1.276, B.z + 0.5); ruler.castShadow = true; scene.add(ruler); }
+// village background: soldiers walking across behind the action
+const walkers = [0, 6.5, 12].map((o, i) => { const p = person(i % 2 ? "gi2" : "gi", { pose: "stand", expr: "neutral" }, V(C.x - 22 + o, 0, C.z - 7 - i * 0.8)); p.userData.o = o; return p; });
+function walkers_(t) { walkers.forEach((p, i) => { p.position.set(C.x - 22 + p.userData.o + t * 1.1, 0, C.z - 7 - i * 0.8); walk(p, t, i + 20, p.position.clone()); }); return walkers; }
+const LOOKFX = { dawn: [0xffd2b0, 0.85, true], morning: [0xffffff, 0.9, true], day: [0xffffff, 0.9, false], room: [0xffffff, 0, true], night: [0x50648c, 0.55, false], sunset: [0xffb487, 0.9, true] };
+
 // models (await before the first frame)
 const loads = [
   trees(14, -30, 30, -40, -18, 1.6), tufts(34, V(-0.3, 0, 1.8), 9, 5, 0.32, [[-1.6, 4.2, 1.6]]), put("Rock_Medium_1", V(2.6, 0, 2.4), 0.6, 1),
@@ -219,10 +259,16 @@ post(st, { bloom: 0.35, bloomThreshold: 0.9, dof: { focus: 5, aperture: 0.0009, 
 const clamp = (x) => Math.min(1, Math.max(0, x));
 const prog = (t, a, b, e = ease.inOut) => e(clamp((t - a) / (b - a)));
 const lerpV = (a, b, k) => a.clone().lerp(b, k);
-let aperture = 0.0009;
+let aperture = 0.0009, NOW = 0, FX = { yaw: 0, blur: 0, z: 0 };
+// whip-pan on every change of location (blur is applied to the canvas in boot), zoom punch on the key words
+const PUNCH = ["hook.rubber", "fool.1944", "plan.fake", "village.eleven", "sound.blasted", "sound.fifteen", "shows.twenty", "secret.secret", "ask.ghost"].map((k) => K[k]);
+function camFx(t) { let yaw = 0, blur = 0, z = 0;
+  SETCH.forEach((c, i) => { const d = t - c, sg = i % 2 ? 1 : -1; if (d >= -0.12 && d < 0) { const q = (d + 0.12) / 0.12; yaw = sg * 0.5 * q * q; } else if (d >= 0 && d < 0.16) { const q = 1 - d / 0.16; yaw = -sg * 0.5 * q * q; } if (Math.abs(d) < 0.14) blur = Math.max(blur, 34 * (1 - Math.abs(d) / 0.14)); });
+  PUNCH.forEach((p) => { const d = t - p; if (d >= 0 && d < 0.5) z = Math.max(z, d < 0.05 ? d / 0.05 : Math.pow(1 - (d - 0.05) / 0.45, 2)); });
+  return { yaw, blur, z }; }
 function look(pos, tgt, fov, focusAt, shake = 0, t = 0) {
   const s = shake ? V(Math.sin(t * 37) * shake, Math.sin(t * 41 + 1) * shake, 0) : V(0, 0, 0);
-  camera.position.copy(pos).add(s); camera.lookAt(tgt); camera.fov = fov; camera.near = 0.05; camera.updateProjectionMatrix();
+  camera.position.copy(pos).add(s); camera.lookAt(tgt); camera.rotateY(FX.yaw); camera.rotateZ(FX.yaw * 0.2); camera.fov = fov * (1 - 0.07 * FX.z); camera.near = 0.05; camera.updateProjectionMatrix();
   if (st.dof) { st.dof.uniforms.focus.value = camera.position.distanceTo(focusAt || tgt); st.dof.uniforms.aperture.value = aperture; }
 }
 const blinkAt = (t, seed) => { const p = (t + seed * 1.37) % 3.1; return p < 0.12 ? Math.sin((p / 0.12) * Math.PI) : 0; };
@@ -241,8 +287,9 @@ const S = [
   { a: K.shows, b: K["shows.shows"], set: "B3" }, { a: K["shows.shows"], b: K.secret, set: "A6" }, { a: K.secret, b: K.ask, set: "B4" }, { a: K.ask, b: END + 1, set: "A7" },
 ];
 window.SHOTS = S.map((s) => [s.a, s.set]);
+const SETCH = S.slice(1).filter((s, i) => s.set[0] !== S[i].set[0]).map((s) => s.a);
 function draw(t) {
-  const s = S.find((x) => t >= x.a && t < x.b) || S[S.length - 1]; const u = (a, b, e) => prog(t, a, b, e), k = u(s.a, s.b, ease.linear), ke = u(s.a, s.b, ease.out);
+  NOW = t; FX = camFx(t); const s = S.find((x) => t >= x.a && t < x.b) || S[S.length - 1]; const u = (a, b, e) => prog(t, a, b, e), k = u(s.a, s.b, ease.linear), ke = u(s.a, s.b, ease.out);
   // defaults each frame
   hero.userData.inflate(1); hero.position.y = 0; brush.visible = false; mapE.visible = false; mapN.visible = true; folder.visible = false; stampMark.visible = false; stamp.visible = false;
   pins.forEach((p) => (p.visible = false)); artie.position.set(-0.7, 0, 1.4); hero.userData.star.scale.setScalar(1); hero.userData.ring.scale.setScalar(1); decoy.scale.set(1, 1, 1); dropNet.position.y = 0; dropNet.scale.set(1, 1, 1); dropNet.visible = true; headB.visible = true;
@@ -264,7 +311,7 @@ function draw(t) {
       return null; }
     case "A3": { // wide dawn, tracking left: proud salute next to the full tank
       setLook("dawn"); only([artie]); artie.position.y = 0; idle(artie, t, 1, "salute", "proud"); fitShadow(st, [0, 0, 0], 12);
-      look(lerpV(V(3.2, 1.3, 7.4), V(1.2, 1.3, 7.8), k), lerpV(V(0.0, 1.9, -0.2), V(-0.4, 1.9, -0.2), k), 52, artie.position.clone().add(V(0, 1.2, 0)));
+      const an = 0.42 - 0.5 * ke; look(V(Math.sin(an) * 7.8, 1.3 + 0.5 * ke, Math.cos(an) * 7.8), V(-0.2, 1.9, -0.2), 52, artie.position.clone().add(V(0, 1.2, 0)));
       return null; }
     case "A4": { // "fool the German army": push-in on his sly wink
       setLook("dawn"); only([artie]); fitShadow(st, [0, 0, 0], 8);
@@ -278,7 +325,7 @@ function draw(t) {
     case "B2": { // "Fake an entire army.": medium on the major (shock) and the sergeant (sly)
       setLook("room"); only([major, sarge]); fitShadow(st, [B.x, 0, B.z], 5);
       idle(major, t, 2, t < s.a + 0.6 ? "think" : "shrug", t < s.a + 0.6 ? "worried" : "surprise"); idle(sarge, t, 3, "point", "sly");
-      look(lerpV(V(B.x + 0.25, 1.62, B.z + 3.6), V(B.x + 0.2, 1.6, B.z + 3.1), ke), V(B.x, 1.4, B.z - 0.8), 54, V(B.x, 1.6, B.z - 0.95));
+      look(lerpV(V(B.x + 0.9, 1.62, B.z + 3.6), V(B.x - 0.3, 1.6, B.z + 3.1), ke), V(B.x, 1.4, B.z - 0.8), 54, V(B.x, 1.6, B.z - 0.95));
       aperture = 0.0016; return null; }
     case "A5": { // "artists": Artie paints the white star on the tank
       setLook("morning"); only([artie]); fitShadow(st, [C.x + 3, 0, C.z + 5], 9); brush.visible = true; dropNet.visible = false;
@@ -287,19 +334,19 @@ function draw(t) {
       look(lerpV(V(C.x - 0.6, 2.3, C.z + 9.0), V(C.x - 0.2, 2.4, C.z + 8.3), ke), V(C.x + 3.0, 2.4, C.z + 5.2), 52, artie.position.clone().add(V(0, 1.0, 0)));
       return null; }
     case "C1": { // "actors": the GIs strike a theatrical pose
-      setLook("morning"); only([carriers[1], carriers[2]]); fitShadow(st, [C.x - 6, 0, C.z + 3], 8);
+      setLook("morning"); only([carriers[1], carriers[2], ...walkers_(t)]); fitShadow(st, [C.x - 6, 0, C.z + 3], 8);
       carriers[1].position.set(C.x - 6.55, 0, C.z + 3.4); carriers[2].position.set(C.x - 5.45, 0, C.z + 3.1);
       idle(carriers[1], t, 4, "cheer", "grin"); idle(carriers[2], t, 5, "pointUp", "proud");
-      look(lerpV(V(C.x - 6, 1.5, C.z + 8.5), V(C.x - 6, 1.55, C.z + 7.6), ke), V(C.x - 6, 1.5, C.z + 2.5), 46);
+      look(lerpV(V(C.x - 6, 1.4, C.z + 9.5), V(C.x - 6, 1.6, C.z + 7.2), ke), V(C.x - 6, 1.5, C.z + 2.5), 46);
       return null; }
     case "C2": { // "set designers": two men drop the camouflage net over a tank
-      setLook("morning"); only(netMen); fitShadow(st, [C.x + 4, 0, C.z + 4], 10);
+      setLook("morning"); only([...netMen, ...walkers_(t)]); fitShadow(st, [C.x + 4, 0, C.z + 4], 10);
       const d = u(s.a, s.a + 0.7, ease.out); dropNet.position.y = (1 - d) * 3.5; dropNet.scale.set(1, 1, 1 + (1 - d) * 0.3);
       netMen.forEach((p, i) => idle(p, t, 6 + i, d < 1 ? "carry" : "cheer", d < 1 ? "focus" : "grin"));
       look(lerpV(V(C.x - 4, 2.2, C.z + 14), V(C.x - 3, 2.6, C.z + 13), ke), V(C.x + 4, 1.6, C.z + 4), 52);
       return null; }
     case "C3": { // "Eleven hundred men": crane up over the tank park and the village
-      setLook("morning"); only([carriers[0], carriers[1], carriers[2], carriers[3], peeker, decoyPumper]); fitShadow(st, [C.x, 0, C.z - 10], 34);
+      setLook("morning"); only([carriers[0], carriers[1], carriers[2], carriers[3], peeker, decoyPumper, ...walkers_(t)]); fitShadow(st, [C.x, 0, C.z - 10], 34);
       carriers.forEach((p, i) => idle(p, t, i, "stand", "smile"));
       look(lerpV(V(C.x + 18, 3, C.z + 20), V(C.x + 22, 16, C.z + 26), ke), V(C.x + 4, 1, C.z - 14), 54, V(C.x + 4, 1, C.z - 10));
       aperture = 0.0003; return null; }
@@ -310,16 +357,16 @@ function draw(t) {
       look(V(C.x - 3.5, 1.2, z0 + 9.5), V(C.x - 6, 1.9, z0), 50, V(C.x - 6, 1.5, z0 + 1));
       return null; }
     case "C5": { // "fake trucks": a rubber truck swelling up
-      setLook("morning"); only([decoyPumper]); fitShadow(st, [C.x - 12, 0, C.z + 2], 9);
+      setLook("morning"); only([decoyPumper, ...walkers_(t)]); fitShadow(st, [C.x - 12, 0, C.z + 2], 9);
       const pumpPh = (Math.sin(t * 9) + 1) / 2; setPuppet(decoyPumper, { blend: ["pump", "hands", pumpPh], expr: "focus", blink: blinkAt(t, 7) });
       decoy.scale.set(1, 0.35 + 0.65 * u(s.a, s.b - 0.2, ease.out), 1);
       look(lerpV(V(C.x - 17.5, 1.6, C.z + 10.5), V(C.x - 16.6, 1.7, C.z + 9.6), ke), V(C.x - 11, 1.4, C.z + 2.8), 54, V(C.x - 9.6, 1.3, C.z + 4.6));
       return null; }
     case "C6": { // "fake laundry on the line": clothes flap, the sergeant peeks out
-      setLook("morning"); only([peeker]); fitShadow(st, [C.x + 10, 0, C.z + 10], 7);
+      setLook("morning"); only([peeker, ...walkers_(t)]); fitShadow(st, [C.x + 10, 0, C.z + 10], 7);
       clothes.forEach((m, i) => { const p = m.geometry.attributes.position, b0 = m.userData.base; for (let v = 0; v < p.count; v++) { const x = b0[v * 3], y = b0[v * 3 + 1]; p.setZ(v, Math.sin(x * 3 + t * 6 + i) * 0.08 * (0.45 - y)); } p.needsUpdate = true; m.geometry.computeVertexNormals(); });
       const peek = u(s.a + 0.3, s.a + 0.8, ease.out); peeker.position.set(C.x + 10.6 - 1.0 * peek, 0, C.z + 9.3); idle(peeker, t, 8, "stand", peek > 0.5 ? "sly" : "neutral");
-      look(lerpV(V(C.x + 7.5, 1.6, C.z + 15.5), V(C.x + 7.8, 1.65, C.z + 14.6), ke), V(C.x + 10, 1.6, C.z + 10), 46, V(C.x + 10, 1.6, C.z + 10));
+      look(lerpV(V(C.x + 6.5, 1.6, C.z + 15.5), V(C.x + 8.3, 1.65, C.z + 14.4), ke), V(C.x + 10, 1.6, C.z + 10), 46, V(C.x + 10, 1.6, C.z + 10));
       return null; }
     case "D1": { // "At night, giant speakers": low dolly past the horns
       setLook("night"); only([sparks, giD]); fitShadow(st, [D.x, 0, D.z], 10); dials.forEach((d) => (d.material.emissiveIntensity = 2));
@@ -352,7 +399,7 @@ function draw(t) {
     case "A6": { // "shows": the crew takes a bow at sunset like a stage act
       setLook("sunset"); only([artie, ...crewA]); fitShadow(st, [0, 0, 0], 12); [artie, ...crewA].forEach((p, i) => p.position.set(-1.8 + i * 1.2, 0, 1.6 - Math.abs(i - 1.5) * 0.25));
       const bow = Math.max(0, Math.sin(clamp((t - s.a - 0.2) / 1.2) * Math.PI)); [artie, ...crewA].forEach((p, i) => { setPuppet(p, { blend: ["cheer", "salute", bow], expr: bow > 0.3 ? "proud" : "grin", blink: blinkAt(t, i) }); p.userData.hips.rotation.z = -bow * 0.12; });
-      look(lerpV(V(0.0, 1.4, 10.6), V(0.0, 1.45, 9.6), ke), V(0.0, 1.8, 0.5), 50, V(0.0, 1.5, 1.5));
+      look(lerpV(V(0.0, 1.3, 10.8), V(0.0, 1.6, 9.0), ke), V(0.0, 1.8, 0.5), 50, V(0.0, 1.5, 1.5));
       return null; }
     case "B4": { // "secret for fifty years": the SECRET stamp slams onto the folder
       setLook("room"); only([]); fitShadow(st, [B.x, 0, B.z], 5); shade.visible = bulb.visible = false; lampKey.intensity = 4; folder.visible = true; stamp.visible = true;
@@ -368,5 +415,9 @@ function draw(t) {
       return null; }
   }
 }
-boot(st, (t) => { const r = draw(t); people.forEach((p) => { if (p.visible) p.userData.faceCam(camera); p.userData.blob.position.set(p.position.x, 0.03, p.position.z); }); return r; });
+const BASEF = getComputedStyle(cv).filter;
+boot(st, (t) => { const r = draw(t); roomG.userData.sec.rotation.z = -Math.floor(t) * Math.PI / 30; mapN.userData.marks.forEach((b) => (b.visible = mapN.visible && !folder.visible));
+  if (motes.visible) moveMotes(t, lookNow === "room" ? 2.5 : 5); cv.style.filter = FX.blur > 0.5 ? `url(#whip) ${BASEF}` : BASEF; document.getElementById("wb")?.setAttribute("stdDeviation", `${FX.blur.toFixed(1)} 0`);
+  people.forEach((p, i) => { if (p.visible) { p.userData.rig.rotation.z = Math.sin(t * 1.6 + i * 1.1) * 0.022; p.userData.headCard.rotation.z = Math.sin(t * 2.4 + i * 0.7) * 0.045; } });
+  people.forEach((p) => { if (p.visible) p.userData.faceCam(camera); p.userData.blob.position.set(p.position.x, 0.03, p.position.z); }); return r; });
 ready();

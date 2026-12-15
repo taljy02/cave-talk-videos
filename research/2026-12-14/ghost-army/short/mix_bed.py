@@ -12,7 +12,16 @@ add("boing", K["hook.rubber"], -3); add("squeak", K["hook.rubber"] + 0.25, -8)
 # whoosh on every shot cut (scenes.js cuts on these anchors)
 cuts = ["fool", "fool.fool", "plan", "plan.fake", "artists", "artists.actors", "artists.set", "village", "village.inflatable", "village.trucks",
         "village.laundry", "sound", "sound.speakers", "sound.fifteen", "recon", "shows", "shows.shows", "secret", "ask"]
-for c in cuts: add("whoosh", K[c] - 0.12, -13)
+SETCH = ["plan", "artists", "artists.actors", "sound", "recon", "shows", "shows.shows", "secret", "ask"]  # location changes = whip pans in scenes.js
+for c in cuts: add("whoosh", K[c] - 0.12, -13) if c not in SETCH else add("amb_fast_whip_swoosh", K[c] - 0.1, -6)
+for c in ["hook.rubber", "fool.1944", "plan.fake", "village.eleven", "sound.blasted", "sound.fifteen", "shows.twenty", "secret.secret", "ask.ghost"]: add("amb_soft_low_thump", K[c], -10)  # zoom punches
+# quiet room tone per location: birds + wind outside by day, a ticking clock in the war room (night keeps its crickets)
+for a, b in [(0, K["plan"]), (K["artists"], K["sound"]), (K["recon"], K["shows"]), (K["shows.shows"], K["secret"]), (K["ask"], END)]:
+    d = b - a; add("amb_morning_birds_chirping", a, -9, f",atrim=start={a % 15}:duration={d},asetpts=PTS-STARTPTS,afade=t=in:d=0.08,afade=t=out:st={d - 0.1}:d=0.1")
+    add("amb_gentle_wind_outdoors", a, -12, f",aloop=loop=2:size=576000,atrim=start={a % 10}:duration={d},asetpts=PTS-STARTPTS,afade=t=in:d=0.08,afade=t=out:st={d - 0.1}:d=0.1")
+for a, b in [(K["plan"], K["artists"]), (K["shows"], K["shows.shows"]), (K["secret"], K["ask"])]:
+    x = float(int(a) + 1)
+    while x < b: add("amb_clock_ticking", x, -16); x += 1
 # cards: typewriter clack + ding
 for c, w in [("fool.1944", 0.35), ("village.eleven", 0.35), ("sound.fifteen", 0.3), ("shows.twenty", 0.3), ("secret.fifty", 0.3)]:
     add("type", K[c], -15, f",atrim=duration={w}"); add("ding", K[c] + w, -17, ",atrim=duration=0.8,afade=t=out:st=0.5:d=0.3")

@@ -44,7 +44,7 @@ def ts(x): h, r = divmod(x, 3600); m, s = divmod(r, 60); return f"{int(h):02d}:{
 (HERE / "subtitles.srt").write_text("\n".join(f"{i + 1}\n{ts(l['start'])} --> {ts(l['start'] + l['dur'])}\n{l['text']}\n" for i, l in enumerate(lines)))
 
 SCALE = 0.5 if HALF else 1.0; Wd, Ht = int(1080 * SCALE), int(1920 * SCALE)
-def card(id_, big, small, start, end, top=380, size=170):
+def card(id_, big, small, start, end, top=300, size=170):
     return f'      <div id="{id_}" class="num clip" data-start="{start:.3f}" data-duration="{end - start:.3f}" data-track-index="4" style="top:{top}px"><span class="n" style="font-size:{size}px">{big}</span><span class="l">{small}</span></div>'
 cards = "\n".join([
     card("c-1944", "1944", "NORMANDY, FRANCE", K["fool.1944"] - 0.05, SC["fool"]["end"]),
@@ -70,13 +70,13 @@ html = f"""<!doctype html>
       #gl {{ position: absolute; inset: 0; width: {Wd}px; height: {Ht}px; filter: contrast(1.06) saturate(1.04); }}
       .tone {{ position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(0,80,100,0.14), rgba(0,50,70,0.08)); mix-blend-mode: soft-light; }}
       .vig {{ position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 85% 70% at 50% 48%, rgba(0,0,0,0) 58%, rgba(0,0,0,0.42) 100%); }}
-      #cap {{ position: absolute; left: 130px; right: 230px; top: 1330px; text-align: center; font-family: var(--font); font-weight: 900; font-size: 92px; line-height: 1.05; color: #fff;
+      #cap {{ position: absolute; left: 60px; right: 60px; top: 1330px; white-space: nowrap; transform-origin: 50% 50%; text-align: center; font-family: var(--font); font-weight: 900; font-size: 92px; line-height: 1.05; color: #fff;
              -webkit-text-stroke: 13px var(--ink); paint-order: stroke fill; text-shadow: 0 9px 0 rgba(0,0,0,0.45); text-transform: lowercase; }}
       #cap .y {{ color: var(--gold); font-weight: inherit; }}
       .num {{ position: absolute; left: 0; right: 0; text-align: center; font-family: var(--font); font-weight: 900; line-height: 1; }}
       .num .n {{ display: block; color: var(--gold); -webkit-text-stroke: 16px var(--ink); paint-order: stroke fill; text-shadow: 0 10px 0 rgba(0,0,0,0.4); }}
-      .num .l {{ display: block; margin-top: 8px; font-size: 40px; letter-spacing: 3px; color: #fff; -webkit-text-stroke: 9px var(--ink); paint-order: stroke fill; }}
-      #ask {{ position: absolute; left: 130px; right: 230px; top: 300px; text-align: center; font-family: var(--font); font-weight: 900; }}
+      .num .l {{ display: inline-block; margin-top: 14px; padding: 10px 24px; border-radius: 14px; background: rgba(18,12,8,0.82); font-size: 38px; letter-spacing: 3px; color: #fff; }}
+      #ask {{ position: absolute; left: 60px; right: 60px; top: 300px; text-align: center; font-family: var(--font); font-weight: 900; }}
       #ask .q {{ font-size: 60px; color: #fff; -webkit-text-stroke: 10px var(--ink); paint-order: stroke fill; line-height: 1.1; margin-bottom: 22px; }}
       #ask .box {{ display: inline-block; background: #fff; border-radius: 22px; padding: 16px 34px; font-size: 70px; color: var(--ink); border: 7px solid var(--ink); box-shadow: 0 10px 0 var(--ink); }}
       #ask .box b {{ color: #c0392b; }}
@@ -98,6 +98,7 @@ html = f"""<!doctype html>
         <div id="ask" class="clip" data-start="{K['ask'] - 0.1:.3f}" data-duration="{END - K['ask'] + 0.1:.3f}" data-track-index="5"><div class="q">NEVER HEARD OF THIS?</div><div class="box">Comment <b>GHOST</b> 👻</div></div>
       </div>
       <div id="flash"></div>
+      <svg width="0" height="0" style="position:absolute"><filter id="whip" x="-5%" y="0" width="110%" height="100%" color-interpolation-filters="sRGB"><feGaussianBlur id="wb" stdDeviation="0 0" edgeMode="duplicate" /></filter></svg>
 {voices}
       <audio id="bed" class="clip" data-start="0" data-duration="{END}" data-track-index="9" src="assets/audio/bed.wav"></audio>
     </div>
@@ -110,10 +111,12 @@ html = f"""<!doctype html>
       const capEl = document.getElementById("cap"); let last = null; const clock = {{ t: 0 }};
       tl.to(clock, {{ t: {END}, duration: {END}, ease: "none", onUpdate: () => {{
         const t = clock.t, c = CAPS.find((x) => t >= x[0] && t < x[1]);
-        if (c !== last) {{ capEl.innerHTML = c ? c[2] : ""; last = c; }}
-        const k = c ? Math.min(1, (t - c[0]) / 0.1) : 1; capEl.style.transform = `scale(${{1.14 - 0.14 * k}})`;
+        if (c !== last) {{ capEl.innerHTML = c ? `<span>${{c[2]}}</span>` : ""; last = c; const w = capEl.firstChild ? capEl.firstChild.offsetWidth : 0; capEl.dataset.fit = w > 860 ? 860 / w : 1; }}
+        const k = c ? Math.min(1, (t - c[0]) / 0.1) : 1; capEl.style.transform = `scale(${{(1.14 - 0.14 * k) * capEl.dataset.fit}})`;
       }} }}, 0);
-      document.querySelectorAll(".num").forEach((el) => tl.from(el, {{ scale: 0.3, opacity: 0, duration: 0.28, ease: "back.out(2.8)" }}, parseFloat(el.dataset.start)));
+      document.querySelectorAll(".num").forEach((el) => {{ const a = parseFloat(el.dataset.start), b = a + parseFloat(el.dataset.duration);
+        tl.from(el, {{ scale: 0.3, opacity: 0, duration: 0.28, ease: "back.out(2.8)" }}, a); tl.from(el.querySelector(".l"), {{ y: -30, opacity: 0, duration: 0.25, ease: "power2.out" }}, a + 0.12);
+        tl.to(el, {{ scale: 0.85, opacity: 0, duration: 0.14, ease: "power2.in" }}, b - 0.14); }});
       tl.from("#ask", {{ y: 90, opacity: 0, duration: 0.35, ease: "back.out(2)" }}, K.ask);
       tl.from("#ask .box", {{ scale: 0.5, duration: 0.3, ease: "back.out(3)" }}, K.ask + 0.25);
       // camera-shutter flashes in the recon shot, and the stamp slam
