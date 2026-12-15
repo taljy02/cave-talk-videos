@@ -2,3 +2,4 @@ __pycache__/
 research/*/cache/
 research/**/work-*/
 research/**/render_*.log
+research/**/.*.hf-transaction-*/
