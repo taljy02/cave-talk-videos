@@ -1,35 +1,35 @@
 1
-00:00:00,100 --> 00:00:02,203
+00:00:00,100 --> 00:00:02,215
 This stone weighs over a thousand tonnes.
 
 2
-00:00:02,323 --> 00:00:03,517
+00:00:02,335 --> 00:00:03,253
 And it never moved.
 
 3
-00:00:03,636 --> 00:00:07,338
+00:00:03,373 --> 00:00:07,266
 Three and a half thousand years ago, Egypt started carving it straight out of the bedrock.
 
 4
-00:00:07,458 --> 00:00:10,641
+00:00:07,386 --> 00:00:11,353
 No chisels. Just balls of harder stone, dropped again and again.
 
 5
-00:00:10,762 --> 00:00:13,321
+00:00:11,473 --> 00:00:14,139
 Forty-two metres long. Three sides almost free.
 
 6
-00:00:13,440 --> 00:00:14,571
+00:00:14,259 --> 00:00:15,373
 Then the granite cracked.
 
 7
-00:00:14,691 --> 00:00:16,569
+00:00:15,494 --> 00:00:17,837
 So they walked away, and left it in the ground.
 
 8
-00:00:16,689 --> 00:00:19,112
+00:00:17,956 --> 00:00:20,182
 It's still there today, pounding marks and all.
 
 9
-00:00:19,232 --> 00:00:21,173
+00:00:20,303 --> 00:00:23,261
 Would you have kept going? Comment yes or no.
