@@ -1,5 +1,5 @@
-"""Mixes hf/assets/audio/bed.wav for the Ghost Army Short: CC0 big-band music ducked under the narration, plus effects on the word anchors.
-Music: "Big Band Jazz" by TheoTer (freesound 510802, CC0). Effects: earshot (made locally, no licence needed)."""
+"""Mixes hf/assets/audio/bed.wav for the Ghost Army Short: action-drums music held steady under the narration (reference balance), plus effects on the word anchors.
+Music: "Fox Hunting (Action Drums)" by NightWolfCFM (freesound 439379, CC BY 4.0, credited in publish.md). Effects: earshot (made locally, no licence needed)."""
 import json, subprocess
 T = json.load(open("timing.json")); K = T["k"]; END = T["end"]; SC = {s["id"]: s for s in T["scenes"]}
 S = "/tmp/claude-0/s/637528003540/scratchpad"; G = f"{S}/ga_snd"
@@ -47,7 +47,7 @@ for i, s in enumerate(T["scenes"]):
     vf.append(f"[{i}:a]aresample=48000,aformat=channel_layouts=stereo,adelay={d}|{d}[v{i}]")
 vf.append("".join(f"[v{i}]" for i in range(len(T["scenes"]))) + f"amix=inputs={len(T['scenes'])}:normalize=0,apad,atrim=duration={END}[vo]")
 subprocess.run(vargs + ["-filter_complex", ";".join(vf), "-map", "[vo]", f"{S}/ga_vo.wav"], check=True)
-subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{G}/music.mp3", "-i", f"{S}/ga_vo.wav", "-i", f"{S}/ga_sfx.wav", "-filter_complex",
-  f"[0]aresample=48000,aformat=channel_layouts=stereo,volume=-6dB,afade=t=out:st={END - 1.8}:d=1.8[m];[m][1]sidechaincompress=threshold=0.02:ratio=6:attack=30:release=350:makeup=1[md];"
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{G}/foxhunt.mp3", "-i", f"{S}/ga_vo.wav", "-i", f"{S}/ga_sfx.wav", "-filter_complex",
+  f"[0]aresample=48000,aformat=channel_layouts=stereo,loudnorm=I=-27,afade=t=out:st={END - 1.8}:d=1.8[m];[m][1]sidechaincompress=threshold=0.05:ratio=2:attack=30:release=250:makeup=1[md];"
   f"[md][2]amix=inputs=2:normalize=0,alimiter=limit=0.7:level=false,apad,atrim=duration={END}[out]", "-map", "[out]", "hf/assets/audio/bed.wav"], check=True)
 print("bed ok", len(it), "layers")

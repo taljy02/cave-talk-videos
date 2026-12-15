@@ -5,7 +5,7 @@ import json, re, subprocess, pathlib, sys
 HERE = pathlib.Path(__file__).parent
 HALF = "--half" in sys.argv
 S = json.loads((HERE / "script.json").read_text()); WD = json.loads((HERE / "words.json").read_text())
-LEAD, GAP, TAIL = 0.2, 0.28, 2.2
+LEAD, GAP, TAIL = 0.1, 0.12, 2.2
 KEY = {"rubber.", "1944,", "fool", "fake", "army.", "artists,", "actors", "designers.", "eleven", "hundred", "inflatable", "laundry", "speakers", "fifteen", "miles", "real.", "twenty", "secret", "fifty", "ghost"}
 
 def dur(p): return float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(p)]))

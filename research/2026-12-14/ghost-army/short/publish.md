@@ -19,7 +19,7 @@ In 1944, 1,100 American artists, actors and designers faked an entire army: infl
 
 #ghostarmy #ww2 #history #militaryhistory #shorts
 
-Music: "Big Band Jazz" by TheoTer (CC0, Freesound 510802). Sound effects were made with earshot.
+Music: "Fox Hunting (Action Drums)" by NightWolfCFM, https://freesound.org/people/NightWolfCFM/sounds/439379/ , licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Sound effects were made with earshot.
 
 ## Pinned comment
 Comment GHOST if this was new to you 👻 What should we cover next?

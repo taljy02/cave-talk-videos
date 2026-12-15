@@ -1,39 +1,39 @@
 1
-00:00:00,200 --> 00:00:02,471
+00:00:00,100 --> 00:00:01,433
 This tank is made of rubber.
 
 2
-00:00:02,751 --> 00:00:07,631
+00:00:01,553 --> 00:00:04,425
 And in 1944, it helped fool the German army.
 
 3
-00:00:07,911 --> 00:00:10,791
+00:00:04,545 --> 00:00:06,546
 The plan? Fake an entire army.
 
 4
-00:00:11,071 --> 00:00:14,661
+00:00:06,666 --> 00:00:09,726
 So they recruited artists, actors and set designers.
 
 5
-00:00:14,941 --> 00:00:19,901
+00:00:09,846 --> 00:00:13,938
 Eleven hundred men, with inflatable tanks, fake trucks, and even fake laundry on the line.
 
 6
-00:00:20,181 --> 00:00:25,278
+00:00:14,058 --> 00:00:18,140
 At night, giant speakers blasted tank noises you could hear fifteen miles away.
 
 7
-00:00:25,558 --> 00:00:28,106
+00:00:18,260 --> 00:00:19,977
 From the air, it all looked real.
 
 8
-00:00:28,386 --> 00:00:31,906
+00:00:20,098 --> 00:00:22,526
 They put on more than twenty of these shows across Europe.
 
 9
-00:00:32,186 --> 00:00:35,444
+00:00:22,646 --> 00:00:24,589
 And it stayed secret for fifty years.
 
 10
-00:00:35,723 --> 00:00:37,963
+00:00:24,709 --> 00:00:26,765
 Comment GHOST if you'd never heard of this.
