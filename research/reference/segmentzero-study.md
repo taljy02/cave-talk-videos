@@ -85,6 +85,11 @@ This is for learning technique only. Do not copy their characters, scenes, asset
 
 ## Sound
 - Constant voiceover (fast and warm) plus a music bed. Loudness measured on the D-Day story: −14.1 LUFS, LRA 1.7 (very even, compressed). This matches our −14 target.
+- Measured 2026-12-15 (faster-whisper word times, librosa on the full mix):
+  - The D-Day story narrator talks at 4.0 words/s, and no pause is longer than 0.6 s. The pilot and creator reels run 2.0–2.7 words/s. Our Ghost Army voice ran 2.4 words/s.
+  - The music sits only 4–5 dB under the voice, steady and never fully ducked out.
+  - The beds are beat-driven: 117–161 BPM, strong percussion and bass, bright highs. They aren't jazz or pizzicato.
+  - The closest match we've made: VoxCPM2 with the instruct "fast-talking, energetic American male storyteller…", pauses trimmed to 0.22 s, atempo 1.06 (3.96 words/s), over tyops "Inspiring Dramatic Beat #05" (CC BY 4.0).
 
 ## Lessons for The Cave Talk (pyramid and kit)
 1. Make **vertical 25–40 s Shorts**, not a 2-minute 16:9 video, while the channel is small.
