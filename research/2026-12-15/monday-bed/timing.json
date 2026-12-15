@@ -1,0 +1,53 @@
+{
+ "end": 20.2,
+ "k": {
+  "up": 1.6,
+  "grab": 3.0,
+  "plead": 4.4,
+  "run": 6.8,
+  "office": 8.8,
+  "reveal": 10.6,
+  "boss": 13.0,
+  "bossYell": 13.0,
+  "move": 15.4,
+  "sleep": 17.6
+ },
+ "bubbles": [
+  [
+   "tok",
+   1.9500000000000002,
+   2.9,
+   "Monday. Let's <b>GO!</b> \ud83d\udcaa"
+  ],
+  [
+   "pillow",
+   4.6000000000000005,
+   6.6499999999999995,
+   "Just 5 more minutes\u2026 \ud83e\udd7a"
+  ],
+  [
+   "tok",
+   6.85,
+   8.5,
+   "NO. I have <b>WORK!</b>"
+  ],
+  [
+   "pillow",
+   11.2,
+   12.9,
+   "I'll wait. \ud83d\ude0f"
+  ],
+  [
+   "boss",
+   13.35,
+   15.3,
+   "WHY is there a <b>BED</b> in my office?!"
+  ],
+  [
+   "boss",
+   16.55,
+   17.55,
+   "\u2026Move over."
+  ]
+ ]
+}

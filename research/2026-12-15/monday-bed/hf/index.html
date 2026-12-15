@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script type="importmap">{ "imports": { "three": "./assets/three.module.min.js" } }</script>
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      :root { --ink: #1d140e; --gold: #ffd23f; --font: "Inter Display", "Inter", sans-serif; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ink); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+      #scale { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform: scale(1.0); transform-origin: 0 0; }
+      #gl { position: absolute; inset: 0; width: 1080px; height: 1920px; filter: contrast(1.05) saturate(1.08); }
+      .vig { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 85% 70% at 50% 48%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.38) 100%); }
+      #title { position: absolute; left: 50px; right: 50px; top: 170px; text-align: center; font-family: var(--font); font-weight: 900; font-size: 60px; line-height: 1.05; color: #fff;
+               -webkit-text-stroke: 12px var(--ink); paint-order: stroke fill; text-shadow: 0 8px 0 rgba(0,0,0,0.4); }
+      #title .pt { display: inline-block; margin-top: 14px; padding: 6px 22px; border-radius: 14px; background: var(--gold); color: var(--ink); -webkit-text-stroke: 0; font-size: 40px; letter-spacing: 3px; box-shadow: 0 6px 0 var(--ink); border: 5px solid var(--ink); }
+      #wishes { position: absolute; right: 56px; top: 330px; font-family: var(--font); font-weight: 900; font-size: 34px; letter-spacing: 2px; color: var(--gold); -webkit-text-stroke: 8px var(--ink); paint-order: stroke fill; transform-origin: 100% 50%; }
+      #wishes b { display: inline-block; min-width: 40px; text-align: center; font-size: 46px; color: #fff; }
+      .bub { position: absolute; left: 540px; top: 800px; transform: translate(-50%, -100%); max-width: 760px; width: max-content; font-family: var(--font); font-weight: 800; font-size: 54px; line-height: 1.12; color: var(--ink);
+              background: #fff; border: 7px solid var(--ink); border-radius: 36px; padding: 22px 34px; text-align: center; box-shadow: 0 10px 0 var(--ink); }
+      .bub::after { content: ""; position: absolute; left: 50%; bottom: -34px; margin-left: -20px; border: 20px solid transparent; border-top: 28px solid var(--ink); }
+      .bub b { color: #c0392b; font-weight: 900; }
+      .b-pillow { background: #fff0f4; } .b-boss { background: #eceef2; }
+      .num { position: absolute; left: 0; right: 0; top: 560px; text-align: center; font-family: var(--font); font-weight: 900; line-height: 1; }
+      .num .n { display: block; font-size: 190px; color: var(--gold); -webkit-text-stroke: 16px var(--ink); paint-order: stroke fill; text-shadow: 0 10px 0 rgba(0,0,0,0.4); }
+      .num .l { display: inline-block; margin-top: 14px; padding: 10px 24px; border-radius: 14px; background: rgba(29,20,14,0.85); font-size: 38px; letter-spacing: 3px; color: #fff; }
+      #brand { position: absolute; left: 0; right: 0; top: 1380px; text-align: center; font-family: var(--font); font-weight: 900; }
+      #brand .pill { display: inline-flex; align-items: center; gap: 20px; background: #f2e3bf; color: #1d140e; border: 7px solid #1d140e; border-radius: 999px; padding: 18px 44px 18px 26px; font-size: 64px; letter-spacing: 2px; box-shadow: 0 10px 0 #1d140e; }
+      #brand .rock { width: 78px; height: 78px; border-radius: 46% 54% 50% 50%; background: radial-gradient(circle at 35% 30%, #c79c62, #6d4f3a); border: 6px solid #1d140e; display: inline-block; }
+      #brand .sub { margin-top: 26px; font-size: 40px; letter-spacing: 6px; color: #ffe066; -webkit-text-stroke: 8px #1d140e; paint-order: stroke fill; }
+      #flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="20.2" data-width="1080" data-height="1920">
+      <canvas id="gl" class="clip" data-layout-allow-overflow data-start="0" data-duration="20.2" data-track-index="0" width="1080" height="1920"></canvas>
+      <div class="vig"></div>
+      <div id="scale">
+        <div id="title" class="clip" data-start="0" data-duration="20.2" data-track-index="2">My bed every Monday morning 😩</div>
+        <div id="c-7" class="num clip" data-start="0.15" data-duration="1.450" data-track-index="4" style="top:1180px"><span class="n">7:00</span><span class="l">MONDAY</span></div>
+        <div id="c-9" class="num clip" data-start="8.950" data-duration="1.650" data-track-index="4" style="top:1200px"><span class="n">9:00</span><span class="l">AT WORK, FINALLY</span></div>
+        <div id="c-win" class="num clip" data-start="18.000" data-duration="2.200" data-track-index="4" style="top:300px"><span class="n" style="font-size:120px">MONDAY</span><span class="l">WINS. AGAIN.</span></div>
+        <div id="b0" class="bub clip b-tok" data-who="tok" data-start="1.950" data-duration="0.950" data-track-index="5"><span>Monday. Let's <b>GO!</b> 💪</span></div>
+        <div id="b1" class="bub clip b-pillow" data-who="pillow" data-start="4.600" data-duration="2.050" data-track-index="5"><span>Just 5 more minutes… 🥺</span></div>
+        <div id="b2" class="bub clip b-tok" data-who="tok" data-start="6.850" data-duration="1.650" data-track-index="5"><span>NO. I have <b>WORK!</b></span></div>
+        <div id="b3" class="bub clip b-pillow" data-who="pillow" data-start="11.200" data-duration="1.700" data-track-index="5"><span>I'll wait. 😏</span></div>
+        <div id="b4" class="bub clip b-boss" data-who="boss" data-start="13.350" data-duration="1.950" data-track-index="5"><span>WHY is there a <b>BED</b> in my office?!</span></div>
+        <div id="b5" class="bub clip b-boss" data-who="boss" data-start="16.550" data-duration="1.000" data-track-index="5"><span>…Move over.</span></div>
+        <div id="brand" class="clip" data-start="17.800" data-duration="2.400" data-track-index="7"><div class="pill"><span class="rock"></span>THE CAVE TALK</div><div class="sub">FOLLOW FOR MORE</div></div>
+      </div>
+      <div id="flash"></div>
+      <svg width="0" height="0" style="position:absolute"><filter id="whip" x="-5%" y="0" width="110%" height="100%" color-interpolation-filters="sRGB"><feGaussianBlur id="wb" stdDeviation="0 0" edgeMode="duplicate" /></filter></svg>
+      <audio id="bed" class="clip" data-start="0" data-duration="20.2" data-track-index="9" src="assets/audio/bed.wav"></audio>
+    </div>
+    <script>
+      window.TIMING = {"end": 20.2, "k": {"up": 1.6, "grab": 3.0, "plead": 4.4, "run": 6.8, "office": 8.8, "reveal": 10.6, "boss": 13.0, "bossYell": 13.0, "move": 15.4, "sleep": 17.6}, "bubbles": [["tok", 1.9500000000000002, 2.9, "Monday. Let's <b>GO!</b> \ud83d\udcaa"], ["pillow", 4.6000000000000005, 6.6499999999999995, "Just 5 more minutes\u2026 \ud83e\udd7a"], ["tok", 6.85, 8.5, "NO. I have <b>WORK!</b>"], ["pillow", 11.2, 12.9, "I'll wait. \ud83d\ude0f"], ["boss", 13.35, 15.3, "WHY is there a <b>BED</b> in my office?!"], ["boss", 16.55, 17.55, "\u2026Move over."]]};
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const K = window.TIMING.k;
+      tl.from("#title", { y: -60, opacity: 0, duration: 0.35, ease: "back.out(2)" }, 0.05);
+      tl.from("#title .pt", { scale: 0.3, duration: 0.3, ease: "back.out(3)" }, 0.25);
+      document.querySelectorAll(".bub").forEach((el) => { const a = parseFloat(el.dataset.start), b = a + parseFloat(el.dataset.duration);
+        tl.from(el, { scale: 0.4, opacity: 0, duration: 0.22, ease: "back.out(2.6)", transformOrigin: "50% 100%" }, a);
+        tl.to(el, { scale: 0.85, opacity: 0, duration: 0.12, ease: "power2.in" }, b - 0.12); });
+      document.querySelectorAll(".num").forEach((el) => tl.from(el, { scale: 0.3, opacity: 0, duration: 0.28, ease: "back.out(2.8)" }, parseFloat(el.dataset.start)));
+      tl.from("#brand .pill", { y: 120, opacity: 0, duration: 0.4, ease: "back.out(2)" }, K.sleep + 0.2);
+      tl.from("#brand .rock", { rotation: -200, scale: 0.3, duration: 0.5, ease: "back.out(2)" }, K.sleep + 0.3);
+      tl.from("#brand .sub", { opacity: 0, y: 20, duration: 0.3, ease: "power2.out" }, K.sleep + 0.55);
+      [K.grab, K.reveal].forEach((x) => tl.fromTo("#flash", { opacity: 0.3 }, { opacity: 0, duration: 0.25, immediateRender: false }, x));
+      tl.set("#flash", { opacity: 0 }, 0);
+      tl.to({}, { duration: 0.01 }, 20.189999999999998);
+      window.__timelines["main"] = tl;
+    </script>
+    <script type="module" src="./assets/scenes.js"></script>
+  </body>
+</html>
