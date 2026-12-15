@@ -1,0 +1,63 @@
+{
+ "end": 19.4,
+ "k": {
+  "poof": 0.75,
+  "w1": 1.7,
+  "granted1": 3.9,
+  "rain": 4.15,
+  "tax": 6.3,
+  "taxsay": 6.85,
+  "sweep": 7.3,
+  "one": 8.1,
+  "w2": 9.7,
+  "granted2": 12.8,
+  "goat": 13.05,
+  "baa": 14.3,
+  "dont": 15.6,
+  "final": 17.9
+ },
+ "bubbles": [
+  [
+   "guy",
+   1.7,
+   3.75,
+   "I wish for a <b>MILLION</b> dollars."
+  ],
+  [
+   "genie",
+   3.9,
+   5.2,
+   "Granted. \u2728"
+  ],
+  [
+   "tax",
+   6.85,
+   8.049999999999999,
+   "Taxes."
+  ],
+  [
+   "guy",
+   9.7,
+   12.65,
+   "Fine. I wish I could eat <b>ANYTHING</b> and never get fat."
+  ],
+  [
+   "genie",
+   12.8,
+   13.65,
+   "Granted. \u2728"
+  ],
+  [
+   "goat",
+   14.3,
+   15.3,
+   "<b>BAAA!!</b>"
+  ],
+  [
+   "genie",
+   15.6,
+   17.849999999999998,
+   "Sorry. I don't speak <b>goat</b>."
+  ]
+ ]
+}
