@@ -263,7 +263,7 @@ let aperture = 0.0009, NOW = 0, FX = { yaw: 0, blur: 0, z: 0 };
 // whip-pan on every change of location (blur is applied to the canvas in boot), zoom punch on the key words
 const PUNCH = ["hook.rubber", "fool.1944", "plan.fake", "village.eleven", "sound.blasted", "sound.fifteen", "shows.twenty", "secret.secret", "ask.ghost"].map((k) => K[k]);
 function camFx(t) { let yaw = 0, blur = 0, z = 0;
-  SETCH.forEach((c, i) => { const d = t - c, sg = i % 2 ? 1 : -1; if (d >= -0.12 && d < 0) { const q = (d + 0.12) / 0.12; yaw = sg * 0.5 * q * q; } else if (d >= 0 && d < 0.16) { const q = 1 - d / 0.16; yaw = -sg * 0.5 * q * q; } if (Math.abs(d) < 0.14) blur = Math.max(blur, 34 * (1 - Math.abs(d) / 0.14)); });
+  SETCH.forEach((c, i) => { const d = t - c, sg = i % 2 ? 1 : -1, sm = (q) => q * q * (3 - 2 * q); if (d >= -0.2 && d < 0) { yaw = sg * 0.32 * sm((d + 0.2) / 0.2); } else if (d >= 0 && d < 0.28) { yaw = -sg * 0.32 * sm(1 - d / 0.28); } if (d > -0.16 && d < 0.2) blur = Math.max(blur, 14 * sm(1 - Math.abs(d) / (d < 0 ? 0.16 : 0.2))); });
   PUNCH.forEach((p) => { const d = t - p; if (d >= 0 && d < 0.5) z = Math.max(z, d < 0.05 ? d / 0.05 : Math.pow(1 - (d - 0.05) / 0.45, 2)); });
   return { yaw, blur, z }; }
 function look(pos, tgt, fov, focusAt, shake = 0, t = 0) {
@@ -418,6 +418,8 @@ function draw(t) {
 const BASEF = getComputedStyle(cv).filter;
 boot(st, (t) => { const r = draw(t); roomG.userData.sec.rotation.z = -Math.floor(t) * Math.PI / 30; mapN.userData.marks.forEach((b) => (b.visible = mapN.visible && !folder.visible));
   if (motes.visible) moveMotes(t, lookNow === "room" ? 2.5 : 5); cv.style.filter = FX.blur > 0.5 ? `url(#whip) ${BASEF}` : BASEF; document.getElementById("wb")?.setAttribute("stdDeviation", `${FX.blur.toFixed(1)} 0`);
-  people.forEach((p, i) => { if (p.visible) { p.userData.rig.rotation.z = Math.sin(t * 1.6 + i * 1.1) * 0.022; p.userData.headCard.rotation.z = Math.sin(t * 2.4 + i * 0.7) * 0.045; } });
+  const hitD = PUNCH.reduce((m, x) => (t >= x && t - x < m ? t - x : m), 9), hit = hitD < 0.45 ? Math.sin((hitD / 0.45) * Math.PI) : 0;
+  people.forEach((p, i) => { if (p.visible) { p.userData.rig.rotation.z = Math.sin(t * 1.6 + i * 1.1) * 0.03; p.userData.headCard.rotation.z = Math.sin(t * 2.4 + i * 0.7) * 0.05 + hit * 0.08 * (i % 2 ? 1 : -1); p.userData.headCard.position.y = hit * 0.06 + Math.abs(Math.sin(t * 3.1 + i)) * 0.012;
+    setPuppet(p, { look: [0, 0.6, 0, -0.6][Math.floor(t / 1.3 + i * 0.7) % 4], ...(hitD < 0.4 && !["grin", "proud", "sly"].includes(p.userData.face.expr) ? { expr: "surprise" } : {}) }); } });
   people.forEach((p) => { if (p.visible) p.userData.faceCam(camera); p.userData.blob.position.set(p.position.x, 0.03, p.position.z); }); return r; });
 ready();

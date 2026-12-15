@@ -70,7 +70,7 @@ html = f"""<!doctype html>
       #gl {{ position: absolute; inset: 0; width: {Wd}px; height: {Ht}px; filter: contrast(1.06) saturate(1.04); }}
       .tone {{ position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(0,80,100,0.14), rgba(0,50,70,0.08)); mix-blend-mode: soft-light; }}
       .vig {{ position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 85% 70% at 50% 48%, rgba(0,0,0,0) 58%, rgba(0,0,0,0.42) 100%); }}
-      #cap {{ position: absolute; left: 60px; right: 60px; top: 1330px; white-space: nowrap; transform-origin: 50% 50%; text-align: center; font-family: var(--font); font-weight: 900; font-size: 92px; line-height: 1.05; color: #fff;
+      #cap {{ position: absolute; left: 60px; right: 60px; top: 1330px; height: 120px; display: flex; align-items: center; justify-content: center; white-space: nowrap; transform-origin: 50% 50%; font-family: var(--font); font-weight: 900; font-size: 92px; line-height: 1; letter-spacing: 1px; word-spacing: 6px; color: #fff;
              -webkit-text-stroke: 13px var(--ink); paint-order: stroke fill; text-shadow: 0 9px 0 rgba(0,0,0,0.45); text-transform: lowercase; }}
       #cap .y {{ color: var(--gold); font-weight: inherit; }}
       .num {{ position: absolute; left: 0; right: 0; text-align: center; font-family: var(--font); font-weight: 900; line-height: 1; }}
@@ -80,6 +80,10 @@ html = f"""<!doctype html>
       #ask .q {{ font-size: 60px; color: #fff; -webkit-text-stroke: 10px var(--ink); paint-order: stroke fill; line-height: 1.1; margin-bottom: 22px; }}
       #ask .box {{ display: inline-block; background: #fff; border-radius: 22px; padding: 16px 34px; font-size: 70px; color: var(--ink); border: 7px solid var(--ink); box-shadow: 0 10px 0 var(--ink); }}
       #ask .box b {{ color: #c0392b; }}
+      #brand {{ position: absolute; left: 0; right: 0; top: 1300px; text-align: center; font-family: var(--font); font-weight: 900; }}
+      #brand .pill {{ display: inline-flex; align-items: center; gap: 20px; background: #f2e3bf; color: #1d140e; border: 7px solid #1d140e; border-radius: 999px; padding: 18px 44px 18px 26px; font-size: 64px; letter-spacing: 2px; box-shadow: 0 10px 0 #1d140e; }}
+      #brand .rock {{ width: 78px; height: 78px; border-radius: 46% 54% 50% 50%; background: radial-gradient(circle at 35% 30%, #c79c62, #6d4f3a); border: 6px solid #1d140e; display: inline-block; }}
+      #brand .sub {{ margin-top: 26px; font-size: 40px; letter-spacing: 6px; color: #ffe066; -webkit-text-stroke: 8px #1d140e; paint-order: stroke fill; }}
       #flash {{ position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }}
       #recon {{ position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 0 40px rgba(10,10,8,0.85); }}
       #recon .rt {{ position: absolute; left: 70px; top: 230px; font: 700 34px 'Courier New', monospace; color: #fff; text-shadow: 0 2px 4px #000; }}
@@ -97,6 +101,7 @@ html = f"""<!doctype html>
         <div id="capwrap" class="clip" data-start="0" data-duration="{END}" data-track-index="6"><div id="cap"></div></div>
         <div id="ask" class="clip" data-start="{K['ask'] - 0.1:.3f}" data-duration="{END - K['ask'] + 0.1:.3f}" data-track-index="5"><div class="q">NEVER HEARD OF THIS?</div><div class="box">Comment <b>GHOST</b> 👻</div></div>
       </div>
+        <div id="brand" class="clip" data-start="{SC['ask']['end'] - 0.2:.3f}" data-duration="{END - SC['ask']['end'] + 0.2:.3f}" data-track-index="7"><div class="pill"><span class="rock"></span>THE CAVE TALK</div><div class="sub">FOLLOW FOR MORE</div></div>
       <div id="flash"></div>
       <svg width="0" height="0" style="position:absolute"><filter id="whip" x="-5%" y="0" width="110%" height="100%" color-interpolation-filters="sRGB"><feGaussianBlur id="wb" stdDeviation="0 0" edgeMode="duplicate" /></filter></svg>
 {voices}
@@ -112,13 +117,18 @@ html = f"""<!doctype html>
       tl.to(clock, {{ t: {END}, duration: {END}, ease: "none", onUpdate: () => {{
         const t = clock.t, c = CAPS.find((x) => t >= x[0] && t < x[1]);
         if (c !== last) {{ capEl.innerHTML = c ? `<span>${{c[2]}}</span>` : ""; last = c; const w = capEl.firstChild ? capEl.firstChild.offsetWidth : 0; capEl.dataset.fit = w > 860 ? 860 / w : 1; }}
-        const k = c ? Math.min(1, (t - c[0]) / 0.1) : 1; capEl.style.transform = `scale(${{(1.14 - 0.14 * k) * capEl.dataset.fit}})`;
+        const k = c ? Math.min(1, (t - c[0]) / 0.12) : 1, e = 1 - (1 - k) * (1 - k); capEl.style.transform = `translateY(${{(1 - e) * 14}}px) scale(${{(1.06 - 0.06 * e) * capEl.dataset.fit}})`; capEl.style.opacity = 0.4 + 0.6 * e;
       }} }}, 0);
       document.querySelectorAll(".num").forEach((el) => {{ const a = parseFloat(el.dataset.start), b = a + parseFloat(el.dataset.duration);
         tl.from(el, {{ scale: 0.3, opacity: 0, duration: 0.28, ease: "back.out(2.8)" }}, a); tl.from(el.querySelector(".l"), {{ y: -30, opacity: 0, duration: 0.25, ease: "power2.out" }}, a + 0.12);
         tl.to(el, {{ scale: 0.85, opacity: 0, duration: 0.14, ease: "power2.in" }}, b - 0.14); }});
       tl.from("#ask", {{ y: 90, opacity: 0, duration: 0.35, ease: "back.out(2)" }}, K.ask);
       tl.from("#ask .box", {{ scale: 0.5, duration: 0.3, ease: "back.out(3)" }}, K.ask + 0.25);
+      tl.to("#ask .box", {{ scale: 1.06, duration: 0.25, ease: "sine.inOut", yoyo: true, repeat: 3 }}, K.ask + 0.8);
+      tl.from("#brand .pill", {{ y: 120, opacity: 0, duration: 0.4, ease: "back.out(2)" }}, {SC['ask']['end'] - 0.2:.3f});
+      tl.from("#brand .rock", {{ rotation: -200, scale: 0.3, duration: 0.5, ease: "back.out(2)" }}, {SC['ask']['end'] - 0.1:.3f});
+      tl.from("#brand .sub", {{ opacity: 0, y: 20, duration: 0.3, ease: "power2.out" }}, {SC['ask']['end'] + 0.15:.3f});
+      tl.to(["#brand", "#ask"], {{ opacity: 0, duration: 0.3, ease: "power1.in" }}, {END - 0.35:.3f});
       // camera-shutter flashes in the recon shot, and the stamp slam
       [K["recon.air"] + 0.1, K["recon.real"] - 0.1].forEach((x) => tl.fromTo("#flash", {{ opacity: 0.7 }}, {{ opacity: 0, duration: 0.18, immediateRender: false }}, x));
       tl.fromTo("#flash", {{ opacity: 0.35 }}, {{ opacity: 0, duration: 0.2, immediateRender: false }}, K["secret.secret"]);
