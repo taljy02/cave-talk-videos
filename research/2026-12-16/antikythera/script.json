@@ -1,0 +1,12 @@
+{
+ "title": "The Ancient Greek Computer",
+ "voice": {"engine": "chatterbox", "voice": "built-in", "seed": 7, "exaggeration": 0.55, "cfg_weight": 0.5, "script": "voice_cb.py"},
+ "scenes": [
+  {"id": "hook", "lines": ["Imagine finding a computer… inside a 2,000-year-old shipwreck."]},
+  {"id": "found", "lines": ["In 1901, divers recovered a mysterious bronze object beneath the sea near Greece."]},
+  {"id": "gears", "lines": ["When researchers examined it, they found dozens of tiny, interconnected gears."]},
+  {"id": "mech", "lines": ["It was the Antikythera Mechanism. Ancient Greeks used it to calculate the movements of the Sun and Moon… and even predict eclipses!"]},
+  {"id": "built", "lines": ["A mechanical computer, built more than 2,000 years ago!"]},
+  {"id": "follow", "lines": ["Follow for more forgotten history."]}
+ ]
+}

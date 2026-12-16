@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script type="importmap">{ "imports": { "three": "./assets/three.module.min.js" } }</script>
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      :root { --ink: #120c08; --gold: #ffd23f; --font: "Inter Display", "Inter", sans-serif; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ink); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+      #scale { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform: scale(1.0); transform-origin: 0 0; }
+      #gl { position: absolute; inset: 0; width: 1080px; height: 1920px; filter: contrast(1.06) saturate(1.04); }
+      .tone { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(0,80,100,0.14), rgba(0,50,70,0.08)); mix-blend-mode: soft-light; }
+      .vig { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 85% 70% at 50% 48%, rgba(0,0,0,0) 58%, rgba(0,0,0,0.42) 100%); }
+      #cap { position: absolute; left: 60px; right: 60px; top: 1330px; height: 120px; display: flex; align-items: center; justify-content: center; white-space: nowrap; transform-origin: 50% 50%; font-family: var(--font); font-weight: 900; font-size: 92px; line-height: 1; letter-spacing: 1px; word-spacing: 6px; color: #fff;
+             -webkit-text-stroke: 13px var(--ink); paint-order: stroke fill; text-shadow: 0 9px 0 rgba(0,0,0,0.45); text-transform: lowercase; }
+      #cap .y { color: var(--gold); font-weight: inherit; }
+      .num { position: absolute; left: 0; right: 0; text-align: center; font-family: var(--font); font-weight: 900; line-height: 1; }
+      .num .n { display: block; color: var(--gold); -webkit-text-stroke: 16px var(--ink); paint-order: stroke fill; text-shadow: 0 10px 0 rgba(0,0,0,0.4); }
+      .num .l { display: inline-block; margin-top: 14px; padding: 10px 24px; border-radius: 14px; background: rgba(18,12,8,0.82); font-size: 38px; letter-spacing: 3px; color: #fff; }
+      #ask { position: absolute; left: 60px; right: 60px; top: 300px; text-align: center; font-family: var(--font); font-weight: 900; }
+      #ask .q { font-size: 60px; color: #fff; -webkit-text-stroke: 10px var(--ink); paint-order: stroke fill; line-height: 1.1; margin-bottom: 22px; }
+      #ask .box { display: inline-block; background: #fff; border-radius: 22px; padding: 16px 34px; font-size: 70px; color: var(--ink); border: 7px solid var(--ink); box-shadow: 0 10px 0 var(--ink); }
+      #ask .box b { color: #c0392b; }
+      #brand { position: absolute; left: 0; right: 0; top: 590px; text-align: center; font-family: var(--font); font-weight: 900; }
+      #brand .pill { display: inline-flex; align-items: center; gap: 20px; background: #f2e3bf; color: #1d140e; border: 7px solid #1d140e; border-radius: 999px; padding: 18px 44px 18px 26px; font-size: 64px; letter-spacing: 2px; box-shadow: 0 10px 0 #1d140e; }
+      #brand .rock { width: 78px; height: 78px; border-radius: 46% 54% 50% 50%; background: radial-gradient(circle at 35% 30%, #c79c62, #6d4f3a); border: 6px solid #1d140e; display: inline-block; }
+      #brand .sub { margin-top: 26px; font-size: 40px; letter-spacing: 6px; color: #ffe066; -webkit-text-stroke: 8px #1d140e; paint-order: stroke fill; }
+      #flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="25.34" data-width="1080" data-height="1920">
+      <canvas id="gl" class="clip" data-layout-allow-overflow data-start="0" data-duration="25.34" data-track-index="0" width="1080" height="1920"></canvas>
+      <div class="tone"></div><div class="vig"></div>
+      <div id="scale">
+      <div id="c-hook" class="num clip" data-start="0.050" data-duration="3.431" data-track-index="4" style="top:270px; padding: 0 50px"><span class="n" style="font-size:86px">A COMPUTER FROM 2,000 YEARS AGO?!</span><span class="l">INSIDE A SHIPWRECK</span></div>
+      <div id="c-found" class="num clip" data-start="3.651" data-duration="4.536" data-track-index="4" style="top:290px; padding: 0 50px"><span class="n" style="font-size:84px">FOUND UNDER THE SEA</span><span class="l">1901 · ANTIKYTHERA, GREECE</span></div>
+      <div id="c-gears" class="num clip" data-start="9.897" data-duration="2.292" data-track-index="4" style="top:290px; padding: 0 50px"><span class="n" style="font-size:84px">LOOK AT THESE GEARS!</span><span class="l">30 STILL VISIBLE TODAY</span></div>
+      <div id="c-mech" class="num clip" data-start="12.309" data-duration="2.120" data-track-index="4" style="top:290px; padding: 0 50px"><span class="n" style="font-size:92px">THE ANTIKYTHERA MECHANISM</span><span class="l">2ND CENTURY BC</span></div>
+      <div id="c-ecl" class="num clip" data-start="17.649" data-duration="1.387" data-track-index="4" style="top:290px; padding: 0 50px"><span class="n" style="font-size:96px">IT COULD PREDICT ECLIPSES!</span><span class="l">DECADES IN ADVANCE</span></div>
+      <div id="c-tech" class="num clip" data-start="19.156" data-duration="2.441" data-track-index="4" style="top:290px; padding: 0 50px"><span class="n" style="font-size:88px">ANCIENT TECHNOLOGY</span><span class="l">THE OLDEST KNOWN ANALOGUE COMPUTER</span></div>
+        <div id="capwrap" class="clip" data-start="0" data-duration="25.34" data-track-index="6"><div id="cap"></div></div>
+        <div id="ask" class="clip" data-start="21.517" data-duration="3.823" data-track-index="5"><div class="q">FOLLOW FOR MORE</div><div class="box"><b>FORGOTTEN</b> HISTORY 🏛️</div></div>
+      </div>
+        <div id="brand" class="clip" data-start="22.117" data-duration="3.223" data-track-index="7"><div class="pill"><span class="rock"></span>StickmanETalk</div><div class="sub">ANCIENT MYSTERIES · REAL HISTORY</div></div>
+      <div id="flash"></div>
+      <svg width="0" height="0" style="position:absolute"><filter id="whip" x="-5%" y="0" width="110%" height="100%" color-interpolation-filters="sRGB"><feGaussianBlur id="wb" stdDeviation="0 0" edgeMode="duplicate" /></filter></svg>
+      <audio id="vo0" class="clip" data-start="0.1" data-duration="3.281" data-track-index="8" src="assets/audio/hook_1.wav"></audio>
+      <audio id="vo1" class="clip" data-start="3.501" data-duration="4.585" data-track-index="8" src="assets/audio/found_1.wav"></audio>
+      <audio id="vo2" class="clip" data-start="8.207" data-duration="3.883" data-track-index="8" src="assets/audio/gears_1.wav"></audio>
+      <audio id="vo3" class="clip" data-start="12.209" data-duration="6.727" data-track-index="8" src="assets/audio/mech_1.wav"></audio>
+      <audio id="vo4" class="clip" data-start="19.056" data-duration="2.441" data-track-index="8" src="assets/audio/built_1.wav"></audio>
+      <audio id="vo5" class="clip" data-start="21.617" data-duration="1.528" data-track-index="8" src="assets/audio/follow_1.wav"></audio>
+      <audio id="bed" class="clip" data-start="0" data-duration="25.34" data-track-index="9" src="assets/audio/bed.wav"></audio>
+    </div>
+    <script>
+      window.TIMING = {"end": 25.34, "scenes": [{"id": "hook", "start": 0.1, "end": 3.381}, {"id": "found", "start": 3.501, "end": 8.087}, {"id": "gears", "start": 8.207, "end": 12.089}, {"id": "mech", "start": 12.209, "end": 18.936}, {"id": "built", "start": 19.056, "end": 21.497}, {"id": "follow", "start": 21.617, "end": 23.145}], "k": {"hook.computer": 0.92, "found.bronze": 5.721, "gears.dozens": 9.947, "gears.interconnected": 10.927, "gears.gears": 11.447, "mech.antikythera": 12.569, "mech.ancient": 14.429, "mech.sun": 16.649, "mech.eclipses": 18.249, "built.computer": 19.476, "end": 25.34, "hook": 0.1, "hook.end": 3.381, "found": 3.501, "found.end": 8.087, "gears": 8.207, "gears.end": 12.089, "mech": 12.209, "mech.end": 18.936, "built": 19.056, "built.end": 21.497, "follow": 21.617, "follow.end": 23.145}};
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const K = window.TIMING.k;
+      const CAPS = [[0.1, 0.42, "Imagine"], [0.42, 0.92, "finding a"], [0.92, 1.64, "computer\u2026"], [1.64, 2.02, "inside a"], [2.02, 2.84, "2,000-year-old"], [2.84, 3.501, "<b class=\"y\">shipwreck.</b>"], [3.501, 4.581, "In <b class=\"y\">1901,</b>"], [4.581, 4.801, "divers"], [4.801, 5.361, "recovered a"], [5.361, 5.721, "<b class=\"y\">mysterious</b>"], [5.721, 6.221, "<b class=\"y\">bronze</b>"], [6.221, 6.681, "object"], [6.681, 7.221, "beneath the"], [7.221, 7.621, "sea near"], [7.621, 8.207, "Greece."], [8.207, 8.347, "When"], [8.347, 8.667, "researchers"], [8.667, 9.647, "examined it,"], [9.647, 9.947, "they found"], [9.947, 10.547, "<b class=\"y\">dozens</b> of"], [10.547, 10.927, "tiny,"], [10.927, 11.447, "interconnected"], [11.447, 12.209, "<b class=\"y\">gears.</b>"], [12.209, 12.409, "It was"], [12.409, 12.569, "the"], [12.569, 13.329, "<b class=\"y\">Antikythera</b>"], [13.329, 14.399, "Mechanism."], [14.429, 14.629, "Ancient"], [14.629, 15.169, "Greeks used"], [15.169, 15.449, "it to"], [15.449, 15.789, "calculate"], [15.789, 16.029, "the"], [16.029, 16.509, "movements of"], [16.509, 16.789, "the <b class=\"y\">Sun</b>"], [16.789, 17.609, "and Moon\u2026"], [17.609, 17.889, "and even"], [17.889, 18.249, "predict"], [18.249, 19.056, "eclipses!"], [19.056, 19.476, "A <b class=\"y\">mechanical</b>"], [19.476, 20.056, "<b class=\"y\">computer,</b>"], [20.056, 20.336, "built more"], [20.336, 20.956, "than <b class=\"y\">2,000</b>"], [20.956, 21.617, "years ago!"]];
+      const capEl = document.getElementById("cap"); let last = null; const clock = { t: 0 };
+      tl.to(clock, { t: 25.34, duration: 25.34, ease: "none", onUpdate: () => {
+        const t = clock.t, c = CAPS.find((x) => t >= x[0] && t < x[1]);
+        if (c !== last) { capEl.innerHTML = c ? `<span>${c[2]}</span>` : ""; last = c; const w = capEl.firstChild ? capEl.firstChild.offsetWidth : 0; capEl.dataset.fit = w > 860 ? 860 / w : 1; }
+        const k = c ? Math.min(1, (t - c[0]) / 0.12) : 1, e = 1 - (1 - k) * (1 - k); capEl.style.transform = `translateY(${(1 - e) * 14}px) scale(${(1.06 - 0.06 * e) * capEl.dataset.fit})`; capEl.style.opacity = 0.4 + 0.6 * e;
+      } }, 0);
+      document.querySelectorAll(".num").forEach((el) => { const a = parseFloat(el.dataset.start), b = a + parseFloat(el.dataset.duration);
+        tl.from(el, { scale: 0.3, opacity: 0, duration: 0.28, ease: "back.out(2.8)" }, a); tl.from(el.querySelector(".l"), { y: -30, opacity: 0, duration: 0.25, ease: "power2.out" }, a + 0.12);
+        tl.to(el, { scale: 0.85, opacity: 0, duration: 0.14, ease: "power2.in" }, b - 0.14); });
+      tl.from("#ask", { y: 90, opacity: 0, duration: 0.35, ease: "back.out(2)" }, K.follow);
+      tl.from("#ask .box", { scale: 0.5, duration: 0.3, ease: "back.out(3)" }, K.follow + 0.25);
+      tl.to("#ask .box", { scale: 1.06, duration: 0.25, ease: "sine.inOut", yoyo: true, repeat: 3 }, K.follow + 0.8);
+      tl.from("#brand .pill", { y: 120, opacity: 0, duration: 0.4, ease: "back.out(2)" }, 22.117);
+      tl.from("#brand .rock", { rotation: -200, scale: 0.3, duration: 0.5, ease: "back.out(2)" }, 22.217);
+      tl.from("#brand .sub", { opacity: 0, y: 20, duration: 0.3, ease: "power2.out" }, 22.467);
+      // flashes: the hook impact, the eclipse
+      [0.02, (K["mech.eclipses"] || K.mech + 5) - 0.3].forEach((x) => tl.fromTo("#flash", { opacity: 0.6 }, { opacity: 0, duration: 0.3, immediateRender: false }, x));
+      tl.set("#flash", { opacity: 0 }, 0);
+      tl.to({}, { duration: 0.01 }, 25.33);
+      window.__timelines["main"] = tl;
+    </script>
+    <script type="module" src="./assets/scenes.js"></script>
+  </body>
+</html>
