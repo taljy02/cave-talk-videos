@@ -48,7 +48,7 @@ const sandT = cvTex(256, 256, (g, w) => { g.fillStyle = "#c8b48a"; g.fillRect(0,
 const seabed = new THREE.Mesh(new THREE.PlaneGeometry(80, 80, 40, 40), new THREE.MeshStandardMaterial({ map: sandT, roughness: 1 })); seabed.rotation.x = -Math.PI / 2;
 { const p = seabed.geometry.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, Math.sin(p.getX(i) * 0.3) * 0.25 + Math.cos(p.getY(i) * 0.25) * 0.3); seabed.geometry.computeVertexNormals(); }
 seabed.receiveShadow = true; scene.add(seabed);
-for (let i = 0; i < 22; i++) { const s = stone(0.8 + R() * 2.5, 0.6 + R() * 1.6, 0.6 + R() * 1.8, i + 3, 0.25); const a = R() * 6.28, r = 4 + R() * 14; s.position.set(Math.cos(a) * r, -0.2, Math.sin(a) * r - 3); s.rotation.y = R() * 3; scene.add(s); }
+for (let i = 0; i < 22; i++) { const s = stone(0.8 + R() * 2.5, 0.6 + R() * 1.6, 0.6 + R() * 1.8, i + 3, 0.25); const a = R() * 6.28, r = 4 + R() * 14; s.position.set(Math.cos(a) * r, -0.2, Math.sin(a) * r - 3); s.rotation.y = R() * 3; if (Math.hypot(s.position.x - 0.5, s.position.z - 1.0) < 4.5) continue; scene.add(s); }
 // the wreck: a half-buried wooden hull with ribs, a broken mast and amphorae spilled across the sand
 const hullM = new THREE.MeshStandardMaterial({ map: (() => { const t = tex2.planks().clone(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(4, 2); t.needsUpdate = true; return t; })(), color: 0x6a5a48, roughness: 0.95, side: THREE.DoubleSide });
 const hull = new THREE.Group(); hull.position.set(-1.5, -0.6, -4.5); hull.rotation.set(0.12, 0.5, 0.18); scene.add(hull);
@@ -145,7 +145,7 @@ const eSky = new THREE.Group(); scene.add(eSky);
   eSky.add(stars); }
 const corona = new THREE.Sprite(new THREE.SpriteMaterial({ map: cvTex(256, 256, (g) => { const gr = g.createRadialGradient(128, 128, 30, 128, 128, 128); gr.addColorStop(0, "rgba(255,255,240,1)"); gr.addColorStop(0.3, "rgba(255,240,200,0.8)"); gr.addColorStop(1, "rgba(255,200,120,0)"); g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
   g.strokeStyle = "rgba(255,250,230,0.6)"; for (let i = 0; i < 40; i++) { const a = i / 40 * 6.28; g.lineWidth = 1 + (i % 3); g.beginPath(); g.moveTo(128 + Math.cos(a) * 40, 128 + Math.sin(a) * 40); g.lineTo(128 + Math.cos(a) * (80 + (i * 37) % 45), 128 + Math.sin(a) * (80 + (i * 37) % 45)); g.stroke(); } }), transparent: true, depthWrite: false, fog: false, blending: THREE.AdditiveBlending }));
-const SUNPOS = V(RG.x + 3, 16, -30); corona.position.copy(SUNPOS); corona.scale.set(16, 16, 1); scene.add(corona);
+const SUNPOS = V(RG.x + 3.5, 21, -30); corona.position.copy(SUNPOS); corona.scale.set(16, 16, 1); scene.add(corona);
 const sunDisc = new THREE.Mesh(new THREE.CircleGeometry(3.2, 48), new THREE.MeshBasicMaterial({ color: 0xfff6d8, fog: false })); sunDisc.position.copy(SUNPOS).add(V(0, 0, -0.5)); sunDisc.lookAt(RG.x, 1.5, 6); scene.add(sunDisc);
 const moonDisc = new THREE.Mesh(new THREE.CircleGeometry(3.3, 48), new THREE.MeshBasicMaterial({ color: 0x05050a, fog: false })); moonDisc.lookAt(RG.x, 1.5, 6); scene.add(moonDisc);
 
