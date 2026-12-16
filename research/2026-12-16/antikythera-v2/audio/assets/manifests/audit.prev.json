@@ -1,0 +1,2003 @@
+[
+ {
+  "id": "fs-482167",
+  "manifest": "/home/user/cave-talk-videos/research/2026-12-16/antikythera-v2/audio/assets/manifests/ambience.json",
+  "need": "ambience",
+  "rank": 1,
+  "in_scope": true,
+  "severity": "ok",
+  "licence_in_manifest": "CC0 1.0",
+  "licence": "cc0",
+  "licence_status": "allowed",
+  "licence_seen": "Freesound page https://freesound.org/people/Tim_Verberne/sounds/482167/: licence link -> https://creativecommons.org/publicdomain/zero/1.0/ (read 2026-12-16); page author 'Tim_Verberne', title 'Underwater Ambience.wav'",
+  "licence_confirmed": true,
+  "attribution_required": false,
+  "attribution_ok": true,
+  "attribution_in_manifest": null,
+  "file_ok": true,
+  "file_check": {
+   "path": "audio/assets/ambience/fs-482167_underwater-ambience-wav.mp3",
+   "exists": true,
+   "codec": "mp3",
+   "sample_rate": 44100,
+   "channels": 2,
+   "kbps": 194,
+   "duration_s": 120.033,
+   "decodes_clean": true,
+   "max_volume_db": -11.6
+  },
+  "problems": [],
+  "warnings": [],
+  "agent_notes": [],
+  "audit_tool": "real-sound audit.py v2"
+ },
+ {
+  "id": "fs-626087",
+  "manifest": "/home/user/cave-talk-videos/research/2026-12-16/antikythera-v2/audio/assets/manifests/ambience.json",
+  "need": "ambience",
+  "rank": 2,
+  "in_scope": false,
+  "severity": "info",
+  "licence_in_manifest": "CC0 1.0",
+  "licence": "cc0",
+  "licence_status": "allowed",
+  "licence_seen": null,
+  "licence_confirmed": false,
+  "attribution_required": false,
+  "attribution_ok": true,
+  "attribution_in_manifest": null,
+  "file_ok": true,
+  "file_check": {
+   "path": "audio/assets/ambience/fs-626087_2022-03-31-strange-abyss-wav.mp3",
+   "exists": true,
+   "codec": "mp3",
+   "sample_rate": 48000,
+   "channels": 2,
+   "kbps": 177,
+   "duration_s": 225.024
+  },
+  "problems": [
+   "no licence record in audit.json: read the licence on the item page and record \"licence_seen\""
+  ],
+  "warnings": [
+   "MP3 at 177 kbps: look for a lossless or higher-rate source"
+  ],
+  "agent_notes": [],
+  "audit_tool": "real-sound audit.py v2"
+ },
+ {
+  "id": "fs-641191",
+  "manifest": "/home/user/cave-talk-videos/research/2026-12-16/antikythera-v2/audio/assets/manifests/ambience.json",
+  "need": "ambience",
+  "rank": 2,
+  "in_scope": false,
+  "severity": "info",
+  "licence_in_manifest": "CC0 1.0",
+  "licence": "cc0",
+  "licence_status": "allowed",
+  "licence_seen": null,
+  "licence_confirmed": false,
+  "attribution_required": false,
+  "attribution_ok": true,
+  "attribution_in_manifest": null,
+  "file_ok": true,
+  "file_check": {
+   "path": "audio/assets/ambience/fs-641191_2022-07-10-daonan-riverside-park-2x-jrf-.mp3",
+   "exists": true,
+   "codec": "mp3",
+   "sample_rate": 48000,
+   "channels": 2,
+   "kbps": 190,
+   "duration_s": 436.584
+  },
+  "problems": [
+   "no licence record in audit.json: read the licence on the item page and record \"licence_seen\""
+  ],
+  "warnings": [
+   "MP3 at 190 kbps: look for a lossless or higher-rate source"
+  ],
+  "agent_notes": [],
+  "audit_tool": "real-sound audit.py v2"
+ },
+ {
+  "id": "fs-484187",
+  "manifest": "/home/user/cave-talk-videos/research/2026-12-16/antikythera-v2/audio/assets/manifests/ambience.json",
+  "need": "ambience",
+  "rank": 2,
+  "in_scope": false,
+  "severity": "info",
+  "licence_in_manifest": "CC0 1.0",
+  "licence": "cc0",
+  "licence_status": "allowed",
+  "licence_seen": null,
+  "licence_confirmed": false,
+  "attribution_required": false,
+  "attribution_ok": true,
+  "attribution_in_manifest": null,
+  "file_ok": true,
+  "file_check": {
+   "path": "audio/assets/ambience/fs-484187_underwater-movement-wav.mp3",
+   "exists": true,
+   "codec": "mp3",
+   "sample_rate": 44100,
+   "channels": 2,
+   "kbps": 140,
+   "duration_s": 47.308
+  },
+  "problems": [
+   "no licence record in audit.json: read the licence on the item page and record \"licence_seen\""
+  ],
+  "warnings": [
+   "MP3 at 140 kbps: look for a lossless or higher-rate source"
+  ],
+  "agent_notes": [],
+  "audit_tool": "real-sound audit.py v2"
+ },
+ {
+  "id": "fs-705053",
+  "manifest": "/home/user/cave-talk-videos/research/2026-12-16/antikythera-v2/audio/assets/manifests/ambience.json",
+  "need": "ambience",
+  "rank": null,
+  "in_scope": true,
+  "severity": "blocker",
+  "licence_in_manifest": "CC0 1.0",
+  "licence": "cc0",
+  "licence_status": "allowed",
+  "licence_seen": "Freesound page https://freesound.org/people/felix.blume/sounds/705053/: licence link -> https://creativecommons.org/publicdomain/zero/1.0/ (read 2026-12-16 by source.py, CC0 filter and page check); page author 'felix.blume', title 'Sea underwater with slight waves, crustacean chirps, bubbles and boat motor sometimes'",
+  "licence_confirmed": true,
+  "attribution_required": false,
+  "attribution_ok": true,
+  "attribution_in_manifest": null,
+  "file_ok": true,
+  "file_check": {
+   "path": "audio/assets/ambience/fs-705053_sea-underwater-with-slight-waves-crustac.mp3",
+   "exists": true,
+   "codec": "mp3",
+   "sample_rate": 48000,
+   "channels": 1,
+   "kbps": 179,
+   "duration_s": 295.32,
+   "decodes_clean": true,
+   "max_volume_db": -8.9
+  },
+  "problems": [
+   "no licence record in audit.json: read the licence on the item page and record \"licence_seen\""
+  ],
+  "warnings": [
+   "MP3 at 179 kbps: look for a lossless or higher-rate source"
+  ],
+  "agent_notes": [],
+  "audit_tool": "real-sound audit.py v2"
+ },
+ {
+  "id": "fs-548200",
+  "manifest": "/home/user/cave-talk-videos/research/2026-12-16/antikythera-v2/audio/assets/manifests/ambience.json",
+  "need": "ambience",
+  "rank": null,
+  "in_scope": true,
+  "severity": "blocker",
+  "licence_in_manifest": "CC0 1.0",
+  "licence": "cc0",
+  "licence_status": "allowed",
+  "licence_seen": "Freesound page https://freesound.org/people/GiovanniProvenzale/sounds/548200/: licence link -> https://creativecommons.org/publicdomain/zero/1.0/ (read 2026-12-16 by source.py, CC0 filter and page check); page author 'GiovanniProvenzale', title 'Sea \u200b\u200bwaves in the foreground boat engine in background.wav'",
+  "licence_confirmed": true,
+  "attribution_required": false,
+  "attribution_ok": true,
+  "attribution_in_manifest": null,
+  "file_ok": true,
+  "file_check": {
+   "path": "audio/assets/ambience/fs-548200_sea-waves-in-the-foreground-boat-engine-.mp3",
+   "exists": true,
+   "codec": "mp3",
+   "sample_rate": 48000,
+   "channels": 2,
+   "kbps": 185,
+   "duration_s": 228.624,
+   "decodes_clean": true,
+   "max_volume_db": -15.9
+  },
+  "problems": [
+   "no licence record in audit.json: read the licence on the item page and record \"licence_seen\""
+  ],
+  "warnings": [
+   "MP3 at 185 kbps: look for a lossless or higher-rate source"
+  ],
+  "agent_notes": [],
+  "audit_tool": "real-sound audit.py v2"
+ },
+ {
+  "id": "fs-360631",
+  "manifest": "/home/user/cave-talk-videos/research/2026-12-16/antikythera-v2/audio/assets/manifests/ambience.json",
+  "need": "ambience",
+  "rank": null,
+  "in_scope": true,
+  "severity": "blocker",
+  "licence_in_manifest": "CC0 1.0",
+  "licence": "cc0",
+  "licence_status": "allowed",
+  "licence_seen": "Freesound page https://freesound.org/people/Pfannkuchn/sounds/360631/: licence link -> https://creativecommons.org/publicdomain/zero/1.0/ (read 2026-12-16 by source.py, CC0 filter and page check); page author 'Pfannkuchn', title 'Sailing boat, bow wave (close perspective)'",
+  "licence_confirmed": true,
+  "attribution_required": false,
+  "attribution_ok": true,
+  "attribution_in_manifest": null,
+  "file_ok": true,
+  "file_check": {
+   "path": "audio/assets/ambience/fs-360631_sailing-boat-bow-wave-close-perspective.mp3",
+   "exists": true,
+   "codec": "mp3",
+   "sample_rate": 48000,
+   "channels": 2,
+   "kbps": 184,
+   "duration_s": 78.744,
+   "decodes_clean": true,
+   "max_volume_db": -9.4
+  },
+  "problems": [
+   "no licence record in audit.json: read the licence on the item page and record \"licence_seen\""
+  ],
+  "warnings": [
+   "MP3 at 184 kbps: look for a lossless or higher-rate source"
+  ],
+  "agent_notes": [],
+  "audit_tool": "real-sound audit.py v2"
+ },
+ {
+  "id": "fs-795968",
+  "manifest": "/home/user/cave-talk-videos/research/2026-12-16/antikythera-v2/audio/assets/manifests/ambience.json",
+  "need": "ambience",
+  "rank": null,
+  "in_scope": true,
+  "severity": "blocker",
+  "licence_in_manifest": "CC0 1.0",
+  "licence": "cc0",
+  "licence_status": "allowed",
+  "licence_seen": "Freesound page https://freesound.org/people/vhio/sounds/795968/: licence link -> https://creativecommons.org/publicdomain/zero/1.0/ (read 2026-12-16 by source.py, CC0 filter and page check); page author 'vhio', title 'AMBRoom Historic building room ambience, museum exhibition heard faintly, Karlskrona, Sweden'",
+  "licence_confirmed": true,
+  "attribution_required": false,
+  "attribution_ok": true,
+  "attribution_in_manifest": null,
+  "file_ok": true,
+  "file_check": {
+   "path": "audio/assets/ambience/fs-795968_ambroom-historic-building-room-ambience-.mp3",
+   "exists": true,
+   "codec": "mp3",
+   "sample_rate": 48000,
+   "channels": 2,
+   "kbps": 183,
+   "duration_s": 354.744,
+   "decodes_clean": true,
+   "max_volume_db": -37.2
+  },
+  "problems": [
+   "no licence record in audit.json: read the licence on the item page and record \"licence_seen\""
+  ],
+  "warnings": [
+   "MP3 at 183 kbps: look for a lossless or higher-rate source"
+  ],
+  "agent_notes": [],
+  "audit_tool": "real-sound audit.py v2"
+ },
+ {
+  "id": "fs-427851",
+  "manifest": "/home/user/cave-talk-videos/research/2026-12-16/antikythera-v2/audio/assets/manifests/ambience.json",
+  "need": "ambience",
+  "rank": null,
+  "in_scope": true,
+  "severity": "blocker",
+  "licence_in_manifest": "CC0 1.0",
+  "licence": "cc0",
+  "licence_status": "allowed",
+  "licence_seen": "Freesound page https://freesound.org/people/leonelmail/sounds/427851/: licence link -> https://creativecommons.org/publicdomain/zero/1.0/ (read 2026-12-16 by source.py, CC0 filter and page check); page author 'leonelmail', title 'Empty Room Tone 4 - Large room background traffic'",
+  "licence_confirmed": true,
+  "attribution_required": false,
+  "attribution_ok": true,
+  "attribution_in_manifest": null,
+  "file_ok": true,
+  "file_check": {
+   "path": "audio/assets/ambience/fs-427851_empty-room-tone-4-large-room-background-.mp3",
+   "exists": true,
+   "codec": "mp3",
+   "sample_rate": 22050,
+   "channels": 2,
+   "kbps": 145,
+   "duration_s": 266.083,
+   "decodes_clean": true,
+   "max_volume_db": -1.9
+  },
+  "problems": [
+   "no licence record in audit.json: read the licence on the item page and record \"licence_seen\""
+  ],
+  "warnings": [
+   "sample rate 22050 Hz (dull above 11 kHz)",
+   "MP3 at 145 kbps: look for a lossless or higher-rate source"
+  ],
+  "agent_notes": [],
+  "audit_tool": "real-sound audit.py v2"
+ },
+ {
+  "id": "fs-173932",
+  "manifest": "/home/user/cave-talk-videos/research/2026-12-16/antikythera-v2/audio/assets/manifests/bell.json",
+  "need": "bell",
+  "rank": 2,
+  "in_scope": false,
+  "severity": "info",
+  "licence_in_manifest": "CC0 1.0",
+  "licence": "cc0",
+  "licence_status": "allowed",
+  "licence_seen": null,
+  "licence_confirmed": false,
+  "attribution_required": false,
+  "attribution_ok": true,
+  "attribution_in_manifest": null,
+  "file_ok": true,
+  "file_check": {
+   "path": "audio/assets/bell/fs-173932_ding-ding-small-bell.mp3",
+   "exists": true,
+   "codec": "mp3",
+   "sample_rate": 48000,
+   "channels": 1,
+   "kbps": 152,
+   "duration_s": 14.232
+  },
+  "problems": [
+   "no licence record in audit.json: read the licence on the item page and record \"licence_seen\""
+  ],
+  "warnings": [
+   "MP3 at 152 kbps: look for a lossless or higher-rate source"
+  ],
+  "agent_notes": [],
+  "audit_tool": "real-sound audit.py v2"
+ },
+ {
+  "id": "fs-452379",
+  "manifest": "/home/user/cave-talk-videos/research/2026-12-16/antikythera-v2/audio/assets/manifests/bell.json",
+  "need": "bell",
+  "rank": 1,
+  "in_scope": true,
+  "severity": "warning",
+  "licence_in_manifest": "CC0 1.0",
+  "licence": "cc0",
+  "licence_status": "allowed",
+  "licence_seen": "Freesound page https://freesound.org/people/steffcaffrey/sounds/452379/: licence link -> https://creativecommons.org/publicdomain/zero/1.0/ (read 2026-12-16); page author 'steffcaffrey', title 'Small Bell #2'",
+  "licence_confirmed": true,
+  "attribution_required": false,
+  "attribution_ok": true,
+  "attribution_in_manifest": null,
+  "file_ok": true,
+  "file_check": {
+   "path": "audio/assets/bell/fs-452379_small-bell-2.mp3",
+   "exists": true,
+   "codec": "mp3",
+   "sample_rate": 44100,
+   "channels": 2,
+   "kbps": 155,
+   "duration_s": 1.985,
+   "decodes_clean": true,
+   "max_volume_db": -4.2
+  },
+  "problems": [],
+  "warnings": [
+   "MP3 at 155 kbps: look for a lossless or higher-rate source"
+  ],
+  "agent_notes": [],
+  "audit_tool": "real-sound audit.py v2"
+ },
+ {
+  "id": "fs-467297",
+  "manifest": "/home/user/cave-talk-videos/research/2026-12-16/antikythera-v2/audio/assets/manifests/bell.json",
+  "need": "bell",
+  "rank": 2,
+  "in_scope": false,
+  "severity": "info",
+  "licence_in_manifest": "CC0 1.0",
+  "licence": "cc0",
+  "licence_status": "allowed",
+  "licence_seen": null,
+  "licence_confirmed": false,
+  "attribution_required": false,
+  "attribution_ok": true,
+  "attribution_in_manifest": null,
+  "file_ok": true,
+  "file_check": {
+   "path": "audio/assets/bell/fs-467297_bicycle-bell-wav.mp3",
+   "exists": true,
+   "codec": "mp3",
+   "sample_rate": 44100,
+   "channels": 2,
+   "kbps": 134,
+   "duration_s": 6.034
+  },
+  "problems": [
+   "no licence record in audit.json: read the licence on the item page and record \"licence_seen\""
+  ],
+  "warnings": [
+   "MP3 at 134 kbps: look for a lossless or higher-rate source"
+  ],
+  "agent_notes": [],
+  "audit_tool": "real-sound audit.py v2"
+ },
+ {
+  "id": "fs-441335",
+  "manifest": "/home/user/cave-talk-videos/research/2026-12-16/antikythera-v2/audio/assets/manifests/bell.json",
+  "need": "bell",
+  "rank": 2,
+  "in_scope": false,
+  "severity": "info",
+  "licence_in_manifest": "CC0 1.0",
+  "licence": "cc0",
+  "licence_status": "allowed",
+  "licence_seen": null,
+  "licence_confirmed": false,
+  "attribution_required": false,
+  "attribution_ok": true,
+  "attribution_in_manifest": null,
+  "file_ok": true,
+  "file_check": {
+   "path": "audio/assets/bell/fs-441335_five-dings.mp3",
+   "exists": true,
+   "codec": "mp3",
+   "sample_rate": 44100,
+   "channels": 1,
+   "kbps": 184,
+   "duration_s": 14.759
+  },
+  "problems": [
+   "no licence record in audit.json: read the licence on the item page and record \"licence_seen\""
+  ],
+  "warnings": [
+   "MP3 at 184 kbps: look for a lossless or higher-rate source"
+  ],
+  "agent_notes": [],
+  "audit_tool": "real-sound audit.py v2"
+ },
+ {
+  "id": "fs-494328",
+  "manifest": "/home/user/cave-talk-videos/research/2026-12-16/antikythera-v2/audio/assets/manifests/bike.json",
+  "need": "bike",
+  "rank": null,
+  "in_scope": true,
+  "severity": "blocker",
+  "licence_in_manifest": "CC0 1.0",
+  "licence": "cc0",
+  "licence_status": "allowed",
+  "licence_seen": "Freesound page https://freesound.org/people/stib/sounds/494328/: licence link -> https://creativecommons.org/publicdomain/zero/1.0/ (read 2026-12-16 by source.py, CC0 filter and page check); page author 'stib', title 'freewheel.wav'",
+  "licence_confirmed": true,
+  "attribution_required": false,
+  "attribution_ok": true,
+  "attribution_in_manifest": null,
+  "file_ok": true,
+  "file_check": {
+   "path": "audio/assets/bike/fs-494328_freewheel-wav.mp3",
+   "exists": true,
+   "codec": "mp3",
+   "sample_rate": 48000,
+   "channels": 1,
+   "kbps": 233,
+   "duration_s": 16.176,
+   "decodes_clean": true,
+   "max_volume_db": -6.8
+  },
+  "problems": [
+   "no licence record in audit.json: read the licence on the item page and record \"licence_seen\""
+  ],
+  "warnings": [],
+  "agent_notes": [],
+  "audit_tool": "real-sound audit.py v2"
+ },
+ {
+  "id": "fs-161966",
+  "manifest": "/home/user/cave-talk-videos/research/2026-12-16/antikythera-v2/audio/assets/manifests/bike.json",
+  "need": "bike",
+  "rank": null,
+  "in_scope": true,
+  "severity": "blocker",
+  "licence_in_manifest": "CC0 1.0",
+  "licence": "cc0",
+  "licence_status": "allowed",
+  "licence_seen": "Freesound page https://freesound.org/people/donkpow/sounds/161966/: licence link -> https://creativecommons.org/publicdomain/zero/1.0/ (read 2026-12-16 by source.py, CC0 filter and page check); page author 'donkpow', title 'Bike freewheel 1.wav'",
+  "licence_confirmed": true,
+  "attribution_required": false,
+  "attribution_ok": true,
+  "attribution_in_manifest": null,
+  "file_ok": true,
+  "file_check": {
+   "path": "audio/assets/bike/fs-161966_bike-freewheel-1-wav.mp3",
+   "exists": true,
+   "codec": "mp3",
+   "sample_rate": 48000,
+   "channels": 2,
+   "kbps": 202,
+   "duration_s": 494.28,
+   "decodes_clean": true,
+   "max_volume_db": -3.6
+  },
+  "problems": [
+   "no licence record in audit.json: read the licence on the item page and record \"licence_seen\""
+  ],
+  "warnings": [],
+  "agent_notes": [],
+  "audit_tool": "real-sound audit.py v2"
+ },
+ {
+  "id": "fs-156996",
+  "manifest": "/home/user/cave-talk-videos/research/2026-12-16/antikythera-v2/audio/assets/manifests/bike.json",
+  "need": "bike",
+  "rank": null,
+  "in_scope": true,
+  "severity": "blocker",
+  "licence_in_manifest": "CC0 1.0",
+  "licence": "cc0",
+  "licence_status": "allowed",
+  "licence_seen": "Freesound page https://freesound.org/people/donkpow/sounds/156996/: licence link -> https://creativecommons.org/publicdomain/zero/1.0/ (read 2026-12-16 by source.py, CC0 filter and page check); page author 'donkpow', title 'Freewheel clicks.wav'",
+  "licence_confirmed": true,
+  "attribution_required": false,
+  "attribution_ok": true,
+  "attribution_in_manifest": null,
+  "file_ok": true,
+  "file_check": {
+   "path": "audio/assets/bike/fs-156996_freewheel-clicks-wav.mp3",
+   "exists": true,
+   "codec": "mp3",
+   "sample_rate": 48000,
+   "channels": 2,
+   "kbps": 193,
+   "duration_s": 18.0,
+   "decodes_clean": true,
+   "max_volume_db": -3.6
+  },
+  "problems": [
+   "no licence record in audit.json: read the licence on the item page and record \"licence_seen\""
+  ],
+  "warnings": [],
+  "agent_notes": [],
+  "audit_tool": "real-sound audit.py v2"
+ },
+ {
+  "id": "fs-510917",
+  "manifest": "/home/user/cave-talk-videos/research/2026-12-16/antikythera-v2/audio/assets/manifests/birds.json",
+  "need": "birds",
+  "rank": null,
+  "in_scope": true,
+  "severity": "blocker",
+  "licence_in_manifest": "CC0 1.0",
+  "licence": "cc0",
+  "licence_status": "allowed",
+  "licence_seen": "Freesound page https://freesound.org/people/Lydmakeren/sounds/510917/: licence link -> https://creativecommons.org/publicdomain/zero/1.0/ (read 2026-12-16 by source.py, CC0 filter and page check); page author 'Lydmakeren', title 'Seagulls_short.wav'",
+  "licence_confirmed": true,
+  "attribution_required": false,
+  "attribution_ok": true,
+  "attribution_in_manifest": null,
+  "file_ok": true,
+  "file_check": {
+   "path": "audio/assets/birds/fs-510917_seagulls-short-wav.mp3",
+   "exists": true,
+   "codec": "mp3",
+   "sample_rate": 48000,
+   "channels": 2,
+   "kbps": 181,
+   "duration_s": 14.592,
+   "decodes_clean": true,
+   "max_volume_db": -6.5
+  },
+  "problems": [
+   "no licence record in audit.json: read the licence on the item page and record \"licence_seen\""
+  ],
+  "warnings": [
+   "MP3 at 181 kbps: look for a lossless or higher-rate source"
+  ],
+  "agent_notes": [],
+  "audit_tool": "real-sound audit.py v2"
+ },
+ {
+  "id": "fs-166710",
+  "manifest": "/home/user/cave-talk-videos/research/2026-12-16/antikythera-v2/audio/assets/manifests/birds.json",
+  "need": "birds",
+  "rank": null,
+  "in_scope": true,
+  "severity": "blocker",
+  "licence_in_manifest": "CC0 1.0",
+  "licence": "cc0",
+  "licence_status": "allowed",
+  "licence_seen": "Freesound page https://freesound.org/people/Snapper4298/sounds/166710/: licence link -> https://creativecommons.org/publicdomain/zero/1.0/ (read 2026-12-16 by source.py, CC0 filter and page check); page author 'Snapper4298', title 'seagull 2 fx.wav'",
+  "licence_confirmed": true,
+  "attribution_required": false,
+  "attribution_ok": true,
+  "attribution_in_manifest": null,
+  "file_ok": true,
+  "file_check": {
+   "path": "audio/assets/birds/fs-166710_seagull-2-fx-wav.mp3",
+   "exists": true,
+   "codec": "mp3",
+   "sample_rate": 44100,
+   "channels": 2,
+   "kbps": 176,
+   "duration_s": 15.02,
+   "decodes_clean": true,
+   "max_volume_db": -7.1
+  },
+  "problems": [
+   "no licence record in audit.json: read the licence on the item page and record \"licence_seen\""
+  ],
+  "warnings": [
+   "MP3 at 176 kbps: look for a lossless or higher-rate source"
+  ],
+  "agent_notes": [],
+  "audit_tool": "real-sound audit.py v2"
+ },
+ {
+  "id": "fs-263786",
+  "manifest": "/home/user/cave-talk-videos/research/2026-12-16/antikythera-v2/audio/assets/manifests/birds.json",
+  "need": "birds",
+  "rank": null,
+  "in_scope": true,
+  "severity": "blocker",
+  "licence_in_manifest": "CC0 1.0",
+  "licence": "cc0",
+  "licence_status": "allowed",
+  "licence_seen": "Freesound page https://freesound.org/people/steaq/sounds/263786/: licence link -> https://creativecommons.org/publicdomain/zero/1.0/ (read 2026-12-16 by source.py, CC0 filter and page check); page author 'steaq', title 'Seagull single call'",
+  "licence_confirmed": true,
+  "attribution_required": false,
+  "attribution_ok": true,
+  "attribution_in_manifest": null,
+  "file_ok": true,
+  "file_check": {
+   "path": "audio/assets/birds/fs-263786_seagull-single-call.mp3",
+   "exists": true,
+   "codec": "mp3",
+   "sample_rate": 44100,
+   "channels": 2,
+   "kbps": 218,
+   "duration_s": 0.444,
+   "decodes_clean": true,
+   "max_volume_db": -14.7
+  },
+  "problems": [
+   "no licence record in audit.json: read the licence on the item page and record \"licence_seen\""
+  ],
+  "warnings": [],
+  "agent_notes": [],
+  "audit_tool": "real-sound audit.py v2"
+ },
+ {
+  "id": "fs-490661",
+  "manifest": "/home/user/cave-talk-videos/research/2026-12-16/antikythera-v2/audio/assets/manifests/bubbles.json",
+  "need": "bubbles",
+  "rank": 1,
+  "in_scope": true,
+  "severity": "warning",
+  "licence_in_manifest": "CC0 1.0",
+  "licence": "cc0",
+  "licence_status": "allowed",
+  "licence_seen": "Freesound page https://freesound.org/people/davi-sh/sounds/490661/: licence link -> https://creativecommons.org/publicdomain/zero/1.0/ (read 2026-12-16); page author 'davi-sh', title 'Underwater scuba diver'",
+  "licence_confirmed": true,
+  "attribution_required": false,
+  "attribution_ok": true,
+  "attribution_in_manifest": null,
+  "file_ok": true,
+  "file_check": {
+   "path": "audio/assets/bubbles/fs-490661_underwater-scuba-diver.mp3",
+   "exists": true,
+   "codec": "mp3",
+   "sample_rate": 48000,
+   "channels": 2,
+   "kbps": 185,
+   "duration_s": 45.792,
+   "decodes_clean": true,
+   "max_volume_db": -0.1
+  },
+  "problems": [],
+  "warnings": [
+   "MP3 at 185 kbps: look for a lossless or higher-rate source"
+  ],
+  "agent_notes": [],
+  "audit_tool": "real-sound audit.py v2"
+ },
+ {
+  "id": "fs-435841",
+  "manifest": "/home/user/cave-talk-videos/research/2026-12-16/antikythera-v2/audio/assets/manifests/foley.json",
+  "need": "foley",
+  "rank": 2,
+  "in_scope": false,
+  "severity": "info",
+  "licence_in_manifest": "CC0 1.0",
+  "licence": "cc0",
+  "licence_status": "allowed",
+  "licence_seen": null,
+  "licence_confirmed": false,
+  "attribution_required": false,
+  "attribution_ok": true,
+  "attribution_in_manifest": null,
+  "file_ok": true,
+  "file_check": {
+   "path": "audio/assets/foley/fs-435841_small-shells-stones-steps-impacts-scrape.mp3",
+   "exists": true,
+   "codec": "mp3",
+   "sample_rate": 48000,
+   "channels": 1,
+   "kbps": 208,
+   "duration_s": 82.8
+  },
+  "problems": [
+   "no licence record in audit.json: read the licence on the item page and record \"licence_seen\""
+  ],
+  "warnings": [],
+  "agent_notes": [],
+  "audit_tool": "real-sound audit.py v2"
+ },
+ {
+  "id": "fs-700537",
+  "manifest": "/home/user/cave-talk-videos/research/2026-12-16/antikythera-v2/audio/assets/manifests/foley.json",
+  "need": "foley",
+  "rank": 2,
+  "in_scope": false,
+  "severity": "info",
+  "licence_in_manifest": "CC0 1.0",
+  "licence": "cc0",
+  "licence_status": "allowed",
+  "licence_seen": null,
+  "licence_confirmed": false,
+  "attribution_required": false,
+  "attribution_ok": true,
+  "attribution_in_manifest": null,
+  "file_ok": true,
+  "file_check": {
+   "path": "audio/assets/foley/fs-700537_stone-slab3-wav.mp3",
+   "exists": true,
+   "codec": "mp3",
+   "sample_rate": 44100,
+   "channels": 2,
+   "kbps": 81,
+   "duration_s": 1.907
+  },
+  "problems": [
+   "no licence record in audit.json: read the licence on the item page and record \"licence_seen\""
+  ],
+  "warnings": [
+   "MP3 at 81 kbps: look for a lossless or higher-rate source"
+  ],
+  "agent_notes": [],
+  "audit_tool": "real-sound audit.py v2"
+ },
+ {
+  "id": "fs-667284",
+  "manifest": "/home/user/cave-talk-videos/research/2026-12-16/antikythera-v2/audio/assets/manifests/foley.json",
+  "need": "foley",
+  "rank": 1,
+  "in_scope": true,
+  "severity": "ok",
+  "licence_in_manifest": "CC0 1.0",
+  "licence": "cc0",
+  "licence_status": "allowed",
+  "licence_seen": "Freesound page https://freesound.org/people/alegemaate/sounds/667284/: licence link -> https://creativecommons.org/publicdomain/zero/1.0/ (read 2026-12-16); page author 'alegemaate', title 'Stone Scrape'",
+  "licence_confirmed": true,
+  "attribution_required": false,
+  "attribution_ok": true,
+  "attribution_in_manifest": null,
+  "file_ok": true,
+  "file_check": {
+   "path": "audio/assets/foley/fs-667284_stone-scrape.mp3",
+   "exists": true,
+   "codec": "mp3",
+   "sample_rate": 44100,
+   "channels": 2,
+   "kbps": 246,
+   "duration_s": 1.28,
+   "decodes_clean": true,
+   "max_volume_db": -1.7
+  },
+  "problems": [],
+  "warnings": [],
+  "agent_notes": [],
+  "audit_tool": "real-sound audit.py v2"
+ },
+ {
+  "id": "fs-524312",
+  "manifest": "/home/user/cave-talk-videos/research/2026-12-16/antikythera-v2/audio/assets/manifests/foley.json",
+  "need": "foley",
+  "rank": null,
+  "in_scope": true,
+  "severity": "blocker",
+  "licence_in_manifest": "CC0 1.0",
+  "licence": "cc0",
+  "licence_status": "allowed",
+  "licence_seen": "Freesound page https://freesound.org/people/Bertsz/sounds/524312/: licence link -> https://creativecommons.org/publicdomain/zero/1.0/ (read 2026-12-16 by source.py, CC0 filter and page check); page author 'Bertsz', title 'Rock destroy'",
+  "licence_confirmed": true,
+  "attribution_required": false,
+  "attribution_ok": true,
+  "attribution_in_manifest": null,
+  "file_ok": true,
+  "file_check": {
+   "path": "audio/assets/foley/fs-524312_rock-destroy.mp3",
+   "exists": true,
+   "codec": "mp3",
+   "sample_rate": 48000,
+   "channels": 2,
+   "kbps": 94,
+   "duration_s": 4.752,
+   "decodes_clean": true,
+   "max_volume_db": 0.0
+  },
+  "problems": [
+   "no licence record in audit.json: read the licence on the item page and record \"licence_seen\""
+  ],
+  "warnings": [
+   "MP3 at 94 kbps: look for a lossless or higher-rate source"
+  ],
+  "agent_notes": [],
+  "audit_tool": "real-sound audit.py v2"
+ },
+ {
+  "id": "fs-884959",
+  "manifest": "/home/user/cave-talk-videos/research/2026-12-16/antikythera-v2/audio/assets/manifests/foley.json",
+  "need": "foley",
+  "rank": null,
+  "in_scope": true,
+  "severity": "blocker",
+  "licence_in_manifest": "CC0 1.0",
+  "licence": "cc0",
+  "licence_status": "allowed",
+  "licence_seen": "Freesound page https://freesound.org/people/jsabcyan/sounds/884959/: licence link -> https://creativecommons.org/publicdomain/zero/1.0/ (read 2026-12-16 by source.py, CC0 filter and page check); page author 'jsabcyan', title 'STONE BREAKING'",
+  "licence_confirmed": true,
+  "attribution_required": false,
+  "attribution_ok": true,
+  "attribution_in_manifest": null,
+  "file_ok": true,
+  "file_check": {
+   "path": "audio/assets/foley/fs-884959_stone-breaking.mp3",
+   "exists": true,
+   "codec": "mp3",
+   "sample_rate": 44100,
+   "channels": 2,
+   "kbps": 156,
+   "duration_s": 13.322,
+   "decodes_clean": true,
+   "max_volume_db": 0.0
+  },
+  "problems": [
+   "no licence record in audit.json: read the licence on the item page and record \"licence_seen\""
+  ],
+  "warnings": [
+   "MP3 at 156 kbps: look for a lossless or higher-rate source"
+  ],
+  "agent_notes": [],
+  "audit_tool": "real-sound audit.py v2"
+ },
+ {
+  "id": "fs-677719",
+  "manifest": "/home/user/cave-talk-videos/research/2026-12-16/antikythera-v2/audio/assets/manifests/foley.json",
+  "need": "foley",
+  "rank": null,
+  "in_scope": true,
+  "severity": "blocker",
+  "licence_in_manifest": "CC0 1.0",
+  "licence": "cc0",
+  "licence_status": "allowed",
+  "licence_seen": "Freesound page https://freesound.org/people/AugustSandberg/sounds/677719/: licence link -> https://creativecommons.org/publicdomain/zero/1.0/ (read 2026-12-16 by source.py, CC0 filter and page check); page author 'AugustSandberg', title 'Breaking icicles'",
+  "licence_confirmed": true,
+  "attribution_required": false,
+  "attribution_ok": true,
+  "attribution_in_manifest": null,
+  "file_ok": true,
+  "file_check": {
+   "path": "audio/assets/foley/fs-677719_breaking-icicles.mp3",
+   "exists": true,
+   "codec": "mp3",
+   "sample_rate": 48000,
+   "channels": 2,
+   "kbps": 209,
+   "duration_s": 94.296,
+   "decodes_clean": true,
+   "max_volume_db": -0.9
+  },
+  "problems": [
+   "no licence record in audit.json: read the licence on the item page and record \"licence_seen\""
+  ],
+  "warnings": [],
+  "agent_notes": [],
+  "audit_tool": "real-sound audit.py v2"
+ },
+ {
+  "id": "fs-173938",
+  "manifest": "/home/user/cave-talk-videos/research/2026-12-16/antikythera-v2/audio/assets/manifests/foley.json",
+  "need": "foley",
+  "rank": null,
+  "in_scope": true,
+  "severity": "blocker",
+  "licence_in_manifest": "CC0 1.0",
+  "licence": "cc0",
+  "licence_status": "allowed",
+  "licence_seen": "Freesound page https://freesound.org/people/JohnsonBrandEditing/sounds/173938/: licence link -> https://creativecommons.org/publicdomain/zero/1.0/ (read 2026-12-16 by source.py, CC0 filter and page check); page author 'JohnsonBrandEditing', title 'Pour Splash metal bucket water.mp3'",
+  "licence_confirmed": true,
+  "attribution_required": false,
+  "attribution_ok": true,
+  "attribution_in_manifest": null,
+  "file_ok": true,
+  "file_check": {
+   "path": "audio/assets/foley/fs-173938_pour-splash-metal-bucket-water-mp3.mp3",
+   "exists": true,
+   "codec": "mp3",
+   "sample_rate": 48000,
+   "channels": 1,
+   "kbps": 119,
+   "duration_s": 56.376,
+   "decodes_clean": true,
+   "max_volume_db": -2.6
+  },
+  "problems": [
+   "no licence record in audit.json: read the licence on the item page and record \"licence_seen\""
+  ],
+  "warnings": [
+   "MP3 at 119 kbps: look for a lossless or higher-rate source"
+  ],
+  "agent_notes": [],
+  "audit_tool": "real-sound audit.py v2"
+ },
+ {
+  "id": "fs-467902",
+  "manifest": "/home/user/cave-talk-videos/research/2026-12-16/antikythera-v2/audio/assets/manifests/foley.json",
+  "need": "foley",
+  "rank": null,
+  "in_scope": true,
+  "severity": "blocker",
+  "licence_in_manifest": "CC0 1.0",
+  "licence": "cc0",
+  "licence_status": "allowed",
+  "licence_seen": "Freesound page https://freesound.org/people/nakenne/sounds/467902/: licence link -> https://creativecommons.org/publicdomain/zero/1.0/ (read 2026-12-16 by source.py, CC0 filter and page check); page author 'nakenne', title 'water pour.wav'",
+  "licence_confirmed": true,
+  "attribution_required": false,
+  "attribution_ok": true,
+  "attribution_in_manifest": null,
+  "file_ok": true,
+  "file_check": {
+   "path": "audio/assets/foley/fs-467902_water-pour-wav.mp3",
+   "exists": true,
+   "codec": "mp3",
+   "sample_rate": 48000,
+   "channels": 1,
+   "kbps": 188,
+   "duration_s": 27.048,
+   "decodes_clean": true,
+   "max_volume_db": -5.0
+  },
+  "problems": [
+   "no licence record in audit.json: read the licence on the item page and record \"licence_seen\""
+  ],
+  "warnings": [
+   "MP3 at 188 kbps: look for a lossless or higher-rate source"
+  ],
+  "agent_notes": [],
+  "audit_tool": "real-sound audit.py v2"
+ },
+ {
+  "id": "fs-243558",
+  "manifest": "/home/user/cave-talk-videos/research/2026-12-16/antikythera-v2/audio/assets/manifests/foley.json",
+  "need": "foley",
+  "rank": null,
+  "in_scope": true,
+  "severity": "blocker",
+  "licence_in_manifest": "CC0 1.0",
+  "licence": "cc0",
+  "licence_status": "allowed",
+  "licence_seen": "Freesound page https://freesound.org/people/residentsparking/sounds/243558/: licence link -> https://creativecommons.org/publicdomain/zero/1.0/ (read 2026-12-16 by source.py, CC0 filter and page check); page author 'residentsparking', title 'ZOOM0014.flac'",
+  "licence_confirmed": true,
+  "attribution_required": false,
+  "attribution_ok": true,
+  "attribution_in_manifest": null,
+  "file_ok": true,
+  "file_check": {
+   "path": "audio/assets/foley/fs-243558_zoom0014-flac.mp3",
+   "exists": true,
+   "codec": "mp3",
+   "sample_rate": 48000,
+   "channels": 1,
+   "kbps": 217,
+   "duration_s": 13.704,
+   "decodes_clean": true,
+   "max_volume_db": -1.3
+  },
+  "problems": [
+   "no licence record in audit.json: read the licence on the item page and record \"licence_seen\""
+  ],
+  "warnings": [],
+  "agent_notes": [],
+  "audit_tool": "real-sound audit.py v2"
+ },
+ {
+  "id": "fs-879282",
+  "manifest": "/home/user/cave-talk-videos/research/2026-12-16/antikythera-v2/audio/assets/manifests/impacts.json",
+  "need": "impacts",
+  "rank": 2,
+  "in_scope": false,
+  "severity": "info",
+  "licence_in_manifest": "CC0 1.0",
+  "licence": "cc0",
+  "licence_status": "allowed",
+  "licence_seen": null,
+  "licence_confirmed": false,
+  "attribution_required": false,
+  "attribution_ok": true,
+  "attribution_in_manifest": null,
+  "file_ok": true,
+  "file_check": {
+   "path": "audio/assets/impacts/fs-879282_synthesized-explosion.mp3",
+   "exists": true,
+   "codec": "mp3",
+   "sample_rate": 48000,
+   "channels": 2,
+   "kbps": 175,
+   "duration_s": 6.768
+  },
+  "problems": [
+   "no licence record in audit.json: read the licence on the item page and record \"licence_seen\""
+  ],
+  "warnings": [
+   "MP3 at 175 kbps: look for a lossless or higher-rate source"
+  ],
+  "agent_notes": [],
+  "audit_tool": "real-sound audit.py v2"
+ },
+ {
+  "id": "fs-856174",
+  "manifest": "/home/user/cave-talk-videos/research/2026-12-16/antikythera-v2/audio/assets/manifests/impacts.json",
+  "need": "impacts",
+  "rank": 2,
+  "in_scope": false,
+  "severity": "info",
+  "licence_in_manifest": "CC0 1.0",
+  "licence": "cc0",
+  "licence_status": "allowed",
+  "licence_seen": null,
+  "licence_confirmed": false,
+  "attribution_required": false,
+  "attribution_ok": true,
+  "attribution_in_manifest": null,
+  "file_ok": true,
+  "file_check": {
+   "path": "audio/assets/impacts/fs-856174_subterranean-deep-sub-bass-rumble-drop.mp3",
+   "exists": true,
+   "codec": "mp3",
+   "sample_rate": 44100,
+   "channels": 2,
+   "kbps": 182,
+   "duration_s": 4.049
+  },
+  "problems": [
+   "no licence record in audit.json: read the licence on the item page and record \"licence_seen\""
+  ],
+  "warnings": [
+   "MP3 at 182 kbps: look for a lossless or higher-rate source"
+  ],
+  "agent_notes": [],
+  "audit_tool": "real-sound audit.py v2"
+ },
+ {
+  "id": "fs-845165",
+  "manifest": "/home/user/cave-talk-videos/research/2026-12-16/antikythera-v2/audio/assets/manifests/impacts.json",
+  "need": "impacts",
+  "rank": 2,
+  "in_scope": false,
+  "severity": "info",
+  "licence_in_manifest": "CC0 1.0",
+  "licence": "cc0",
+  "licence_status": "allowed",
+  "licence_seen": null,
+  "licence_confirmed": false,
+  "attribution_required": false,
+  "attribution_ok": true,
+  "attribution_in_manifest": null,
+  "file_ok": true,
+  "file_check": {
+   "path": "audio/assets/impacts/fs-845165_cinematic-boom-deep-synth-hit-stab.mp3",
+   "exists": true,
+   "codec": "mp3",
+   "sample_rate": 48000,
+   "channels": 2,
+   "kbps": 181,
+   "duration_s": 7.224
+  },
+  "problems": [
+   "no licence record in audit.json: read the licence on the item page and record \"licence_seen\""
+  ],
+  "warnings": [
+   "MP3 at 181 kbps: look for a lossless or higher-rate source"
+  ],
+  "agent_notes": [],
+  "audit_tool": "real-sound audit.py v2"
+ },
+ {
+  "id": "fs-826215",
+  "manifest": "/home/user/cave-talk-videos/research/2026-12-16/antikythera-v2/audio/assets/manifests/impacts.json",
+  "need": "impacts",
+  "rank": 1,
+  "in_scope": true,
+  "severity": "warning",
+  "licence_in_manifest": "CC0 1.0",
+  "licence": "cc0",
+  "licence_status": "allowed",
+  "licence_seen": "Freesound page https://freesound.org/people/ROHHSADOTCOM/sounds/826215/: licence link -> https://creativecommons.org/publicdomain/zero/1.0/ (read 2026-12-16); page author 'ROHHSADOTCOM', title 'ELECTRIC LONG BOOMY PUNCH'",
+  "licence_confirmed": true,
+  "attribution_required": false,
+  "attribution_ok": true,
+  "attribution_in_manifest": null,
+  "file_ok": true,
+  "file_check": {
+   "path": "audio/assets/impacts/fs-826215_electric-long-boomy-punch.mp3",
+   "exists": true,
+   "codec": "mp3",
+   "sample_rate": 44100,
+   "channels": 2,
+   "kbps": 178,
+   "duration_s": 6.766,
+   "decodes_clean": true,
+   "max_volume_db": -0.3
+  },
+  "problems": [],
+  "warnings": [
+   "MP3 at 178 kbps: look for a lossless or higher-rate source"
+  ],
+  "agent_notes": [],
+  "audit_tool": "real-sound audit.py v2"
+ },
+ {
+  "id": "fs-874643",
+  "manifest": "/home/user/cave-talk-videos/research/2026-12-16/antikythera-v2/audio/assets/manifests/magic.json",
+  "need": "magic",
+  "rank": null,
+  "in_scope": true,
+  "severity": "blocker",
+  "licence_in_manifest": "CC0 1.0",
+  "licence": "cc0",
+  "licence_status": "allowed",
+  "licence_seen": "Freesound page https://freesound.org/people/loganzsound/sounds/874643/: licence link -> https://creativecommons.org/publicdomain/zero/1.0/ (read 2026-12-16 by source.py, CC0 filter and page check); page author 'loganzsound', title 'Chime Ball Pendant Sparkle Shakes Long 02'",
+  "licence_confirmed": true,
+  "attribution_required": false,
+  "attribution_ok": true,
+  "attribution_in_manifest": null,
+  "file_ok": true,
+  "file_check": {
+   "path": "audio/assets/magic/fs-874643_chime-ball-pendant-sparkle-shakes-long-0.mp3",
+   "exists": true,
+   "codec": "mp3",
+   "sample_rate": 48000,
+   "channels": 1,
+   "kbps": 183,
+   "duration_s": 21.312,
+   "decodes_clean": true,
+   "max_volume_db": -11.9
+  },
+  "problems": [
+   "no licence record in audit.json: read the licence on the item page and record \"licence_seen\""
+  ],
+  "warnings": [
+   "MP3 at 183 kbps: look for a lossless or higher-rate source"
+  ],
+  "agent_notes": [],
+  "audit_tool": "real-sound audit.py v2"
+ },
+ {
+  "id": "fs-879801",
+  "manifest": "/home/user/cave-talk-videos/research/2026-12-16/antikythera-v2/audio/assets/manifests/magic.json",
+  "need": "magic",
+  "rank": null,
+  "in_scope": true,
+  "severity": "blocker",
+  "licence_in_manifest": "CC0 1.0",
+  "licence": "cc0",
+  "licence_status": "allowed",
+  "licence_seen": "Freesound page https://freesound.org/people/Qvantor/sounds/879801/: licence link -> https://creativecommons.org/publicdomain/zero/1.0/ (read 2026-12-16 by source.py, CC0 filter and page check); page author 'Qvantor', title 'Celesta Chime Descending'",
+  "licence_confirmed": true,
+  "attribution_required": false,
+  "attribution_ok": true,
+  "attribution_in_manifest": null,
+  "file_ok": true,
+  "file_check": {
+   "path": "audio/assets/magic/fs-879801_celesta-chime-descending.mp3",
+   "exists": true,
+   "codec": "mp3",
+   "sample_rate": 48000,
+   "channels": 2,
+   "kbps": 188,
+   "duration_s": 2.016,
+   "decodes_clean": true,
+   "max_volume_db": -7.3
+  },
+  "problems": [
+   "no licence record in audit.json: read the licence on the item page and record \"licence_seen\""
+  ],
+  "warnings": [
+   "MP3 at 188 kbps: look for a lossless or higher-rate source"
+  ],
+  "agent_notes": [],
+  "audit_tool": "real-sound audit.py v2"
+ },
+ {
+  "id": "fs-880771",
+  "manifest": "/home/user/cave-talk-videos/research/2026-12-16/antikythera-v2/audio/assets/manifests/magic.json",
+  "need": "magic",
+  "rank": null,
+  "in_scope": true,
+  "severity": "blocker",
+  "licence_in_manifest": "CC0 1.0",
+  "licence": "cc0",
+  "licence_status": "allowed",
+  "licence_seen": "Freesound page https://freesound.org/people/Qvantor/sounds/880771/: licence link -> https://creativecommons.org/publicdomain/zero/1.0/ (read 2026-12-16 by source.py, CC0 filter and page check); page author 'Qvantor', title 'Sparkle Burst'",
+  "licence_confirmed": true,
+  "attribution_required": false,
+  "attribution_ok": true,
+  "attribution_in_manifest": null,
+  "file_ok": true,
+  "file_check": {
+   "path": "audio/assets/magic/fs-880771_sparkle-burst.mp3",
+   "exists": true,
+   "codec": "mp3",
+   "sample_rate": 48000,
+   "channels": 2,
+   "kbps": 190,
+   "duration_s": 2.64,
+   "decodes_clean": true,
+   "max_volume_db": -10.3
+  },
+  "problems": [
+   "no licence record in audit.json: read the licence on the item page and record \"licence_seen\""
+  ],
+  "warnings": [
+   "MP3 at 190 kbps: look for a lossless or higher-rate source"
+  ],
+  "agent_notes": [],
+  "audit_tool": "real-sound audit.py v2"
+ },
+ {
+  "id": "fs-275802",
+  "manifest": "/home/user/cave-talk-videos/research/2026-12-16/antikythera-v2/audio/assets/manifests/mech.json",
+  "need": "mech",
+  "rank": 2,
+  "in_scope": false,
+  "severity": "info",
+  "licence_in_manifest": "CC0 1.0",
+  "licence": "cc0",
+  "licence_status": "allowed",
+  "licence_seen": null,
+  "licence_confirmed": false,
+  "attribution_required": false,
+  "attribution_ok": true,
+  "attribution_in_manifest": null,
+  "file_ok": true,
+  "file_check": {
+   "path": "audio/assets/mech/fs-275802_ticking-stopwatch-dry.mp3",
+   "exists": true,
+   "codec": "mp3",
+   "sample_rate": 48000,
+   "channels": 2,
+   "kbps": 195,
+   "duration_s": 5.88
+  },
+  "problems": [
+   "no licence record in audit.json: read the licence on the item page and record \"licence_seen\""
+  ],
+  "warnings": [],
+  "agent_notes": [],
+  "audit_tool": "real-sound audit.py v2"
+ },
+ {
+  "id": "fs-405248",
+  "manifest": "/home/user/cave-talk-videos/research/2026-12-16/antikythera-v2/audio/assets/manifests/mech.json",
+  "need": "mech",
+  "rank": 2,
+  "in_scope": false,
+  "severity": "info",
+  "licence_in_manifest": "CC0 1.0",
+  "licence": "cc0",
+  "licence_status": "allowed",
+  "licence_seen": null,
+  "licence_confirmed": false,
+  "attribution_required": false,
+  "attribution_ok": true,
+  "attribution_in_manifest": null,
+  "file_ok": true,
+  "file_check": {
+   "path": "audio/assets/mech/fs-405248_ticking-wav.mp3",
+   "exists": true,
+   "codec": "mp3",
+   "sample_rate": 44100,
+   "channels": 1,
+   "kbps": 251,
+   "duration_s": 0.209
+  },
+  "problems": [
+   "no licence record in audit.json: read the licence on the item page and record \"licence_seen\""
+  ],
+  "warnings": [],
+  "agent_notes": [],
+  "audit_tool": "real-sound audit.py v2"
+ },
+ {
+  "id": "fs-698991",
+  "manifest": "/home/user/cave-talk-videos/research/2026-12-16/antikythera-v2/audio/assets/manifests/mech.json",
+  "need": "mech",
+  "rank": 1,
+  "in_scope": true,
+  "severity": "warning",
+  "licence_in_manifest": "CC0 1.0",
+  "licence": "cc0",
+  "licence_status": "allowed",
+  "licence_seen": "Freesound page https://freesound.org/people/robindouglasjohnson/sounds/698991/: licence link -> https://creativecommons.org/publicdomain/zero/1.0/ (read 2026-12-16); page author 'robindouglasjohnson', title 'Clockwork motor'",
+  "licence_confirmed": true,
+  "attribution_required": false,
+  "attribution_ok": true,
+  "attribution_in_manifest": null,
+  "file_ok": true,
+  "file_check": {
+   "path": "audio/assets/mech/fs-698991_clockwork-motor.mp3",
+   "exists": true,
+   "codec": "mp3",
+   "sample_rate": 44100,
+   "channels": 1,
+   "kbps": 186,
+   "duration_s": 47.099,
+   "decodes_clean": true,
+   "max_volume_db": -7.5
+  },
+  "problems": [],
+  "warnings": [
+   "MP3 at 186 kbps: look for a lossless or higher-rate source"
+  ],
+  "agent_notes": [],
+  "audit_tool": "real-sound audit.py v2"
+ },
+ {
+  "id": "fs-252015",
+  "manifest": "/home/user/cave-talk-videos/research/2026-12-16/antikythera-v2/audio/assets/manifests/mech.json",
+  "need": "mech",
+  "rank": 2,
+  "in_scope": false,
+  "severity": "info",
+  "licence_in_manifest": "CC0 1.0",
+  "licence": "cc0",
+  "licence_status": "allowed",
+  "licence_seen": null,
+  "licence_confirmed": false,
+  "attribution_required": false,
+  "attribution_ok": true,
+  "attribution_in_manifest": null,
+  "file_ok": true,
+  "file_check": {
+   "path": "audio/assets/mech/fs-252015_plastic-ratchet-sound-wav.mp3",
+   "exists": true,
+   "codec": "mp3",
+   "sample_rate": 48000,
+   "channels": 2,
+   "kbps": 215,
+   "duration_s": 27.552
+  },
+  "problems": [
+   "no licence record in audit.json: read the licence on the item page and record \"licence_seen\""
+  ],
+  "warnings": [],
+  "agent_notes": [],
+  "audit_tool": "real-sound audit.py v2"
+ },
+ {
+  "id": "fs-641824",
+  "manifest": "/home/user/cave-talk-videos/research/2026-12-16/antikythera-v2/audio/assets/manifests/mech.json",
+  "need": "mech",
+  "rank": 2,
+  "in_scope": false,
+  "severity": "info",
+  "licence_in_manifest": "CC0 1.0",
+  "licence": "cc0",
+  "licence_status": "allowed",
+  "licence_seen": null,
+  "licence_confirmed": false,
+  "attribution_required": false,
+  "attribution_ok": true,
+  "attribution_in_manifest": null,
+  "file_ok": true,
+  "file_check": {
+   "path": "audio/assets/mech/fs-641824_lamborghini.mp3",
+   "exists": true,
+   "codec": "mp3",
+   "sample_rate": 44100,
+   "channels": 1,
+   "kbps": 199,
+   "duration_s": 8.751
+  },
+  "problems": [
+   "no licence record in audit.json: read the licence on the item page and record \"licence_seen\""
+  ],
+  "warnings": [],
+  "agent_notes": [],
+  "audit_tool": "real-sound audit.py v2"
+ },
+ {
+  "id": "fs-812059",
+  "manifest": "/home/user/cave-talk-videos/research/2026-12-16/antikythera-v2/audio/assets/manifests/mech.json",
+  "need": "mech",
+  "rank": 2,
+  "in_scope": false,
+  "severity": "info",
+  "licence_in_manifest": "CC0 1.0",
+  "licence": "cc0",
+  "licence_status": "allowed",
+  "licence_seen": null,
+  "licence_confirmed": false,
+  "attribution_required": false,
+  "attribution_ok": true,
+  "attribution_in_manifest": null,
+  "file_ok": true,
+  "file_check": {
+   "path": "audio/assets/mech/fs-812059_ratchet-strap-9.mp3",
+   "exists": true,
+   "codec": "mp3",
+   "sample_rate": 48000,
+   "channels": 1,
+   "kbps": 105,
+   "duration_s": 1.656
+  },
+  "problems": [
+   "no licence record in audit.json: read the licence on the item page and record \"licence_seen\""
+  ],
+  "warnings": [
+   "MP3 at 105 kbps: look for a lossless or higher-rate source"
+  ],
+  "agent_notes": [],
+  "audit_tool": "real-sound audit.py v2"
+ },
+ {
+  "id": "fs-438347",
+  "manifest": "/home/user/cave-talk-videos/research/2026-12-16/antikythera-v2/audio/assets/manifests/mech.json",
+  "need": "mech",
+  "rank": 1,
+  "in_scope": true,
+  "severity": "warning",
+  "licence_in_manifest": "CC0 1.0",
+  "licence": "cc0",
+  "licence_status": "allowed",
+  "licence_seen": "Freesound page https://freesound.org/people/craigsmith/sounds/438347/: licence link -> https://creativecommons.org/publicdomain/zero/1.0/ (read 2026-12-16); page author 'craigsmith', title 'G27-01-Ratchet Crank.wav'",
+  "licence_confirmed": true,
+  "attribution_required": false,
+  "attribution_ok": true,
+  "attribution_in_manifest": null,
+  "file_ok": true,
+  "file_check": {
+   "path": "audio/assets/mech/fs-438347_g27-01-ratchet-crank-wav.mp3",
+   "exists": true,
+   "codec": "mp3",
+   "sample_rate": 48000,
+   "channels": 1,
+   "kbps": 181,
+   "duration_s": 21.96,
+   "decodes_clean": true,
+   "max_volume_db": -3.3
+  },
+  "problems": [],
+  "warnings": [
+   "MP3 at 181 kbps: look for a lossless or higher-rate source"
+  ],
+  "agent_notes": [],
+  "audit_tool": "real-sound audit.py v2"
+ },
+ {
+  "id": "fs-794818",
+  "manifest": "/home/user/cave-talk-videos/research/2026-12-16/antikythera-v2/audio/assets/manifests/motion.json",
+  "need": "motion",
+  "rank": 1,
+  "in_scope": true,
+  "severity": "warning",
+  "licence_in_manifest": "CC0 1.0",
+  "licence": "cc0",
+  "licence_status": "allowed",
+  "licence_seen": "Freesound page https://freesound.org/people/newlocknew/sounds/794818/: licence link -> https://creativecommons.org/publicdomain/zero/1.0/ (read 2026-12-16); page author 'newlocknew', title 'SWSH_Swish Of Heavy Stick.Artificial 1_EM'",
+  "licence_confirmed": true,
+  "attribution_required": false,
+  "attribution_ok": true,
+  "attribution_in_manifest": null,
+  "file_ok": true,
+  "file_check": {
+   "path": "audio/assets/motion/fs-794818_swsh-swish-of-heavy-stick-artificial-1-e.mp3",
+   "exists": true,
+   "codec": "mp3",
+   "sample_rate": 48000,
+   "channels": 2,
+   "kbps": 127,
+   "duration_s": 22.296,
+   "decodes_clean": true,
+   "max_volume_db": -7.8
+  },
+  "problems": [],
+  "warnings": [
+   "MP3 at 127 kbps: look for a lossless or higher-rate source"
+  ],
+  "agent_notes": [],
+  "audit_tool": "real-sound audit.py v2"
+ },
+ {
+  "id": "fs-402287",
+  "manifest": "/home/user/cave-talk-videos/research/2026-12-16/antikythera-v2/audio/assets/manifests/motion.json",
+  "need": "motion",
+  "rank": 2,
+  "in_scope": false,
+  "severity": "info",
+  "licence_in_manifest": "CC0 1.0",
+  "licence": "cc0",
+  "licence_status": "allowed",
+  "licence_seen": null,
+  "licence_confirmed": false,
+  "attribution_required": false,
+  "attribution_ok": true,
+  "attribution_in_manifest": null,
+  "file_ok": true,
+  "file_check": {
+   "path": "audio/assets/motion/fs-402287_whoosh-space-ship-whiz-wiz-flyby-woosh-s.mp3",
+   "exists": true,
+   "codec": "mp3",
+   "sample_rate": 48000,
+   "channels": 2,
+   "kbps": 171,
+   "duration_s": 319.008
+  },
+  "problems": [
+   "no licence record in audit.json: read the licence on the item page and record \"licence_seen\""
+  ],
+  "warnings": [
+   "MP3 at 171 kbps: look for a lossless or higher-rate source"
+  ],
+  "agent_notes": [],
+  "audit_tool": "real-sound audit.py v2"
+ },
+ {
+  "id": "fs-142348",
+  "manifest": "/home/user/cave-talk-videos/research/2026-12-16/antikythera-v2/audio/assets/manifests/motion.json",
+  "need": "motion",
+  "rank": 2,
+  "in_scope": false,
+  "severity": "info",
+  "licence_in_manifest": "CC0 1.0",
+  "licence": "cc0",
+  "licence_status": "allowed",
+  "licence_seen": null,
+  "licence_confirmed": false,
+  "attribution_required": false,
+  "attribution_ok": true,
+  "attribution_in_manifest": null,
+  "file_ok": true,
+  "file_check": {
+   "path": "audio/assets/motion/fs-142348_cartoony-whooshes.mp3",
+   "exists": true,
+   "codec": "mp3",
+   "sample_rate": 44100,
+   "channels": 2,
+   "kbps": 152,
+   "duration_s": 2.377
+  },
+  "problems": [
+   "no licence record in audit.json: read the licence on the item page and record \"licence_seen\""
+  ],
+  "warnings": [
+   "MP3 at 152 kbps: look for a lossless or higher-rate source"
+  ],
+  "agent_notes": [],
+  "audit_tool": "real-sound audit.py v2"
+ },
+ {
+  "id": "fs-327990",
+  "manifest": "/home/user/cave-talk-videos/research/2026-12-16/antikythera-v2/audio/assets/manifests/motion.json",
+  "need": "motion",
+  "rank": 2,
+  "in_scope": false,
+  "severity": "info",
+  "licence_in_manifest": "CC0 1.0",
+  "licence": "cc0",
+  "licence_status": "allowed",
+  "licence_seen": null,
+  "licence_confirmed": false,
+  "attribution_required": false,
+  "attribution_ok": true,
+  "attribution_in_manifest": null,
+  "file_ok": true,
+  "file_check": {
+   "path": "audio/assets/motion/fs-327990_processed-swish-swoosh-whoosh.mp3",
+   "exists": true,
+   "codec": "mp3",
+   "sample_rate": 48000,
+   "channels": 1,
+   "kbps": 168,
+   "duration_s": 5.832
+  },
+  "problems": [
+   "no licence record in audit.json: read the licence on the item page and record \"licence_seen\""
+  ],
+  "warnings": [
+   "MP3 at 168 kbps: look for a lossless or higher-rate source"
+  ],
+  "agent_notes": [],
+  "audit_tool": "real-sound audit.py v2"
+ },
+ {
+  "id": "fs-666720",
+  "manifest": "/home/user/cave-talk-videos/research/2026-12-16/antikythera-v2/audio/assets/manifests/music.json",
+  "need": "music",
+  "rank": 1,
+  "in_scope": true,
+  "severity": "warning",
+  "licence_in_manifest": "CC0 1.0",
+  "licence": "cc0",
+  "licence_status": "allowed",
+  "licence_seen": "Freesound page https://freesound.org/people/Seth_Makes_Sounds/sounds/666720/: licence link -> https://creativecommons.org/publicdomain/zero/1.0/ (read 2026-12-16); page author 'Seth_Makes_Sounds', title 'Cute Happy Background Music'",
+  "licence_confirmed": true,
+  "attribution_required": false,
+  "attribution_ok": true,
+  "attribution_in_manifest": null,
+  "file_ok": true,
+  "file_check": {
+   "path": "audio/assets/music/fs-666720_cute-happy-background-music.mp3",
+   "exists": true,
+   "codec": "mp3",
+   "sample_rate": 44100,
+   "channels": 2,
+   "kbps": 187,
+   "duration_s": 184.738,
+   "decodes_clean": true,
+   "max_volume_db": -0.3
+  },
+  "problems": [],
+  "warnings": [
+   "MP3 at 187 kbps: look for a lossless or higher-rate source"
+  ],
+  "agent_notes": [],
+  "audit_tool": "real-sound audit.py v2"
+ },
+ {
+  "id": "fs-72091",
+  "manifest": "/home/user/cave-talk-videos/research/2026-12-16/antikythera-v2/audio/assets/manifests/tech.json",
+  "need": "tech",
+  "rank": null,
+  "in_scope": true,
+  "severity": "blocker",
+  "licence_in_manifest": "CC0 1.0",
+  "licence": "cc0",
+  "licence_status": "allowed",
+  "licence_seen": "Freesound page https://freesound.org/people/JoeDinesSound/sounds/72091/: licence link -> https://creativecommons.org/publicdomain/zero/1.0/ (read 2026-12-16 by source.py, CC0 filter and page check); page author 'JoeDinesSound', title 'Low Frequency Humming Noise'",
+  "licence_confirmed": true,
+  "attribution_required": false,
+  "attribution_ok": true,
+  "attribution_in_manifest": null,
+  "file_ok": true,
+  "file_check": {
+   "path": "audio/assets/tech/fs-72091_low-frequency-humming-noise.mp3",
+   "exists": true,
+   "codec": "mp3",
+   "sample_rate": 44100,
+   "channels": 1,
+   "kbps": 44,
+   "duration_s": 10.031,
+   "decodes_clean": true,
+   "max_volume_db": -0.3
+  },
+  "problems": [
+   "no licence record in audit.json: read the licence on the item page and record \"licence_seen\""
+  ],
+  "warnings": [
+   "MP3 at 44 kbps: look for a lossless or higher-rate source"
+  ],
+  "agent_notes": [],
+  "audit_tool": "real-sound audit.py v2"
+ },
+ {
+  "id": "fs-426057",
+  "manifest": "/home/user/cave-talk-videos/research/2026-12-16/antikythera-v2/audio/assets/manifests/tech.json",
+  "need": "tech",
+  "rank": null,
+  "in_scope": true,
+  "severity": "blocker",
+  "licence_in_manifest": "CC0 1.0",
+  "licence": "cc0",
+  "licence_status": "allowed",
+  "licence_seen": "Freesound page https://freesound.org/people/JavierZumer/sounds/426057/: licence link -> https://creativecommons.org/publicdomain/zero/1.0/ (read 2026-12-16 by source.py, CC0 filter and page check); page author 'JavierZumer', title 'fuzz hum buzz lights machine electric 2.wav'",
+  "licence_confirmed": true,
+  "attribution_required": false,
+  "attribution_ok": true,
+  "attribution_in_manifest": null,
+  "file_ok": true,
+  "file_check": {
+   "path": "audio/assets/tech/fs-426057_fuzz-hum-buzz-lights-machine-electric-2-.mp3",
+   "exists": true,
+   "codec": "mp3",
+   "sample_rate": 48000,
+   "channels": 1,
+   "kbps": 181,
+   "duration_s": 73.08,
+   "decodes_clean": true,
+   "max_volume_db": -7.6
+  },
+  "problems": [
+   "no licence record in audit.json: read the licence on the item page and record \"licence_seen\""
+  ],
+  "warnings": [
+   "MP3 at 181 kbps: look for a lossless or higher-rate source"
+  ],
+  "agent_notes": [],
+  "audit_tool": "real-sound audit.py v2"
+ },
+ {
+  "id": "fs-773568",
+  "manifest": "/home/user/cave-talk-videos/research/2026-12-16/antikythera-v2/audio/assets/manifests/tech.json",
+  "need": "tech",
+  "rank": null,
+  "in_scope": true,
+  "severity": "blocker",
+  "licence_in_manifest": "CC0 1.0",
+  "licence": "cc0",
+  "licence_status": "allowed",
+  "licence_seen": "Freesound page https://freesound.org/people/garynoden/sounds/773568/: licence link -> https://creativecommons.org/publicdomain/zero/1.0/ (read 2026-12-16 by source.py, CC0 filter and page check); page author 'garynoden', title 'Electrical Buzz'",
+  "licence_confirmed": true,
+  "attribution_required": false,
+  "attribution_ok": true,
+  "attribution_in_manifest": null,
+  "file_ok": true,
+  "file_check": {
+   "path": "audio/assets/tech/fs-773568_electrical-buzz.mp3",
+   "exists": true,
+   "codec": "mp3",
+   "sample_rate": 44100,
+   "channels": 2,
+   "kbps": 173,
+   "duration_s": 303.464,
+   "decodes_clean": true,
+   "max_volume_db": -17.9
+  },
+  "problems": [
+   "no licence record in audit.json: read the licence on the item page and record \"licence_seen\""
+  ],
+  "warnings": [
+   "MP3 at 173 kbps: look for a lossless or higher-rate source"
+  ],
+  "agent_notes": [],
+  "audit_tool": "real-sound audit.py v2"
+ },
+ {
+  "id": "fs-883510",
+  "manifest": "/home/user/cave-talk-videos/research/2026-12-16/antikythera-v2/audio/assets/manifests/tech.json",
+  "need": "tech",
+  "rank": null,
+  "in_scope": true,
+  "severity": "blocker",
+  "licence_in_manifest": "CC0 1.0",
+  "licence": "cc0",
+  "licence_status": "allowed",
+  "licence_seen": "Freesound page https://freesound.org/people/Qvantor/sounds/883510/: licence link -> https://creativecommons.org/publicdomain/zero/1.0/ (read 2026-12-16 by source.py, CC0 filter and page check); page author 'Qvantor', title 'Barcode Scanner Beep'",
+  "licence_confirmed": true,
+  "attribution_required": false,
+  "attribution_ok": true,
+  "attribution_in_manifest": null,
+  "file_ok": true,
+  "file_check": {
+   "path": "audio/assets/tech/fs-883510_barcode-scanner-beep.mp3",
+   "exists": true,
+   "codec": "mp3",
+   "sample_rate": 48000,
+   "channels": 2,
+   "kbps": 190,
+   "duration_s": 0.36,
+   "decodes_clean": true,
+   "max_volume_db": -17.6
+  },
+  "problems": [
+   "no licence record in audit.json: read the licence on the item page and record \"licence_seen\""
+  ],
+  "warnings": [
+   "MP3 at 190 kbps: look for a lossless or higher-rate source"
+  ],
+  "agent_notes": [],
+  "audit_tool": "real-sound audit.py v2"
+ },
+ {
+  "id": "fs-144418",
+  "manifest": "/home/user/cave-talk-videos/research/2026-12-16/antikythera-v2/audio/assets/manifests/tech.json",
+  "need": "tech",
+  "rank": null,
+  "in_scope": true,
+  "severity": "blocker",
+  "licence_in_manifest": "CC0 1.0",
+  "licence": "cc0",
+  "licence_status": "allowed",
+  "licence_seen": "Freesound page https://freesound.org/people/zerolagtime/sounds/144418/: licence link -> https://creativecommons.org/publicdomain/zero/1.0/ (read 2026-12-16 by source.py, CC0 filter and page check); page author 'zerolagtime', title 'Store Scanner Beep'",
+  "licence_confirmed": true,
+  "attribution_required": false,
+  "attribution_ok": true,
+  "attribution_in_manifest": null,
+  "file_ok": true,
+  "file_check": {
+   "path": "audio/assets/tech/fs-144418_store-scanner-beep.mp3",
+   "exists": true,
+   "codec": "mp3",
+   "sample_rate": 44100,
+   "channels": 2,
+   "kbps": 192,
+   "duration_s": 1.254,
+   "decodes_clean": true,
+   "max_volume_db": -0.3
+  },
+  "problems": [
+   "no licence record in audit.json: read the licence on the item page and record \"licence_seen\""
+  ],
+  "warnings": [],
+  "agent_notes": [],
+  "audit_tool": "real-sound audit.py v2"
+ },
+ {
+  "id": "fs-202530",
+  "manifest": "/home/user/cave-talk-videos/research/2026-12-16/antikythera-v2/audio/assets/manifests/tech.json",
+  "need": "tech",
+  "rank": null,
+  "in_scope": true,
+  "severity": "blocker",
+  "licence_in_manifest": "CC0 1.0",
+  "licence": "cc0",
+  "licence_status": "allowed",
+  "licence_seen": "Freesound page https://freesound.org/people/kalisemorrison/sounds/202530/: licence link -> https://creativecommons.org/publicdomain/zero/1.0/ (read 2026-12-16 by source.py, CC0 filter and page check); page author 'kalisemorrison', title 'scanner beep.wav'",
+  "licence_confirmed": true,
+  "attribution_required": false,
+  "attribution_ok": true,
+  "attribution_in_manifest": null,
+  "file_ok": true,
+  "file_check": {
+   "path": "audio/assets/tech/fs-202530_scanner-beep-wav.mp3",
+   "exists": true,
+   "codec": "mp3",
+   "sample_rate": 44100,
+   "channels": 1,
+   "kbps": 213,
+   "duration_s": 0.34,
+   "decodes_clean": true,
+   "max_volume_db": -18.7
+  },
+  "problems": [
+   "no licence record in audit.json: read the licence on the item page and record \"licence_seen\""
+  ],
+  "warnings": [],
+  "agent_notes": [],
+  "audit_tool": "real-sound audit.py v2"
+ },
+ {
+  "id": "fs-546687",
+  "manifest": "/home/user/cave-talk-videos/research/2026-12-16/antikythera-v2/audio/assets/manifests/voices.json",
+  "need": "voices",
+  "rank": null,
+  "in_scope": true,
+  "severity": "blocker",
+  "licence_in_manifest": "CC0 1.0",
+  "licence": "cc0",
+  "licence_status": "allowed",
+  "licence_seen": "Freesound page https://freesound.org/people/OZZYBABY/sounds/546687/: licence link -> https://creativecommons.org/publicdomain/zero/1.0/ (read 2026-12-16 by source.py, CC0 filter and page check); page author 'OZZYBABY', title 'OLD MEN LAUGHING VERY HIGH'",
+  "licence_confirmed": true,
+  "attribution_required": false,
+  "attribution_ok": true,
+  "attribution_in_manifest": null,
+  "file_ok": true,
+  "file_check": {
+   "path": "audio/assets/voices/fs-546687_old-men-laughing-very-high.mp3",
+   "exists": true,
+   "codec": "mp3",
+   "sample_rate": 48000,
+   "channels": 2,
+   "kbps": 151,
+   "duration_s": 12.36,
+   "decodes_clean": true,
+   "max_volume_db": -0.2
+  },
+  "problems": [
+   "no licence record in audit.json: read the licence on the item page and record \"licence_seen\""
+  ],
+  "warnings": [
+   "MP3 at 151 kbps: look for a lossless or higher-rate source"
+  ],
+  "agent_notes": [],
+  "audit_tool": "real-sound audit.py v2"
+ },
+ {
+  "id": "fs-741029",
+  "manifest": "/home/user/cave-talk-videos/research/2026-12-16/antikythera-v2/audio/assets/manifests/voices.json",
+  "need": "voices",
+  "rank": null,
+  "in_scope": true,
+  "severity": "blocker",
+  "licence_in_manifest": "CC0 1.0",
+  "licence": "cc0",
+  "licence_status": "allowed",
+  "licence_seen": "Freesound page https://freesound.org/people/qubodup/sounds/741029/: licence link -> https://creativecommons.org/publicdomain/zero/1.0/ (read 2026-12-16 by source.py, CC0 filter and page check); page author 'qubodup', title 'Community Garden Park Caf\u00e9 Ambiance - Villa Kuriosum'",
+  "licence_confirmed": true,
+  "attribution_required": false,
+  "attribution_ok": true,
+  "attribution_in_manifest": null,
+  "file_ok": true,
+  "file_check": {
+   "path": "audio/assets/voices/fs-741029_community-garden-park-caf-ambiance-villa.mp3",
+   "exists": true,
+   "codec": "mp3",
+   "sample_rate": 48000,
+   "channels": 2,
+   "kbps": 182,
+   "duration_s": 95.28,
+   "decodes_clean": true,
+   "max_volume_db": -0.3
+  },
+  "problems": [
+   "no licence record in audit.json: read the licence on the item page and record \"licence_seen\""
+  ],
+  "warnings": [
+   "MP3 at 182 kbps: look for a lossless or higher-rate source"
+  ],
+  "agent_notes": [],
+  "audit_tool": "real-sound audit.py v2"
+ },
+ {
+  "id": "fs-442530",
+  "manifest": "/home/user/cave-talk-videos/research/2026-12-16/antikythera-v2/audio/assets/manifests/voices.json",
+  "need": "voices",
+  "rank": null,
+  "in_scope": true,
+  "severity": "blocker",
+  "licence_in_manifest": "CC0 1.0",
+  "licence": "cc0",
+  "licence_status": "allowed",
+  "licence_seen": "Freesound page https://freesound.org/people/Mafon2/sounds/442530/: licence link -> https://creativecommons.org/publicdomain/zero/1.0/ (read 2026-12-16 by source.py, CC0 filter and page check); page author 'Mafon2', title 'Chocking Laughter'",
+  "licence_confirmed": true,
+  "attribution_required": false,
+  "attribution_ok": true,
+  "attribution_in_manifest": null,
+  "file_ok": true,
+  "file_check": {
+   "path": "audio/assets/voices/fs-442530_chocking-laughter.mp3",
+   "exists": true,
+   "codec": "mp3",
+   "sample_rate": 44100,
+   "channels": 2,
+   "kbps": 196,
+   "duration_s": 1.411,
+   "decodes_clean": true,
+   "max_volume_db": -1.1
+  },
+  "problems": [
+   "no licence record in audit.json: read the licence on the item page and record \"licence_seen\""
+  ],
+  "warnings": [],
+  "agent_notes": [],
+  "audit_tool": "real-sound audit.py v2"
+ },
+ {
+  "id": "fs-482830",
+  "manifest": "/home/user/cave-talk-videos/research/2026-12-16/antikythera-v2/audio/assets/manifests/voices.json",
+  "need": "voices",
+  "rank": null,
+  "in_scope": true,
+  "severity": "blocker",
+  "licence_in_manifest": "CC0 1.0",
+  "licence": "cc0",
+  "licence_status": "allowed",
+  "licence_seen": "Freesound page https://freesound.org/people/craigsmith/sounds/482830/: licence link -> https://creativecommons.org/publicdomain/zero/1.0/ (read 2026-12-16 by source.py, CC0 filter and page check); page author 'craigsmith', title 'R16-07-Woman Laughing and Group of Men Laughing.wav'",
+  "licence_confirmed": true,
+  "attribution_required": false,
+  "attribution_ok": true,
+  "attribution_in_manifest": null,
+  "file_ok": true,
+  "file_check": {
+   "path": "audio/assets/voices/fs-482830_r16-07-woman-laughing-and-group-of-men-l.mp3",
+   "exists": true,
+   "codec": "mp3",
+   "sample_rate": 48000,
+   "channels": 1,
+   "kbps": 178,
+   "duration_s": 55.248,
+   "decodes_clean": true,
+   "max_volume_db": -11.8
+  },
+  "problems": [
+   "no licence record in audit.json: read the licence on the item page and record \"licence_seen\""
+  ],
+  "warnings": [
+   "MP3 at 178 kbps: look for a lossless or higher-rate source"
+  ],
+  "agent_notes": [],
+  "audit_tool": "real-sound audit.py v2"
+ }
+]

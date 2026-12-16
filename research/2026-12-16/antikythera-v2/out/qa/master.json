@@ -1,0 +1,15 @@
+{
+ "lufs": -14.05,
+ "true_peak_db": -2.27,
+ "sample_peak_db": -2.28,
+ "lra": 7.81,
+ "momentary_max": -7.03,
+ "momentary_max_t": 32.4,
+ "tail_50ms_db": -66.2,
+ "last_480_zero": true,
+ "seconds": 54.34,
+ "limiter_max_gr_db": 0.1,
+ "output": "/home/user/cave-talk-videos/research/2026-12-16/antikythera-v2/out/audio/soundtrack.wav",
+ "pass": true,
+ "fails": []
+}

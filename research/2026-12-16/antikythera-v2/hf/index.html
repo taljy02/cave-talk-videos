@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script type="importmap">{ "imports": { "three": "./assets/three.module.min.js" } }</script>
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      :root { --ink: #120c08; --font: "Inter Display", "Inter", sans-serif; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ink); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+      #scale { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform: scale(1.0); transform-origin: 0 0; }
+      #gl, #prev { position: absolute; inset: 0; width: 1080px; height: 1920px; filter: contrast(1.06) saturate(1.04); }
+      #prev { opacity: 0; filter: none; }
+      .vig { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 85% 70% at 50% 48%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.38) 100%); }
+      #cap { position: absolute; left: 40px; right: 40px; top: 850px; height: 130px; display: flex; align-items: center; justify-content: center; white-space: nowrap; transform-origin: 50% 50%; font-family: var(--font); font-weight: 900; font-size: 96px; line-height: 1; letter-spacing: 1px; color: #fff;
+             -webkit-text-stroke: 14px var(--ink); paint-order: stroke fill; text-shadow: 0 8px 0 rgba(0,0,0,0.4); }
+      #brand { position: absolute; left: 0; right: 0; top: 330px; text-align: center; font-family: var(--font); font-weight: 900; }
+      #brand .pill { display: inline-flex; align-items: center; gap: 20px; background: #f2e3bf; color: #1d140e; border: 7px solid #1d140e; border-radius: 999px; padding: 18px 44px 18px 26px; font-size: 64px; letter-spacing: 2px; box-shadow: 0 10px 0 #1d140e; }
+      #brand .rock { width: 78px; height: 78px; border-radius: 46% 54% 50% 50%; background: radial-gradient(circle at 35% 30%, #c79c62, #6d4f3a); border: 6px solid #1d140e; display: inline-block; }
+      .tag { position: absolute; left: 540px; top: 900px; width: 0; height: 0; font-family: var(--font); font-weight: 900; }
+      .tag i { position: absolute; left: -10px; top: -10px; width: 20px; height: 20px; border-radius: 50%; background: #fff; border: 5px solid var(--ink); }
+      .tag span { position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); white-space: nowrap; font-size: 38px; letter-spacing: 2px; color: var(--ink); background: #f6efdf; border: 6px solid var(--ink); border-radius: 14px; padding: 6px 18px; box-shadow: 0 7px 0 var(--ink); }
+      #flash { position: absolute; inset: 0; background: #cfefff; opacity: 0; pointer-events: none; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="54.34" data-width="1080" data-height="1920">
+      <canvas id="gl" class="clip" data-layout-allow-overflow data-start="0" data-duration="54.34" data-track-index="0" width="1080" height="1920"></canvas>
+      <canvas id="prev" class="clip" data-layout-allow-overflow data-start="0" data-duration="54.34" data-track-index="1" width="1080" height="1920"></canvas>
+      <div class="vig"></div>
+      <div id="scale">
+        <div class="tag clip" data-anchor="boat" data-start="4.831" data-duration="3.400" data-track-index="6"><i></i><span>ANTIKYTHERA, 1901</span></div>
+        <div class="tag clip" data-anchor="frag" data-start="11.719" data-duration="1.040" data-track-index="6"><i></i><span>ATHENS, 1902</span></div>
+        <div class="tag clip" data-anchor="museum" data-start="20.128" data-duration="1.613" data-track-index="6"><i></i><span>NATIONAL ARCHAEOLOGICAL MUSEUM</span></div>
+        <div class="tag clip" data-anchor="xray" data-start="22.721" data-duration="1.130" data-track-index="6"><i></i><span>1971: X-RAYS</span></div>
+        <div class="tag clip" data-anchor="ct" data-start="23.951" data-duration="1.647" data-track-index="6"><i></i><span>2005: CT SCANS</span></div>
+        <div class="tag clip" data-anchor="mech" data-start="30.439" data-duration="1.450" data-track-index="6"><i></i><span>2ND CENTURY BC</span></div>
+        <div class="tag clip" data-anchor="pedal" data-start="38.267" data-duration="2.820" data-track-index="6"><i></i><span>1 TURN</span></div>
+        <div class="tag clip" data-anchor="wheel" data-start="39.247" data-duration="1.840" data-track-index="6"><i></i><span>3 TURNS</span></div>
+        <div id="capwrap" class="clip" data-start="0" data-duration="54.34" data-track-index="6"><div id="cap"></div></div>
+        <div id="brand" class="clip" data-start="52.640" data-duration="1.7" data-track-index="7"><div class="pill"><span class="rock"></span>StickmanETalk</div></div>
+      </div>
+      <div id="flash"></div>
+      <audio id="vo0" class="clip" data-start="0.05" data-duration="3.941" data-track-index="8" src="assets/audio/hook_1.wav"></audio>
+      <audio id="vo1" class="clip" data-start="4.131" data-duration="5.017" data-track-index="8" src="assets/audio/boat_1.wav"></audio>
+      <audio id="vo2" class="clip" data-start="9.208" data-duration="1.971" data-track-index="8" src="assets/audio/boat_2.wav"></audio>
+      <audio id="vo3" class="clip" data-start="11.319" data-duration="3.107" data-track-index="8" src="assets/audio/crack_1.wav"></audio>
+      <audio id="vo4" class="clip" data-start="14.566" data-duration="0.996" data-track-index="8" src="assets/audio/laugh_1.wav"></audio>
+      <audio id="vo5" class="clip" data-start="15.622" data-duration="3.865" data-track-index="8" src="assets/audio/laugh_2.wav"></audio>
+      <audio id="vo6" class="clip" data-start="19.628" data-duration="2.213" data-track-index="8" src="assets/audio/shelf_1.wav"></audio>
+      <audio id="vo7" class="clip" data-start="21.981" data-duration="3.607" data-track-index="8" src="assets/audio/scan_1.wav"></audio>
+      <audio id="vo8" class="clip" data-start="25.648" data-duration="4.252" data-track-index="8" src="assets/audio/scan_2.wav"></audio>
+      <audio id="vo9" class="clip" data-start="30.039" data-duration="6.207" data-track-index="8" src="assets/audio/sky_1.wav"></audio>
+      <audio id="vo10" class="clip" data-start="36.387" data-duration="4.99" data-track-index="8" src="assets/audio/bike_1.wav"></audio>
+      <audio id="vo11" class="clip" data-start="41.436" data-duration="4.199" data-track-index="8" src="assets/audio/bike_2.wav"></audio>
+      <audio id="vo12" class="clip" data-start="45.776" data-duration="3.019" data-track-index="8" src="assets/audio/end_1.wav"></audio>
+      <audio id="vo13" class="clip" data-start="48.854" data-duration="3.588" data-track-index="8" src="assets/audio/end_2.wav"></audio>
+    </div>
+    <script>
+      window.TIMING = {"end": 54.34, "k": {"hook": 0.05, "hook_1": 0.05, "hook.end": 3.991, "boat": 4.131, "boat_1": 4.131, "boat_2": 9.208, "boat.end": 11.179, "crack": 11.319, "crack_1": 11.319, "crack.end": 14.426, "laugh": 14.566, "laugh_1": 14.566, "laugh_2": 15.622, "laugh.end": 19.488, "shelf": 19.628, "shelf_1": 19.628, "shelf.end": 21.841, "scan": 21.981, "scan_1": 21.981, "scan_2": 25.648, "scan.end": 29.899, "sky": 30.039, "sky_1": 30.039, "sky.end": 36.247, "bike": 36.387, "bike_1": 36.387, "bike_2": 41.436, "bike.end": 45.636, "end": 45.776, "end_1": 45.776, "end_2": 48.854, "end.end": 52.442, "hook.and": 2.73, "hook.gears": 3.17, "boat.statues": 8.531, "boat.lump": 10.848, "crack.cracked": 11.959, "crack.archaeologist": 12.859, "crack.gear": 13.899, "laugh.gears": 15.622, "laugh.impossible": 17.362, "laugh.fallen": 18.502, "scan.xrays": 22.621, "scan.2005": 23.901, "scan.letters": 27.348, "scan.manual": 28.308, "sky.turn": 31.939, "sky.sun": 33.259, "sky.eclipses": 35.259, "bike.turn": 37.967, "bike.back": 39.047, "bike.two": 40.787, "bike.handle": 44.256, "bike.whole": 44.996, "end.turns": 48.854, "end.impossible": 50.014, "end.just": 51.134, "fin": 54.34}};
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const CAPS = [[0.05, 0.31, "Divers"], [0.31, 0.51, "pulled"], [0.51, 0.65, "a"], [0.65, 0.85, "rock"], [0.85, 1.05, "out"], [1.05, 1.13, "of"], [1.13, 1.25, "a"], [1.25, 1.37, "two"], [1.37, 1.61, "-thousand"], [1.61, 1.79, "-year"], [1.79, 1.93, "-old"], [1.93, 2.73, "shipwreck"], [2.73, 2.77, "and"], [2.77, 2.85, "the"], [2.85, 3.01, "rock"], [3.01, 3.17, "had"], [3.17, 3.39, "gears"], [3.39, 4.131, "inside"], [4.131, 4.211, "You"], [4.211, 4.551, "see"], [4.551, 4.611, "in"], [4.611, 5.631, "1901"], [5.631, 5.711, "sponge"], [5.711, 6.051, "divers"], [6.051, 6.271, "off"], [6.271, 6.411, "the"], [6.411, 6.551, "Greek"], [6.551, 6.851, "island"], [6.851, 7.011, "of"], [7.011, 7.651, "Antikythera"], [7.651, 7.811, "were"], [7.811, 8.111, "hauling"], [8.111, 8.291, "up"], [8.291, 8.531, "bronze"], [8.531, 9.208, "statues"], [9.208, 9.448, "Nobody"], [9.448, 9.708, "cared"], [9.708, 9.948, "about"], [9.948, 10.108, "a"], [10.108, 10.368, "green"], [10.368, 10.848, "crumbly"], [10.848, 11.319, "lump"], [11.319, 11.539, "Then"], [11.539, 11.799, "the"], [11.799, 11.959, "lump"], [11.959, 12.219, "cracked"], [12.219, 12.719, "open"], [12.719, 12.739, "and"], [12.739, 12.859, "an"], [12.859, 13.419, "archaeologist"], [13.419, 13.699, "spotted"], [13.699, 13.899, "a"], [13.899, 14.019, "gear"], [14.019, 14.566, "wheel"], [14.566, 14.686, "The"], [14.686, 14.966, "experts"], [14.966, 15.622, "laughed"], [15.622, 16.242, "Gears?!"], [16.242, 16.322, "From"], [16.322, 16.462, "the"], [16.462, 16.702, "ancient"], [16.702, 17.362, "Greeks?!"], [17.362, 18.122, "Impossible!"], [18.122, 18.202, "It"], [18.202, 18.362, "must"], [18.362, 18.502, "have"], [18.502, 18.662, "fallen"], [18.662, 18.902, "off"], [18.902, 19.022, "a"], [19.022, 19.202, "newer"], [19.202, 19.628, "ship!"], [19.628, 19.728, "So"], [19.728, 19.868, "for"], [19.868, 20.108, "fifty"], [20.108, 20.388, "years"], [20.388, 20.588, "it"], [20.588, 20.808, "mostly"], [20.808, 21.088, "sat"], [21.088, 21.208, "in"], [21.208, 21.268, "a"], [21.268, 21.981, "museum"], [21.981, 22.181, "Then"], [22.181, 22.401, "came"], [22.401, 22.621, "the"], [22.621, 22.841, "X"], [22.841, 23.441, "-rays"], [23.441, 23.761, "Then"], [23.761, 23.901, "in"], [23.901, 24.841, "2005"], [24.841, 25.061, "3D"], [25.061, 25.648, "scans"], [25.648, 25.888, "Thirty"], [25.888, 26.668, "gears"], [26.668, 26.828, "Thousands"], [26.828, 27.108, "of"], [27.108, 27.348, "tiny"], [27.348, 28.048, "letters"], [28.048, 28.088, "A"], [28.088, 28.308, "user"], [28.308, 28.868, "manual"], [28.868, 28.968, "written"], [28.968, 29.228, "in"], [29.228, 29.468, "ancient"], [29.468, 30.039, "Greek"], [30.039, 30.279, "It"], [30.279, 30.379, "was"], [30.379, 30.479, "a"], [30.479, 30.839, "calculator"], [30.839, 31.099, "for"], [31.099, 31.179, "the"], [31.179, 31.939, "sky"], [31.939, 32.119, "Turn"], [32.119, 32.319, "one"], [32.319, 32.819, "handle"], [32.819, 32.879, "and"], [32.879, 32.959, "it"], [32.959, 33.099, "showed"], [33.099, 33.259, "the"], [33.259, 33.699, "Sun"], [33.699, 33.739, "the"], [33.739, 33.939, "Moon"], [33.939, 34.199, "and"], [34.199, 34.339, "its"], [34.339, 34.899, "phases"], [34.899, 34.939, "and"], [34.939, 35.119, "warned"], [35.119, 35.259, "of"], [35.259, 35.679, "eclipses"], [35.679, 35.839, "years"], [35.839, 36.387, "ahead"], [36.387, 36.487, "You"], [36.487, 36.907, "see"], [36.907, 37.007, "ever"], [37.007, 37.247, "ridden"], [37.247, 37.367, "a"], [37.367, 37.967, "bike?"], [37.967, 38.087, "Turn"], [38.087, 38.207, "the"], [38.207, 38.387, "pedals"], [38.387, 38.867, "once"], [38.867, 38.967, "and"], [38.967, 39.047, "the"], [39.047, 39.187, "back"], [39.187, 39.347, "wheel"], [39.347, 39.647, "spins"], [39.647, 39.927, "three"], [39.927, 40.607, "times"], [40.607, 40.787, "That's"], [40.787, 40.927, "two"], [40.927, 41.436, "gears"], [41.436, 41.636, "Chain"], [41.636, 41.916, "thirty"], [41.916, 42.056, "of"], [42.056, 42.176, "them"], [42.176, 42.476, "together"], [42.476, 42.776, "with"], [42.776, 43.116, "exactly"], [43.116, 43.356, "the"], [43.356, 43.536, "right"], [43.536, 44.016, "teeth"], [44.016, 44.096, "and"], [44.096, 44.256, "one"], [44.256, 44.556, "handle"], [44.556, 44.736, "can"], [44.736, 44.876, "turn"], [44.876, 44.996, "the"], [44.996, 45.136, "whole"], [45.136, 45.776, "sky"], [45.776, 46.016, "Nothing"], [46.016, 46.236, "this"], [46.236, 46.616, "complex"], [46.616, 46.836, "was"], [46.836, 47.016, "built"], [47.016, 47.336, "again"], [47.336, 47.516, "for"], [47.516, 47.776, "over"], [47.776, 47.916, "a"], [47.916, 48.216, "thousand"], [48.216, 48.854, "years"], [48.854, 49.014, "Turns"], [49.014, 49.434, "out"], [49.434, 49.514, "the"], [49.514, 49.694, "Greeks"], [49.694, 50.014, "weren't"], [50.014, 50.874, "impossible"], [50.874, 51.014, "They"], [51.014, 51.134, "were"], [51.134, 51.314, "just"], [51.314, 51.514, "two"], [51.514, 51.754, "thousand"], [51.754, 52.014, "years"], [52.014, 52.894, "early"]];
+      const capEl = document.getElementById("cap"); let last = null; const clock = { t: 0 };
+      tl.to(clock, { t: 54.34, duration: 54.34, ease: "none", onUpdate: () => {
+        const t = clock.t, c = CAPS.find((x) => t >= x[0] && t < x[1]);
+        if (c !== last) { capEl.textContent = c ? c[2] : ""; last = c; const w = capEl.scrollWidth; capEl.dataset.fit = w > 1000 ? 1000 / w : 1; }
+        const k = c ? Math.min(1, (t - c[0]) / 0.08) : 1; capEl.style.transform = `scale(${(1.08 - 0.08 * k) * capEl.dataset.fit})`;
+      } }, 0);
+      document.querySelectorAll(".tag").forEach((el) => { const a = parseFloat(el.dataset.start), b = a + parseFloat(el.dataset.duration);
+        tl.from(el.querySelector("span"), { y: 20, opacity: 0, duration: 0.3, ease: "back.out(2)" }, a); tl.to(el, { opacity: 0, duration: 0.2 }, b - 0.2); });
+      tl.from("#brand .pill", { y: 80, opacity: 0, duration: 0.45, ease: "back.out(2)" }, 52.640);
+      tl.from("#brand .rock", { rotation: -200, scale: 0.3, duration: 0.55, ease: "back.out(2)" }, 52.740);
+      tl.fromTo("#flash", { opacity: 0.55 }, { opacity: 0, duration: 0.45, immediateRender: false }, 22.621);
+      tl.set("#flash", { opacity: 0 }, 0);
+      tl.to({}, { duration: 0.01 }, 54.330000000000005);
+      window.__timelines["main"] = tl;
+    </script>
+    <script type="module" src="./assets/scenes.js"></script>
+  </body>
+</html>

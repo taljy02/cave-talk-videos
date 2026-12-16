@@ -1,0 +1,619 @@
+{
+ "placements": [
+  {
+   "t": 3.12,
+   "event": null,
+   "kind": "place",
+   "sample": "chip",
+   "gain_db": -2,
+   "bus": "sfx"
+  },
+  {
+   "t": 3.32,
+   "event": null,
+   "kind": "place",
+   "sample": "sparkle",
+   "gain_db": -6,
+   "bus": "sfx"
+  },
+  {
+   "t": 8.181,
+   "event": null,
+   "kind": "place",
+   "sample": "splash",
+   "gain_db": -3,
+   "bus": "sfx"
+  },
+  {
+   "t": 4.431,
+   "event": null,
+   "kind": "place",
+   "sample": "gulls",
+   "gain_db": -6,
+   "bus": "sfx"
+  },
+  {
+   "t": 9.408,
+   "event": null,
+   "kind": "place",
+   "sample": "gull1",
+   "gain_db": -6,
+   "bus": "sfx"
+  },
+  {
+   "t": 11.108,
+   "event": null,
+   "kind": "place",
+   "sample": "gull1",
+   "gain_db": -8,
+   "bus": "sfx"
+  },
+  {
+   "t": 10.068,
+   "event": null,
+   "kind": "place",
+   "sample": "peck",
+   "gain_db": -2,
+   "bus": "sfx"
+  },
+  {
+   "t": 10.288,
+   "event": null,
+   "kind": "place",
+   "sample": "peck",
+   "gain_db": -2,
+   "bus": "sfx"
+  },
+  {
+   "t": 10.508,
+   "event": null,
+   "kind": "place",
+   "sample": "peck",
+   "gain_db": -2,
+   "bus": "sfx"
+  },
+  {
+   "t": 10.728,
+   "event": null,
+   "kind": "place",
+   "sample": "peck",
+   "gain_db": -2,
+   "bus": "sfx"
+  },
+  {
+   "t": 11.939,
+   "event": null,
+   "kind": "place",
+   "sample": "crack",
+   "gain_db": -1,
+   "bus": "sfx"
+  },
+  {
+   "t": 14.666,
+   "event": null,
+   "kind": "place",
+   "sample": "laugh",
+   "gain_db": -4,
+   "bus": "sfx"
+  },
+  {
+   "t": 16.022,
+   "event": null,
+   "kind": "place",
+   "sample": "laugh2",
+   "gain_db": -12,
+   "bus": "sfx"
+  },
+  {
+   "t": 19.928,
+   "event": null,
+   "kind": "place",
+   "sample": "tick",
+   "gain_db": -6,
+   "bus": "sfx"
+  },
+  {
+   "t": 20.068,
+   "event": null,
+   "kind": "place",
+   "sample": "tick",
+   "gain_db": -6,
+   "bus": "sfx"
+  },
+  {
+   "t": 20.208,
+   "event": null,
+   "kind": "place",
+   "sample": "tick",
+   "gain_db": -6,
+   "bus": "sfx"
+  },
+  {
+   "t": 20.348,
+   "event": null,
+   "kind": "place",
+   "sample": "tick",
+   "gain_db": -6,
+   "bus": "sfx"
+  },
+  {
+   "t": 20.488,
+   "event": null,
+   "kind": "place",
+   "sample": "tick",
+   "gain_db": -6,
+   "bus": "sfx"
+  },
+  {
+   "t": 20.628,
+   "event": null,
+   "kind": "place",
+   "sample": "tick",
+   "gain_db": -6,
+   "bus": "sfx"
+  },
+  {
+   "t": 20.768,
+   "event": null,
+   "kind": "place",
+   "sample": "tick",
+   "gain_db": -6,
+   "bus": "sfx"
+  },
+  {
+   "t": 20.908,
+   "event": null,
+   "kind": "place",
+   "sample": "tick",
+   "gain_db": -6,
+   "bus": "sfx"
+  },
+  {
+   "t": 21.048,
+   "event": null,
+   "kind": "place",
+   "sample": "tick",
+   "gain_db": -6,
+   "bus": "sfx"
+  },
+  {
+   "t": 21.188,
+   "event": null,
+   "kind": "place",
+   "sample": "tick",
+   "gain_db": -6,
+   "bus": "sfx"
+  },
+  {
+   "t": 21.328,
+   "event": null,
+   "kind": "place",
+   "sample": "tick",
+   "gain_db": -6,
+   "bus": "sfx"
+  },
+  {
+   "t": 21.468,
+   "event": null,
+   "kind": "place",
+   "sample": "tick",
+   "gain_db": -6,
+   "bus": "sfx"
+  },
+  {
+   "t": 21.608,
+   "event": null,
+   "kind": "place",
+   "sample": "tick",
+   "gain_db": -6,
+   "bus": "sfx"
+  },
+  {
+   "t": 21.748,
+   "event": null,
+   "kind": "place",
+   "sample": "tick",
+   "gain_db": -6,
+   "bus": "sfx"
+  },
+  {
+   "t": 22.621,
+   "event": null,
+   "kind": "place",
+   "sample": "zap",
+   "gain_db": -3,
+   "bus": "sfx"
+  },
+  {
+   "t": 23.901,
+   "event": null,
+   "kind": "place",
+   "sample": "beep",
+   "gain_db": -4,
+   "bus": "sfx"
+  },
+  {
+   "t": 24.251,
+   "event": null,
+   "kind": "place",
+   "sample": "beep",
+   "gain_db": -6,
+   "bus": "sfx"
+  },
+  {
+   "t": 25.698,
+   "event": null,
+   "kind": "place",
+   "sample": "sparkle",
+   "gain_db": -4,
+   "bus": "sfx"
+  },
+  {
+   "t": 28.308,
+   "event": null,
+   "kind": "place",
+   "sample": "celesta",
+   "gain_db": -4,
+   "bus": "sfx"
+  },
+  {
+   "t": 31.989,
+   "event": null,
+   "kind": "place",
+   "sample": "crank",
+   "gain_db": -3,
+   "bus": "sfx"
+  },
+  {
+   "t": 33.089,
+   "event": null,
+   "kind": "place",
+   "sample": "crank",
+   "gain_db": -5,
+   "bus": "sfx"
+  },
+  {
+   "t": 35.259,
+   "event": null,
+   "kind": "place",
+   "sample": "bell",
+   "gain_db": -3,
+   "bus": "sfx"
+  },
+  {
+   "t": 36.109,
+   "event": null,
+   "kind": "place",
+   "sample": "boom",
+   "gain_db": -5,
+   "bus": "sfx"
+  },
+  {
+   "t": 36.737,
+   "event": null,
+   "kind": "place",
+   "sample": "bikebell",
+   "gain_db": -2,
+   "bus": "sfx"
+  },
+  {
+   "t": 38.167,
+   "event": null,
+   "kind": "place",
+   "sample": "freewheel",
+   "gain_db": -2,
+   "bus": "sfx"
+  },
+  {
+   "t": 44.256,
+   "event": null,
+   "kind": "place",
+   "sample": "crank",
+   "gain_db": -4,
+   "bus": "sfx"
+  },
+  {
+   "t": 44.896,
+   "event": null,
+   "kind": "place",
+   "sample": "whoosh",
+   "gain_db": -4,
+   "bus": "sfx"
+  },
+  {
+   "t": 46.726,
+   "event": null,
+   "kind": "place",
+   "sample": "slab",
+   "gain_db": -2,
+   "bus": "sfx"
+  },
+  {
+   "t": 46.776,
+   "event": null,
+   "kind": "place",
+   "sample": "rumble",
+   "gain_db": -8,
+   "bus": "sfx"
+  },
+  {
+   "t": 47.226,
+   "event": null,
+   "kind": "place",
+   "sample": "slab",
+   "gain_db": -3,
+   "bus": "sfx"
+  },
+  {
+   "t": 46.776,
+   "event": null,
+   "kind": "place",
+   "sample": "rumble",
+   "gain_db": -8,
+   "bus": "sfx"
+  },
+  {
+   "t": 47.726,
+   "event": null,
+   "kind": "place",
+   "sample": "slab",
+   "gain_db": -4,
+   "bus": "sfx"
+  },
+  {
+   "t": 46.776,
+   "event": null,
+   "kind": "place",
+   "sample": "rumble",
+   "gain_db": -8,
+   "bus": "sfx"
+  },
+  {
+   "t": 52.69,
+   "event": null,
+   "kind": "place",
+   "sample": "ding",
+   "gain_db": -4,
+   "bus": "sfx"
+  },
+  {
+   "t": 4.181,
+   "event": null,
+   "kind": "place",
+   "sample": "whoosh",
+   "gain_db": -12,
+   "bus": "sfx"
+  },
+  {
+   "t": 11.369,
+   "event": null,
+   "kind": "place",
+   "sample": "whoosh",
+   "gain_db": -12,
+   "bus": "sfx"
+  },
+  {
+   "t": 19.678,
+   "event": null,
+   "kind": "place",
+   "sample": "whoosh",
+   "gain_db": -12,
+   "bus": "sfx"
+  },
+  {
+   "t": 22.031,
+   "event": null,
+   "kind": "place",
+   "sample": "whoosh",
+   "gain_db": -12,
+   "bus": "sfx"
+  },
+  {
+   "t": 30.089,
+   "event": null,
+   "kind": "place",
+   "sample": "whoosh",
+   "gain_db": -12,
+   "bus": "sfx"
+  },
+  {
+   "t": 36.437,
+   "event": null,
+   "kind": "place",
+   "sample": "whoosh",
+   "gain_db": -12,
+   "bus": "sfx"
+  },
+  {
+   "t": 41.486,
+   "event": null,
+   "kind": "place",
+   "sample": "whoosh",
+   "gain_db": -12,
+   "bus": "sfx"
+  },
+  {
+   "t": 45.826,
+   "event": null,
+   "kind": "place",
+   "sample": "whoosh",
+   "gain_db": -12,
+   "bus": "sfx"
+  },
+  {
+   "t": 48.904,
+   "event": null,
+   "kind": "place",
+   "sample": "whoosh",
+   "gain_db": -12,
+   "bus": "sfx"
+  },
+  {
+   "t": 44.306,
+   "event": null,
+   "kind": "place",
+   "sample": "whoosh",
+   "gain_db": -12,
+   "bus": "sfx"
+  },
+  {
+   "t": 51.184,
+   "event": null,
+   "kind": "place",
+   "sample": "whoosh",
+   "gain_db": -12,
+   "bus": "sfx"
+  }
+ ],
+ "unsounded_events": [],
+ "buses": {
+  "sfx": {
+   "peak_dbfs": -2.87,
+   "rms_dbfs": -23.05
+  },
+  "amb": {
+   "peak_dbfs": -13.52,
+   "rms_dbfs": -38.56
+  },
+  "music": {
+   "peak_dbfs": -14.28,
+   "rms_dbfs": -33.66
+  }
+ },
+ "ambience": [
+  {
+   "name": "am.under",
+   "file": "audio/assets/ambience/fs-482167_underwater-ambience-wav.mp3",
+   "at": 0,
+   "until": 4.531,
+   "looped": false,
+   "body_rms_dbfs": -34.7
+  },
+  {
+   "name": "am.bubbles",
+   "file": "audio/assets/bubbles/fs-490661_underwater-scuba-diver.mp3",
+   "at": 0,
+   "until": 4.431,
+   "looped": false,
+   "body_rms_dbfs": -29.5
+  },
+  {
+   "name": "am.waves",
+   "file": "audio/assets/ambience/fs-360631_sailing-boat-bow-wave-close-perspective.mp3",
+   "at": 4.131,
+   "until": 11.719,
+   "looped": false,
+   "body_rms_dbfs": -28.7
+  },
+  {
+   "name": "am.room",
+   "file": "audio/assets/ambience/fs-795968_ambroom-historic-building-room-ambience-.mp3",
+   "at": 11.319,
+   "until": 19.928,
+   "looped": false,
+   "body_rms_dbfs": -60.1
+  },
+  {
+   "name": "am.museum",
+   "file": "audio/assets/ambience/fs-795968_ambroom-historic-building-room-ambience-.mp3",
+   "at": 19.628,
+   "until": 22.281,
+   "looped": false,
+   "body_rms_dbfs": -61.1
+  },
+  {
+   "name": "am.hum",
+   "file": "audio/assets/tech/fs-426057_fuzz-hum-buzz-lights-machine-electric-2-.mp3",
+   "at": 21.981,
+   "until": 30.339,
+   "looped": false,
+   "body_rms_dbfs": -39.1
+  },
+  {
+   "name": "am.court",
+   "file": "audio/assets/ambience/fs-641191_2022-07-10-daonan-riverside-park-2x-jrf-.mp3",
+   "at": 30.039,
+   "until": 41.736,
+   "looped": false,
+   "body_rms_dbfs": -54.7
+  },
+  {
+   "name": "am.court2",
+   "file": "audio/assets/ambience/fs-641191_2022-07-10-daonan-riverside-park-2x-jrf-.mp3",
+   "at": 44.256,
+   "until": 49.154,
+   "looped": false,
+   "body_rms_dbfs": -51.2
+  },
+  {
+   "name": "am.clock",
+   "file": "audio/assets/mech/fs-698991_clockwork-motor.mp3",
+   "at": 41.436,
+   "until": 44.556,
+   "looped": false,
+   "body_rms_dbfs": -29.9
+  },
+  {
+   "name": "am.room2",
+   "file": "audio/assets/ambience/fs-795968_ambroom-historic-building-room-ambience-.mp3",
+   "at": 48.854,
+   "until": 51.434,
+   "looped": false,
+   "body_rms_dbfs": -60.2
+  },
+  {
+   "name": "am.court3",
+   "file": "audio/assets/ambience/fs-641191_2022-07-10-daonan-riverside-park-2x-jrf-.mp3",
+   "at": 51.134,
+   "until": 54.34,
+   "looped": false,
+   "body_rms_dbfs": -48.8
+  }
+ ],
+ "music_segments": [
+  {
+   "label": "jolly bed, whole film",
+   "src_from": 0.0,
+   "src_to": 54.39,
+   "at": 0.0,
+   "fade_in": 0.2,
+   "fade_out": 0.05,
+   "tail_fade": 1.6,
+   "stretched_from": 0.0,
+   "film_start": 0.0
+  }
+ ],
+ "files_used": [
+  "audio/assets/ambience/fs-360631_sailing-boat-bow-wave-close-perspective.mp3",
+  "audio/assets/ambience/fs-482167_underwater-ambience-wav.mp3",
+  "audio/assets/ambience/fs-641191_2022-07-10-daonan-riverside-park-2x-jrf-.mp3",
+  "audio/assets/ambience/fs-795968_ambroom-historic-building-room-ambience-.mp3",
+  "audio/assets/bell/fs-173932_ding-ding-small-bell.mp3",
+  "audio/assets/bell/fs-452379_small-bell-2.mp3",
+  "audio/assets/bell/fs-467297_bicycle-bell-wav.mp3",
+  "audio/assets/bike/fs-494328_freewheel-wav.mp3",
+  "audio/assets/birds/fs-263786_seagull-single-call.mp3",
+  "audio/assets/birds/fs-510917_seagulls-short-wav.mp3",
+  "audio/assets/bubbles/fs-490661_underwater-scuba-diver.mp3",
+  "audio/assets/foley/fs-435841_small-shells-stones-steps-impacts-scrape.mp3",
+  "audio/assets/foley/fs-467902_water-pour-wav.mp3",
+  "audio/assets/foley/fs-524312_rock-destroy.mp3",
+  "audio/assets/foley/fs-700537_stone-slab3-wav.mp3",
+  "audio/assets/foley/fs-884959_stone-breaking.mp3",
+  "audio/assets/impacts/fs-826215_electric-long-boomy-punch.mp3",
+  "audio/assets/impacts/fs-845165_cinematic-boom-deep-synth-hit-stab.mp3",
+  "audio/assets/impacts/fs-856174_subterranean-deep-sub-bass-rumble-drop.mp3",
+  "audio/assets/magic/fs-879801_celesta-chime-descending.mp3",
+  "audio/assets/magic/fs-880771_sparkle-burst.mp3",
+  "audio/assets/mech/fs-405248_ticking-wav.mp3",
+  "audio/assets/mech/fs-438347_g27-01-ratchet-crank-wav.mp3",
+  "audio/assets/mech/fs-698991_clockwork-motor.mp3",
+  "audio/assets/motion/fs-794818_swsh-swish-of-heavy-stick-artificial-1-e.mp3",
+  "audio/assets/music/fs-666720_cute-happy-background-music.mp3",
+  "audio/assets/tech/fs-426057_fuzz-hum-buzz-lights-machine-electric-2-.mp3",
+  "audio/assets/tech/fs-883510_barcode-scanner-beep.mp3",
+  "audio/assets/voices/fs-482830_r16-07-woman-laughing-and-group-of-men-l.mp3",
+  "audio/assets/voices/fs-546687_old-men-laughing-very-high.mp3"
+ ],
+ "premaster_peak_dbfs": -2.72
+}

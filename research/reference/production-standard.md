@@ -65,3 +65,25 @@ Measured with OpenCV at 15 fps (`shots.py` in the scratchpad): shot boundaries, 
    5. The final render: 1080×1920, 30 fps, ssaa 2, full post-processing.
    6. Quality checks: shot statistics against the reference, brightness and tint, flicker, loudness, and lip and word sync.
    Speed is not traded for quality; a 30 s final may take an hour or more to render.
+
+# Story Shorts standard (owner's decision, 2026-12-16)
+Sources: `ricks-clips-study.md` (the 5 most-viewed Rick's Clips Shorts, 16M-36M views) and `cartoon-shorts-method.md` (the "every frame from code" tutorial). Where this section conflicts with the Segment Zero section above (shot length, hard cuts), this section wins for story Shorts.
+
+**Format**
+1. 45-65 s. The narrator speaks from 0.0 s, at about 3.4-3.8 words a second, warm storyteller voice (Chatterbox voice D). No intro music, no follow line spoken at the end.
+2. Story in 7 beats: strange act or paradox (first sentence, frame 0 shows it already happening) -> "You see" + setting -> someone powerful doubts or laughs (2-3 funny quoted lines) -> escalation with time markers -> the doubters are proved wrong (big set piece) -> "You see" + the real mechanism with an everyday comparison and a look-inside cutaway -> a short ironic payoff line.
+3. A real, checked fact underneath; invented scenes and dialogue on top are fine but are noted as dramatisation in publish.md.
+
+**Picture**
+4. Camera moving in >= 90 % of frames (measured), within rule 13: >= 16 frames per move, <= 2 degrees of turn per frame. No whip-pans, no zoom punches.
+5. Change places with cross-dissolves (0.4-0.6 s) or camera travel; hard cuts only inside a place, and few (<= 18 in a minute).
+6. Something new and visible every 2.5 s, and one sound-off visual gag per sentence (rule 14).
+7. Gestures in three beats (anticipation, action, settle, using puppet blend); nobody on screen frozen for more than 12 frames; the world reacts to every big event.
+8. Captions: one word at a time, white, bold, black outline, centred at about 47 % of the height. No yellow keywords, no title cards; small in-world labels (years, names) are fine.
+9. Brightness: no frame with more than 35 % near-white pixels.
+
+**Sound**
+10. Music about 25-30 LU under the voice; real recordings for effects (real-sound skill); master -14 LUFS.
+
+**Checks** (run before sending): `python3 research/reference/story_check.py video.mp4` must pass all 5 rules (length, moving frames, hard cuts, near-white, 1 fps novelty), plus the brightness flicker scan, loudness, and a 1 fps contact sheet looked at by eye. Characters: check face shading on turns and that seated heads don't sink into seats.
+Baseline: the first Antikythera Short (25 s) failed 3 of 5 (length, 88 % moving, two alike seconds at 24 s).

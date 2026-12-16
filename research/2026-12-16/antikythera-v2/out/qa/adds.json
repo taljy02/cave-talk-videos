@@ -1,0 +1,632 @@
+[
+{
+"bus": "sfx",
+"start": 149616,
+"n": 57600,
+"gain": 0.7943282347242815,
+"pan": 0.0,
+"sample": "chip",
+"kind": "place"
+},
+{
+"bus": "sfx",
+"start": 159312,
+"n": 115200,
+"gain": 0.5011872336272722,
+"pan": 0.2,
+"sample": "sparkle",
+"kind": "place"
+},
+{
+"bus": "sfx",
+"start": 384816,
+"n": 144000,
+"gain": 0.7079457843841379,
+"pan": 0.3,
+"sample": "splash",
+"kind": "place"
+},
+{
+"bus": "sfx",
+"start": 212688,
+"n": 268800,
+"gain": 0.5011872336272722,
+"pan": -0.4,
+"sample": "gulls",
+"kind": "place"
+},
+{
+"bus": "sfx",
+"start": 451152,
+"n": 18973,
+"gain": 0.5011872336272722,
+"pan": -0.3,
+"sample": "gull1",
+"kind": "place"
+},
+{
+"bus": "sfx",
+"start": 532752,
+"n": 18973,
+"gain": 0.3981071705534972,
+"pan": -0.3,
+"sample": "gull1",
+"kind": "place"
+},
+{
+"bus": "sfx",
+"start": 481680,
+"n": 8640,
+"gain": 0.7943282347242815,
+"pan": -0.2,
+"sample": "peck",
+"kind": "place"
+},
+{
+"bus": "sfx",
+"start": 492240,
+"n": 8640,
+"gain": 0.7943282347242815,
+"pan": -0.2,
+"sample": "peck",
+"kind": "place"
+},
+{
+"bus": "sfx",
+"start": 502800,
+"n": 8640,
+"gain": 0.7943282347242815,
+"pan": -0.2,
+"sample": "peck",
+"kind": "place"
+},
+{
+"bus": "sfx",
+"start": 513360,
+"n": 8640,
+"gain": 0.7943282347242815,
+"pan": -0.2,
+"sample": "peck",
+"kind": "place"
+},
+{
+"bus": "sfx",
+"start": 572688,
+"n": 96000,
+"gain": 0.8912509381337456,
+"pan": 0.0,
+"sample": "crack",
+"kind": "place"
+},
+{
+"bus": "sfx",
+"start": 701040,
+"n": 240000,
+"gain": 0.6309573444801932,
+"pan": 0.0,
+"sample": "laugh",
+"kind": "place"
+},
+{
+"bus": "sfx",
+"start": 736608,
+"n": 216000,
+"gain": 0.251188643150958,
+"pan": 0.3,
+"sample": "laugh2",
+"kind": "place"
+},
+{
+"bus": "sfx",
+"start": 955344,
+"n": 8160,
+"gain": 0.5011872336272722,
+"pan": 0.15,
+"sample": "tick",
+"kind": "place"
+},
+{
+"bus": "sfx",
+"start": 962064,
+"n": 8160,
+"gain": 0.5011872336272722,
+"pan": 0.15,
+"sample": "tick",
+"kind": "place"
+},
+{
+"bus": "sfx",
+"start": 968784,
+"n": 8160,
+"gain": 0.5011872336272722,
+"pan": 0.15,
+"sample": "tick",
+"kind": "place"
+},
+{
+"bus": "sfx",
+"start": 975504,
+"n": 8160,
+"gain": 0.5011872336272722,
+"pan": 0.15,
+"sample": "tick",
+"kind": "place"
+},
+{
+"bus": "sfx",
+"start": 982224,
+"n": 8160,
+"gain": 0.5011872336272722,
+"pan": 0.15,
+"sample": "tick",
+"kind": "place"
+},
+{
+"bus": "sfx",
+"start": 988944,
+"n": 8160,
+"gain": 0.5011872336272722,
+"pan": 0.15,
+"sample": "tick",
+"kind": "place"
+},
+{
+"bus": "sfx",
+"start": 995664,
+"n": 8160,
+"gain": 0.5011872336272722,
+"pan": 0.15,
+"sample": "tick",
+"kind": "place"
+},
+{
+"bus": "sfx",
+"start": 1002384,
+"n": 8160,
+"gain": 0.5011872336272722,
+"pan": 0.15,
+"sample": "tick",
+"kind": "place"
+},
+{
+"bus": "sfx",
+"start": 1009104,
+"n": 8160,
+"gain": 0.5011872336272722,
+"pan": 0.15,
+"sample": "tick",
+"kind": "place"
+},
+{
+"bus": "sfx",
+"start": 1015824,
+"n": 8160,
+"gain": 0.5011872336272722,
+"pan": 0.15,
+"sample": "tick",
+"kind": "place"
+},
+{
+"bus": "sfx",
+"start": 1022544,
+"n": 8160,
+"gain": 0.5011872336272722,
+"pan": 0.15,
+"sample": "tick",
+"kind": "place"
+},
+{
+"bus": "sfx",
+"start": 1029264,
+"n": 8160,
+"gain": 0.5011872336272722,
+"pan": 0.15,
+"sample": "tick",
+"kind": "place"
+},
+{
+"bus": "sfx",
+"start": 1035984,
+"n": 8160,
+"gain": 0.5011872336272722,
+"pan": 0.15,
+"sample": "tick",
+"kind": "place"
+},
+{
+"bus": "sfx",
+"start": 1042704,
+"n": 8160,
+"gain": 0.5011872336272722,
+"pan": 0.15,
+"sample": "tick",
+"kind": "place"
+},
+{
+"bus": "sfx",
+"start": 1085424,
+"n": 76800,
+"gain": 0.7079457843841379,
+"pan": 0.0,
+"sample": "zap",
+"kind": "place"
+},
+{
+"bus": "sfx",
+"start": 1147200,
+"n": 14880,
+"gain": 0.6309573444801932,
+"pan": 0.3,
+"sample": "beep",
+"kind": "place"
+},
+{
+"bus": "sfx",
+"start": 1164000,
+"n": 14880,
+"gain": 0.5011872336272722,
+"pan": 0.3,
+"sample": "beep",
+"kind": "place"
+},
+{
+"bus": "sfx",
+"start": 1233456,
+"n": 115200,
+"gain": 0.6309573444801932,
+"pan": 0.0,
+"sample": "sparkle",
+"kind": "place"
+},
+{
+"bus": "sfx",
+"start": 1358736,
+"n": 93600,
+"gain": 0.6309573444801932,
+"pan": 0.0,
+"sample": "celesta",
+"kind": "place"
+},
+{
+"bus": "sfx",
+"start": 1535232,
+"n": 56017,
+"gain": 0.7079457843841379,
+"pan": 0.3,
+"sample": "crank",
+"kind": "place"
+},
+{
+"bus": "sfx",
+"start": 1588032,
+"n": 56017,
+"gain": 0.5623413251903491,
+"pan": 0.3,
+"sample": "crank",
+"kind": "place"
+},
+{
+"bus": "sfx",
+"start": 1692336,
+"n": 91200,
+"gain": 0.7079457843841379,
+"pan": 0.1,
+"sample": "bell",
+"kind": "place"
+},
+{
+"bus": "sfx",
+"start": 1733232,
+"n": 168000,
+"gain": 0.5623413251903491,
+"pan": 0.0,
+"sample": "boom",
+"kind": "place"
+},
+{
+"bus": "sfx",
+"start": 1751040,
+"n": 67200,
+"gain": 0.7943282347242815,
+"pan": -0.2,
+"sample": "bikebell",
+"kind": "place"
+},
+{
+"bus": "sfx",
+"start": 1821408,
+"n": 192000,
+"gain": 0.7943282347242815,
+"pan": 0.1,
+"sample": "freewheel",
+"kind": "place"
+},
+{
+"bus": "sfx",
+"start": 2124048,
+"n": 56017,
+"gain": 0.6309573444801932,
+"pan": 0.2,
+"sample": "crank",
+"kind": "place"
+},
+{
+"bus": "sfx",
+"start": 2138808,
+"n": 39120,
+"gain": 0.6309573444801932,
+"pan": 0.0,
+"sample": "whoosh",
+"kind": "place"
+},
+{
+"bus": "sfx",
+"start": 2239872,
+"n": 74400,
+"gain": 0.7943282347242815,
+"pan": -0.4,
+"sample": "slab",
+"kind": "place"
+},
+{
+"bus": "sfx",
+"start": 2245248,
+"n": 168000,
+"gain": 0.3981071705534972,
+"pan": 0.0,
+"sample": "rumble",
+"kind": "place"
+},
+{
+"bus": "sfx",
+"start": 2263872,
+"n": 74400,
+"gain": 0.7079457843841379,
+"pan": 0.4,
+"sample": "slab",
+"kind": "place"
+},
+{
+"bus": "sfx",
+"start": 2245248,
+"n": 168000,
+"gain": 0.3981071705534972,
+"pan": 0.0,
+"sample": "rumble",
+"kind": "place"
+},
+{
+"bus": "sfx",
+"start": 2287872,
+"n": 74400,
+"gain": 0.6309573444801932,
+"pan": 0.0,
+"sample": "slab",
+"kind": "place"
+},
+{
+"bus": "sfx",
+"start": 2245248,
+"n": 168000,
+"gain": 0.3981071705534972,
+"pan": 0.0,
+"sample": "rumble",
+"kind": "place"
+},
+{
+"bus": "sfx",
+"start": 2526096,
+"n": 88800,
+"gain": 0.6309573444801932,
+"pan": 0.0,
+"sample": "ding",
+"kind": "place"
+},
+{
+"bus": "sfx",
+"start": 184488,
+"n": 39120,
+"gain": 0.251188643150958,
+"pan": 0.0,
+"sample": "whoosh",
+"kind": "place"
+},
+{
+"bus": "sfx",
+"start": 529512,
+"n": 39120,
+"gain": 0.251188643150958,
+"pan": 0.0,
+"sample": "whoosh",
+"kind": "place"
+},
+{
+"bus": "sfx",
+"start": 928344,
+"n": 39120,
+"gain": 0.251188643150958,
+"pan": 0.0,
+"sample": "whoosh",
+"kind": "place"
+},
+{
+"bus": "sfx",
+"start": 1041288,
+"n": 39120,
+"gain": 0.251188643150958,
+"pan": 0.0,
+"sample": "whoosh",
+"kind": "place"
+},
+{
+"bus": "sfx",
+"start": 1428072,
+"n": 39120,
+"gain": 0.251188643150958,
+"pan": 0.0,
+"sample": "whoosh",
+"kind": "place"
+},
+{
+"bus": "sfx",
+"start": 1732776,
+"n": 39120,
+"gain": 0.251188643150958,
+"pan": 0.0,
+"sample": "whoosh",
+"kind": "place"
+},
+{
+"bus": "sfx",
+"start": 1975128,
+"n": 39120,
+"gain": 0.251188643150958,
+"pan": 0.0,
+"sample": "whoosh",
+"kind": "place"
+},
+{
+"bus": "sfx",
+"start": 2183448,
+"n": 39120,
+"gain": 0.251188643150958,
+"pan": 0.0,
+"sample": "whoosh",
+"kind": "place"
+},
+{
+"bus": "sfx",
+"start": 2331192,
+"n": 39120,
+"gain": 0.251188643150958,
+"pan": 0.0,
+"sample": "whoosh",
+"kind": "place"
+},
+{
+"bus": "sfx",
+"start": 2110488,
+"n": 39120,
+"gain": 0.251188643150958,
+"pan": 0.0,
+"sample": "whoosh",
+"kind": "place"
+},
+{
+"bus": "sfx",
+"start": 2440632,
+"n": 39120,
+"gain": 0.251188643150958,
+"pan": 0.0,
+"sample": "whoosh",
+"kind": "place"
+},
+{
+"bus": "amb",
+"start": 0,
+"n": 217487,
+"gain": 0.5011872336272722,
+"pan": 0.0,
+"name": "am.under",
+"kind": "ambience"
+},
+{
+"bus": "amb",
+"start": 0,
+"n": 212688,
+"gain": 0.31622776601683794,
+"pan": 0.0,
+"name": "am.bubbles",
+"kind": "ambience"
+},
+{
+"bus": "amb",
+"start": 198288,
+"n": 364223,
+"gain": 1.5848931924611136,
+"pan": 0.0,
+"name": "am.waves",
+"kind": "ambience"
+},
+{
+"bus": "amb",
+"start": 543312,
+"n": 413232,
+"gain": 1.9952623149688795,
+"pan": 0.0,
+"name": "am.room",
+"kind": "ambience"
+},
+{
+"bus": "amb",
+"start": 942144,
+"n": 127343,
+"gain": 1.5848931924611136,
+"pan": 0.0,
+"name": "am.museum",
+"kind": "ambience"
+},
+{
+"bus": "amb",
+"start": 1055088,
+"n": 401183,
+"gain": 0.7943282347242815,
+"pan": 0.0,
+"name": "am.hum",
+"kind": "ambience"
+},
+{
+"bus": "amb",
+"start": 1441872,
+"n": 561455,
+"gain": 0.19952623149688797,
+"pan": 0.0,
+"name": "am.court",
+"kind": "ambience"
+},
+{
+"bus": "amb",
+"start": 2124288,
+"n": 235104,
+"gain": 0.19952623149688797,
+"pan": 0.0,
+"name": "am.court2",
+"kind": "ambience"
+},
+{
+"bus": "amb",
+"start": 1988928,
+"n": 149759,
+"gain": 0.7943282347242815,
+"pan": 0.0,
+"name": "am.clock",
+"kind": "ambience"
+},
+{
+"bus": "amb",
+"start": 2344992,
+"n": 123839,
+"gain": 1.9952623149688795,
+"pan": 0.0,
+"name": "am.room2",
+"kind": "ambience"
+},
+{
+"bus": "amb",
+"start": 2454432,
+"n": 153888,
+"gain": 0.19952623149688797,
+"pan": 0.0,
+"name": "am.court3",
+"kind": "ambience"
+},
+{
+"bus": "music",
+"start": 0,
+"n": 2613120,
+"gain": 1.0,
+"pan": 0.0,
+"label": "jolly bed, whole film",
+"kind": "music"
+}
+]

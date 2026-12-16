@@ -1,0 +1,73 @@
+{
+ "title": "They Called It Impossible: The Antikythera Mechanism",
+ "voice": {
+  "engine": "chatterbox",
+  "voice": "built-in",
+  "seed": 7,
+  "exaggeration": 0.6,
+  "cfg_weight": 0.4,
+  "script": "voice_cb.py"
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "lines": [
+    "Divers pulled a rock out of a two-thousand-year-old shipwreck... and the rock had gears inside."
+   ]
+  },
+  {
+   "id": "boat",
+   "lines": [
+    "You see, in 1901, sponge divers off the Greek island of Antikythera were hauling up bronze statues.",
+    "Nobody cared about a green, crumbly lump."
+   ]
+  },
+  {
+   "id": "crack",
+   "lines": [
+    "Then the lump cracked open, and an archaeologist spotted a gear wheel."
+   ]
+  },
+  {
+   "id": "laugh",
+   "lines": [
+    "The experts laughed.",
+    "Gears?! From the ancient Greeks?! Impossible! It must have fallen off a newer ship!"
+   ],
+   "take_note": "line 2 re-voiced: seed 13, exaggeration 0.8 (the seed-7 take swallowed 'Gears')"
+  },
+  {
+   "id": "shelf",
+   "lines": [
+    "So for fifty years, it mostly sat in a museum."
+   ]
+  },
+  {
+   "id": "scan",
+   "lines": [
+    "Then came the X-rays. Then, in 2005, 3D scans.",
+    "Thirty gears. Thousands of tiny letters. A user manual, written in ancient Greek."
+   ]
+  },
+  {
+   "id": "sky",
+   "lines": [
+    "It was a calculator for the sky. Turn one handle, and it showed the Sun, the Moon and its phases... and warned of eclipses years ahead."
+   ]
+  },
+  {
+   "id": "bike",
+   "lines": [
+    "You see, ever ridden a bike? Turn the pedals once, and the back wheel spins three times. That's two gears.",
+    "Chain thirty of them together, with exactly the right teeth, and one handle can turn the whole sky."
+   ]
+  },
+  {
+   "id": "end",
+   "lines": [
+    "Nothing this complex was built again for over a thousand years.",
+    "Turns out, the Greeks weren't impossible. They were just two thousand years early."
+   ]
+  }
+ ]
+}
