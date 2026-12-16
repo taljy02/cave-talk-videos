@@ -4,3 +4,4 @@ research/**/work-*/
 research/**/render_*.log
 research/**/.*.hf-transaction-*/
 research/**/hf/.hyperframes/
+research/**/audio/assets/

@@ -1,0 +1,332 @@
+{
+ "_doc": "Antikythera Short soundtrack (real-sound skill): real CC0 recordings + one CC0 music track; the narration is mixed on top afterwards (voice ducks the music).",
+ "duration": 25.34,
+ "cues": "out/cues.json",
+ "samples": {
+  "fx.hit": {
+   "file": "audio/assets/impacts/fs-826215_electric-long-boomy-punch.mp3",
+   "start": 0.0,
+   "end": 1.8,
+   "eq": {
+    "hp": 30
+   },
+   "norm_peak_db": -4,
+   "fade_out": 0.6
+  },
+  "mo.whoosh": {
+   "file": "audio/assets/motion/fs-794818_swsh-swish-of-heavy-stick-artificial-1-e.mp3",
+   "start": 5.375,
+   "end": 6.19,
+   "eq": {
+    "hp": 150,
+    "lp": 12000
+   },
+   "norm_peak_db": -6,
+   "fade_in": 0.01,
+   "fade_out": 0.12
+  },
+  "fo.scrape": {
+   "file": "audio/assets/foley/fs-667284_stone-scrape.mp3",
+   "start": 0.0,
+   "end": 1.2,
+   "eq": {
+    "hp": 120,
+    "lp": 2500
+   },
+   "norm_peak_db": -10,
+   "fade_out": 0.2
+  },
+  "me.crank": {
+   "file": "audio/assets/mech/fs-438347_g27-01-ratchet-crank-wav.mp3",
+   "start": 9.133,
+   "end": 10.3,
+   "mono": true,
+   "eq": {
+    "hp": 200
+   },
+   "norm_peak_db": -8,
+   "fade_in": 0.02,
+   "fade_out": 0.2
+  },
+  "fx.bell": {
+   "file": "audio/assets/bell/fs-452379_small-bell-2.mp3",
+   "start": 0.0,
+   "end": 1.9,
+   "norm_peak_db": -8,
+   "fade_out": 0.6,
+   "eq": {
+    "hp": 300,
+    "highshelf": [
+     3500,
+     -7
+    ]
+   }
+  },
+  "mo.whoosh.b": {
+   "file": "audio/assets/motion/fs-794818_swsh-swish-of-heavy-stick-artificial-1-e.mp3",
+   "start": 8.802,
+   "end": 9.59,
+   "eq": {
+    "hp": 150,
+    "lp": 12000
+   },
+   "norm_peak_db": -6,
+   "fade_in": 0.01,
+   "fade_out": 0.12
+  },
+  "mo.whoosh.c": {
+   "file": "audio/assets/motion/fs-794818_swsh-swish-of-heavy-stick-artificial-1-e.mp3",
+   "start": 7.045,
+   "end": 7.99,
+   "eq": {
+    "hp": 150,
+    "lp": 12000
+   },
+   "norm_peak_db": -6,
+   "fade_in": 0.01,
+   "fade_out": 0.12
+  }
+ },
+ "pools": {
+  "fx.hit": [
+   "fx.hit"
+  ],
+  "mo.whoosh": [
+   "mo.whoosh",
+   "mo.whoosh.b",
+   "mo.whoosh.c"
+  ],
+  "fo.scrape": [
+   "fo.scrape"
+  ],
+  "me.crank": [
+   "me.crank"
+  ],
+  "fx.bell": [
+   "fx.bell"
+  ]
+ },
+ "rules": [
+  {
+   "name": "fx.hit",
+   "match": {
+    "kind": "hit",
+    "id": "^hook:"
+   },
+   "pool": "fx.hit",
+   "mode": "fixed",
+   "align": "attack",
+   "gain_db": -2,
+   "pan": 0,
+   "qa_ok": "deliberate frame-0 impact: the film opens on the hit"
+  },
+  {
+   "name": "mo.whoosh",
+   "match": {
+    "kind": "whoosh"
+   },
+   "pool": "mo.whoosh",
+   "mode": "cycle",
+   "align": "peak",
+   "gain_db": -5,
+   "pan": "cue",
+   "pan_scale": 0.6,
+   "jitter_db": 1.0,
+   "pitch": [
+    -0.4,
+    0.4
+   ]
+  },
+  {
+   "name": "fo.scrape",
+   "match": {
+    "kind": "scrape"
+   },
+   "pool": "fo.scrape",
+   "mode": "fixed",
+   "align": "peak",
+   "gain_db": -6,
+   "pan": 0.2
+  },
+  {
+   "name": "me.crank",
+   "match": {
+    "kind": "crank"
+   },
+   "pool": "me.crank",
+   "mode": "fixed",
+   "align": "attack",
+   "gain_db": -8,
+   "pan": 0.3,
+   "qa_ok": "continuous winding under the whole cranking shot, not a single hit; its loudest click lands mid-shot by design"
+  },
+  {
+   "name": "fx.bell",
+   "match": {
+    "kind": "bell",
+    "id": "^mech:"
+   },
+   "pool": "fx.bell",
+   "mode": "fixed",
+   "align": "attack",
+   "gain_db": -9,
+   "pan": 0,
+   "qa_ok": "deliberately bright: the eclipse-glyph chime is the signal the viewer must notice at the word eclipses"
+  },
+  {
+   "name": "fx.bell end",
+   "match": {
+    "kind": "bell",
+    "id": "^end:"
+   },
+   "pool": "fx.bell",
+   "mode": "fixed",
+   "align": "attack",
+   "gain_db": -15,
+   "pan": 0
+  },
+  {
+   "name": "fx.hit eclipse",
+   "match": {
+    "kind": "hit",
+    "id": "^mech:eclipse"
+   },
+   "pool": "fx.hit",
+   "mode": "fixed",
+   "align": "attack",
+   "gain_db": 1,
+   "pan": 0
+  }
+ ],
+ "ambience": [
+  {
+   "name": "am.sea",
+   "file": "audio/assets/ambience/fs-482167_underwater-ambience-wav.mp3",
+   "src_start": 10.0,
+   "src_end": 60.0,
+   "at": 0.0,
+   "until": 8.207,
+   "fade_in": 0.05,
+   "fade_out": 0.3,
+   "gain_db": -4,
+   "width": 0.9,
+   "eq": {
+    "hp": 40,
+    "lp": 4000
+   }
+  },
+  {
+   "name": "am.diver",
+   "file": "audio/assets/bubbles/fs-490661_underwater-scuba-diver.mp3",
+   "src_start": 4.0,
+   "src_end": 30.0,
+   "at": 0.3,
+   "until": 8.107000000000001,
+   "fade_in": 0.4,
+   "fade_out": 0.3,
+   "gain_db": -8,
+   "width": 0.6,
+   "eq": {
+    "hp": 80,
+    "lp": 7000
+   }
+  },
+  {
+   "name": "am.gears.macro",
+   "file": "audio/assets/mech/fs-698991_clockwork-motor.mp3",
+   "src_start": 17.5,
+   "src_end": 22.5,
+   "at": 9.847,
+   "until": 12.189,
+   "fade_in": 0.1,
+   "fade_out": 0.2,
+   "gain_db": -6,
+   "width": 0.5,
+   "eq": {
+    "hp": 150
+   }
+  },
+  {
+   "name": "am.gears.train",
+   "file": "audio/assets/mech/fs-698991_clockwork-motor.mp3",
+   "src_start": 42.064,
+   "src_end": 47.064,
+   "at": 15.329,
+   "until": 18.448999999999998,
+   "fade_in": 0.1,
+   "fade_out": 0.2,
+   "gain_db": -10,
+   "width": 0.5,
+   "eq": {
+    "hp": 150
+   }
+  }
+ ],
+ "music": {
+  "file": "audio/assets/music/fs-666720_cute-happy-background-music.mp3",
+  "src_bpm": 120,
+  "target_bpm": 120,
+  "stretch": "none",
+  "gain_db": -6,
+  "eq": {
+   "hp": 30
+  },
+  "segments": [
+   {
+    "label": "jolly bed from the top",
+    "src_from": 0.0,
+    "src_to": 24.99,
+    "at": 0.0,
+    "fade_in": 0.4,
+    "fade_out": 0.05,
+    "tail_fade": 1.4
+   }
+  ]
+ },
+ "buses": {
+  "music": {
+   "gain_db": 0.0,
+   "auto": [
+    [
+     0,
+     0
+    ],
+    [
+     18.249,
+     0
+    ],
+    [
+     18.549,
+     -6
+    ],
+    [
+     19.448999999999998,
+     -6
+    ],
+    [
+     19.356,
+     -1
+    ],
+    [
+     21.617,
+     -4
+    ],
+    [
+     25.34,
+     -4
+    ]
+   ]
+  },
+  "amb": {
+   "gain_db": 0.0
+  },
+  "sfx": {
+   "gain_db": 0.0
+  }
+ },
+ "master": {
+  "lufs": -14,
+  "ceiling": 0.77,
+  "no_glue": true
+ }
+}
