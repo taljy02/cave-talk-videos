@@ -28,7 +28,7 @@
   },
   {
    "name": "I'm 5 Minutes Away",
-   "approach": "relatable_reversal",
+   "approach": "relatable_situation",
    "premise": "Kip smoke-signals 'almost there' from bed; Tok replies 'I'm already here!'; the reveal: Tok is also in bed.",
    "scores": {
     "interesting": 3,
@@ -51,7 +51,7 @@
   },
   {
    "name": "Look Busy",
-   "approach": "escalation_chain",
+   "approach": "humour",
    "premise": "Tok fakes chiselling whenever boss Dun walks past; Dun fakes it for Bru; Bru fakes it for a mammoth; the mammoth is the only one working.",
    "scores": {
     "interesting": 4,

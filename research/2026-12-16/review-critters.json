@@ -1,0 +1,137 @@
+{
+ "scores": {
+  "topic_demand": 12,
+  "hook": 12,
+  "packaging": 11,
+  "retention": 11,
+  "emotion_shareability": 11,
+  "story_originality": 7,
+  "production_feasibility": 7,
+  "interaction": 4
+ },
+ "evidence": {
+  "topic_demand": "Subscription and free-trial comedy has repeated large Shorts outliers in searches.jsonl (nBBMewASjyM 'When You Forget To Cancel The Free Trial' 7.3M at about 1095 days, _gy98Ddqmtk 7.1M at about 122 days, -_jKFnl0CS8 'When You Try To Cancel A Subscription' 2.6M, bDzn2rGlKZs 2.3M; verified, rounded) and fresh small demand (yhAtR-3m-j8 22k in about 2 days, 5Vjii6TgD7E 6.3k in about 6 days), but most recent uploads sit at 0-1.4k and market.py was not run, so the niche classification is missing.",
+  "hook": "Frame 0 (0.0-2.2 s) is a strong visual contradiction (blissful Tok, leg already being eaten, hook element 0.55 of frame) with a caption on screen 2.2 s, but with sound off nothing large says 'subscriptions': the sashes (CAVE-FLIX, GYM...) sit on critters only >= 8% of frame width, so their text is phone-unreadable and the hook reads as generic 'expenses' until the push-ins at 4.0 s; the package's hook stress test gives no yes/no answers to the six gate-2 questions.",
+  "packaging": "Title 1 'My subscriptions on payday' adds exactly the word frame 0 lacks and is search-phrase-first, and cover 1 matches frame 0; but it sits close to C1FuNRIX08w 'my subscriptions are planning a surprise party for my payday', the covers are not rendered yet, and cover 1 text 'PAYDAY' repeats the title instead of adding a question.",
+  "retention": "A new picture about every 2 s and four planted questions (0, 2.2, 6.6, 11.4 s) with a reveal at 15.6 of 19 s and a loop are well shaped; it loses points for 4.0-6.6 s (three push-ins at about 0.9 s each, the 12-painted-rocks CLOUD gag is sub-second) and for an end card ('...subscribe to them.', 17.6 s) whose logic contradicts the picture, so the final beat may confuse rather than land.",
+  "emotion_shareability": "The best laugh is the recognisable cancel-and-return at 6.6-11.4 s ('CANCELLED.' then 'Welcome back offer! \ud83c\udf89'), and the share line 'send this to the friend still paying for a gym' is natural; but the ending emotion (sneaky revenge on Bru) is less relatable than the middle, and the channel's share rate is near zero across 19 videos, so the twist needs to be the quotable line, which 'subscribe to them' is not yet.",
+  "story_originality": "Personified subscriptions already exist (C1FuNRIX08w, 267Xh7UynA0 'If Genies Worked Like Modern Subscriptions' 1.2k, the cancel-backfire area of -_jKFnl0CS8 2.6M), but creatures physically eating a mammoth-leg paycheck and the hero turning into a subscription are not in the logged titles (titles only, videos not watched); it is clearly different from the channel's own Monday-bed and genie Shorts.",
+  "production_feasibility": "stone-kit.js and puppet.js exist and Monday-bed (20.2 s) rendered in 34 min (render_final.log), but puppet.js has 12 poses and 8 faces with no hug, lounge, wave, flick or chew pose and no eyes-closed bliss / dead-eyed-tear face, and the script adds about 9 animated critter cards, a leg-to-bone swap, a flick trajectory out of the cave mouth, a swarm, a party hat and a second set with an instanced leg pile: realistic optimised build is about 6.5-7 h, not the package's 5 h.",
+  "interaction": "Pinned comment 'Which critter is eating YOUR leg? \ud83c\udf56' is an easy, about-yourself answer (one word: gym, music...), placed once; it is a confession prompt, not a debate, so replies will be short."
+ },
+ "disqualifiers": [],
+ "qc_director_veto": false,
+ "checks": {
+  "hook_stress": {
+   "pass": true,
+   "evidence": "H1 (0.0-2.2 s), six gate-2 questions: (1) sound off YES: the caption 'MY SUBSCRIPTIONS ON PAYDAY' (size_frac 0.24, 2.2 s) names the topic; sound on YES, tiny munching under adds the 'being eaten' read. (2) 6-inch screen YES: Tok + leg 0.55 of frame for 2.2 s, critters about 12% wide with big belly icons (play button, dumbbell, cloud, music note, ???). (3) understood in 1.5 s YES: one picture (happy man, food being eaten) + a 4-word caption; the icons confirm 'subscriptions' without small text, fixing the reviewer's sash-text issue. (4) opens a question YES: 'when does he notice / how much is left?'. (5) next beat keeps it open YES: 2.2 s record scratch + freeze + 'who are YOU guys?' moves the question to 'who are they and what will he do', answered only at 4.0-6.6 s and immediately replaced by 'can he stop them?'. (6) depends on a tiny detail NO: the caption carries the premise; the guilty wave is a bonus callback, not needed to follow. Soft point: 'would a stranger stop' is only PARTLY: subscriptions-eat-payday is a familiar, crowded joke (searches.jsonl: _gy98Ddqmtk 7.1M, C1FuNRIX08w near-identical premise), so the stop relies on the frame-0 drawing quality. Package section 9 still answers its own question 6 as 'would I stop?' instead of the gate's 'depends on a tiny detail?' (wording gap, not a hook failure). One soft partly = pass."
+  },
+  "simulation": {
+   "pass": true,
+   "evidence": "Typical 22-27 viewer on a phone. 0-2.2 s: reads caption, sees bliss + doom, small smile; stays. 2.2-4.0 s: record scratch + freeze + guilty wave, first laugh (the wave). 4.0-6.6 s: two push-ins, '??? : I don't know either.' = strongest recognition beat (the mystery charge everyone has); highest swipe risk of the middle is here only if the push-ins run slow, at 1.3 s each it holds. 6.6-8.8 s: 'CANCELLED.' + flick + slide whistle, small victory, laugh. 8.8-11.4 s: knock, party hat, FREE TRIAL sash, 'Welcome back offer!' with three cousins = the peak laugh and the most shareable beat (every viewer has had the win-back email). 11.4-13.6 s: 1 s swarm to clean bone, 'ding', clear payoff; count is now consistent (5 - GYM + GYM + 3 cousins = 8, shows.critter 8). 13.6-15.6 s: 2 s dead-eyed hold with burp + sad trombone; second swipe-risk point (static, no text) but short and sound-driven; with sound off it is a 2 s still, acceptable. 15.6-19.0 s twist: whip to a new set, Bru appears for the first time; the viewer needs about 0.5-1 s to orient, then sees Tok chewing Bru's leg and reads 'If you can't beat them...' / '...join them.' The reviewer's major fix landed: 'join them' matches the picture (Tok is now one of the critters, eating someone else's payday), so it reads correctly and is quotable; the mirrored guilty wave at 17.6 s closes the loop and gets a second laugh. Real-life read for the audience: freeloading on a richer friend (their streaming login, their fridge), which is recognisable. Weaknesses, not failures: the TOK+ (1 LEG / MONTH) sash is small and will not be read by most viewers, so the 'Tok is now a subscription' layer lands only through 'join them' + the wave; Bru has no earlier clue (gate 5 weak clue is a callback, not a setup) so the twist is a logical flip, not a re-read; the 15.6 s shot text is garbled and contradictory (Bru 'oblivious' and 'puzzled' in the same sentence); the end frame is Bru's cave, so the 'loops into frame 0' claim is a hard cut, not a seamless loop."
+  }
+ },
+ "estimate": {
+  "premium": {
+   "hours": 9.0,
+   "tasks": {
+    "research": 0.5,
+    "scriptwriting": 0.5,
+    "image_generation": 2.0,
+    "video_generation": 3.5,
+    "voiceover": 0,
+    "editing": 1.0,
+    "sound_design": 0.75,
+    "quality_control": 0.75
+   },
+   "quality": "Everything as scripted: two full sets, ten distinct critter designs with idle chewing and blinks, three sash push-ins, swarm particles, flick arc into the sky, Bru's leg mountain, all new poses and faces drawn; includes about 1 h of unattended rendering and one re-render."
+  },
+  "optimised": {
+   "hours": 6.75,
+   "tasks": {
+    "research": 0.25,
+    "scriptwriting": 0.5,
+    "image_generation": 1.5,
+    "video_generation": 2.5,
+    "voiceover": 0,
+    "editing": 0.75,
+    "sound_design": 0.5,
+    "quality_control": 0.75
+   },
+   "quality": "Six critter designs (one drawing function, colour + icon), cousins are recoloured copies; two push-ins instead of three; swarm as a 1 s blur plus leg-to-bone swap; Bru's pile from one instanced leg; five new poses/faces added to puppet.js. Includes about 40-60 min unattended render."
+  },
+  "simplified": {
+   "hours": 4.75,
+   "tasks": {
+    "research": 0.25,
+    "scriptwriting": 0.25,
+    "image_generation": 1.0,
+    "video_generation": 1.75,
+    "voiceover": 0,
+    "editing": 0.5,
+    "sound_design": 0.5,
+    "quality_control": 0.5
+   },
+   "quality": "One cave set: Bru's pile sits in a lit back corner and the whip pan stays inside the cave; five critters with icon badges; swarm is a hard cut to the bone; fewer new poses (hug, wave, lounge). The reveal feels less like a new world, but every beat and the twist survive.",
+   "concept_intact": true
+  },
+  "chosen": "optimised"
+ },
+ "concept": "research/2026-12-16/concepts-critters.json",
+ "beats": "research/2026-12-16/payday-critters.beats.json",
+ "package": "research/2026-12-16/payday-critters.md",
+ "research_dir": "research/2026-12-16",
+ "issues": [
+  {
+   "severity": "major",
+   "issue": "The end card '...subscribe to them.' (17.6 s) contradicts the picture: Tok becomes a subscription leeching off Bru (TOK+ sash, chewing Bru's leg), which is the opposite of subscribing to someone. The idiom 'If you can't beat them, join them' is what the image shows, so viewers will feel the pun is off and the twist will not be quotable.",
+   "fix": "Use '...join them.' with the TOK+ (1 LEG / MONTH) sash, or keep the pun on the image: Bru's bubble 'When did I sign up for THIS?' and Tok's guilty wave. Re-run the reveal timeline check after the change."
+  },
+  {
+   "severity": "major",
+   "issue": "Frame 0 never says 'subscriptions' in a readable size: the sash labels are on critters >= 8% of frame width, so at phone size the hook reads as 'bugs/expenses eating my pay', and the specific subscription joke only lands at 4.0 s.",
+   "fix": "Caption 'MY SUBSCRIPTIONS ON PAYDAY' (matches the title), or give each critter a big recognisable icon badge (play triangle, dumbbell, cloud, music note) instead of small sash text; show 4-5 bigger critters in frame 0 and let the cousins add numbers later."
+  },
+  {
+   "severity": "major",
+   "issue": "Research claims in the package are not supported by the logs: 'the least crowded search space of the three' (section 0) ignores the multi-million subscription/free-trial Shorts in searches.jsonl (nBBMewASjyM 7.3M, -_jKFnl0CS8 2.6M, bDzn2rGlKZs 2.3M, uPqJYBYbSEQ 5.8M); 'nobody shows subscriptions as creatures' (section 6) is absolute phrasing; competitors.jsonl omits the closest relevant rows (267Xh7UynA0 subscriptions-as-genie, -_jKFnl0CS8 cancel-backfire, nBBMewASjyM).",
+   "fix": "Log those three in competitors.jsonl with similarity and difference; rewrite to 'appears to be an underexplored angle in the ~37 subscription/free-trial titles checked' (or 'unverified', since only 2 angle queries were run); cite nBBMewASjyM as the strongest demand evidence; run market.py on 'subscriptions' and 'free trial'."
+  },
+  {
+   "severity": "major",
+   "issue": "The production estimate is optimistic: puppet.js has no hug, lounge, wave, flick or chew pose and no blissful/dead-eyed/tear face; about nine animated critter cards, a leg-to-bone swap, a flick trajectory, a swarm and a second set are new. The comparable Monday-bed Short took about 4-5 h with fewer new parts.",
+   "fix": "Quote optimised at about 6.75 h (see estimate), or cut to the simplified tier (one cave set) if the owner wants it today; render a storyboard board of frame 0 and the reveal before building."
+  },
+  {
+   "severity": "major",
+   "issue": "The hook stress test (section 9) lists three openings but not the six yes/no answers required by gate 2 (sound off/on, size >= 20%, understood in <= 1.5 s, open question, next beat keeps it alive, depends on a tiny detail).",
+   "fix": "Add the six answers for H1-H3; question 6 for H1 is currently 'yes' (depends on tiny sash text) until the frame-0 fix above is made."
+  },
+  {
+   "severity": "minor",
+   "issue": "Critter count error: the swarm beat (11.4 s) shows 10 critters, but six minus the flicked GYM plus GYM's return plus three cousins makes nine.",
+   "fix": "Set shows.critter to 9, or give GYM four cousins and say so in the 8.8 s shot."
+  },
+  {
+   "severity": "minor",
+   "issue": "4.0-6.6 s packs three push-ins (about 0.9 s each) plus a speech bubble; the CLOUD-on-12-painted-rocks gag is sub-second and will not read.",
+   "fix": "Two push-ins at about 1.3 s each (GYM with the unlifted dumbbell, then ??? shrugging with its bubble); drop or background the CLOUD gag."
+  },
+  {
+   "severity": "minor",
+   "issue": "Package hygiene: section 25 names review-critters.json while this review is reviewer-critters.json; the render estimate (1-1.5 h) is above the measured Monday-bed render (34 min for 20.2 s); voice.md format says 24 fps while recent comedy Shorts render at 30 fps.",
+   "fix": "Align the file names, quote render at about 40-60 min with ssaa 2 and nine critters, and state the fps used."
+  }
+ ],
+ "qc_remaining": [
+  "Twist shot (15.6 s) text is garbled and self-contradictory ('Bru lounges ... oblivious' and 'Bru is looking at his own leg pile, puzzled' in one broken sentence); rewrite it as one clear shot before building: Bru lounging oblivious, Tok in TOK+ sash chewing one of Bru's legs at the pile's edge.",
+  "The 'Tok is now a subscription' layer depends on the small TOK+ (1 LEG / MONTH) sash text; make the sash big (>= 8% of frame width, 2-3 characters 'TOK+') or give Tok the same belly-icon style as the critters so the twist reads without reading.",
+  "Package internal inconsistencies: section 0 says 'six tiny subscription critters' and section 13 'six critter cards' while the beat sheet and section 23 use five; beat 4.0 still says 'push-ins on the sashes' while frame 0 uses belly icons. Align to five critters with icon badges.",
+  "Section 9 answers 'would I stop?' as its sixth question instead of gate 2's 'does it depend on a tiny detail? (yes = reject)'; record the gate wording and answer (NO) for H1-H3.",
+  "Gate 5: the only 'clue' (guilty wave at 2.2 s) is a callback, not a setup for Bru or for Tok becoming a leech; consider a weak plant (e.g. a glimpse of Bru's golden cave light through Tok's cave mouth during the flick at 7.4 s) so the reveal re-reads something.",
+  "End loop: the final frame is Bru's cave and frame 0 is Tok's cave, so the loop is a hard cut, not seamless; say so or end on a matching two-shot.",
+  "13.6-15.6 s is a 2 s static hold with no text; keep it at 2 s or less and make sure the burp and the tear are big enough to read sound-off.",
+  "Production estimate 6.75 h is tight: two cave sets, leg/bone/pile, the critter drawer and five new poses/faces are all new code; budget 7-8 h or fall back to the simplified tier.",
+  "Still open from the review: fps not stated (voice.md says 24 fps, recent comedy Shorts render at 30 fps); title sits close to C1FuNRIX08w's premise (titles only were checked, videos not watched)."
+ ]
+}

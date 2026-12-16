@@ -4,23 +4,169 @@
  "format": "9:16 comedy Short, the HTML video toolkit + Three.js kit, puppet.js cast (Tok, Bru) + drawn critter cards, speech bubbles and SFX, no narrator (the format of the genie / Zizi / Monday-bed videos)",
  "scale_rule": "Tok's head and the mammoth leg fill >= 35% of frame height in every close shot; each critter card is >= 8% of frame width in close-ups; the critter group reads as one shape in wides",
  "hook_elements": [
-  {"what": "Tok beaming, hugging a giant mammoth leg, with six tiny furry critters already chewing on it, each wearing a name sash", "size_frac": 0.55, "on_screen_s": 2.2},
-  {"what": "caption 'ME ON PAYDAY'", "size_frac": 0.22, "on_screen_s": 2.2}
+  {
+   "what": "Tok beaming, hugging a giant mammoth leg, with five round critters already chewing on it, each with a big icon (play button, dumbbell, cloud, music note, ?)",
+   "size_frac": 0.55,
+   "on_screen_s": 2.2
+  },
+  {
+   "what": "caption 'MY SUBSCRIPTIONS ON PAYDAY'",
+   "size_frac": 0.24,
+   "on_screen_s": 2.2
+  }
  ],
  "cast": {
-  "Tok": {"introduced_at": 0.0, "how": "frame 0, holding the leg (never named aloud)"},
-  "Bru": {"introduced_at": 15.6, "how": "the rich show-off, lounging on a mountain of mammoth legs (never named aloud)"}
+  "Tok": {
+   "introduced_at": 0.0,
+   "how": "frame 0, holding the leg (never named aloud)"
+  },
+  "Bru": {
+   "introduced_at": 15.6,
+   "how": "the rich show-off, lounging on a mountain of mammoth legs (never named aloud)"
+  }
  },
  "beats": [
-  {"t": 0.0, "end": 2.2, "shot": "FRAME 0, warm close-up in Tok's cave: Tok hugs a giant fresh mammoth leg like a trophy, eyes closed, blissful; six tiny round critters cling to the meat, chewing, sashes readable: CAVE-FLIX, GYM, CLOUD, MUSIC, ???, APP", "text": "ME ON PAYDAY", "clue": "weak",
-   "sfx": [{"t": 0.0, "name": "tiny munching, under", "under": true}], "shows": {"critter": 6}},
-  {"t": 2.2, "end": 4.0, "shot": "Tok opens his eyes, looks down: the six critters freeze mid-bite, cheeks full; the GYM critter gives a tiny guilty wave", "text": "Tok: ...who are YOU guys?", "sfx": [{"t": 2.3, "name": "record scratch"}]},
-  {"t": 4.0, "end": 6.6, "shot": "quick push-ins on three sashes: GYM (a critter with a dumbbell it has never lifted), CLOUD (sitting on a stack of 12 painted rocks), ??? (the critter itself shrugs)", "text": "??? : I don't know either.", "sfx": [{"t": 4.0, "name": "pop"}, {"t": 5.0, "name": "pop"}, {"t": 6.0, "name": "pop"}]},
-  {"t": 6.6, "end": 8.8, "shot": "Tok, determined, flicks the GYM critter off the leg with one finger; it spins out of the cave mouth into the sky", "text": "Tok: CANCELLED.", "sfx": [{"t": 7.4, "name": "flick + boing"}, {"t": 7.6, "name": "slide whistle"}]},
-  {"t": 8.8, "end": 11.4, "shot": "Tok dusts his hands, smug; a beat; a knock on the cave wall: the GYM critter is back in the doorway in a party hat and a FREE TRIAL! sash, with three new cousins behind it", "text": "GYM: Welcome back offer! 🎉", "sfx": [{"t": 9.6, "name": "knock knock"}, {"t": 10.0, "name": "party horn"}]},
-  {"t": 11.4, "end": 13.6, "shot": "the critters swarm the leg in a blur; in about 1 s the leg is stripped to a clean bone; Tok is left holding the bone, hair blown back", "text": "", "sfx": [{"t": 11.5, "name": "munching frenzy"}, {"t": 13.0, "name": "ding"}], "shows": {"critter": 10}},
-  {"t": 13.6, "end": 15.6, "shot": "close on Tok, dead-eyed, holding the bone; one critter burps a tiny burp; a single tear", "text": "", "silence": true, "sfx": [{"t": 14.2, "name": "tiny burp"}, {"t": 14.8, "name": "sad trombone"}]},
-  {"t": 15.6, "end": 17.6, "shot": "whip to Bru's cave: Bru lounges on a mountain of mammoth legs, oblivious; Tok, now wearing his own little sash TOK+ (1 LEG / MONTH), is quietly chewing on one of Bru's legs", "text": "If you can't beat them...", "reveal": true, "sfx": [{"t": 15.6, "name": "whoosh"}, {"t": 16.2, "name": "munch"}]},
-  {"t": 17.6, "end": 19.0, "shot": "Tok gives the camera a tiny guilty wave (the same wave the GYM critter gave); hold 0.5 s, loops into frame 0", "text": "...subscribe to them.", "sfx": [{"t": 17.7, "name": "pop"}]}
+  {
+   "t": 0.0,
+   "end": 2.2,
+   "shot": "FRAME 0, warm close-up in Tok's cave: Tok hugs a giant fresh mammoth leg like a trophy, eyes closed, blissful; five round critters (each about 12% of frame width) cling to the meat, chewing, each with a big icon on its belly: play button (CAVE-FLIX), dumbbell (GYM), cloud, music note, ???",
+   "text": "MY SUBSCRIPTIONS ON PAYDAY",
+   "clue": "weak",
+   "sfx": [
+    {
+     "t": 0.0,
+     "name": "tiny munching, under",
+     "under": true
+    }
+   ],
+   "shows": {
+    "critter": 5
+   }
+  },
+  {
+   "t": 2.2,
+   "end": 4.0,
+   "shot": "Tok opens his eyes, looks down: the five critters freeze mid-bite, cheeks full; the GYM critter gives a tiny guilty wave",
+   "text": "Tok: ...who are YOU guys?",
+   "sfx": [
+    {
+     "t": 2.3,
+     "name": "record scratch"
+    }
+   ]
+  },
+  {
+   "t": 4.0,
+   "end": 6.6,
+   "shot": "two push-ins on the sashes: GYM (a critter with a dumbbell it has never lifted), then ??? (the critter itself shrugs)",
+   "text": "??? : I don't know either.",
+   "sfx": [
+    {
+     "t": 4.0,
+     "name": "pop"
+    },
+    {
+     "t": 5.3,
+     "name": "pop"
+    }
+   ]
+  },
+  {
+   "t": 6.6,
+   "end": 8.8,
+   "shot": "Tok, determined, flicks the GYM critter off the leg with one finger; it spins out of the cave mouth into the sky",
+   "text": "Tok: CANCELLED.",
+   "sfx": [
+    {
+     "t": 7.4,
+     "name": "flick + boing"
+    },
+    {
+     "t": 7.6,
+     "name": "slide whistle"
+    }
+   ]
+  },
+  {
+   "t": 8.8,
+   "end": 11.4,
+   "shot": "Tok dusts his hands, smug; a beat; a knock on the cave wall: the GYM critter is back in the doorway in a party hat and a FREE TRIAL! sash, with three new cousins behind it",
+   "text": "GYM: Welcome back offer! \ud83c\udf89",
+   "sfx": [
+    {
+     "t": 9.6,
+     "name": "knock knock"
+    },
+    {
+     "t": 10.0,
+     "name": "party horn"
+    }
+   ]
+  },
+  {
+   "t": 11.4,
+   "end": 13.6,
+   "shot": "all eight critters (four old, GYM and three cousins) swarm the leg in a blur; in about 1 s the leg is stripped to a clean bone; Tok is left holding the bone, hair blown back",
+   "text": "",
+   "sfx": [
+    {
+     "t": 11.5,
+     "name": "munching frenzy"
+    },
+    {
+     "t": 13.0,
+     "name": "ding"
+    }
+   ],
+   "shows": {
+    "critter": 8
+   }
+  },
+  {
+   "t": 13.6,
+   "end": 15.6,
+   "shot": "close on Tok, dead-eyed, holding the bone; one critter burps a tiny burp; a single tear",
+   "text": "",
+   "silence": true,
+   "sfx": [
+    {
+     "t": 14.2,
+     "name": "tiny burp"
+    },
+    {
+     "t": 14.8,
+     "name": "sad trombone"
+    }
+   ]
+  },
+  {
+   "t": 15.6,
+   "end": 17.6,
+   "shot": "whip to Bru's cave: Bru lounges on a mountain of mammoth legs, oblivious; Tok, now wearing his own little sash TOK+ (1 LEG / MONTH), and Bru is looking at his own leg pile, puzzled, is quietly chewing on one of Bru's legs",
+   "text": "If you can't beat them...",
+   "reveal": true,
+   "sfx": [
+    {
+     "t": 15.6,
+     "name": "whoosh"
+    },
+    {
+     "t": 16.2,
+     "name": "munch"
+    }
+   ]
+  },
+  {
+   "t": 17.6,
+   "end": 19.0,
+   "shot": "Tok gives the camera a tiny guilty wave (the same wave the GYM critter gave); Bru, behind, scratches his head; hold 0.5 s, loops into frame 0",
+   "text": "...join them.",
+   "sfx": [
+    {
+     "t": 17.7,
+     "name": "pop"
+    }
+   ]
+  }
  ]
 }
