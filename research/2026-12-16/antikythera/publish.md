@@ -19,7 +19,7 @@ Found in a shipwreck near Greece, it could predict eclipses. 🏛️
 
 #history #ancientgreece #antikythera #ancientmysteries #shorts
 
-Music: "Fox Hunting (Action Drums)" by NightWolfCFM, https://freesound.org/people/NightWolfCFM/sounds/439379/ , licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Sound effects were made with earshot.
+Sound: built with the real-sound skill from real recordings only (no generated effects). Music: "Cute Happy Background Music" by Seth_Makes_Sounds (CC0). Effects and ambience: 8 CC0 Freesound recordings (alegemaate, craigsmith, davi-sh, newlocknew, robindouglasjohnson, ROHHSADOTCOM, steffcaffrey, Tim_Verberne). Everything is CC0, so no credit is required; the optional credit text is in out/CREDITS_description.txt. Licence audit: audio/assets/manifests/audit.md.
 
 ## Pinned comment
 What ancient invention should we cover next? 👇
