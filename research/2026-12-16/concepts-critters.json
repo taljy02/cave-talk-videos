@@ -1,0 +1,76 @@
+{
+ "topic": "subscriptions eating your paycheck",
+ "iteration": 1,
+ "mode": "create-first",
+ "angles": [
+  {
+   "name": "Payday Critters",
+   "approach": "surprising_twist",
+   "premise": "Tok hugs his payday mammoth leg while six tiny subscription critters already eat it; he cancels GYM, it returns in a FREE TRIAL sash with cousins, the leg is stripped to a bone; twist: Tok becomes a little subscription chewing rich Bru's pile.",
+   "scores": {
+    "interesting": 4,
+    "premise_clarity": 4,
+    "scroll_stop": 4,
+    "reason_to_finish": 4,
+    "differentiation": 4,
+    "visual": 5,
+    "feasibility": 3
+   },
+   "evidence": {
+    "interesting": "'Tiny subscription critters eat my payday leg, and the one I cancel comes back with a FREE TRIAL sash and cousins' is a retellable, specific gag, though the end twist (Tok chewing Bru's pile) is harder to retell than the middle.",
+    "premise_clarity": "A man hugging meat that small creatures are eating under 'ME ON PAYDAY' reads as 'my pay gets eaten' in one glance; that the creatures are subscriptions depends on small sash text, and no on-screen word says 'subscription' in frame 0.",
+    "scroll_stop": "Frame 0 is a contradiction (bliss + the leg already being eaten) in one large image (hook element 0.55 of frame height in the beat sheet), which is the strongest stop of the three angles.",
+    "reason_to_finish": "Three open questions (when does he notice / can he stop them / what's left) are each answered on screen, and the cancel-then-'Welcome back offer' beat is a real payoff; the final twist is a bonus whose logic is muddled ('subscribe to them').",
+    "differentiation": "C1FuNRIX08w (361 views) personifies subscriptions around payday and 267Xh7UynA0 'If Genies Worked Like Modern Subscriptions' (1.2k) personifies them too, but no logged title shows subscriptions as creatures physically eating the paycheck (titles only; videos not watched).",
+    "visual": "A giant mammoth leg covered in round coloured critters, stripped to a clean bone, then a mountain of legs: big, simple shapes that read at phone size.",
+    "feasibility": "Buildable with stone-kit + puppet.js, but it needs two sets, about nine animated critter cards, a leg-to-bone swap, a flick-out trajectory and poses/faces puppet.js lacks (hug, lounge, wave, flick, eyes-closed bliss, dead-eyed tear)."
+   }
+  },
+  {
+   "name": "I'm 5 Minutes Away",
+   "approach": "relatable_reversal",
+   "premise": "Kip smoke-signals 'almost there' from bed; Tok replies 'I'm already here!'; the reveal: Tok is also in bed.",
+   "scores": {
+    "interesting": 3,
+    "premise_clarity": 5,
+    "scroll_stop": 3,
+    "reason_to_finish": 3,
+    "differentiation": 1,
+    "visual": 3,
+    "feasibility": 5
+   },
+   "evidence": {
+    "interesting": "The 'always 5 minutes away' friend is universally known, so a stranger would nod but not retell it; the both-in-bed twist is the only new turn.",
+    "premise_clarity": "A caveman in bed sending an 'almost there' smoke signal is understood instantly with the channel's existing cast (Kip, Tok).",
+    "scroll_stop": "Someone lying in bed is a calm, common first frame; the smoke signal is the only oddity and needs the caption to land.",
+    "reason_to_finish": "The question 'where is he really?' is answered early by the bed itself; the payoff that Tok is also in bed is predictable from titles like 0yeFPBs5Ygc 'you said i'm 5 minutes away and you're still in bed'.",
+    "differentiation": "searches.jsonl holds about 25 direct Shorts on this phrase, most in the last 10 days (BghQICYkujI 1.3k, d_6TDGfTeN4 1.4k, i7pnD-RjuYo 1.3k), including a stickman version (1U6eDFZyd98) and the still-in-bed twist (01uC1UOuWS8, JkH28tmk9nQ).",
+    "visual": "Two caves, two beds, smoke signals: readable but static, with no single big image.",
+    "feasibility": "One bed set reused twice, two puppets, a smoke effect: the cheapest of the three and close to the Monday-bed build."
+   }
+  },
+  {
+   "name": "Look Busy",
+   "approach": "escalation_chain",
+   "premise": "Tok fakes chiselling whenever boss Dun walks past; Dun fakes it for Bru; Bru fakes it for a mammoth; the mammoth is the only one working.",
+   "scores": {
+    "interesting": 4,
+    "premise_clarity": 4,
+    "scroll_stop": 3,
+    "reason_to_finish": 4,
+    "differentiation": 2,
+    "visual": 3,
+    "feasibility": 3
+   },
+   "evidence": {
+    "interesting": "The fake-work chain going up the ladder until a mammoth is the only one working is a retellable escalation.",
+    "premise_clarity": "Tok faking chiselling when Dun walks past is clear in two beats, though 'faking' needs a before/after to read and is not one glance.",
+    "scroll_stop": "Frame 0 is a man chiselling a rock, which looks like ordinary work until the boss leaves; nothing in the first frame is wrong or surprising.",
+    "reason_to_finish": "'How high does the chain go?' is a clean open loop paid off by the mammoth doing the actual work.",
+    "differentiation": "About 25 logged Shorts on 'pretending to work when the boss walks by' (4uLZFWRYzHk 32k, AxNq0BfgxzI 4.3k, mNug73hK3y4 1.6k, 8e0dKgmRgjA 1.4k, pb0RGbtj1Bo 1.2k); the upward chain is not in the titles checked, but the base gag is heavily repeated.",
+    "visual": "Repeated chiselling and walking past; the working mammoth is the only big image and arrives last.",
+    "feasibility": "Needs four characters (Tok, Dun, Bru, a mammoth that works), several walk-bys and probably two locations; puppet.js has walk poses but no mammoth rig."
+   }
+  }
+ ]
+}
