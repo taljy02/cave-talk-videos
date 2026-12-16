@@ -58,6 +58,7 @@ Use these skills in every session. They are installed in `.claude/skills/`.
 12. **earshot** (`earshot`, `real-sound`): sound effects from words (`earshot make "WORDS" -o file.wav`) and full sound design. Prefer it over hand-synthesized effects.
    - The tool comes from the environment setup script. If `earshot` is missing: `pip install "earshot @ git+https://github.com/Leonxlnx/earshot"`.
    - Read its first output line: when it says "earshot makes no X", the pick is only a guess. Then use `earshot build` with parts, or name an id with `sound=<id>`.
+   - Listening tools (`earshot describe / match / realness`, needed by `real-sound`) need torch, transformers and librosa; the setup script installs the CPU versions (added 2026-12-16).
    - Tested 2026-12-09: `crowd/cheer` fits; "chisel on stone" wrongly matched keyboard taps; there's no boulder roll (build it).
 
 13. **Openverse** (openly licensed media search, used through `media-use` / `real-sound`, or directly: `https://api.openverse.org/v1/audio/?q=...`): real recordings for sound effects.
