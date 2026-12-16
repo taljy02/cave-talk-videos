@@ -50,10 +50,14 @@ cards = "\n".join([
     card("c-hook", "A COMPUTER FROM 2,000 YEARS AGO?!", "INSIDE A SHIPWRECK", 0.05, SC["hook"]["end"] + 0.1, top=270, size=86),
     card("c-found", "FOUND UNDER THE SEA", "1901 · ANTIKYTHERA, GREECE", K["found"] + 0.15, SC["found"]["end"] + 0.1, top=290, size=84),
     card("c-gears", "LOOK AT THESE GEARS!", "30 STILL VISIBLE TODAY", K.get("gears.dozens", K["gears"] + 1.5) - 0.05, SC["gears"]["end"] + 0.1, top=290, size=84),
-    card("c-mech", "THE ANTIKYTHERA MECHANISM", "2ND CENTURY BC", K["mech"] + 0.1, K.get("mech.ancient", K["mech"] + 1.6), top=290, size=92),
-    card("c-ecl", "IT COULD PREDICT ECLIPSES!", "DECADES IN ADVANCE", K.get("mech.eclipses", K["mech"] + 5) - 0.6, SC["mech"]["end"] + 0.1, top=290, size=96),
-    card("c-tech", "ANCIENT TECHNOLOGY", "THE OLDEST KNOWN ANALOGUE COMPUTER", K["built"] + 0.1, SC["built"]["end"] + 0.1, top=290, size=88),
+    card("c-mech", "THE ANTIKYTHERA MECHANISM", "2ND CENTURY BC", K["mech"] + 0.1, K.get("mech.ancient", K["mech"] + 1.6) - 0.1, top=290, size=92),
+    card("c-ecl", "IT COULD PREDICT ECLIPSES!", "DECADES IN ADVANCE", K.get("mech.eclipses", K["mech"] + 5) - 0.4, K["built"] + 1.0, top=290, size=96),
+    card("c-tech", "ANCIENT TECHNOLOGY", "THE OLDEST KNOWN ANALOGUE COMPUTER", K["built"] + 1.05, SC["built"]["end"] + 0.1, top=290, size=88),
 ])
+kA, kS, kE = K["mech.ancient"], K["mech.sun"], K["mech.eclipses"]
+def tag(anchor, text, a, b): return f'        <div class="tag clip" data-anchor="{anchor}" data-start="{a:.3f}" data-duration="{b - a:.3f}" data-track-index="6"><i></i><span>{text}</span></div>'
+tags = "\n".join([tag("dial", "FRONT DIAL: SUN, MOON, ZODIAC", K["mech"] + 0.9, kA - 0.05), tag("crank", "HAND CRANK", kA + 0.1, kA + 0.98), tag("gears", "BRONZE GEARS", kA + 1.1, kS - 0.05),
+                  tag("sun", "SUN", kS + 0.05, kS + 0.83), tag("moon", "MOON", kS + 0.15, kS + 0.83), tag("saros", "ECLIPSE DIAL", kS + 0.95, kE + 0.28)])
 voices = "\n".join(f'      <audio id="vo{i}" class="clip" data-start="{l["start"]}" data-duration="{l["dur"]}" data-track-index="8" src="assets/audio/{l["file"]}"></audio>' for i, l in enumerate(lines))
 html = f"""<!doctype html>
 <html lang="en">
@@ -85,6 +89,9 @@ html = f"""<!doctype html>
       #brand .pill {{ display: inline-flex; align-items: center; gap: 20px; background: #f2e3bf; color: #1d140e; border: 7px solid #1d140e; border-radius: 999px; padding: 18px 44px 18px 26px; font-size: 64px; letter-spacing: 2px; box-shadow: 0 10px 0 #1d140e; }}
       #brand .rock {{ width: 78px; height: 78px; border-radius: 46% 54% 50% 50%; background: radial-gradient(circle at 35% 30%, #c79c62, #6d4f3a); border: 6px solid #1d140e; display: inline-block; }}
       #brand .sub {{ margin-top: 26px; font-size: 40px; letter-spacing: 6px; color: #ffe066; -webkit-text-stroke: 8px #1d140e; paint-order: stroke fill; }}
+      .tag {{ position: absolute; left: 540px; top: 900px; width: 0; height: 0; font-family: var(--font); font-weight: 900; }}
+      .tag i {{ position: absolute; left: -11px; top: -11px; width: 22px; height: 22px; border-radius: 50%; background: var(--gold); border: 5px solid var(--ink); box-shadow: 0 0 0 6px rgba(255,210,63,0.35); }}
+      .tag span {{ position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); white-space: nowrap; font-size: 40px; letter-spacing: 2px; color: var(--ink); background: #fff; border: 6px solid var(--ink); border-radius: 16px; padding: 6px 18px; box-shadow: 0 7px 0 var(--ink); }}
       #flash {{ position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }}
     </style>
   </head>
@@ -94,6 +101,7 @@ html = f"""<!doctype html>
       <div class="tone"></div><div class="vig"></div>
       <div id="scale">
 {cards}
+{tags}
         <div id="capwrap" class="clip" data-start="0" data-duration="{END}" data-track-index="6"><div id="cap"></div></div>
         <div id="ask" class="clip" data-start="{K['follow'] - 0.1:.3f}" data-duration="{END - K['follow'] + 0.1:.3f}" data-track-index="5"><div class="q">FOLLOW FOR MORE</div><div class="box"><b>FORGOTTEN</b> HISTORY 🏛️</div></div>
       </div>
@@ -118,6 +126,7 @@ html = f"""<!doctype html>
       document.querySelectorAll(".num").forEach((el) => {{ const a = parseFloat(el.dataset.start), b = a + parseFloat(el.dataset.duration);
         tl.from(el, {{ scale: 0.3, opacity: 0, duration: 0.28, ease: "back.out(2.8)" }}, a); tl.from(el.querySelector(".l"), {{ y: -30, opacity: 0, duration: 0.25, ease: "power2.out" }}, a + 0.12);
         tl.to(el, {{ scale: 0.85, opacity: 0, duration: 0.14, ease: "power2.in" }}, b - 0.14); }});
+      document.querySelectorAll(".tag").forEach((el) => tl.from(el.querySelector("span"), {{ scale: 0.3, opacity: 0, duration: 0.22, ease: "back.out(2.5)" }}, parseFloat(el.dataset.start)));
       tl.from("#ask", {{ y: 90, opacity: 0, duration: 0.35, ease: "back.out(2)" }}, K.follow);
       tl.from("#ask .box", {{ scale: 0.5, duration: 0.3, ease: "back.out(3)" }}, K.follow + 0.25);
       tl.to("#ask .box", {{ scale: 1.06, duration: 0.25, ease: "sine.inOut", yoyo: true, repeat: 3 }}, K.follow + 0.8);
@@ -125,7 +134,7 @@ html = f"""<!doctype html>
       tl.from("#brand .rock", {{ rotation: -200, scale: 0.3, duration: 0.5, ease: "back.out(2)" }}, {K['follow'] + 0.6:.3f});
       tl.from("#brand .sub", {{ opacity: 0, y: 20, duration: 0.3, ease: "power2.out" }}, {K['follow'] + 0.85:.3f});
       // flashes: the hook impact, the eclipse
-      [0.02, (K["mech.eclipses"] || K.mech + 5) - 0.3].forEach((x) => tl.fromTo("#flash", {{ opacity: 0.6 }}, {{ opacity: 0, duration: 0.3, immediateRender: false }}, x));
+      [0.02, K["mech.eclipses"], K["mech.eclipses"] + 0.3].forEach((x) => tl.fromTo("#flash", {{ opacity: 0.6 }}, {{ opacity: 0, duration: 0.3, immediateRender: false }}, x));
       tl.set("#flash", {{ opacity: 0 }}, 0);
       tl.to({{}}, {{ duration: 0.01 }}, {END - 0.01});
       window.__timelines["main"] = tl;

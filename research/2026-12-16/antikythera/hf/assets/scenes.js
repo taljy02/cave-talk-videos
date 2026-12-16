@@ -1,7 +1,7 @@
 // "The Ancient Greek Computer" (the Antikythera Mechanism): four sets far apart in one world, shots cut on the narrator's words (window.TIMING.k, from build.py).
 // U underwater wreck (origin) · L museum workroom, 1902 (+40 x) · M macro gears (+80 x) · R ancient Greek courtyard with the reconstructed mechanism and the eclipse sky (-40 x).
 import * as THREE from "three";
-import { stage, fitShadow, rng, blob, boot, ease, stone } from "./stone-kit.js";
+import { stage, fitShadow, rng, blob, boot, ease, stone, toScreen } from "./stone-kit.js";
 import { post, tex2, beam } from "./look.js";
 import { puppet, setPuppet } from "./puppet.js";
 
@@ -117,27 +117,72 @@ const marbleT = cvTex(256, 256, (g, w) => { g.fillStyle = "#e8e0d0"; g.fillRect(
   for (let i = 0; i < 6; i++) { const cy = new THREE.Mesh(new THREE.ConeGeometry(0.5, 3 + R() * 1.5, 8), new THREE.MeshStandardMaterial({ color: 0x2f4a2a, roughness: 1 })); cy.position.set(RG.x - 9 + i * 3.6, 1.8, -9 - R() * 2); scene.add(cy); }
   const sea = new THREE.Mesh(new THREE.PlaneGeometry(200, 60), new THREE.MeshStandardMaterial({ color: 0x3a78a8, roughness: 0.3, metalness: 0.2 })); sea.rotation.x = -Math.PI / 2; sea.position.set(RG.x, -0.4, -45); scene.add(sea);
   box(0.7, 1.0, 0.5, colM, RG.x + 0.3, 0.5, 0.0); } // pedestal
-// the mechanism: a wooden case, a front dial (zodiac ring + Egyptian calendar ring), Sun and Moon pointers, a Moon-phase ball, a side crank, the gear train visible through an open side
+// the mechanism (rebuilt 2026-12-16 after owner feedback: "looks very simple, hard to understand"):
+// a wooden case with bronze front and back plates; FRONT: a Greek-lettered zodiac ring + 365-day calendar ring, a golden Sun pointer and a Moon pointer whose half-black ball turns to show the phase;
+// BACK: two spiral dials (upper Metonic calendar, lower Saros eclipse dial with eclipse glyphs; its pointer spirals to a glyph that lights up); RIGHT: a hand crank;
+// LEFT: cut open behind glass, a train of bronze gears (the big four-spoke main wheel and its neighbours) that mesh and turn with the crank.
 const mech = new THREE.Group(); mech.position.set(RG.x + 0.3, 1.0, 0.0); scene.add(mech);
-const caseM = new THREE.MeshStandardMaterial({ color: 0x7a4a26, roughness: 0.55 });
-box(0.5, 0.62, 0.22, caseM, 0, 0.31, 0, mech);
-const dialT = cvTex(512, 512, (g, w) => { const c = w / 2; g.fillStyle = "#c89a50"; g.beginPath(); g.arc(c, c, c, 0, 7); g.fill(); g.strokeStyle = "#5a3a1a"; g.lineWidth = 6;
-  for (const r of [250, 205, 160]) { g.beginPath(); g.arc(c, c, r, 0, 7); g.stroke(); }
-  g.fillStyle = "#3a2410"; g.font = "bold 30px serif"; g.textAlign = "center"; g.textBaseline = "middle"; const Z = ["♈", "♉", "♊", "♋", "♌", "♍", "♎", "♏", "♐", "♑", "♒", "♓"];
-  Z.forEach((z, i) => { const a = (i / 12) * Math.PI * 2 - Math.PI / 2; g.fillText(z, c + Math.cos(a) * 183, c + Math.sin(a) * 183); g.beginPath(); g.moveTo(c + Math.cos(a + 0.26) * 160, c + Math.sin(a + 0.26) * 160); g.lineTo(c + Math.cos(a + 0.26) * 205, c + Math.sin(a + 0.26) * 205); g.stroke(); });
-  for (let i = 0; i < 72; i++) { const a = (i / 72) * Math.PI * 2; g.beginPath(); g.moveTo(c + Math.cos(a) * 228, c + Math.sin(a) * 228); g.lineTo(c + Math.cos(a) * 250, c + Math.sin(a) * 250); g.lineWidth = 3; g.stroke(); }
-  g.fillStyle = "#e0b870"; g.beginPath(); g.arc(c, c, 150, 0, 7); g.fill(); g.strokeStyle = "#5a3a1a"; g.lineWidth = 4; g.beginPath(); g.arc(c, c, 150, 0, 7); g.stroke(); });
-const dial = new THREE.Mesh(new THREE.CircleGeometry(0.22, 64), new THREE.MeshStandardMaterial({ map: dialT, metalness: 0.5, roughness: 0.45 })); dial.position.set(0, 0.34, 0.112); mech.add(dial);
-const pointer = (len, color, ball) => { const g = new THREE.Group(); g.position.set(0, 0.34, 0.12); mech.add(g); const arm = new THREE.Mesh(new THREE.BoxGeometry(0.012, len, 0.006), new THREE.MeshStandardMaterial({ color, metalness: 0.8, roughness: 0.3 })); arm.position.y = len / 2; g.add(arm);
-  const b = new THREE.Mesh(new THREE.SphereGeometry(ball, 20, 12), ball > 0.02 ? new THREE.MeshStandardMaterial({ color, metalness: 0.6, roughness: 0.25, emissive: color, emissiveIntensity: 0.35 }) : arm.material); b.position.y = len; g.add(b); g.userData.ball = b; return g; };
-const sunP = pointer(0.17, 0xffc040, 0.028), moonP = pointer(0.13, 0xe8e8f0, 0.024);
-{ const half = new THREE.Mesh(new THREE.SphereGeometry(0.0245, 20, 12, 0, Math.PI), new THREE.MeshStandardMaterial({ color: 0x1a1a22, roughness: 0.4 })); half.rotation.y = Math.PI / 2; moonP.userData.ball.add(half); }
-const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.02, 16), bronzeM); hub.rotation.x = Math.PI / 2; hub.position.set(0, 0.34, 0.125); mech.add(hub);
-const crank = new THREE.Group(); crank.position.set(0.26, 0.3, 0); mech.add(crank);
-{ const ax = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.06, 8), bronzeM); ax.rotation.z = Math.PI / 2; ax.position.x = 0.02; crank.add(ax); const arm = new THREE.Mesh(new THREE.BoxGeometry(0.014, 0.12, 0.02), bronzeM); arm.position.set(0.05, 0.05, 0); crank.add(arm);
-  const knob = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.06, 10), new THREE.MeshStandardMaterial({ color: 0x3a2418 })); knob.rotation.z = Math.PI / 2; knob.position.set(0.08, 0.1, 0); crank.add(knob); }
-const sideGears = []; { const sg = new THREE.Group(); sg.position.set(-0.252, 0.32, 0); sg.rotation.y = -Math.PI / 2; mech.add(sg);
-  [[0, 0, 0.11, 40], [0.13, 0.08, 0.05, 18], [-0.1, -0.12, 0.07, 24], [0.06, -0.17, 0.045, 16], [-0.13, 0.12, 0.05, 20]].forEach(([x, y, r, n], i) => { const g = gear(r, n, bronzeM, 0.012); g.position.set(x, y, 0.005 + i * 0.002); sg.add(g); sideGears.push({ g, r, dir: i % 2 ? -1 : 1 }); }); }
+const MW = 0.56, MH = 0.7, MD = 0.26, MC = 0.36; // width, height, depth, dial centre height
+const caseM = new THREE.MeshStandardMaterial({ color: 0x6a4024, roughness: 0.55, map: (() => { const t = tex2.planks().clone(); t.needsUpdate = true; return t; })() });
+const plateM = (map) => new THREE.MeshStandardMaterial({ map, metalness: 0.75, roughness: 0.42, color: 0xffffff });
+for (const [x, z] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) box(0.035, MH, 0.035, caseM, x * (MW / 2 - 0.017), MH / 2, z * (MD / 2 - 0.017), mech);
+box(MW, 0.035, MD, caseM, 0, 0.017, 0, mech); box(MW, 0.035, MD, caseM, 0, MH - 0.017, 0, mech);
+box(0.02, MH - 0.07, MD - 0.04, caseM, MW / 2 - 0.01, MH / 2, 0, mech); // right side panel (crank side)
+const patina = (g, w, h) => { const r = rng(3); for (let i = 0; i < 260; i++) { g.fillStyle = ["rgba(70,110,80,0.18)", "rgba(60,40,20,0.15)", "rgba(255,220,150,0.08)"][i % 3]; g.beginPath(); g.arc(r() * w, r() * h, 3 + r() * 14, 0, 7); g.fill(); } };
+// FRONT plate + dial
+const ZOD = ["ΚΡΙΟΣ", "ΤΑΥΡΟΣ", "ΔΙΔΥΜΟΙ", "ΚΑΡΚΙΝΟΣ", "ΛΕΩΝ", "ΠΑΡΘΕΝΟΣ", "ΧΗΛΑΙ", "ΣΚΟΡΠΙΟΣ", "ΤΟΞΟΤΗΣ", "ΑΙΓΟΚΕΡΩΣ", "ΥΔΡΟΧΟΟΣ", "ΙΧΘΥΕΣ"];
+const frontT = cvTex(560, 700, (g, w, h) => { g.fillStyle = "#b8864a"; g.fillRect(0, 0, w, h); patina(g, w, h); const cx = w / 2, cy = h - MC * 1000; const R = 250;
+  g.strokeStyle = "#4a2e14"; g.lineWidth = 5; for (const r of [R, R - 26, R - 78, R - 82]) { g.beginPath(); g.arc(cx, cy, r, 0, 7); g.stroke(); }
+  g.lineWidth = 2; for (let i = 0; i < 365; i += 5) { const a = (i / 365) * 6.283; g.beginPath(); g.moveTo(cx + Math.cos(a) * (R - 26), cy + Math.sin(a) * (R - 26)); g.lineTo(cx + Math.cos(a) * (R - (i % 30 ? 14 : 4)), cy + Math.sin(a) * (R - (i % 30 ? 14 : 4))); g.stroke(); }
+  g.fillStyle = "#2a180a"; g.font = "bold 19px serif"; g.textAlign = "center"; g.textBaseline = "middle";
+  ZOD.forEach((z, i) => { const a = (i / 12) * 6.283 - Math.PI / 2 + 0.26; g.save(); g.translate(cx + Math.cos(a) * (R - 52), cy + Math.sin(a) * (R - 52)); g.rotate(Math.sin(a) > 0.1 ? a - Math.PI / 2 : a + Math.PI / 2); g.fillText(z, 0, 0); g.restore();
+    const b = (i / 12) * 6.283 - Math.PI / 2; g.beginPath(); g.moveTo(cx + Math.cos(b) * (R - 78), cy + Math.sin(b) * (R - 78)); g.lineTo(cx + Math.cos(b) * (R - 26), cy + Math.sin(b) * (R - 26)); g.lineWidth = 3; g.stroke(); });
+  const gr = g.createRadialGradient(cx, cy, 10, cx, cy, R - 84); gr.addColorStop(0, "#d8b070"); gr.addColorStop(1, "#a87a40"); g.fillStyle = gr; g.beginPath(); g.arc(cx, cy, R - 84, 0, 7); g.fill();
+  g.fillStyle = "#2a180a"; g.font = "bold 24px serif"; g.fillText("ΗΛΙΟΣ · ΣΕΛΗΝΗ", cx, 46); g.font = "16px serif"; g.fillText("ΚΑΙ ΠΛΑΝΗΤΑΙ", cx, 74);
+  g.strokeStyle = "#4a2e14"; g.lineWidth = 6; g.strokeRect(6, 6, w - 12, h - 12); });
+const front = new THREE.Mesh(new THREE.PlaneGeometry(MW, MH), plateM(frontT)); front.position.set(0, MH / 2, MD / 2 + 0.003); mech.add(front);
+const PIV = V(0, MC, MD / 2 + 0.01);
+const pointer = (len, color, ball) => { const g = new THREE.Group(); g.position.copy(PIV); mech.add(g); const arm = new THREE.Mesh(new THREE.BoxGeometry(0.01, len, 0.005), new THREE.MeshStandardMaterial({ color, metalness: 0.85, roughness: 0.3 })); arm.position.y = len / 2; g.add(arm);
+  const b = new THREE.Mesh(new THREE.SphereGeometry(ball, 24, 14), new THREE.MeshStandardMaterial({ color, metalness: 0.5, roughness: 0.25, emissive: color, emissiveIntensity: 0.4 })); b.position.y = len; g.add(b); g.userData.ball = b; return g; };
+const sunP = pointer(0.2, 0xffc040, 0.026), moonP = pointer(0.15, 0xeeeef6, 0.024);
+const moonHalf = new THREE.Mesh(new THREE.SphereGeometry(0.0248, 24, 14, 0, Math.PI), new THREE.MeshStandardMaterial({ color: 0x14141c, roughness: 0.4 })); moonP.userData.ball.add(moonHalf);
+const sunRays = new THREE.Sprite(new THREE.SpriteMaterial({ map: softDot, color: 0xffd060, transparent: true, opacity: 0.9, depthWrite: false, blending: THREE.AdditiveBlending })); sunRays.scale.set(0.12, 0.12, 1); sunP.userData.ball.add(sunRays);
+{ const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.02, 16), bronzeM); hub.rotation.x = Math.PI / 2; hub.position.copy(PIV).add(V(0, 0, 0.006)); mech.add(hub); }
+// BACK plate: Metonic (upper) and Saros eclipse (lower) spiral dials
+const SAROS = { cy: 0.2, r0: 0.03, k: 0.0105, turns: 4 }, META = { cy: 0.5, r0: 0.03, k: 0.0095, turns: 5 };
+const spiralPt = (sp, a) => [Math.cos(a) * (sp.r0 + sp.k * a), Math.sin(a) * (sp.r0 + sp.k * a)];
+const GLYPH_A = 2 * Math.PI * 3 + 1.1; // where the Saros pointer stops: an eclipse glyph
+const backT = cvTex(560, 700, (g, w, h) => { g.fillStyle = "#b08048"; g.fillRect(0, 0, w, h); patina(g, w, h); g.strokeStyle = "#3a220c";
+  for (const sp of [SAROS, META]) { const cx = w / 2, cy = h - sp.cy * 1000; g.lineWidth = 4; g.beginPath(); for (let a = 0; a <= sp.turns * 6.283; a += 0.05) { const [x, y] = spiralPt(sp, a); g.lineTo(cx + x * 1000, cy - y * 1000); } g.stroke();
+    g.lineWidth = 2; for (let a = 0; a < sp.turns * 6.283; a += 0.35) { const [x1, y1] = spiralPt(sp, a), [x2, y2] = spiralPt(sp, a + 6.283); g.beginPath(); g.moveTo(cx + x1 * 1000, cy - y1 * 1000); g.lineTo(cx + x2 * 1000, cy - y2 * 1000); g.stroke(); } }
+  const cx = w / 2, cy = h - SAROS.cy * 1000; g.fillStyle = "#7a1a0a"; g.font = "bold 24px serif"; g.textAlign = "center"; g.textBaseline = "middle";
+  for (let a = 0.5; a < SAROS.turns * 6.283; a += 1.3) { const [x, y] = spiralPt(SAROS, a + 3.2); g.fillText(a % 2.6 < 1.3 ? "Σ" : "Η", cx + x * 1000, cy - y * 1000); }
+  g.font = "bold 22px serif"; g.fillText("ΕΚΛΕΙΨΕΙΣ", cx, h - 24); g.fillText("ΜΕΤΩΝ", cx, 30); g.strokeStyle = "#4a2e14"; g.lineWidth = 6; g.strokeRect(6, 6, w - 12, h - 12); });
+const back = new THREE.Mesh(new THREE.PlaneGeometry(MW, MH), plateM(backT)); back.rotation.y = Math.PI; back.position.set(0, MH / 2, -MD / 2 - 0.003); mech.add(back);
+const sarosP = new THREE.Group(); sarosP.position.set(0, SAROS.cy, -MD / 2 - 0.01); mech.add(sarosP);
+{ const arm = new THREE.Mesh(new THREE.BoxGeometry(0.008, 0.2, 0.004), new THREE.MeshStandardMaterial({ color: 0x2a1a0a, metalness: 0.6 })); arm.position.y = 0.1; sarosP.add(arm); }
+const sarosBall = new THREE.Mesh(new THREE.SphereGeometry(0.012, 14, 10), new THREE.MeshStandardMaterial({ color: 0xffd060, metalness: 0.6, emissive: 0xffa020, emissiveIntensity: 0.5 })); mech.add(sarosBall);
+const glyphGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: softDot, color: 0xffc040, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending })); mech.add(glyphGlow);
+function sarosAt(a) { const [x, y] = spiralPt(SAROS, a); sarosP.rotation.z = Math.atan2(x, y); sarosBall.position.set(-x, SAROS.cy + y, -MD / 2 - 0.016); const [gx, gy] = spiralPt(SAROS, GLYPH_A); glyphGlow.position.set(-gx, SAROS.cy + gy, -MD / 2 - 0.02); }
+// RIGHT: hand crank
+const crank = new THREE.Group(); crank.position.set(MW / 2 + 0.01, 0.3, 0); mech.add(crank);
+{ const ax = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.06, 10), bronzeM); ax.rotation.z = Math.PI / 2; ax.position.x = 0.03; crank.add(ax); const arm = new THREE.Mesh(new THREE.BoxGeometry(0.016, 0.14, 0.022), bronzeM); arm.position.set(0.06, 0.06, 0); crank.add(arm);
+  const knob = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.07, 12), new THREE.MeshStandardMaterial({ color: 0x3a2418 })); knob.rotation.z = Math.PI / 2; knob.position.set(0.095, 0.12, 0); crank.add(knob); crank.userData.knob = knob; }
+// LEFT: the gear train behind glass (gears mesh: centre distance = sum of radii; speed ratio = radius ratio)
+const train = new THREE.Group(); train.position.set(-MW / 2 + 0.06, MC * 0.38, 0); train.rotation.y = -Math.PI / 2; train.scale.setScalar(0.62); mech.add(train);
+const TG = []; function tgear(r, parent, ang, z = 0) { const c = parent ? [parent.c[0] + Math.cos(ang) * (parent.r + r), parent.c[1] + Math.sin(ang) * (parent.r + r)] : [0, MC];
+  const n = Math.max(12, Math.round(r * 520)); const g = gear(r, n, bronzeM, 0.01); g.position.set(c[0], c[1], z); train.add(g); const o = { g, r, c, n, ratio: parent ? -parent.ratio * parent.r / r : 1, ph: parent ? Math.PI / n : 0 }; TG.push(o); return o; }
+{ const b1 = tgear(0.13, null, 0); const a2 = tgear(0.045, b1, 0.5), a3 = tgear(0.07, a2, -0.3), a4 = tgear(0.04, b1, 2.4), a5 = tgear(0.055, a4, 1.8), a6 = tgear(0.03, b1, -1.2), a7 = tgear(0.05, a6, -0.4), a8 = tgear(0.035, a3, 1.0);
+  const glass = new THREE.Mesh(new THREE.PlaneGeometry(MD - 0.04, MH - 0.07), new THREE.MeshStandardMaterial({ color: 0xcfe8ff, transparent: true, opacity: 0.12, roughness: 0.05, metalness: 0.1, depthWrite: false })); glass.position.set(0, MH / 2, 0.05); glass.visible = false; train.add(glass);
+  const plate = new THREE.Mesh(new THREE.PlaneGeometry(MD - 0.04, MH - 0.07), new THREE.MeshStandardMaterial({ color: 0x1e140a, roughness: 0.9 })); plate.scale.set(0.8, 0.55, 1); plate.position.set(0, MC, -0.05); train.add(plate); }
+const backLight = new THREE.PointLight(0xffd8a0, 0, 2.5, 1.5); backLight.position.set(0.15, 0.5, -0.9); mech.add(backLight);
+const trainLight = new THREE.PointLight(0xffc070, 0, 1.2, 1.5); trainLight.position.set(-MW / 2 - 0.25, MC + 0.15, 0.15); mech.add(trainLight);
+// one crank angle drives everything: gears by ratio, Sun pointer (1 turn = 1 year), Moon pointer (about 13.4 turns a year), Moon ball phase, Saros pointer
+function mechAt(ang) { crank.rotation.x = -ang; TG.forEach((o) => (o.g.rotation.z = o.ph + ang * o.ratio * 0.5)); sunP.rotation.z = -ang * 0.05; moonP.rotation.z = -ang * 0.05 * 13.37;
+  moonP.userData.ball.rotation.y = ang * 0.05 * 12.37; }
+// labels on screen follow these points
+const ANCH = { dial: () => mech.localToWorld(PIV.clone()), crank: () => crank.userData.knob.getWorldPosition(V(0, 0, 0)), gears: () => mech.localToWorld(V(-MW / 2 - 0.02, MC + 0.05, 0)),
+  sun: () => sunP.userData.ball.getWorldPosition(V(0, 0, 0)), moon: () => moonP.userData.ball.getWorldPosition(V(0, 0, 0)), saros: () => glyphGlow.getWorldPosition(V(0, 0, 0)) };
 const greek = cast({ skin: "#d8a878", hair: "#2a1a10", uniform: "#f2ece0", sash: "#3a6ab0", trousers: "#d8a878", tunic: true, mustache: true }, V(RG.x - 0.45, 0, 0.35));
 // eclipse sky dome (only in the eclipse shot): stars, the Sun's corona and the Moon's black disc
 const eSky = new THREE.Group(); scene.add(eSky);
@@ -177,13 +222,15 @@ const kDozens = k_("gears.dozens", (K.gears + K.mech) / 2), kInter = k_("gears.i
 const S = [
   { a: 0, b: K.found, set: "U1" }, { a: K.found, b: kBronze, set: "U2" }, { a: kBronze, b: K.gears, set: "U3" },
   { a: K.gears, b: kDozens, set: "L1" }, { a: kDozens, b: kInter + 0.6, set: "M1" }, { a: kInter + 0.6, b: K.mech, set: "L2" },
-  { a: K.mech, b: kAnc, set: "R1" }, { a: kAnc, b: kSun, set: "R2" }, { a: kSun, b: kEcl - 0.3, set: "R3" }, { a: kEcl - 0.3, b: K.built, set: "R4" },
-  { a: K.built, b: END + 1, set: "R5" },
+  { a: K.mech, b: kAnc, set: "R1" }, { a: kAnc, b: kAnc + 1.0, set: "R2" }, { a: kAnc + 1.0, b: kSun, set: "R2b" }, { a: kSun, b: kSun + 0.85, set: "R3" }, { a: kSun + 0.85, b: kEcl + 0.3, set: "R3b" },
+  { a: kEcl + 0.3, b: K.built + 1.0, set: "R4" }, { a: K.built + 1.0, b: END + 1, set: "R5" },
 ];
-function mechRun(t, speed) { const a = t * speed; crank.rotation.x = -a * 2.2; sunP.rotation.z = -a * 0.25; moonP.rotation.z = -a * 0.25 * 13.37; dial.rotation.z = 0; sideGears.forEach((s, i) => (s.g.rotation.z = s.dir * a * (0.11 / s.r) * 0.6)); }
+window.MECH_SHOTS = { kAnc, kSun, kEcl };
+// crank angle over the whole film: slow in the reveal, fast while cranked, keeps going in the dial shots, lands the Saros pointer on its glyph at "eclipses"
+const crankAng = (t) => t < kAnc ? t * 0.4 : t < kEcl ? kAnc * 0.4 + (t - kAnc) * 7 : kAnc * 0.4 + (kEcl - kAnc) * 7;
 function draw(t) {
   FX = camFx(t); const s = S.find((x) => t >= x.a && t < x.b) || S[S.length - 1]; const u = (a, b, e) => prog(t, a, b, e), k = u(s.a, s.b, ease.linear), ke = u(s.a, s.b, ease.out);
-  const set = s.set[0]; setLook(set === "U" ? "sea" : set === "L" ? "lab" : set === "M" ? "macro" : s.set === "R4" ? "eclipse" : "greek");
+  const set = s.set[0]; setLook(set === "U" ? "sea" : set === "L" ? "lab" : set === "M" ? "macro" : s.set === "R4" ? "eclipse" : "greek"); if (set === "R") mechAt(crankAng(t)); trainLight.intensity = s.set === "R2b" ? 2.5 : 0; backLight.intensity = 0; glyphGlow.material.opacity = 0; sarosAt(GLYPH_A * clamp((t - K.mech) / (kEcl - K.mech)));
   aperture = 0.001; bub.visible = set === "U"; corona.visible = sunDisc.visible = moonDisc.visible = s.set === "R4"; fish.forEach((f) => (f.visible = set === "U"));
   lump.position.copy(LUMP); lump.rotation.set(0, 0, 0); lumpGlow.position.copy(LUMP).add(V(0, 0.15, 0)); lumpGlow.visible = set === "U"; lumpGlow.material.opacity = 0.35 + Math.sin(t * 3) * 0.15;
   if (set === "U") { caust.material.map.offset.set(t * 0.03, t * 0.02); const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = V(1, 1, 1);
@@ -213,22 +260,27 @@ function draw(t) {
     case "L2": { // back to the scholar: he jerks back, glasses up, astonished
       only([scholar]); idle(scholar, t, 3, "shrug", "wow"); lens.position.set(L.x + 0.45, 1.3, 0.3); lens.rotation.set(-0.3, 0, 0.4); frag.userData.g.rotation.z = t; fitShadow(st, [L.x, 0, 0], 3);
       look(lerpV(V(L.x + 0.4, 1.75, 1.7), V(L.x + 0.35, 1.8, 1.45), ke), head(scholar, 1.45), 44, head(scholar, 1.5)); aperture = 0.002; break; }
-    case "R1": { // "the Antikythera Mechanism": reveal in a sunlit Greek courtyard, slow push past a column
-      only([greek]); idle(greek, t, 4, "hands", "proud"); mechRun(t, 0.1); fitShadow(st, [RG.x, 0, 0], 4);
-      look(lerpV(V(RG.x + 1.6, 1.5, 2.6), V(RG.x + 0.9, 1.4, 1.6), ke), V(RG.x + 0.25, 1.3, 0), 46, mech.position.clone().add(V(0, 0.3, 0))); aperture = 0.0016; break; }
-    case "R2": { // the Greek turns the crank; the side gear train spins
-      only([greek]); idle(greek, t, 4, "point", "focus"); greek.position.set(RG.x + 0.85, 0, 0.25); mechRun(t, 1.2); fitShadow(st, [RG.x, 0, 0], 3);
-      look(lerpV(V(RG.x - 0.75, 1.5, 1.3), V(RG.x - 0.5, 1.45, 1.05), ke), V(RG.x + 0.15, 1.3, 0), 46, V(RG.x + 0.05, 1.32, 0)); aperture = 0.002; break; }
-    case "R3": { // close on the dial: the Sun and Moon pointers sweep round the zodiac towards each other
-      only([]); const a = (t - kSun) * 1.0; sunP.rotation.z = -0.6 - a * 0.25; moonP.rotation.z = 1.6 - a * 1.0 * (1 + 2.2 * u(kSun, kEcl - 0.3, ease.in)); crank.rotation.x = -t * 2.6; fitShadow(st, [RG.x, 0, 0], 2);
-      const d = mech.position.clone().add(V(0, 0.34, 0.12)); look(lerpV(V(RG.x + 0.42, 1.36, 0.75), V(RG.x + 0.35, 1.35, 0.55), ke), d, 40, d); aperture = 0.0012; break; }
-    case "R4": { // ECLIPSE: the pointers line up, the sky goes dark over the temple, the Moon slides over the Sun, the corona blazes; the Greek looks up in awe
-      only([greek]); greek.position.set(RG.x - 0.45, 0, 0.35); idle(greek, t, 4, "pointUp", "wow"); sunP.rotation.z = -1.0; moonP.rotation.z = -1.0; crank.rotation.x = 0; fitShadow(st, [RG.x, 0, 0], 4);
+    case "R1": { // "the Antikythera Mechanism": hero reveal, a slow orbit from the front dial round to the open, glass-covered side
+      only([greek]); greek.position.set(RG.x - 0.45, 0, 0.35); idle(greek, t, 4, "hands", "proud"); fitShadow(st, [RG.x, 0, 0], 4);
+      const an = -0.35 + 0.95 * ke, rr = 1.25; const c = mech.position.clone().add(V(0, MC, 0)); look(V(c.x + Math.sin(an) * rr, c.y + 0.25, c.z + Math.cos(an) * rr), c, 44, c); aperture = 0.0014; break; }
+    case "R2": { // the Greek grips the crank and turns it
+      only([greek]); greek.position.set(RG.x + 1.15, 0, -0.95); setPuppet(greek, { blend: ["hands", "pump", (Math.sin(t * 14) + 1) / 2], expr: "focus", blink: blinkAt(t, 4) }); fitShadow(st, [RG.x, 0, 0], 3);
+      const c = mech.position.clone().add(V(MW / 2 + 0.06, 0.36, 0)); look(lerpV(V(RG.x + 1.2, 1.5, 0.8), V(RG.x + 1.1, 1.46, 0.65), ke), c.clone().add(V(0, 0.08, -0.1)), 46, c); aperture = 0.0012; break; }
+    case "R2b": { // inside: the gear train behind the glass, every wheel turning at its own speed
+      only([]); fitShadow(st, [RG.x, 0, 0], 2); const c = mech.localToWorld(V(-MW / 2, MC, 0));
+      look(lerpV(V(c.x - 1.0, c.y + 0.1, c.z + 0.3), V(c.x - 0.85, c.y + 0.06, c.z + 0.18), ke), c, 44, c); aperture = 0.0012; break; }
+    case "R3": { // front dial close: the golden Sun and the silver Moon sweep round the Greek zodiac, the Moon ball turns through its phases
+      only([]); fitShadow(st, [RG.x, 0, 0], 2); const d = mech.localToWorld(PIV.clone()); look(lerpV(V(d.x + 0.12, d.y + 0.05, d.z + 0.62), V(d.x + 0.08, d.y + 0.03, d.z + 0.5), ke), d, 42, d); aperture = 0.0012; break; }
+    case "R3b": { // back: the Saros eclipse dial; the pointer spirals onto an eclipse glyph, which flares on "eclipses"
+      only([]); fitShadow(st, [RG.x, 0, 0], 2); const g = ANCH.saros(); const hit = t >= kEcl ? Math.max(0, 1 - (t - kEcl) / 0.5) : 0; glyphGlow.material.opacity = t >= kEcl ? 0.5 + hit * 0.5 : 0; glyphGlow.scale.setScalar(0.035 + hit * 0.05); backLight.intensity = 0.9; renderer.toneMappingExposure = 0.82;
+      const d = mech.localToWorld(V(0, SAROS.cy + 0.03, -MD / 2)); look(lerpV(V(d.x - 0.1, d.y + 0.06, d.z - 0.6), V(g.x - 0.04, g.y + 0.02, d.z - 0.36), u(s.a, kEcl, ease.inOut)), lerpV(d, g, u(s.a, kEcl, ease.inOut)), 42, g); aperture = 0.001; break; }
+    case "R4": { // ECLIPSE: the sky goes dark over the temple, the Moon slides over the Sun, the corona blazes; the Greek looks up in awe
+      only([greek]); greek.position.set(RG.x - 0.45, 0, 0.35); idle(greek, t, 4, "pointUp", "wow"); fitShadow(st, [RG.x, 0, 0], 4);
       const c = u(s.a, s.a + 1.3, ease.inOut); moonDisc.position.copy(SUNPOS).add(V(5.5 * (1 - c), 1.2 * (1 - c), 0.5)); corona.material.opacity = c; corona.scale.setScalar(10 + 8 * c);
       renderer.toneMappingExposure = 1.2 - 0.25 * c;
       look(lerpV(V(RG.x - 1.3, 0.9, 3.2), V(RG.x - 1.4, 0.7, 3.8), ke), lerpV(V(RG.x + 0.6, 8.5, -14), V(RG.x + 1.2, 10.5, -18), ke), 58, SUNPOS); aperture = 0.0002; break; }
     default: { // R5: pull back to the whole mechanism on its pedestal, the Greek points at it; temple behind
-      only([greek]); greek.position.set(RG.x - 0.45, 0, 0.35); idle(greek, t, 4, "point", "proud"); mechRun(t, 0.4); fitShadow(st, [RG.x, 0, 0], 6);
+      only([greek]); greek.position.set(RG.x - 0.45, 0, 0.35); idle(greek, t, 4, "point", "proud"); fitShadow(st, [RG.x, 0, 0], 6);
       look(lerpV(V(RG.x + 0.1, 1.5, 2.4), V(RG.x + 0.2, 2.0, 6.0), u(s.a, Math.min(END, s.a + 3.2), ease.inOut)), V(RG.x, 1.5, -1), 50, mech.position); aperture = 0.0006; }
   }
   // diver bubbles
@@ -238,6 +290,8 @@ function draw(t) {
 
 // ---------------- per frame ----------------
 const BASEF = getComputedStyle(cv).filter;
+st.after = [() => { for (const el of document.querySelectorAll(".tag")) { const f = ANCH[el.dataset.anchor]; if (!f) continue; const p = toScreen(st, f().toArray(), 1080, 1920);
+  el.style.left = Math.min(1000, Math.max(80, p.x)) + "px"; el.style.top = Math.min(1250, Math.max(470, p.y)) + "px"; } }];
 boot(st, (t) => { const r = draw(t);
   const hitD = PUNCH.reduce((m, x) => (t >= x && t - x < m ? t - x : m), 9), hit = hitD < 0.45 ? Math.sin((hitD / 0.45) * Math.PI) : 0;
   people.forEach((p, i) => { if (!p.visible) return; p.userData.faceCam(camera); p.userData.blob.position.set(p.position.x, 0.02, p.position.z);
