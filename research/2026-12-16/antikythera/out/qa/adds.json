@@ -1,0 +1,147 @@
+[
+{
+"bus": "sfx",
+"start": -384,
+"n": 86400,
+"gain": 0.7943282347242815,
+"pan": 0.0,
+"sample": "fx.hit",
+"rule": "fx.hit",
+"kind": "hit"
+},
+{
+"bus": "sfx",
+"start": 151608,
+"n": 39781,
+"gain": 0.6169922360663626,
+"pan": 0.18,
+"sample": "mo.whoosh",
+"rule": "mo.whoosh",
+"kind": "whoosh"
+},
+{
+"bus": "sfx",
+"start": 379176,
+"n": 37519,
+"gain": 0.5506695149994465,
+"pan": -0.18,
+"sample": "mo.whoosh.b",
+"rule": "mo.whoosh",
+"kind": "whoosh"
+},
+{
+"bus": "sfx",
+"start": 567912,
+"n": 44504,
+"gain": 0.5781065814336633,
+"pan": 0.18,
+"sample": "mo.whoosh.c",
+"rule": "mo.whoosh",
+"kind": "whoosh"
+},
+{
+"bus": "sfx",
+"start": 898488,
+"n": 39188,
+"gain": 0.5875836722703275,
+"pan": -0.18,
+"sample": "mo.whoosh",
+"rule": "mo.whoosh",
+"kind": "whoosh"
+},
+{
+"bus": "sfx",
+"start": 271608,
+"n": 57600,
+"gain": 0.5011872336272722,
+"pan": 0.2,
+"sample": "fo.scrape",
+"rule": "fo.scrape",
+"kind": "scrape"
+},
+{
+"bus": "sfx",
+"start": 692352,
+"n": 56017,
+"gain": 0.3981071705534972,
+"pan": 0.3,
+"sample": "me.crank",
+"rule": "me.crank",
+"kind": "crank"
+},
+{
+"bus": "sfx",
+"start": 875856,
+"n": 91200,
+"gain": 0.35481338923357547,
+"pan": 0.0,
+"sample": "fx.bell",
+"rule": "fx.bell",
+"kind": "bell"
+},
+{
+"bus": "sfx",
+"start": 1051920,
+"n": 91200,
+"gain": 0.1778279410038923,
+"pan": 0.0,
+"sample": "fx.bell",
+"rule": "fx.bell end",
+"kind": "bell"
+},
+{
+"bus": "sfx",
+"start": 889968,
+"n": 86400,
+"gain": 1.1220184543019633,
+"pan": 0.0,
+"sample": "fx.hit",
+"rule": "fx.hit eclipse",
+"kind": "hit"
+},
+{
+"bus": "amb",
+"start": 0,
+"n": 393936,
+"gain": 0.6309573444801932,
+"pan": 0.0,
+"name": "am.sea",
+"kind": "ambience"
+},
+{
+"bus": "amb",
+"start": 14400,
+"n": 374736,
+"gain": 0.3981071705534972,
+"pan": 0.0,
+"name": "am.diver",
+"kind": "ambience"
+},
+{
+"bus": "amb",
+"start": 472656,
+"n": 112416,
+"gain": 0.5011872336272722,
+"pan": 0.0,
+"name": "am.gears.macro",
+"kind": "ambience"
+},
+{
+"bus": "amb",
+"start": 735792,
+"n": 149759,
+"gain": 0.31622776601683794,
+"pan": 0.0,
+"name": "am.gears.train",
+"kind": "ambience"
+},
+{
+"bus": "music",
+"start": 0,
+"n": 1201920,
+"gain": 1.0,
+"pan": 0.0,
+"label": "jolly bed from the top",
+"kind": "music"
+}
+]

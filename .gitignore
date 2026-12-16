@@ -5,3 +5,5 @@ research/**/render_*.log
 research/**/.*.hf-transaction-*/
 research/**/hf/.hyperframes/
 research/**/audio/assets/
+research/**/out/audio/
+research/**/out/audio-review/

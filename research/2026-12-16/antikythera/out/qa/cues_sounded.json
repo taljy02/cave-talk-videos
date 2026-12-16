@@ -1,0 +1,80 @@
+{
+"fps": 30,
+"total": 760,
+"events": [
+{
+"f": 0.0,
+"kind": "hit",
+"id": "hook:impact:0",
+"weight": 1.2,
+"pan": 0
+},
+{
+"f": 105.03,
+"kind": "whoosh",
+"id": "cut:found:0",
+"weight": 1,
+"pan": 0.3,
+"dur": 8
+},
+{
+"f": 246.21,
+"kind": "whoosh",
+"id": "cut:gears:0",
+"weight": 1,
+"pan": -0.3,
+"dur": 8
+},
+{
+"f": 366.27,
+"kind": "whoosh",
+"id": "cut:mech:0",
+"weight": 1,
+"pan": 0.3,
+"dur": 8
+},
+{
+"f": 571.68,
+"kind": "whoosh",
+"id": "cut:built:0",
+"weight": 1,
+"pan": -0.3,
+"dur": 8
+},
+{
+"f": 177.63,
+"kind": "scrape",
+"id": "found:lump:lift",
+"weight": 1,
+"pan": 0
+},
+{
+"f": 432.87,
+"kind": "crank",
+"id": "mech:crank:0",
+"weight": 1,
+"pan": 0
+},
+{
+"f": 547.47,
+"kind": "bell",
+"id": "mech:saros:glyph",
+"weight": 1,
+"pan": 0
+},
+{
+"f": 657.51,
+"kind": "bell",
+"id": "end:card:chime",
+"weight": 0.6,
+"pan": 0
+},
+{
+"f": 556.47,
+"kind": "hit",
+"id": "mech:eclipse:boom",
+"weight": 1.3,
+"pan": 0
+}
+]
+}

@@ -1,0 +1,48 @@
+[
+ {
+  "id": "fs-435841",
+  "category": "foley",
+  "file": "audio/assets/foley/fs-435841_small-shells-stones-steps-impacts-scrape.mp3",
+  "title": "Small-Shells-Stones-Steps-Impacts-Scrapes_04_Mono_96000.wav",
+  "author": "Sonicquinn",
+  "source": "freesound",
+  "page_url": "https://freesound.org/people/Sonicquinn/sounds/435841/",
+  "license": "CC0 1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": null,
+  "need": "foley",
+  "rank": 2,
+  "notes": "query: stone scrape"
+ },
+ {
+  "id": "fs-700537",
+  "category": "foley",
+  "file": "audio/assets/foley/fs-700537_stone-slab3-wav.mp3",
+  "title": "stone_slab3.wav",
+  "author": "NistuGgner",
+  "source": "freesound",
+  "page_url": "https://freesound.org/people/NistuGgner/sounds/700537/",
+  "license": "CC0 1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": null,
+  "need": "foley",
+  "rank": 2,
+  "notes": "query: stone scrape"
+ },
+ {
+  "id": "fs-667284",
+  "category": "foley",
+  "file": "audio/assets/foley/fs-667284_stone-scrape.mp3",
+  "title": "Stone Scrape",
+  "author": "alegemaate",
+  "source": "freesound",
+  "page_url": "https://freesound.org/people/alegemaate/sounds/667284/",
+  "license": "CC0 1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": null,
+  "need": "foley",
+  "rank": 1,
+  "notes": "query: stone scrape",
+  "download_url": "https://cdn.freesound.org/previews/667/667284_2531187-hq.mp3"
+ }
+]

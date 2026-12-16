@@ -1,0 +1,198 @@
+{
+ "placements": [
+  {
+   "t": 0.0,
+   "event": "hook:impact:0",
+   "kind": "hit",
+   "rule": "fx.hit",
+   "sample": "fx.hit",
+   "gain_db": -2.0,
+   "pitch": 0,
+   "pitch_total": 0,
+   "pan": 0.0,
+   "align": "attack"
+  },
+  {
+   "t": 3.501,
+   "event": "cut:found:0",
+   "kind": "whoosh",
+   "rule": "mo.whoosh",
+   "sample": "mo.whoosh",
+   "gain_db": -4.19,
+   "pitch": -0.29,
+   "pitch_total": -0.29,
+   "pan": 0.18,
+   "align": "peak"
+  },
+  {
+   "t": 8.207,
+   "event": "cut:gears:0",
+   "kind": "whoosh",
+   "rule": "mo.whoosh",
+   "sample": "mo.whoosh.b",
+   "gain_db": -5.18,
+   "pitch": 0.14,
+   "pitch_total": 0.14,
+   "pan": -0.18,
+   "align": "peak"
+  },
+  {
+   "t": 12.209,
+   "event": "cut:mech:0",
+   "kind": "whoosh",
+   "rule": "mo.whoosh",
+   "sample": "mo.whoosh.c",
+   "gain_db": -4.76,
+   "pitch": 0.33,
+   "pitch_total": 0.33,
+   "pan": 0.18,
+   "align": "peak"
+  },
+  {
+   "t": 19.056,
+   "event": "cut:built:0",
+   "kind": "whoosh",
+   "rule": "mo.whoosh",
+   "sample": "mo.whoosh",
+   "gain_db": -4.62,
+   "pitch": -0.03,
+   "pitch_total": -0.03,
+   "pan": -0.18,
+   "align": "peak"
+  },
+  {
+   "t": 5.921,
+   "event": "found:lump:lift",
+   "kind": "scrape",
+   "rule": "fo.scrape",
+   "sample": "fo.scrape",
+   "gain_db": -6.0,
+   "pitch": 0,
+   "pitch_total": 0,
+   "pan": 0.2,
+   "align": "peak"
+  },
+  {
+   "t": 14.429,
+   "event": "mech:crank:0",
+   "kind": "crank",
+   "rule": "me.crank",
+   "sample": "me.crank",
+   "gain_db": -8.0,
+   "pitch": 0,
+   "pitch_total": 0,
+   "pan": 0.3,
+   "align": "attack"
+  },
+  {
+   "t": 18.249,
+   "event": "mech:saros:glyph",
+   "kind": "bell",
+   "rule": "fx.bell",
+   "sample": "fx.bell",
+   "gain_db": -9.0,
+   "pitch": 0,
+   "pitch_total": 0,
+   "pan": 0.0,
+   "align": "attack"
+  },
+  {
+   "t": 21.917,
+   "event": "end:card:chime",
+   "kind": "bell",
+   "rule": "fx.bell end",
+   "sample": "fx.bell",
+   "gain_db": -15.0,
+   "pitch": 0,
+   "pitch_total": 0,
+   "pan": 0.0,
+   "align": "attack"
+  },
+  {
+   "t": 18.549,
+   "event": "mech:eclipse:boom",
+   "kind": "hit",
+   "rule": "fx.hit eclipse",
+   "sample": "fx.hit",
+   "gain_db": 1.0,
+   "pitch": 0,
+   "pitch_total": 0,
+   "pan": 0.0,
+   "align": "attack"
+  }
+ ],
+ "unsounded_events": [],
+ "buses": {
+  "sfx": {
+   "peak_dbfs": -2.88,
+   "rms_dbfs": -28.96
+  },
+  "amb": {
+   "peak_dbfs": -7.08,
+   "rms_dbfs": -30.21
+  },
+  "music": {
+   "peak_dbfs": -7.76,
+   "rms_dbfs": -28.29
+  }
+ },
+ "ambience": [
+  {
+   "name": "am.sea",
+   "file": "audio/assets/ambience/fs-482167_underwater-ambience-wav.mp3",
+   "at": 0.0,
+   "until": 8.207,
+   "looped": false,
+   "body_rms_dbfs": -32.4
+  },
+  {
+   "name": "am.diver",
+   "file": "audio/assets/bubbles/fs-490661_underwater-scuba-diver.mp3",
+   "at": 0.3,
+   "until": 8.107000000000001,
+   "looped": false,
+   "body_rms_dbfs": -26.2
+  },
+  {
+   "name": "am.gears.macro",
+   "file": "audio/assets/mech/fs-698991_clockwork-motor.mp3",
+   "at": 9.847,
+   "until": 12.189,
+   "looped": false,
+   "body_rms_dbfs": -34.0
+  },
+  {
+   "name": "am.gears.train",
+   "file": "audio/assets/mech/fs-698991_clockwork-motor.mp3",
+   "at": 15.329,
+   "until": 18.448999999999998,
+   "looped": false,
+   "body_rms_dbfs": -37.9
+  }
+ ],
+ "music_segments": [
+  {
+   "label": "jolly bed from the top",
+   "src_from": 0.0,
+   "src_to": 24.99,
+   "at": 0.0,
+   "fade_in": 0.4,
+   "fade_out": 0.05,
+   "tail_fade": 1.4,
+   "stretched_from": 0.0,
+   "film_start": 0.0
+  }
+ ],
+ "files_used": [
+  "audio/assets/ambience/fs-482167_underwater-ambience-wav.mp3",
+  "audio/assets/bell/fs-452379_small-bell-2.mp3",
+  "audio/assets/bubbles/fs-490661_underwater-scuba-diver.mp3",
+  "audio/assets/foley/fs-667284_stone-scrape.mp3",
+  "audio/assets/impacts/fs-826215_electric-long-boomy-punch.mp3",
+  "audio/assets/mech/fs-438347_g27-01-ratchet-crank-wav.mp3",
+  "audio/assets/mech/fs-698991_clockwork-motor.mp3",
+  "audio/assets/motion/fs-794818_swsh-swish-of-heavy-stick-artificial-1-e.mp3",
+  "audio/assets/music/fs-666720_cute-happy-background-music.mp3"
+ ],
+ "premaster_peak_dbfs": -2.73
+}

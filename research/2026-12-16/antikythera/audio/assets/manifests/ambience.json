@@ -1,0 +1,63 @@
+[
+ {
+  "id": "fs-482167",
+  "category": "ambience",
+  "file": "audio/assets/ambience/fs-482167_underwater-ambience-wav.mp3",
+  "title": "Underwater Ambience.wav",
+  "author": "Tim_Verberne",
+  "source": "freesound",
+  "page_url": "https://freesound.org/people/Tim_Verberne/sounds/482167/",
+  "license": "CC0 1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": null,
+  "need": "ambience",
+  "rank": 1,
+  "notes": "query: underwater ambience hydrophone",
+  "download_url": "https://cdn.freesound.org/previews/482/482167_4838691-hq.mp3"
+ },
+ {
+  "id": "fs-626087",
+  "category": "ambience",
+  "file": "audio/assets/ambience/fs-626087_2022-03-31-strange-abyss-wav.mp3",
+  "title": "2022-03-31-strange-abyss.wav",
+  "author": "ilmari_freesound",
+  "source": "freesound",
+  "page_url": "https://freesound.org/people/ilmari_freesound/sounds/626087/",
+  "license": "CC0 1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": null,
+  "need": "ambience",
+  "rank": 2,
+  "notes": "query: underwater ambience hydrophone"
+ },
+ {
+  "id": "fs-641191",
+  "category": "ambience",
+  "file": "audio/assets/ambience/fs-641191_2022-07-10-daonan-riverside-park-2x-jrf-.mp3",
+  "title": "2022-07-10-daonan-riverside-park-2x-jrf-hydrophones-zoom-f3-192000.wav",
+  "author": "ilmari_freesound",
+  "source": "freesound",
+  "page_url": "https://freesound.org/people/ilmari_freesound/sounds/641191/",
+  "license": "CC0 1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": null,
+  "need": "ambience",
+  "rank": 2,
+  "notes": "query: underwater ambience hydrophone"
+ },
+ {
+  "id": "fs-484187",
+  "category": "ambience",
+  "file": "audio/assets/ambience/fs-484187_underwater-movement-wav.mp3",
+  "title": "Underwater Movement.wav",
+  "author": "Tim_Verberne",
+  "source": "freesound",
+  "page_url": "https://freesound.org/people/Tim_Verberne/sounds/484187/",
+  "license": "CC0 1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": null,
+  "need": "ambience",
+  "rank": 2,
+  "notes": "query: underwater ambience hydrophone"
+ }
+]
