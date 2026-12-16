@@ -1,5 +1,5 @@
 """Mixes hf/assets/audio/bed.wav for "The Ancient Greek Computer": action-drums music held under the narration, plus effects on the word anchors.
-Music: "Mystery & Adventure theme" by tyops (freesound 264873, CC BY 4.0, credited in publish.md). Effects: earshot (made locally, no licence needed)."""
+Music: "Cute Happy Background Music" by Seth_Makes_Sounds (freesound 666720, CC0). Effects: earshot (made locally, no licence needed)."""
 import json, subprocess
 T = json.load(open("timing.json")); K = T["k"]; END = T["end"]
 S = "/tmp/claude-0/s/637528003540/scratchpad"; A, G, G2 = f"{S}/aksnd", f"{S}/ga_snd", f"{S}/g2snd"
@@ -41,7 +41,7 @@ for i, s in enumerate(T["scenes"]):
 vf.append("".join(f"[v{i}]" for i in range(len(T["scenes"]))) + f"amix=inputs={len(T['scenes'])}:normalize=0,apad,atrim=duration={END}[vo]")
 subprocess.run(vargs + ["-filter_complex", ";".join(vf), "-map", "[vo]", f"{S}/ak_vo.wav"], check=True)
 dip = f"volume='if(between(t,{K['mech.eclipses'] + 0.3},{K['mech.eclipses'] + 1.1}),0.4,1)':eval=frame"
-subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{S}/akmus/adventure.mp3", "-i", f"{S}/ak_vo.wav", "-i", f"{S}/ak_sfx.wav", "-filter_complex",
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{S}/g2mus/happy.mp3", "-i", f"{S}/ak_vo.wav", "-i", f"{S}/ak_sfx.wav", "-filter_complex",
   f"[0]aresample=48000,aformat=channel_layouts=stereo,loudnorm=I=-25,{dip},afade=t=in:d=0.6,afade=t=out:st={END - 1.8}:d=1.8[m];[m][1]sidechaincompress=threshold=0.04:ratio=3:attack=25:release=250:makeup=1[md];"
   f"[md][2]amix=inputs=2:normalize=0,alimiter=limit=0.7:level=false,apad,atrim=duration={END}[out]", "-map", "[out]", "hf/assets/audio/bed.wav"], check=True)
 print("bed ok", len(it), "layers")
