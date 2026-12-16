@@ -120,3 +120,5 @@
 {"event": "step", "kind": "daily", "name": "review_r1", "status": "ok", "note": "combined reviewer", "at": "2026-12-16T10:55:35+00:00"}
 {"event": "step", "kind": "daily", "name": "gate", "status": "ok", "note": "", "at": "2026-12-16T10:55:35+00:00"}
 {"event": "step", "kind": "daily", "name": "report", "status": "ok", "note": "", "at": "2026-12-16T10:55:57+00:00"}
+{"event": "step", "kind": "daily", "name": "saved", "status": "ok", "note": "", "at": "2026-12-16T10:56:00+00:00"}
+{"event": "finish", "kind": "daily", "status": "no_script", "note": "Payday Critters rejected 75/100 (concept 28/35; gate needs 4 approaches)", "at": "2026-12-16T10:56:00+00:00"}
