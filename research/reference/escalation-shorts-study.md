@@ -28,3 +28,21 @@ Four reference videos the owner sent, measured with `story_check.py`, faster-whi
 - Use "So / But / However / To stop this" at the start of most sentences.
 - Narrator: calm, deep and dry at about 3.5 words a second with short pauses (voice test Q, 2026-12-17). The jokes are in the words.
 - Keep one main location, bright daylight colour, labelled props, reaction faces every shot.
+
+## Why they are engaging (lessons)
+
+1. **Open loop every few seconds.** Every fix creates a question ("how will he beat this one?"). The viewer never reaches a natural stopping point, so they don't swipe.
+2. **The viewer gets to guess.** Each new fix invites a guess at how it fails. Guessing right or wrong both feel good, and both keep people watching and commenting.
+3. **The villain is clever, not evil.** The thief, the trucks and the tree win by being smart or stubborn. People root for both sides, which is why it is fun, not tense.
+4. **Smart and funny at once.** Every step teaches a real fact (X-ray sorting, serial numbers, sapwood, lightning rods), but it arrives as a joke or a twist, so it never feels like a lesson.
+5. **Easy to follow with the sound off.** One place, one hero, labelled props and reaction faces mean every second reads on its own.
+6. **Rhythm.** Short sentence, pause, cut. The same beat every 2 seconds feels fast without feeling rushed.
+7. **The ending pays off the whole video.** A callback or dry punchline makes the viewer feel the 40-100 s were worth it, which drives rewatches and shares.
+8. **Deadpan beats hype.** A calm voice saying something absurd is funnier and more trustworthy than an excited voice. Hype makes it feel like an ad.
+
+## What makes them different from ours
+
+- They are games (attack and defence); ours is a history report.
+- They stay in one place and move forward in steps; ours jumps across 100 years.
+- Their humour comes from the situation; ours comes from added gags (the gull, the laughing experts).
+- Their voice is calm and paced with pauses; ours is fast and flat.
