@@ -76,5 +76,44 @@
   "category": "earshot",
   "need": "pop",
   "notes": "generated with earshot make"
+ },
+ {
+  "id": "earshot-ratchet",
+  "file": "audio/assets/earshot/ratchet.wav",
+  "source": "earshot (generated locally, no third-party recording)",
+  "title": "ratchet",
+  "author": "made for this video",
+  "license": "CC0 1.0 (own work: generated with earshot, MIT; earshot's bank only admits CC0/public-domain sources)",
+  "page_url": "https://github.com/Leonxlnx/earshot",
+  "license_url": null,
+  "category": "earshot",
+  "need": "ratchet",
+  "notes": "generated with earshot make \"ratchet wrench clicking\""
+ },
+ {
+  "id": "earshot-hammer",
+  "file": "audio/assets/earshot/hammer.wav",
+  "source": "earshot (generated locally, no third-party recording)",
+  "title": "hammer",
+  "author": "made for this video",
+  "license": "CC0 1.0 (own work: generated with earshot, MIT; earshot's bank only admits CC0/public-domain sources)",
+  "page_url": "https://github.com/Leonxlnx/earshot",
+  "license_url": null,
+  "category": "earshot",
+  "need": "hammer",
+  "notes": "generated with earshot make \"hammer hitting a wooden post\""
+ },
+ {
+  "id": "earshot-beep",
+  "file": "audio/assets/earshot/beep.wav",
+  "source": "earshot (generated locally, no third-party recording)",
+  "title": "beep",
+  "author": "made for this video",
+  "license": "CC0 1.0 (own work: generated with earshot, MIT; earshot's bank only admits CC0/public-domain sources)",
+  "page_url": "https://github.com/Leonxlnx/earshot",
+  "license_url": null,
+  "category": "earshot",
+  "need": "beep",
+  "notes": "generated with earshot make \"small electronic beep\""
  }
 ]

@@ -1,31 +1,67 @@
 1
-00:00:00,050 --> 00:00:05,389
-You hang a bird feeder in your yard, so a squirrel immediately climbs the pole and eats all the seeds.
+00:00:00,150 --> 00:00:01,960
+You hang a bird feeder in your yard,
 
 2
-00:00:06,089 --> 00:00:10,534
-So you grease the pole with cooking oil, which sends the squirrel sliding right back to the grass.
+00:00:02,200 --> 00:00:05,729
+so a squirrel immediately climbs the pole and eats all the seeds.
 
 3
-00:00:11,234 --> 00:00:16,177
-But the squirrel just jumps from a nearby tree branch, since squirrels can leap ten times their body length.
+00:00:08,150 --> 00:00:09,960
+So you grease the pole with cooking oil,
 
 4
-00:00:16,877 --> 00:00:21,931
-To stop this, you slide a giant metal dome under the feeder so anything climbing up hits a wall.
+00:00:10,200 --> 00:00:12,835
+which sends the squirrel sliding right back to the grass.
 
 5
-00:00:22,631 --> 00:00:28,498
-However, the dome turns out to be a great landing pad, so you buy a motorized perch that spins under heavy weight.
+00:00:16,150 --> 00:00:18,700
+But the squirrel just jumps from a nearby tree branch,
 
 6
-00:00:29,198 --> 00:00:34,371
-It sends the squirrel flying at first, but he just grips tighter and waits until the motor battery dies.
+00:00:18,900 --> 00:00:21,293
+since squirrels can leap ten times their body length.
 
 7
-00:00:35,071 --> 00:00:39,791
-So you give up, buy a second cheaper feeder, and put it ten feet away just for him.
+00:00:24,150 --> 00:00:24,980
+To stop this,
 
 8
-00:00:40,491 --> 00:00:42,654
+00:00:25,180 --> 00:00:29,404
+you slide a giant metal dome under the feeder so anything climbing up hits a wall.
+
+9
+00:00:32,150 --> 00:00:32,710
+However,
+
+10
+00:00:32,910 --> 00:00:35,310
+the dome turns out to be a great landing pad,
+
+11
+00:00:35,510 --> 00:00:38,417
+so you buy a motorized perch that spins under heavy weight.
+
+12
+00:00:40,150 --> 00:00:41,970
+It sends the squirrel flying at first,
+
+13
+00:00:42,200 --> 00:00:45,553
+but he just grips tighter and waits until the motor battery dies.
+
+14
+00:00:48,150 --> 00:00:49,190
+So you give up,
+
+15
+00:00:49,390 --> 00:00:50,850
+buy a second cheaper feeder,
+
+16
+00:00:51,050 --> 00:00:53,270
+and put it ten feet away just for him.
+
+17
+00:00:56,150 --> 00:00:58,313
 And now the birds eat his seeds instead.

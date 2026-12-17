@@ -1,6 +1,6 @@
 {
  "_doc": "The Backyard Bird Feeder Escalation: CC0 recordings + earshot accents placed on each shot (sound.py writes this file). Narration is mixed on top afterwards; music (Numskull, quirky funk) is the bed.",
- "duration": 45.05,
+ "duration": 60.0,
  "samples": {
   "munch": {
    "file": "audio/assets/foley/fs-75166_mouse-eating-cracker-wav.mp3",
@@ -47,7 +47,7 @@
   "whir": {
    "file": "audio/assets/tech/fs-841250_milk-frother-spinning.mp3",
    "start": 2.0,
-   "end": 6.728,
+   "end": 9.6,
    "norm_peak_db": -12,
    "fade_in": 0.15,
    "fade_out": 0.4,
@@ -121,6 +121,26 @@
    "end": 0.27,
    "norm_peak_db": -10
   },
+  "ratchet": {
+   "file": "audio/assets/earshot/ratchet.wav",
+   "start": 0.6,
+   "end": 2.2,
+   "norm_peak_db": -10,
+   "fade_out": 0.2
+  },
+  "hammer": {
+   "file": "audio/assets/earshot/hammer.wav",
+   "start": 1.0,
+   "end": 1.6,
+   "norm_peak_db": -6,
+   "fade_out": 0.2
+  },
+  "beep": {
+   "file": "audio/assets/earshot/beep.wav",
+   "start": 0.0,
+   "end": 0.16,
+   "norm_peak_db": -12
+  },
   "ding": {
    "file": "audio/assets/bell/fs-173932_ding-ding-small-bell.mp3",
    "start": 0.35,
@@ -135,262 +155,395 @@
  "place": [
   {
    "sample": "chirp",
-   "at": 0.35,
+   "at": 0.3,
    "gain_db": -6,
    "pan": 0.3,
    "align": "attack"
   },
   {
-   "sample": "squeak",
-   "at": 1.61,
-   "gain_db": -14,
+   "sample": "ding",
+   "at": 0.85,
+   "gain_db": -10,
    "pan": 0,
    "align": "attack"
   },
   {
-   "sample": "pop",
-   "at": 2.239,
-   "gain_db": -4,
+   "sample": "squeak",
+   "at": 2.05,
+   "gain_db": -8,
    "pan": 0,
    "align": "attack"
   },
   {
    "sample": "munch",
-   "at": 2.315,
+   "at": 3.0,
    "gain_db": -4,
+   "pan": 0,
+   "align": "attack"
+  },
+  {
+   "sample": "thud",
+   "at": 4.1,
+   "gain_db": -14,
    "pan": 0,
    "align": "attack"
   },
   {
    "sample": "crunch",
-   "at": 4.629,
-   "gain_db": -4,
-   "pan": 0,
-   "align": "attack"
-  },
-  {
-   "sample": "whoosh",
-   "at": 5.029,
+   "at": 6.1,
    "gain_db": -6,
    "pan": 0,
    "align": "attack"
   },
   {
+   "sample": "chirp",
+   "at": 7.2,
+   "gain_db": -12,
+   "pan": -0.3,
+   "align": "attack"
+  },
+  {
    "sample": "squeak",
-   "at": 6.139,
-   "gain_db": -2,
+   "at": 8.2,
+   "gain_db": -16,
+   "pan": 0.1,
+   "align": "attack"
+  },
+  {
+   "sample": "squeak",
+   "at": 8.8,
+   "gain_db": -16,
+   "pan": 0.1,
+   "align": "attack"
+  },
+  {
+   "sample": "squeak",
+   "at": 9.4,
+   "gain_db": -16,
+   "pan": 0.1,
+   "align": "attack"
+  },
+  {
+   "sample": "squeak",
+   "at": 10.05,
+   "gain_db": -6,
    "pan": 0,
    "align": "attack"
   },
   {
    "sample": "whoosh",
-   "at": 6.975,
+   "at": 10.6,
    "gain_db": -8,
    "pan": 0,
    "align": "attack"
   },
   {
    "sample": "thud",
-   "at": 9.011,
-   "gain_db": -1,
-   "pan": 0,
-   "align": "attack"
-  },
-  {
-   "sample": "whoosh",
-   "at": 11.728,
+   "at": 11.75,
    "gain_db": -2,
    "pan": 0,
    "align": "attack"
   },
   {
    "sample": "pop",
-   "at": 12.363,
+   "at": 11.78,
+   "gain_db": -8,
+   "pan": 0,
+   "align": "attack"
+  },
+  {
+   "sample": "chirp",
+   "at": 12.5,
+   "gain_db": -12,
+   "pan": 0.3,
+   "align": "attack"
+  },
+  {
+   "sample": "squeak",
+   "at": 16.2,
+   "gain_db": -16,
+   "pan": 0,
+   "align": "attack"
+  },
+  {
+   "sample": "boing",
+   "at": 18.12,
+   "gain_db": -8,
+   "pan": 0,
+   "align": "attack"
+  },
+  {
+   "sample": "whoosh",
+   "at": 18.3,
+   "gain_db": -2,
+   "pan": 0,
+   "align": "attack"
+  },
+  {
+   "sample": "wood",
+   "at": 20.02,
    "gain_db": -4,
    "pan": 0,
    "align": "attack"
   },
   {
+   "sample": "pop",
+   "at": 20.05,
+   "gain_db": -8,
+   "pan": 0,
+   "align": "attack"
+  },
+  {
    "sample": "munch",
-   "at": 14.355,
+   "at": 20.8,
    "gain_db": -4,
    "pan": 0,
    "align": "attack"
   },
   {
    "sample": "ding",
-   "at": 17.077,
-   "gain_db": -6,
+   "at": 24.1,
+   "gain_db": -12,
+   "pan": 0,
+   "align": "attack"
+  },
+  {
+   "sample": "ratchet",
+   "at": 24.25,
+   "gain_db": -4,
    "pan": 0,
    "align": "attack"
   },
   {
    "sample": "bonk",
-   "at": 18.866,
+   "at": 26.6,
    "gain_db": 0,
    "pan": 0,
    "align": "attack"
   },
   {
    "sample": "boing",
-   "at": 18.916,
+   "at": 26.65,
    "gain_db": -6,
    "pan": 0,
    "align": "attack"
   },
   {
-   "sample": "whoosh",
-   "at": 21.442,
-   "gain_db": -3,
-   "pan": 0,
+   "sample": "chirp",
+   "at": 28.4,
+   "gain_db": -10,
+   "pan": -0.3,
    "align": "attack"
   },
   {
    "sample": "bonk",
-   "at": 22.162,
-   "gain_db": -10,
+   "at": 30.55,
+   "gain_db": -8,
    "pan": 0,
    "align": "attack"
   },
   {
-   "sample": "pop",
-   "at": 22.162,
+   "sample": "munch",
+   "at": 30.9,
    "gain_db": -4,
    "pan": 0,
    "align": "attack"
   },
   {
    "sample": "chirp",
-   "at": 22.831,
+   "at": 32.15,
    "gain_db": -6,
+   "pan": 0.2,
+   "align": "attack"
+  },
+  {
+   "sample": "chirp",
+   "at": 33.0,
+   "gain_db": -8,
    "pan": -0.2,
    "align": "attack"
   },
   {
-   "sample": "boing",
-   "at": 26.215,
-   "gain_db": -4,
+   "sample": "ding",
+   "at": 34.2,
+   "gain_db": -12,
    "pan": 0,
    "align": "attack"
   },
   {
-   "sample": "whir",
-   "at": 27.606,
-   "gain_db": -2,
-   "pan": 0,
-   "align": "start"
-  },
-  {
-   "sample": "whoosh",
-   "at": 28.056,
-   "gain_db": -6,
+   "sample": "ding",
+   "at": 34.95,
+   "gain_db": -14,
    "pan": 0,
    "align": "attack"
   },
   {
-   "sample": "whoosh",
-   "at": 28.656,
+   "sample": "squeak",
+   "at": 36.1,
+   "gain_db": -12,
+   "pan": 0,
+   "align": "attack"
+  },
+  {
+   "sample": "beep",
+   "at": 36.9,
    "gain_db": -8,
    "pan": 0,
    "align": "attack"
   },
   {
    "sample": "whoosh",
-   "at": 29.498,
-   "gain_db": -10,
-   "pan": -0.3,
+   "at": 38.2,
+   "gain_db": -6,
+   "pan": 0,
    "align": "attack"
   },
   {
    "sample": "whoosh",
-   "at": 29.948,
-   "gain_db": -10,
+   "at": 38.75,
+   "gain_db": -8,
    "pan": 0.3,
    "align": "attack"
   },
   {
    "sample": "whoosh",
-   "at": 30.398,
-   "gain_db": -10,
+   "at": 39.3,
+   "gain_db": -8,
    "pan": -0.3,
    "align": "attack"
   },
   {
    "sample": "whoosh",
-   "at": 30.848,
-   "gain_db": -10,
+   "at": 42.2,
+   "gain_db": -14,
+   "pan": -0.3,
+   "align": "attack"
+  },
+  {
+   "sample": "whoosh",
+   "at": 42.8,
+   "gain_db": -14,
    "pan": 0.3,
+   "align": "attack"
+  },
+  {
+   "sample": "whoosh",
+   "at": 43.4,
+   "gain_db": -14,
+   "pan": 0,
    "align": "attack"
   },
   {
    "sample": "lowbat",
-   "at": 32.184,
+   "at": 44.05,
    "gain_db": -4,
    "pan": 0,
    "align": "attack"
   },
   {
    "sample": "winddown",
-   "at": 32.235,
+   "at": 44.1,
    "gain_db": -4,
    "pan": 0,
    "align": "attack"
   },
   {
    "sample": "munch",
-   "at": 33.803,
-   "gain_db": -4,
-   "pan": 0,
-   "align": "attack"
-  },
-  {
-   "sample": "wood",
-   "at": 35.371,
-   "gain_db": -4,
-   "pan": 0.3,
-   "align": "attack"
-  },
-  {
-   "sample": "whoosh",
-   "at": 39.486,
-   "gain_db": -3,
-   "pan": 0,
-   "align": "attack"
-  },
-  {
-   "sample": "pop",
-   "at": 40.231,
+   "at": 46.6,
    "gain_db": -4,
    "pan": 0,
    "align": "attack"
   },
   {
    "sample": "chirp",
-   "at": 40.691,
+   "at": 48.3,
+   "gain_db": -14,
+   "pan": 0.3,
+   "align": "attack"
+  },
+  {
+   "sample": "hammer",
+   "at": 50.17,
+   "gain_db": -2,
+   "pan": 0,
+   "align": "attack"
+  },
+  {
+   "sample": "hammer",
+   "at": 50.87,
+   "gain_db": -2,
+   "pan": 0,
+   "align": "attack"
+  },
+  {
+   "sample": "chirp",
+   "at": 52.5,
+   "gain_db": -14,
+   "pan": -0.3,
+   "align": "attack"
+  },
+  {
+   "sample": "whoosh",
+   "at": 54.1,
+   "gain_db": -10,
+   "pan": 0,
+   "align": "attack"
+  },
+  {
+   "sample": "boing",
+   "at": 55.2,
+   "gain_db": -8,
+   "pan": 0,
+   "align": "attack"
+  },
+  {
+   "sample": "wood",
+   "at": 55.75,
+   "gain_db": -6,
+   "pan": 0,
+   "align": "attack"
+  },
+  {
+   "sample": "chirp",
+   "at": 56.1,
    "gain_db": -4,
    "pan": 0.2,
    "align": "attack"
   },
   {
    "sample": "chirp",
-   "at": 41.791,
-   "gain_db": -8,
+   "at": 56.7,
+   "gain_db": -6,
    "pan": -0.2,
    "align": "attack"
   },
   {
+   "sample": "chirp",
+   "at": 57.4,
+   "gain_db": -8,
+   "pan": 0.1,
+   "align": "attack"
+  },
+  {
    "sample": "munch",
-   "at": 43.154,
-   "gain_db": -4,
+   "at": 58.0,
+   "gain_db": -6,
    "pan": 0,
    "align": "attack"
   },
   {
    "sample": "pop",
-   "at": 43.35,
-   "gain_db": -6,
+   "at": 58.62,
+   "gain_db": -10,
    "pan": 0,
    "align": "attack"
+  },
+  {
+   "sample": "whir",
+   "at": 38.02,
+   "gain_db": -4,
+   "pan": 0,
+   "align": "start"
   }
  ],
  "ambience": [
@@ -398,9 +551,9 @@
    "name": "am.garden",
    "file": "audio/assets/ambience/fs-538598_ambiencesuburban-ext-suburban-ambience-t.mp3",
    "src_start": 10,
-   "src_end": 56.05,
+   "src_end": 71.0,
    "at": 0.0,
-   "until": 45.05,
+   "until": 60.0,
    "fade_in": 0.2,
    "fade_out": 0.8,
    "gain_db": -2,
@@ -428,12 +581,27 @@
    "name": "am.birds2",
    "file": "audio/assets/ambience/fs-189470_garden-ambience.mp3",
    "src_start": 0,
-   "src_end": 22.549999999999997,
+   "src_end": 24,
    "at": 23,
-   "until": 45.05,
+   "until": 47,
    "fade_in": 1.0,
    "fade_out": 1.0,
    "gain_db": -8,
+   "width": 0.9,
+   "eq": {
+    "hp": 300
+   }
+  },
+  {
+   "name": "am.birds3",
+   "file": "audio/assets/ambience/fs-189470_garden-ambience.mp3",
+   "src_start": 0,
+   "src_end": 14.5,
+   "at": 46,
+   "until": 60.0,
+   "fade_in": 1.0,
+   "fade_out": 0.8,
+   "gain_db": -10,
    "width": 0.9,
    "eq": {
     "hp": 300
@@ -451,11 +619,19 @@
   },
   "segments": [
    {
-    "label": "Numskull (CC0): playful quirky bed, whole film (owner 2026-12-17: old track did not match)",
+    "label": "Numskull (CC0): playful quirky bed (owner 2026-12-17: old track did not match)",
     "src_from": 0.0,
-    "src_to": 45.099999999999994,
+    "src_to": 50.6,
     "at": 0.0,
     "fade_in": 0.2,
+    "fade_out": 0.3
+   },
+   {
+    "label": "Numskull, 12 bars back, to fill 60 s",
+    "src_from": 12.7,
+    "src_to": 22.450000000000006,
+    "at": 50.3,
+    "fade_in": 0.3,
     "fade_out": 0.05,
     "tail_fade": 1.6
    }

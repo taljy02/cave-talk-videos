@@ -1,10 +1,9 @@
 # Licence and file audit
 
-78 manifest entries, 59 in scope: 20 ok, 38 with warnings, 1 blocked. Licences in scope: cc0 59. Fix every blocker before publishing (see the table).
+81 manifest entries, 62 in scope: 23 ok, 39 with warnings, 0 blocked. Licences in scope: cc0 62.
 
 | id | in film | severity | licence | verified | credit | file | issues |
 |---|---|---|---|---|---|---|---|
-| fs-650939 | yes | blocker | cc0 | NO | n/a | mp3 44k 2ch 51.252s | no licence record in audit.json: read the licence on the item page and record "licence_seen"; MP3 at 185 kbps: look for a lossless or higher-rate source |
 | fs-166710 | yes | warning | cc0 | yes | n/a | mp3 44k 2ch 15.02s | MP3 at 176 kbps: look for a lossless or higher-rate source |
 | fs-173938 | yes | warning | cc0 | yes | n/a | mp3 48k 1ch 56.376s | MP3 at 119 kbps: look for a lossless or higher-rate source |
 | fs-189470 | yes | warning | cc0 | yes | n/a | mp3 44k 2ch 24.033s | MP3 at 184 kbps: look for a lossless or higher-rate source |
@@ -25,6 +24,7 @@
 | fs-548200 | yes | warning | cc0 | yes | n/a | mp3 48k 2ch 228.624s | MP3 at 185 kbps: look for a lossless or higher-rate source |
 | fs-584896 | yes | warning | cc0 | yes | n/a | mp3 44k 2ch 81.502s | MP3 at 179 kbps: look for a lossless or higher-rate source |
 | fs-649168 | yes | warning | cc0 | yes | n/a | mp3 44k 1ch 39.967s | MP3 at 180 kbps: look for a lossless or higher-rate source |
+| fs-650939 | yes | warning | cc0 | yes | n/a | mp3 44k 2ch 51.252s | MP3 at 185 kbps: look for a lossless or higher-rate source |
 | fs-666720 | yes | warning | cc0 | yes | n/a | mp3 44k 2ch 184.738s | MP3 at 187 kbps: look for a lossless or higher-rate source |
 | fs-698991 | yes | warning | cc0 | yes | n/a | mp3 44k 1ch 47.099s | MP3 at 186 kbps: look for a lossless or higher-rate source |
 | fs-705053 | yes | warning | cc0 | yes | n/a | mp3 48k 1ch 295.32s | MP3 at 179 kbps: look for a lossless or higher-rate source |
@@ -43,10 +43,13 @@
 | fs-882939 | yes | warning | cc0 | yes | n/a | mp3 48k 2ch 2.4s | MP3 at 188 kbps: look for a lossless or higher-rate source |
 | fs-883510 | yes | warning | cc0 | yes | n/a | mp3 48k 2ch 0.36s | MP3 at 190 kbps: look for a lossless or higher-rate source |
 | fs-884959 | yes | warning | cc0 | yes | n/a | mp3 44k 2ch 13.322s | MP3 at 156 kbps: look for a lossless or higher-rate source |
+| earshot-beep | yes | ok | cc0 | yes | n/a | pcm_s24le 48k 2ch 0.16s |  |
 | earshot-boing | yes | ok | cc0 | yes | n/a | pcm_s24le 48k 2ch 0.708s |  |
 | earshot-bonk | yes | ok | cc0 | yes | n/a | pcm_s24le 48k 2ch 0.488s |  |
 | earshot-chirp | yes | ok | cc0 | yes | n/a | pcm_s24le 48k 2ch 1.792s |  |
+| earshot-hammer | yes | ok | cc0 | yes | n/a | pcm_s24le 48k 2ch 2.165s |  |
 | earshot-pop | yes | ok | cc0 | yes | n/a | pcm_s24le 48k 2ch 0.274s |  |
+| earshot-ratchet | yes | ok | cc0 | yes | n/a | pcm_s24le 48k 2ch 2.688s |  |
 | earshot-thud | yes | ok | cc0 | yes | n/a | pcm_s24le 48k 2ch 0.468s |  |
 | earshot-whoosh | yes | ok | cc0 | yes | n/a | pcm_s24le 48k 2ch 0.217s |  |
 | fs-144418 | yes | ok | cc0 | yes | n/a | mp3 44k 2ch 1.254s |  |
