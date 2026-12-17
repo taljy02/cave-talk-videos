@@ -1,5 +1,5 @@
 """Picks one take per line from takes/ (voice_turbo.py): whisper (small.en, no prompt) must hear every script word, then the pace closest to
-3.5 words/s wins. Copies the pick to hf/assets/audio/<id>.wav (silence trimmed, 48 kHz) and writes words.json + voice_pick.json.
+4.0 words/s wins (v4). Copies the pick to hf/assets/audio/<id>.wav (silence trimmed, 48 kHz) and writes words.json + voice_pick.json.
 Run with VoiceStudio's venv python: HF_HUB_DISABLE_XET=1 .../voicestudio/.venv/bin/python -I pick_voice.py"""
 import json, pathlib, re, subprocess, difflib
 from faster_whisper import WhisperModel
@@ -14,7 +14,7 @@ for tr in S["turns"]:
         segs, _ = m.transcribe(str(f), word_timestamps=True); ws = [w for s in segs for w in s.words]
         got = norm(" ".join(w.word for w in ws)); ratio = difflib.SequenceMatcher(None, want, got).ratio()
         span = ws[-1].end - ws[0].start if ws else 99; wps = len(want) / span
-        score = (ratio >= 0.999, -abs(wps - 3.5)) if ratio >= 0.999 else (False, ratio - 9)
+        score = (ratio >= 0.999, -abs(wps - 4.0)) if ratio >= 0.999 else (False, ratio - 9)
         print(tr["id"], f.name, f"match {ratio:.3f}", f"{wps:.2f} w/s", "|", " ".join(got), flush=True)
         if best is None or score > best[0]: best = (score, f, ratio, wps)
     _, f, ratio, wps = best; out = HERE / f"hf/assets/audio/{tr['id']}.wav"
@@ -26,7 +26,7 @@ for tr in S["turns"]:
         parts.append(f"[0]atrim=start={edges[i]}" + (f":end={edges[i + 1]}" if edges[i + 1] else "") + f",asetpts=PTS-STARTPTS[p{i}]")
     n = len(edges) - 1; chain = "".join(f"[p{i}]" + (f"[g{i}]" if i < n - 1 else "") for i in range(n))
     gaps = "".join(f";anullsrc=r=24000:cl=mono,atrim=0:{PAUSE}[g{i}]" for i in range(n - 1))
-    span = ws[-1].end - ws[0].start + PAUSE * len(cuts); tempo = max(0.9, min(1.0, 3.7 * span / len(toks)))
+    span = ws[-1].end - ws[0].start + PAUSE * len(cuts); tempo = max(0.95, min(1.12, 4.0 * span / len(toks)))  # v4: speed up toward 4 words/s (owner: faster, packed)
     fc = ";".join(parts) + gaps + f";{chain}concat=n={2 * n - 1}:v=0:a=1,aresample=24000,rubberband=tempo={tempo:.3f},silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse[o]"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(f), "-filter_complex", fc, "-map", "[o]", "-ar", "48000", str(out)], check=True)
     segs, _ = m.transcribe(str(out), word_timestamps=True)

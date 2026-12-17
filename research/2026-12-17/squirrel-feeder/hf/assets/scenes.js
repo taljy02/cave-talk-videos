@@ -42,11 +42,12 @@ function gobo(x, z, w, d, seed) { const t = cvTex(256, 256, (g) => { const r = r
 const LIGHT = {
   morning:   { dir: [-0.55, 0.8, 0.18], col: 0xfff0d4, int: 2.9, hs: 0xc4e2ff, hg: 0x86a85a, hi: 1.25, top: 0x3f8ef0, bot: 0xd4ecff, fog: 0xd6ecff, exp: 1.08 },
   afternoon: { dir: [-0.3, 0.95, 0.12], col: 0xffffff, int: 3.5, hs: 0xb4d6ff, hg: 0x6a8a44, hi: 0.85, top: 0x2b7de8, bot: 0xc4e4ff, fog: 0xcfe6ff, exp: 1.03 },
-  golden:    { dir: [-0.9, 0.3, 0.25], col: 0xffbb78, int: 3.1, hs: 0xffe2c4, hg: 0x7a7a4a, hi: 1.05, top: 0x5f8fd8, bot: 0xffc890, fog: 0xffd4a0, exp: 1.12 },
+  late:      { dir: [-0.7, 0.55, 0.2], col: 0xffdcaa, int: 3.3, hs: 0xd8d8f0, hg: 0x6e7a44, hi: 0.9, top: 0x3f74d0, bot: 0xf4d8b0, fog: 0xf0dcc0, exp: 1.06 },
+  golden:    { dir: [-0.92, 0.24, 0.25], col: 0xff9f5c, int: 3.4, hs: 0xffcfa0, hg: 0x5e5a38, hi: 0.78, top: 0x4a66b8, bot: 0xff9c64, fog: 0xffb880, exp: 1.06 },
 };
 let lightNow = null;
 function setLight(name) { if (name === lightNow) return; lightNow = name; const L = LIGHT[name]; st.setSun(L.dir, { color: L.col, intensity: L.int }); hemi.color.set(L.hs); hemi.groundColor.set(L.hg); hemi.intensity = L.hi;
-  st.sky.material.uniforms.top.value.set(L.top); st.sky.material.uniforms.bot.value.set(L.bot); st.sky.material.uniforms.warm.value = name === "golden" ? 1 : 0.2; scene.fog.color.set(L.fog); renderer.toneMappingExposure = L.exp; }
+  st.sky.material.uniforms.top.value.set(L.top); st.sky.material.uniforms.bot.value.set(L.bot); st.sky.material.uniforms.warm.value = name === "golden" ? 1 : name === "late" ? 0.55 : 0.2; scene.fog.color.set(L.fog); renderer.toneMappingExposure = L.exp; }
 
 // ---------------- the yard ----------------
 const lawnT = cvTex(512, 512, (g, w) => { g.fillStyle = "#5fae3c"; g.fillRect(0, 0, w, w); const r = rng(3);
@@ -252,20 +253,20 @@ post(st, { bloom: 0.3, bloomThreshold: 0.9, dof: { focus: 3, aperture: 0.001, ma
 
 // ---------------- camera + acting helpers ----------------
 let aperture = 0.001; const G = { t: 0, lt: 0, k: 0 };
-function look(pos, tgt, fov, focusAt) { camera.position.copy(pos); camera.lookAt(tgt); camera.fov = fov; camera.near = Math.max(0.02, Math.min(0.2, pos.distanceTo(tgt) * 0.05)); camera.updateProjectionMatrix();
+function look(pos, tgt, fov, focusAt) { G.tgt = tgt.clone(); G.focus = (focusAt || tgt).clone(); camera.position.copy(pos); camera.lookAt(tgt); camera.fov = fov; camera.near = Math.max(0.02, Math.min(0.2, pos.distanceTo(tgt) * 0.05)); camera.updateProjectionMatrix();
   if (st.dof) { st.dof.uniforms.focus.value = camera.position.distanceTo(focusAt || tgt); st.dof.uniforms.aperture.value = aperture; } }
 const move = (p0, p1, t0, t1, k, e = ease.inOut) => [lerpV(p0, p1, e(k)), lerpV(t0, t1, e(k))];
 const blinkAt = (t, seed) => { const p = (t + seed * 1.37) % 3.3; return p < 0.12 ? 1 : 0; };
 const chewAt = (t) => Math.floor(t * 7) % 2 === 0;
 function youAt(x, z, pose, expr, t, o = {}) { you.visible = true; you.position.set(x, o.y || 0, z); you.rotation.set(0, 0, 0); setPuppet(you, { pose, expr, blink: o.noBlink ? 0 : blinkAt(t, 1), breathe: t, look: o.look ?? 0, blend: o.blend, over: o.over }); }
-function sqAt(pos, pose, expr, t, o = {}) { sq.visible = true; sq.position.copy(pos); sq.userData.rig.rotation.set(0, 0, o.roll || 0); sq.userData.rig.scale.y = 0.55 * (o.squash || 1);
+function sqAt(pos, pose, expr, t, o = {}) { sq.visible = true; sq.position.copy(pos); sq.userData.rig.rotation.set(0, 0, o.roll || 0); sq.userData.rig.scale.set(0.55 / Math.sqrt(o.squash || 1), 0.55 * (o.squash || 1), 0.55 / Math.sqrt(o.squash || 1));
   setSquirrel(sq, { pose, expr, chew: expr === "chew" ? chewAt(t) : 0, blink: ["deadpan", "chew", "bored", "smug"].includes(expr) ? blinkAt(t, 5) : 0, seed: !!o.seed, facing: o.facing ?? 1, look: o.look ?? 0, sway: Math.sin(t * 2.6) * 0.08 + (o.sway || 0), paws: o.paws }); }
 function bird(i, p, t, peck = true, flip = 1) { const b = birds[i]; b.visible = true; const pk = peck ? Math.max(0, Math.sin(t * 9 + i * 2)) : 0; b.position.copy(p).add(V(0, 0.08 - pk * 0.02, 0)); b.lookAt(camera.position.x, b.position.y, camera.position.z); b.scale.x = flip; b.rotateZ(-pk * 0.35); }
 function hold(obj, side = 1, pos = [0, 0, 0], rot = [0, 0, 0]) { you.userData.hold(obj, side); obj.position.set(...pos); obj.rotation.set(...rot); obj.visible = true; }
 const HELD = [oilCan, rag.parent, wrench, hammer, mug, carryFeeder];
 // world state per cut: which fixes exist
-function world(n, t) {
-  setLight(n >= 25 ? "golden" : n >= 21 ? "afternoon" : "morning");
+function world(n, t, beat) {
+  setLight(beat >= 5 ? "golden" : beat >= 4 ? "late" : beat >= 2 ? "afternoon" : "morning");
   grease.visible = n >= 5; drips.forEach((d) => (d.visible = n >= 5)); dome.visible = n >= 13; ladder.visible = n === 13; feeder.visible = n < 17; moto.visible = n >= 17; sqFeeder.visible = sign.visible = n >= 26;
   ring.rotation.y = 0; ring.rotation.z = 0; ledM.color.set(0x55ff77); ledM.emissive.set(0x33ff66); ledM.emissiveIntensity = n >= 19 ? 1.4 : 0.2; ledGlow.material.opacity = 0; motoSeeds(0.8);
   dash.visible = false; stars.forEach((s) => (s.visible = false)); puff.visible = false; hull.visible = false; birds.forEach((b) => (b.visible = false)); glints.forEach((g) => (g.visible = false)); streaks.forEach((s) => (s.visible = false)); bokehs.forEach((b) => (b.visible = false)); beams.forEach((b) => (b.visible = false)); glare.visible = false; dust.visible = false;
@@ -277,10 +278,16 @@ function world(n, t) {
 }
 
 // ---------------- the 30 cuts (blueprint section 6) ----------------
+// v4: shots come from build.py (window.TIMING.shots = [case, start, end, world id, beat]); each case is written for 2 s,
+// so local time is scaled to 2 s whatever the shot length (short shots play their action faster)
+const SHOTS = window.TIMING.shots, NOORBIT = new Set([10, 15, 20, 22, 26, 28, 32]); let HIT = null;
+const hit = (at, amp, flash = 0) => { HIT = { at, amp, flash }; };
+const flashEl = document.getElementById("flash");
 function draw(t) {
-  const n = Math.min(30, Math.floor(t / 2) + 1), lt = t - (n - 1) * 2, k = clamp(lt / 2), kio = ease.inOut(k), ke = ease.out(k);
-  G.t = t; G.lt = lt; G.k = k; world(n, t); aperture = 0.0009; let fs = [0, 1, 0], fr = 3;
-  seeds(n < 3 ? 1 : n < 5 ? 0.3 : 0.75, n === 4 ? 0 : n < 3 ? 60 : 30);
+  let si = SHOTS.findIndex((x) => t < x[2]); if (si < 0) si = SHOTS.length - 1; const [n, a0, b0, wn, beat] = SHOTS[si], D = b0 - a0;
+  const lt = clamp((t - a0) / D) * 2, k = clamp(lt / 2), kio = ease.inOut(k), ke = ease.out(k);
+  G.t = t; G.lt = lt; G.k = k; HIT = null; world(wn, t, beat); aperture = 0.0009; let fs = [0, 1, 0], fr = 3;
+  seeds(wn < 3 ? 1 : wn < 5 ? 0.3 : 0.75, wn === 4 ? 0 : wn < 3 ? 60 : 30);
   switch (n) {
     case 1: { // hero hangs the feeder on the shepherd's hook, proud; low-angle medium-wide tracking left to right
       const lift = ease.out(clamp(lt / 0.9)); feeder.position.copy(HOOK).add(V(0, -0.12 * (1 - lift), 0.04 * (1 - lift))); feeder.rotation.z = Math.sin(lt * 5) * 0.06 * (1 - clamp((lt - 0.9) / 1.0));
@@ -288,7 +295,7 @@ function draw(t) {
       const [p, g] = move(V(-0.5, 0.5, 3.5), V(0.75, 0.5, 3.4), V(0.35, 1.05, 0.1), V(0.6, 1.0, 0.1), k); look(p, g, 46, HOOK); fs = [0.3, 0.8, 0]; fr = 2.2; break; }
     case 2: { // squirrel climbs the pole and eats from the red tray, deadpan into the lens; close-up drifting up
       const up = ease.inOut(clamp(lt / 0.9)), on = lt > 0.95; seeds(1, 60 - 20 * clamp((lt - 1) / 1));
-      if (!on) sqAt(V(0, 0.25 + up * 0.95, 0.06), "cling", "deadpan", t); else sqAt(TRAY.clone().add(V(0.0, 0.0, 0.1)), "sit", "chew", t, { seed: true });
+      if (!on) sqAt(V(0, 0.25 + up * 0.95, 0.06), "cling", "deadpan", t, { squash: 1 + 0.14 * Math.sin(lt * 22) }); else sqAt(TRAY.clone().add(V(0.0, 0.0, 0.1)), "sit", "chew", t, { seed: true });
       const sp = sq.position.clone().add(V(0.04, 0.14, 0)); look(sp.clone().add(V(lerp(0.3, 0.2, kio), lerp(-0.12, 0.05, kio), 1.05)), sp, 42, sq.position); aperture = 0.0014; fs = [0.2, 0.9, 0]; fr = 1.6; break; }
     case 3: { // hero presses his hands to the kitchen window, squinting deadpan frown; push-in; glare drifts on the glass
       youAt(WIN.x, HZ - 0.5, "window", "frown", t, { y: 0.05 }); const h = you.position.clone().add(V(0, 1.4, 0));
@@ -303,7 +310,7 @@ function draw(t) {
       grease.visible = true; greaseM.opacity = 0.1 + 0.2 * k; drips.forEach((d) => (d.visible = false));
       const [p, g] = move(V(-0.45, 1.0, 2.9), V(0.55, 1.0, 2.8), V(0.1, 0.82, 0.1), V(0.4, 0.82, 0.2), k); look(p, g, 42, you.position.clone().add(V(0, 0.8, 0))); fs = [0.3, 0.5, 0.2]; fr = 1.6; break; }
     case 6: { // squirrel slides down the oiled pole, shocked, paws slipping; ground-level low angle tilting down; drops glint
-      greaseM.opacity = 0.3; const y = lerp(1.15, 0.12, ease.in(clamp(lt / 1.7))); sqAt(V(0, y, 0.06), "cling", "shock", t, { roll: Math.sin(lt * 20) * 0.08 });
+      greaseM.opacity = 0.3; const y = lerp(1.15, 0.12, ease.in(clamp(lt / 1.7))); sqAt(V(0, y, 0.06), lt > 1.7 ? "sit" : "cling", "shock", t, { roll: lt > 1.7 ? 0 : Math.sin(lt * 20) * 0.08, squash: lt > 1.7 ? 1 - 0.3 * Math.max(0, Math.sin(clamp((lt - 1.7) / 0.25) * Math.PI)) : 1 + 0.25 * ease.in(clamp(lt / 1.7)) }); hit(1.7, 0.035, 0.45);
       glints.forEach((s, i) => { s.visible = true; const d = drips[i]; s.position.copy(d.position).add(V(0, 0, 0.02)); const tw = Math.max(0, Math.sin(t * 6 + i * 1.7)); s.scale.setScalar(0.03 + tw * 0.05); s.material.opacity = 0.3 + tw * 0.7; });
       if (lt > 1.7) puffAt(V(0, 0.02, 0.06), lt - 1.7, 0.25);
       look(V(0.24, lerp(0.35, 0.15, kio), 0.56), V(0, y + 0.14, 0.04), 52, sq.position); aperture = 0.0014; fs = [0, 0.6, 0]; fr = 1.4; break; }
@@ -317,13 +324,14 @@ function draw(t) {
       beams.forEach((b, i) => { b.visible = true; b.position.set(-1.2 + i * 0.45, 2.2, -0.6 + i * 0.15); b.rotation.set(0, 0.3, -0.35); b.material.opacity = 0.18 + 0.08 * Math.sin(t * 1.5 + i); });
       const [p, g] = move(BR1.clone().add(V(0.4, 0.35, 0.7)), BR1.clone().add(V(0.7, 0.55, 1.45)), BR1.clone().add(V(0.02, 0.1, 0)), lerpV(BR1, HOOK, 0.35).add(V(0, 0.05, 0)), k); look(p, g, 46, sq.position); fs = [-0.4, 1.8, 0]; fr = 2; break; }
     case 10: { // the 10X leap along a dotted arc; side-profile whip-pan tracking the jump; dust motes
-      const fly = clamp((lt - 0.15) / 1.35), P0 = BR1.clone().add(V(-0.05, 0.035, 0)); const p0 = fly <= 0 ? P0 : arc(P0, LEAP_TO, 0.35, ease.inOut(fly));
-      sqAt(p0, fly > 0 && fly < 1 ? "leap" : fly >= 1 ? "sit" : "coil", "deadpan", t, { roll: fly > 0 && fly < 1 ? 0.25 - fly * 0.5 : 0 });
+      const fly = clamp((lt - 0.3) / 1.3), P0 = BR1.clone().add(V(-0.05, 0.035, 0)); const p0 = fly <= 0 ? P0 : arc(P0, LEAP_TO, 0.35, ease.inOut(fly));
+      const sqz = fly <= 0 ? 1 - 0.3 * ease.out(clamp(lt / 0.3)) : fly < 1 ? 1 + 0.3 * Math.sin(fly * Math.PI) : 1 - 0.25 * Math.max(0, Math.sin(clamp((fly - 1) * 8) * Math.PI));
+      sqAt(p0, fly > 0 && fly < 1 ? "leap" : fly >= 1 ? "sit" : "coil", "deadpan", t, { roll: fly > 0 && fly < 1 ? 0.25 - fly * 0.5 : 0, squash: sqz }); if (fly > 0) hit(0.3, 0.02);
       dash.visible = true; dash.count = Math.max(2, Math.round(dashN * clamp(fly * 1.1)));
       motes(t, V(-0.1, 1.9, 0.2), 2.0); const side = V(p0.x - 0.15, p0.y + 0.05, 1.7);
       look(side, p0.clone().add(V(0.12, 0, 0)), 40, sq.position); fs = [-0.1, 1.8, 0]; fr = 1.6; break; }
     case 11: { // squirrel lands on the red roof, grabs seeds, smug; rapid push-in; backlit leaves
-      const land = clamp(lt / 0.25); sqAt(LEAP_TO.clone().add(V(0, 0.01, 0)), "sit", lt < 0.7 ? "deadpan" : "smug", t, { squash: 1 - 0.18 * Math.sin(land * Math.PI), seed: lt > 0.7 });
+      const land = clamp(lt / 0.25); sqAt(LEAP_TO.clone().add(V(0, 0.01, 0)), "sit", lt < 0.7 ? "deadpan" : "smug", t, { squash: 1 - 0.32 * Math.sin(land * Math.PI), seed: lt > 0.7 }); hit(0.02, 0.04, 0.5); feeder.rotation.z = Math.sin(lt * 14) * 0.08 * Math.exp(-lt * 2.5);
       if (lt < 0.8) puffAt(LEAP_TO.clone().add(V(0, 0.02, 0)), lt, 0.25, 0xf0d9a0);
       const [p, g] = move(V(0.75, 1.75, 1.6), V(0.58, 1.68, 0.85), LEAP_TO.clone().add(V(0, 0.2, 0)), LEAP_TO.clone().add(V(0, 0.18, 0)), k, ease.out); look(p, g, 40, sq.position); aperture = 0.0014; fs = [0.4, 1.4, 0]; fr = 1.3; break; }
     case 12: { // hero behind the patio-door glass, jaw dropped, hands on cheeks; tight push-in; reflections shift
@@ -336,7 +344,7 @@ function draw(t) {
       const [p, g] = move(V(-1.2, 0.3, 2.7), V(-1.0, 1.2, 2.6), V(0.2, 0.9, 0.15), V(0.3, 1.35, 0.25), k); look(p, g, 46, dome.position); fs = [0.2, 1, 0.2]; fr = 1.8; break; }
     case 14: { // squirrel climbs from below and bonks into the dome's underside, baffled and annoyed; low angle looking up, tracking left
       const climb = clamp(lt / 0.6), bonk = lt > 0.6, top = DOME_Y - 0.48; const y = bonk ? top - Math.sin(clamp((lt - 0.6) / 0.25) * Math.PI) * 0.04 : lerp(0.1, top, ease.in(climb));
-      sqAt(V(0, y, 0.06), "cling", bonk ? (lt > 0.95 ? "annoyed" : "shock") : "deadpan", t, { squash: bonk ? 1 - 0.12 * Math.max(0, Math.sin(clamp((lt - 0.6) / 0.2) * Math.PI)) : 1 });
+      sqAt(V(0, y, 0.06), "cling", bonk ? (lt > 0.95 ? "annoyed" : "shock") : "deadpan", t, { squash: bonk ? 1 - 0.3 * Math.max(0, Math.sin(clamp((lt - 0.6) / 0.2) * Math.PI)) : 1 + 0.12 * Math.sin(lt * 22) }); hit(0.6, 0.045, 0.5);
       if (bonk) stars.forEach((s, i) => { s.visible = true; const a = t * 5 + i * 2.1; s.position.set(Math.cos(a) * 0.11, top + 0.26 + Math.sin(a * 2) * 0.02, 0.1 + Math.sin(a) * 0.11); });
       const [p, g] = move(V(0.5, 0.12, 0.95), V(0.2, 0.15, 1.0), V(0.05, 0.6, 0), V(0, 0.62, 0), k); look(p, g, 50, sq.position); aperture = 0.0012; fs = [0, 0.5, 0]; fr = 1.4; break; }
     case 15: { // hero on the lawn, arms crossed, eyes closed, nodding smugly; orbit; flowers sway
@@ -344,8 +352,8 @@ function draw(t) {
       const h = you.position.clone().add(V(0, 1.1, 0)), an = -0.55 + 0.9 * kio; look(h.clone().add(V(Math.sin(an) * 2.3, 0.05, Math.cos(an) * 2.3)), h, 40, h); fs = [1.5, 0, 1.1]; fr = 2.2; break; }
     case 16: { // squirrel drops from the branch onto the dome and chews seeds there, staring; tilt down; dappled shadows on the metal
       const drop = clamp(lt / 0.55), topP = V(0.02, DOME_Y + 0.07, 0.04), from = BR1.clone().add(V(0.25, 0.05, 0.1)); const p0 = drop < 1 ? arc(from, topP, 0.12, ease.in(drop)) : topP;
-      sqAt(p0, drop < 1 ? "leap" : "sit", drop < 1 ? "deadpan" : "chew", t, { seed: drop >= 1, roll: drop < 1 ? -0.5 : 0, squash: drop >= 1 ? 1 - 0.15 * Math.max(0, Math.sin(clamp((lt - 0.55) / 0.2) * Math.PI)) : 1 });
-      const [p, g] = move(V(0.45, 1.75, 1.35), V(0.42, 1.3, 1.25), V(0.05, 1.5, 0), V(0.03, DOME_Y + 0.25, 0.04), k); look(p, g, 42, topP); aperture = 0.0012; fs = [0, 1, 0]; fr = 1.6; break; }
+      sqAt(p0, drop < 1 ? "leap" : "sit", drop < 1 ? "deadpan" : "chew", t, { seed: drop >= 1, roll: drop < 1 ? -0.5 : 0, squash: drop >= 1 ? 1 - 0.32 * Math.max(0, Math.sin(clamp((lt - 0.55) / 0.2) * Math.PI)) : 1.25 }); hit(0.55, 0.035, 0.35);
+      const [p, g] = move(V(0.45, 1.75, 1.35), V(0.42, 1.3, 1.25), V(0.05, 1.5, 0), V(0.03, DOME_Y + 0.18, 0.04), k, ease.out); look(p, g, 42, topP); aperture = 0.0012; fs = [0, 1, 0]; fr = 1.6; break; }
     case 17: { // two sparrows on the black ring perch of the new motorized feeder; close-up push-in; sunbeams
       bird(0, RING.clone().add(V(0.12, 0.0, 0.25)), t); bird(1, RING.clone().add(V(-0.11, 0.0, 0.25)), t + 0.4, true, -1);
       beams.forEach((b, i) => { b.visible = i < 3; b.position.set(-0.4 + i * 0.4, 1.9, -0.5); b.rotation.set(0, 0, -0.4); b.material.opacity = 0.16 + 0.06 * Math.sin(t * 1.5 + i); });
@@ -359,7 +367,7 @@ function draw(t) {
       const on = lt > 0.9 && (Math.floor(lt * 10) % 3 !== 0 || lt > 1.4); ledM.emissiveIntensity = on ? 2.4 : 0.15; ledGlow.material.color.set(0x44ff66); ledGlow.material.opacity = on ? 0.9 : 0;
       const [p, g] = move(P.clone().add(V(0.25, 0.0, 0.72)), P.clone().add(V(0.22, 0.12, 0.62)), P.clone().add(V(0, 0.1, 0)), P.clone().add(V(0, 0.16, 0)), k); look(p, g, 42, P); aperture = 0.0016; fs = [0.4, 1, 0]; fr = 1.1; break; }
     case 20: { // the feeder spins, whirling the squirrel, spinning eyes, tail streaming; circular track around the pole; motion streaks
-      ring.rotation.y = lt * 14; const a = ring.rotation.y; ledM.emissiveIntensity = 2.4; sqAt(RING.clone().add(V(Math.sin(a) * 0.29, 0.0, Math.cos(a) * 0.29)), "cling", "dizzy", t, { roll: Math.PI / 2.4, sway: 0.6 });
+      ring.rotation.y = lt * 14; const a = ring.rotation.y; ledM.emissiveIntensity = 2.4; sqAt(RING.clone().add(V(Math.sin(a) * 0.29, 0.0, Math.cos(a) * 0.29)), "cling", "dizzy", t, { roll: Math.PI / 2.4, sway: 0.6, squash: 0.82 }); hit(0.08, 0.03);
       streaks.forEach((s, i) => { s.visible = true; const an = a - 0.4 - i * 0.12; s.position.copy(RING).add(V(Math.sin(an) * 0.3, 0.05 + (i % 3) * 0.06, Math.cos(an) * 0.3)); s.lookAt(camera.position); s.material.opacity = 0.5 - i * 0.07; });
       const an = 0.3 + 1.6 * k; look(RING.clone().add(V(Math.sin(an) * 1.6, 0.45, Math.cos(an) * 1.6)), RING.clone().add(V(0, 0.02, 0)), 44, RING); fs = [0.4, 1, 0]; fr = 1.4; break; }
     case 21: { // inside, the hero pumps his fist, laughing; push toward the window; afternoon light on the sill
@@ -371,7 +379,7 @@ function draw(t) {
       const out = V(Math.sin(a), 0, Math.cos(a)); look(P.clone().add(out.clone().multiplyScalar(0.75)).add(V(0, 0.12, 0)), P.clone().add(V(0, 0.15, 0)), 42, P); aperture = 0.0018; fs = [0.4, 1, 0]; fr = 1.3; break; }
     case 23: { // extreme close-up on the battery box: red LED blinks, motor grinds to a halt, a puff of dust; push in
       const slow = 12 * (1 - ease.out(clamp(lt / 1.6))); ring.rotation.y = 3 + slow * lt * 0.5; const on = Math.floor(lt * 3) % 2 === 0; ledM.color.set(0xff2a2a); ledM.emissive.set(on ? 0xff2020 : 0x300606); ledM.emissiveIntensity = 2.4; ledGlow.material.color.set(0xff3030); ledGlow.material.opacity = on ? 0.9 : 0;
-      if (lt > 1.5) puffAt(MOTO_LED.clone().add(V(-0.03, -0.03, 0.02)), lt - 1.5, 0.12, 0xd8d0c0);
+      if (lt > 1.5) puffAt(MOTO_LED.clone().add(V(-0.03, -0.03, 0.02)), lt - 1.5, 0.12, 0xd8d0c0); hit(1.5, 0.015);
       const [p, g] = move(MOTO_LED.clone().add(V(0.12, -0.03, 0.36)), MOTO_LED.clone().add(V(0.05, -0.01, 0.18)), MOTO_LED.clone().add(V(-0.02, 0, 0)), MOTO_LED.clone().add(V(-0.02, 0, 0)), k); look(p, g, 38, MOTO_LED); aperture = 0.003; fs = [0.4, 1, 0]; fr = 1; break; }
     case 24: { // the perch sits still; squirrel sits up, takes a sunflower seed, munches, deadpan; MCU drifting in
       ledM.color.set(0x551111); ledM.emissive.set(0x200404); ledM.emissiveIntensity = 0.5; const a = 0.5; ring.rotation.y = a; const P = RING.clone().add(V(Math.sin(a) * 0.22, 0.012, Math.cos(a) * 0.22));
@@ -383,28 +391,40 @@ function draw(t) {
       const h = you.position.clone().add(V(0, 0.95, 0)); look(h.clone().add(V(-0.4, 0.05, 2.6)), h, 42, h); fs = [x, 0, 1.3]; fr = 3.5; break; }
     case 26: { // hero hammers the post in beside the SQUIRREL sign, then wipes his forehead; low angle pushing up; golden flare
       const hit = lt < 1.35; const kk = Math.max(0, Math.sin(lt * 9)); youAt(SQF.x - 0.55, SQF.z + 0.05, hit ? "hammer" : "wipe", hit ? "focus" : "tired", t, { blend: hit ? ["hammer", "hammerDn", kk] : undefined });
-      if (hit) hold(hammer, 1, [0, 0, 0.02], [0, 0, -0.3 - kk * 1.0]); if (hit && kk > 0.95) puffAt(SQF.clone().add(V(0, 0.02, 0)), 0.1, 0.18, 0xc8b090);
+      if (hit) hold(hammer, 1, [0, 0, 0.02], [0, 0, -0.3 - kk * 1.0]); if (hit && kk > 0.95) puffAt(SQF.clone().add(V(0, 0.02, 0)), 0.1, 0.18, 0xc8b090); if (lt > 0.17 && lt < 0.85) HIT = { at: 0.17, amp: 0.03 }; else if (lt >= 0.87 && lt < 1.35) HIT = { at: 0.87, amp: 0.03 };
       sqFeeder.position.y = hit ? -0.08 * (1 - lt / 1.35) : 0;
-      const [p, g] = move(V(SQF.x - 0.2, 0.3, SQF.z + 2.9), V(SQF.x - 0.15, 0.7, SQF.z + 2.6), V(SQF.x - 0.15, 0.85, SQF.z), V(SQF.x - 0.15, 1.0, SQF.z), k); look(p, g, 46, you.position.clone().add(V(0, 1, 0))); fs = [SQF.x, 0, SQF.z]; fr = 2.4; break; }
+      const [p, g] = move(V(SQF.x - 0.05, 0.35, SQF.z + 3.9), V(SQF.x, 0.7, SQF.z + 3.5), V(SQF.x, 0.75, SQF.z), V(SQF.x, 0.9, SQF.z), k); look(p, g, 48, you.position.clone().add(V(0, 1, 0))); fs = [SQF.x, 0, SQF.z]; fr = 2.4; break; }
     case 27: { // hero on the porch with a coffee mug, weary hopeful eyes; push-in; golden dust motes
       youAt(3.65, HZ + 1.05, "mug", "hopeful", t, { look: -0.3 }); hold(mug, 1, [0, 0.03, 0.03]); const h = you.position.clone().add(V(0, 1.3, 0));
       motes(t, h.clone().add(V(0.2, -0.2, 0.6)), 1.8, 0.9); const [p, g] = move(h.clone().add(V(-0.4, 0.3, 2.4)), h.clone().add(V(-0.25, 0.38, 1.45)), h, h, k); look(p, g, 40, h); fs = [3.65, 0, HZ + 1.05]; fr = 2.4; break; }
     case 28: { // squirrel sprints past the SQUIRREL feeder and leaps back up onto the tall feeder; hero drops his face into his hands; tracking right to left
       youAt(3.65, HZ + 1.05, lt > 0.42 ? "facepalm" : "mug", lt > 0.42 ? "dread" : "hopeful", t); if (lt <= 0.42) hold(mug, 1, [0, 0.03, 0.03]);
       const run = clamp(lt / 1.2), jump = clamp((lt - 1.2) / 0.55), A0 = V(4.6, 0, 1.2), A1 = V(0.6, 0, 0.5); let p0, pose = "leap";
-      if (jump <= 0) { p0 = lerpV(A0, A1, run); p0.y = Math.abs(Math.sin(run * Math.PI * 7)) * 0.08; } else { p0 = arc(A1, RING.clone().add(V(0.05, 0.01, 0.27)), 0.5, ease.inOut(jump)); if (jump >= 1) pose = "cling"; }
-      sqAt(p0, pose, "deadpan", t, { facing: -1, roll: jump > 0 && jump < 1 ? -0.4 : 0 });
+      if (jump <= 0) { p0 = lerpV(A0, A1, run); p0.y = Math.abs(Math.sin(run * Math.PI * 7)) * 0.08; }
+      const sqR = jump <= 0 ? 1 + 0.22 * Math.cos(run * Math.PI * 14) : jump < 1 ? 1.25 : 1 - 0.28 * Math.max(0, Math.sin(clamp((lt - 1.75) / 0.2) * Math.PI)); if (jump >= 1) hit(1.75, 0.03, 0.3); else { p0 = arc(A1, RING.clone().add(V(0.05, 0.01, 0.27)), 0.5, ease.inOut(jump)); if (jump >= 1) pose = "cling"; }
+      sqAt(p0, pose, "deadpan", t, { facing: -1, roll: jump > 0 && jump < 1 ? -0.4 : 0, squash: sqR });
       const cx = Math.max(1.1, Math.min(4.4, p0.x + 0.45)); look(V(cx, 0.85, 3.7), V(cx - 0.35, 0.55, -0.4), 46, p0); fs = [cx, 0, 0]; fr = 4.2; break; }
     case 29: { // four sparrows and a blue jay peck at peanuts and corn on the SQUIRREL tray; low angle tracking along the tray; golden grass
       [V(-0.2, 0, 0.08), V(-0.05, 0, -0.06), V(0.1, 0, 0.1), V(0.22, 0, -0.04), V(0.02, 0, 0.12)].forEach((o, i) => bird(i, TRAY2.clone().add(o), t + i * 0.37, true, i % 2 ? -1 : 1));
       const [p, g] = move(TRAY2.clone().add(V(-0.45, 0.24, 0.95)), TRAY2.clone().add(V(0.25, 0.26, 0.92)), TRAY2.clone().add(V(-0.18, 0.06, 0)), TRAY2.clone().add(V(0.15, 0.06, 0)), k); look(p, g, 42, TRAY2); aperture = 0.0018; fs = SQF.toArray(); fr = 1.4; break; }
+    case 32: { // on top of the dome like a balcony, the squirrel leans over the rim into the feeder and stuffs his cheeks; close orbit
+      const topP = V(0.02, DOME_Y + 0.07, 0.04), lean = 0.5 + 0.5 * Math.sin(lt * 5); sqAt(topP.clone().add(V(0.04 * lean, 0, 0.06 * lean)), "sit", "chew", t, { seed: true, roll: -0.18 * lean, paws: "hold", squash: 1 - 0.06 * lean });
+      const an = 0.9 - 0.7 * kio, c = topP.clone().add(V(0, 0.2, 0)); look(c.clone().add(V(Math.sin(an) * 0.75, 0.12, Math.cos(an) * 0.75)), c, 42, topP); aperture = 0.0014; fs = [0, 1, 0]; fr = 1.4; break; }
+    case 31: { // the hero slumps, arms dropping, jaw hanging: the dome failed; low angle pushing in with a slight drop
+      const sl = ease.out(clamp(lt / 0.5)); youAt(1.5, 1.1, "giveup", "disbelief", t, { noBlink: true }); you.userData.chest.position.y -= 0.03 * sl; you.userData.headCard.position.y = 0.25 - 0.03 * sl; const h = you.position.clone().add(V(0, 1.05, 0));
+      const [p, g] = move(h.clone().add(V(0.5, -0.45, 2.3)), h.clone().add(V(0.3, -0.35, 1.5)), h.clone().add(V(0, 0.1, 0)), h.clone().add(V(0, 0.05, 0)), k); look(p, g, 42, h); fs = [1.5, 0, 1.1]; fr = 2.2; break; }
     default: { // 30: high on the tall feeder the squirrel stops chewing and narrows its eyes into an offended glare; ECU slow push-in; golden bokeh
       ledM.color.set(0x551111); ledM.emissive.set(0x200404); ring.rotation.y = 0.5; const P = RING.clone().add(V(Math.sin(0.5) * 0.22, 0.012, Math.cos(0.5) * 0.22));
       sqAt(P, "sit", lt < 0.6 ? "chew" : "glare", t, { seed: lt < 0.6 }); bokehs.forEach((b, i) => { b.visible = true; const r = rng(200 + i); b.position.set(P.x - 1.6 + r() * 3.2, P.y - 0.6 + r() * 1.6, P.z - 2.5 - r() * 2); b.scale.setScalar(0.25 + r() * 0.35); b.material.opacity = 0.25 + 0.2 * Math.sin(t * 2 + i); });
       const [p, g] = move(P.clone().add(V(0.08, 0.26, 0.6)), P.clone().add(V(0.04, 0.27, 0.42)), P.clone().add(V(0, 0.28, 0)), P.clone().add(V(0, 0.28, 0)), k, ease.linear); look(p, g, 40, P); aperture = 0.0022; fs = [0.4, 1, 0]; fr = 1.2; }
   }
+  if (G.tgt && !NOORBIT.has(n)) { const sg = si % 2 ? 1 : -1, off = camera.position.clone().sub(G.tgt); off.applyAxisAngle(V(0, 1, 0), sg * 0.22 * (kio - 0.5)); off.multiplyScalar(1 - 0.1 * kio); camera.position.copy(G.tgt).add(off); camera.lookAt(G.tgt);
+    if (st.dof) st.dof.uniforms.focus.value = camera.position.distanceTo(G.focus); }
+  camera.rotateZ((si % 2 ? 1 : -1) * 0.035 * (kio - 0.5)); let fl = 0;
+  if (HIT && lt >= HIT.at) { const dr = (lt - HIT.at) * D / 2, d = camera.position.distanceTo(G.tgt || camera.position), e = HIT.amp * d * Math.exp(-dr * 9) * Math.sin(dr * 55); camera.translateY(e); camera.translateX(e * 0.6); camera.rotateZ(e * 0.8); fl = (HIT.flash || 0) * Math.max(0, 1 - dr / 0.09); }
+  if (flashEl) flashEl.style.opacity = fl.toFixed(3);
   fitShadow(st, fs, fr); if (you.visible) you.userData.faceCam(camera); if (sq.visible) sq.userData.faceCam(camera);
   return null;
 }
-boot(st, (t) => { you.userData.headCard.position.y = 0.25; you.userData.headCard.rotation.x = -0.08; you.userData.chest.position.y = 0.5; sq.userData.rig.scale.y = 0.55; feeder.position.copy(HOOK); feeder.rotation.set(0, 0, 0); greaseM.opacity = 0.3; dome.rotation.set(0, 0, 0); sqFeeder.position.copy(SQF); return draw(t); });
+boot(st, (t) => { you.userData.headCard.position.y = 0.25; you.userData.headCard.rotation.x = -0.08; you.userData.chest.position.y = 0.5; sq.userData.rig.scale.setScalar(0.55); feeder.position.copy(HOOK); feeder.rotation.set(0, 0, 0); greaseM.opacity = 0.3; dome.rotation.set(0, 0, 0); sqFeeder.position.copy(SQF); return draw(t); });
 ready();
