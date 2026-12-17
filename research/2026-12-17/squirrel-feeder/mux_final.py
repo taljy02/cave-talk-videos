@@ -12,5 +12,8 @@ def run(af, extra):
     return subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-y", "-i", str(RAW), "-i", str(ST), "-filter_complex", mix + ";[m]" + af + "[a]", "-map", "0:v", "-map", "[a]", *extra], capture_output=True, text=True).stderr
 m = json.loads(re.search(r"\{[^{}]*\"input_i\"[^{}]*\}", run("loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json", ["-f", "null", "-"])).group(0))
 af = f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true,alimiter=limit=0.78,aresample=48000"
-run(af, ["-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(OUT)])
+enc = ["-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(OUT)]
+run(af, enc)
+d = -14 - lufs(["-i", str(OUT)])  # loudnorm can fall back to dynamic mode and overshoot; trim the level once
+if abs(d) > 0.3: run(af + f",volume={d:.2f}dB", enc)
 print(f"voice {vo:.1f} LUFS, soundtrack {st:.1f} -> gain {g:+.1f} dB; final {lufs(['-i', str(OUT)]):.1f} LUFS ->", OUT.name)
