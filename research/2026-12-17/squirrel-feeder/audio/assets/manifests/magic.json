@@ -1,0 +1,44 @@
+[
+ {
+  "id": "fs-874643",
+  "file": "audio/assets/magic/fs-874643_chime-ball-pendant-sparkle-shakes-long-0.mp3",
+  "source": "freesound",
+  "title": "Chime Ball Pendant Sparkle Shakes Long 02",
+  "author": "loganzsound",
+  "category": "magic",
+  "page_url": "https://freesound.org/people/loganzsound/sounds/874643/",
+  "license": "CC0 1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": null,
+  "need": "magic",
+  "notes": "query: sparkle chime"
+ },
+ {
+  "id": "fs-879801",
+  "file": "audio/assets/magic/fs-879801_celesta-chime-descending.mp3",
+  "source": "freesound",
+  "title": "Celesta Chime Descending",
+  "author": "Qvantor",
+  "category": "magic",
+  "page_url": "https://freesound.org/people/Qvantor/sounds/879801/",
+  "license": "CC0 1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": null,
+  "need": "magic",
+  "notes": "query: sparkle chime"
+ },
+ {
+  "id": "fs-880771",
+  "file": "audio/assets/magic/fs-880771_sparkle-burst.mp3",
+  "source": "freesound",
+  "title": "Sparkle Burst",
+  "author": "Qvantor",
+  "category": "magic",
+  "page_url": "https://freesound.org/people/Qvantor/sounds/880771/",
+  "license": "CC0 1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": null,
+  "need": "magic",
+  "notes": "query: sparkle chime"
+ }
+]

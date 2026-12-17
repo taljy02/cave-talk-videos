@@ -1,0 +1,66 @@
+{
+ "t1": {
+  "take": "t1_s11.wav",
+  "match": 1.0,
+  "raw_wps": 4.39,
+  "comma_pauses": 1,
+  "tempo": 0.85,
+  "final_wps": 3.61
+ },
+ "t2": {
+  "take": "t2_s7.wav",
+  "match": 1.0,
+  "raw_wps": 4.64,
+  "comma_pauses": 1,
+  "tempo": 0.85,
+  "final_wps": 3.86
+ },
+ "t3": {
+  "take": "t3_s21.wav",
+  "match": 1.0,
+  "raw_wps": 3.8,
+  "comma_pauses": 1,
+  "tempo": 0.965,
+  "final_wps": 3.65
+ },
+ "t4": {
+  "take": "t4_s33.wav",
+  "match": 1.0,
+  "raw_wps": 4.09,
+  "comma_pauses": 1,
+  "tempo": 0.899,
+  "final_wps": 3.58
+ },
+ "t5": {
+  "take": "t5_s33.wav",
+  "match": 1.0,
+  "raw_wps": 3.86,
+  "comma_pauses": 2,
+  "tempo": 0.983,
+  "final_wps": 3.56
+ },
+ "t6": {
+  "take": "t6_s11.wav",
+  "match": 1.0,
+  "raw_wps": 4.01,
+  "comma_pauses": 1,
+  "tempo": 0.917,
+  "final_wps": 3.58
+ },
+ "t7": {
+  "take": "t7_s33.wav",
+  "match": 1.0,
+  "raw_wps": 4.41,
+  "comma_pauses": 2,
+  "tempo": 0.887,
+  "final_wps": 3.6
+ },
+ "end": {
+  "take": "end_s33.wav",
+  "match": 1.0,
+  "raw_wps": 4.26,
+  "comma_pauses": 0,
+  "tempo": 0.85,
+  "final_wps": 3.85
+ }
+}

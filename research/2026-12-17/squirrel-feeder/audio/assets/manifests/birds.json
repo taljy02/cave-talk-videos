@@ -1,0 +1,44 @@
+[
+ {
+  "id": "fs-510917",
+  "file": "audio/assets/birds/fs-510917_seagulls-short-wav.mp3",
+  "source": "freesound",
+  "title": "Seagulls_short.wav",
+  "author": "Lydmakeren",
+  "category": "birds",
+  "page_url": "https://freesound.org/people/Lydmakeren/sounds/510917/",
+  "license": "CC0 1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": null,
+  "need": "birds",
+  "notes": "query: seagull"
+ },
+ {
+  "id": "fs-166710",
+  "file": "audio/assets/birds/fs-166710_seagull-2-fx-wav.mp3",
+  "source": "freesound",
+  "title": "seagull 2 fx.wav",
+  "author": "Snapper4298",
+  "category": "birds",
+  "page_url": "https://freesound.org/people/Snapper4298/sounds/166710/",
+  "license": "CC0 1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": null,
+  "need": "birds",
+  "notes": "query: seagull"
+ },
+ {
+  "id": "fs-263786",
+  "file": "audio/assets/birds/fs-263786_seagull-single-call.mp3",
+  "source": "freesound",
+  "title": "Seagull single call",
+  "author": "steaq",
+  "category": "birds",
+  "page_url": "https://freesound.org/people/steaq/sounds/263786/",
+  "license": "CC0 1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": null,
+  "need": "birds",
+  "notes": "query: seagull"
+ }
+]

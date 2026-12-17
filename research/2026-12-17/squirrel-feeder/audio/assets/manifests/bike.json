@@ -1,0 +1,44 @@
+[
+ {
+  "id": "fs-494328",
+  "file": "audio/assets/bike/fs-494328_freewheel-wav.mp3",
+  "source": "freesound",
+  "title": "freewheel.wav",
+  "author": "stib",
+  "category": "bike",
+  "page_url": "https://freesound.org/people/stib/sounds/494328/",
+  "license": "CC0 1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": null,
+  "need": "bike",
+  "notes": "query: bicycle freewheel"
+ },
+ {
+  "id": "fs-161966",
+  "file": "audio/assets/bike/fs-161966_bike-freewheel-1-wav.mp3",
+  "source": "freesound",
+  "title": "Bike freewheel 1.wav",
+  "author": "donkpow",
+  "category": "bike",
+  "page_url": "https://freesound.org/people/donkpow/sounds/161966/",
+  "license": "CC0 1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": null,
+  "need": "bike",
+  "notes": "query: bicycle freewheel"
+ },
+ {
+  "id": "fs-156996",
+  "file": "audio/assets/bike/fs-156996_freewheel-clicks-wav.mp3",
+  "source": "freesound",
+  "title": "Freewheel clicks.wav",
+  "author": "donkpow",
+  "category": "bike",
+  "page_url": "https://freesound.org/people/donkpow/sounds/156996/",
+  "license": "CC0 1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": null,
+  "need": "bike",
+  "notes": "query: bicycle freewheel"
+ }
+]

@@ -1,0 +1,63 @@
+[
+ {
+  "id": "fs-173932",
+  "category": "bell",
+  "file": "audio/assets/bell/fs-173932_ding-ding-small-bell.mp3",
+  "title": "Ding Ding Small Bell",
+  "author": "JohnsonBrandEditing",
+  "source": "freesound",
+  "page_url": "https://freesound.org/people/JohnsonBrandEditing/sounds/173932/",
+  "license": "CC0 1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": null,
+  "need": "bell",
+  "rank": 2,
+  "notes": "query: small bell ding"
+ },
+ {
+  "id": "fs-452379",
+  "category": "bell",
+  "file": "audio/assets/bell/fs-452379_small-bell-2.mp3",
+  "title": "Small Bell #2",
+  "author": "steffcaffrey",
+  "source": "freesound",
+  "page_url": "https://freesound.org/people/steffcaffrey/sounds/452379/",
+  "license": "CC0 1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": null,
+  "need": "bell",
+  "rank": 1,
+  "notes": "query: small bell ding",
+  "download_url": "https://cdn.freesound.org/previews/452/452379_1844073-hq.mp3"
+ },
+ {
+  "id": "fs-467297",
+  "category": "bell",
+  "file": "audio/assets/bell/fs-467297_bicycle-bell-wav.mp3",
+  "title": "Bicycle Bell.wav",
+  "author": "XfiXy8",
+  "source": "freesound",
+  "page_url": "https://freesound.org/people/XfiXy8/sounds/467297/",
+  "license": "CC0 1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": null,
+  "need": "bell",
+  "rank": 2,
+  "notes": "query: small bell ding"
+ },
+ {
+  "id": "fs-441335",
+  "category": "bell",
+  "file": "audio/assets/bell/fs-441335_five-dings.mp3",
+  "title": "Five Dings",
+  "author": "Creature%20SH",
+  "source": "freesound",
+  "page_url": "https://freesound.org/people/Creature%20SH/sounds/441335/",
+  "license": "CC0 1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": null,
+  "need": "bell",
+  "rank": 2,
+  "notes": "query: small bell ding"
+ }
+]

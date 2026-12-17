@@ -1,0 +1,15 @@
+{
+ "lufs": -14.03,
+ "true_peak_db": -2.27,
+ "sample_peak_db": -2.28,
+ "lra": 7.33,
+ "momentary_max": -5.72,
+ "momentary_max_t": 8.6,
+ "tail_50ms_db": -62.5,
+ "last_480_zero": true,
+ "seconds": 57.77,
+ "limiter_max_gr_db": 0.07,
+ "output": "/home/user/cave-talk-videos/research/2026-12-17/squirrel-feeder/out/audio/soundtrack.wav",
+ "pass": true,
+ "fails": []
+}

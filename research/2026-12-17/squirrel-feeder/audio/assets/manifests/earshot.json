@@ -1,0 +1,80 @@
+[
+ {
+  "id": "earshot-bonk",
+  "file": "audio/assets/earshot/bonk.wav",
+  "source": "earshot (generated locally, no third-party recording)",
+  "title": "bonk",
+  "author": "made for this video",
+  "license": "CC0 1.0 (own work: generated with earshot, MIT; earshot's bank only admits CC0/public-domain sources)",
+  "page_url": "https://github.com/Leonxlnx/earshot",
+  "license_url": null,
+  "category": "earshot",
+  "need": "bonk",
+  "notes": "generated with earshot make"
+ },
+ {
+  "id": "earshot-boing",
+  "file": "audio/assets/earshot/boing.wav",
+  "source": "earshot (generated locally, no third-party recording)",
+  "title": "boing",
+  "author": "made for this video",
+  "license": "CC0 1.0 (own work: generated with earshot, MIT; earshot's bank only admits CC0/public-domain sources)",
+  "page_url": "https://github.com/Leonxlnx/earshot",
+  "license_url": null,
+  "category": "earshot",
+  "need": "boing",
+  "notes": "generated with earshot make"
+ },
+ {
+  "id": "earshot-thud",
+  "file": "audio/assets/earshot/thud.wav",
+  "source": "earshot (generated locally, no third-party recording)",
+  "title": "thud",
+  "author": "made for this video",
+  "license": "CC0 1.0 (own work: generated with earshot, MIT; earshot's bank only admits CC0/public-domain sources)",
+  "page_url": "https://github.com/Leonxlnx/earshot",
+  "license_url": null,
+  "category": "earshot",
+  "need": "thud",
+  "notes": "generated with earshot make"
+ },
+ {
+  "id": "earshot-whoosh",
+  "file": "audio/assets/earshot/whoosh.wav",
+  "source": "earshot (generated locally, no third-party recording)",
+  "title": "whoosh",
+  "author": "made for this video",
+  "license": "CC0 1.0 (own work: generated with earshot, MIT; earshot's bank only admits CC0/public-domain sources)",
+  "page_url": "https://github.com/Leonxlnx/earshot",
+  "license_url": null,
+  "category": "earshot",
+  "need": "whoosh",
+  "notes": "generated with earshot make"
+ },
+ {
+  "id": "earshot-chirp",
+  "file": "audio/assets/earshot/chirp.wav",
+  "source": "earshot (generated locally, no third-party recording)",
+  "title": "chirp",
+  "author": "made for this video",
+  "license": "CC0 1.0 (own work: generated with earshot, MIT; earshot's bank only admits CC0/public-domain sources)",
+  "page_url": "https://github.com/Leonxlnx/earshot",
+  "license_url": null,
+  "category": "earshot",
+  "need": "chirp",
+  "notes": "generated with earshot make"
+ },
+ {
+  "id": "earshot-pop",
+  "file": "audio/assets/earshot/pop.wav",
+  "source": "earshot (generated locally, no third-party recording)",
+  "title": "pop",
+  "author": "made for this video",
+  "license": "CC0 1.0 (own work: generated with earshot, MIT; earshot's bank only admits CC0/public-domain sources)",
+  "page_url": "https://github.com/Leonxlnx/earshot",
+  "license_url": null,
+  "category": "earshot",
+  "need": "pop",
+  "notes": "generated with earshot make"
+ }
+]

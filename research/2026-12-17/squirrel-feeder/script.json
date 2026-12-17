@@ -1,0 +1,22 @@
+{
+ "title": "The Backyard Bird Feeder Escalation",
+ "source": "Owner's script (backyard-bird-feeder-escalation-script.pdf, 2026-12-17); voiceover used word for word.",
+ "voice": {
+  "engine": "chatterbox-turbo (Resemble AI, MIT)",
+  "voice": "our own narrator: audio/narrator_prompt.wav (two of our earlier Chatterbox built-in voice takes)",
+  "temperature": 0.7,
+  "seeds": [7, 11, 21, 33],
+  "pick": "every word right (whisper), then pace closest to 3.5 words/s",
+  "script": "voice_turbo.py"
+ },
+ "turns": [
+  {"id": "t1", "label": "BIRD FEEDER", "line": "You hang a bird feeder in your yard, so a squirrel immediately climbs the pole and eats all the seeds."},
+  {"id": "t2", "label": "GREASED POLE", "line": "So you grease the pole with cooking oil, which sends the squirrel sliding right back to the grass."},
+  {"id": "t3", "label": "10X LEAP", "line": "But the squirrel just jumps from a nearby tree branch, since squirrels can leap ten times their body length."},
+  {"id": "t4", "label": "BAFFLE DOME", "line": "To stop this, you slide a giant metal dome under the feeder so anything climbing up hits a wall."},
+  {"id": "t5", "label": "WEIGHT PERCH", "line": "However, the dome turns out to be a great landing pad, so you buy a motorized perch that spins under heavy weight."},
+  {"id": "t6", "label": "LOW BATTERY", "line": "It sends the squirrel flying at first, but he just grips tighter and waits until the motor battery dies."},
+  {"id": "t7", "label": "SQUIRREL FEEDER", "line": "So you give up, buy a second cheaper feeder, and put it ten feet away just for him."},
+  {"id": "end", "label": null, "line": "And now the birds eat his seeds instead."}
+ ]
+}
