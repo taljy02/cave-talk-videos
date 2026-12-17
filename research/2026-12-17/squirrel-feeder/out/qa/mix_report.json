@@ -1,7 +1,7 @@
 {
  "placements": [
   {
-   "t": 0.3,
+   "t": 0.284,
    "event": null,
    "kind": "place",
    "sample": "chirp",
@@ -9,7 +9,7 @@
    "bus": "sfx"
   },
   {
-   "t": 0.85,
+   "t": 0.805,
    "event": null,
    "kind": "place",
    "sample": "ding",
@@ -17,7 +17,7 @@
    "bus": "sfx"
   },
   {
-   "t": 2.05,
+   "t": 1.94,
    "event": null,
    "kind": "place",
    "sample": "squeak",
@@ -25,7 +25,7 @@
    "bus": "sfx"
   },
   {
-   "t": 3.0,
+   "t": 2.84,
    "event": null,
    "kind": "place",
    "sample": "munch",
@@ -33,7 +33,7 @@
    "bus": "sfx"
   },
   {
-   "t": 4.1,
+   "t": 4.979,
    "event": null,
    "kind": "place",
    "sample": "thud",
@@ -41,7 +41,7 @@
    "bus": "sfx"
   },
   {
-   "t": 6.1,
+   "t": 3.843,
    "event": null,
    "kind": "place",
    "sample": "crunch",
@@ -49,7 +49,7 @@
    "bus": "sfx"
   },
   {
-   "t": 7.2,
+   "t": 4.468,
    "event": null,
    "kind": "place",
    "sample": "chirp",
@@ -57,7 +57,7 @@
    "bus": "sfx"
   },
   {
-   "t": 8.2,
+   "t": 6.223,
    "event": null,
    "kind": "place",
    "sample": "squeak",
@@ -65,7 +65,7 @@
    "bus": "sfx"
   },
   {
-   "t": 8.8,
+   "t": 6.717,
    "event": null,
    "kind": "place",
    "sample": "squeak",
@@ -73,7 +73,7 @@
    "bus": "sfx"
   },
   {
-   "t": 9.4,
+   "t": 7.212,
    "event": null,
    "kind": "place",
    "sample": "squeak",
@@ -81,7 +81,7 @@
    "bus": "sfx"
   },
   {
-   "t": 10.05,
+   "t": 7.747,
    "event": null,
    "kind": "place",
    "sample": "squeak",
@@ -89,7 +89,7 @@
    "bus": "sfx"
   },
   {
-   "t": 10.6,
+   "t": 8.2,
    "event": null,
    "kind": "place",
    "sample": "whoosh",
@@ -97,7 +97,7 @@
    "bus": "sfx"
   },
   {
-   "t": 11.75,
+   "t": 9.148,
    "event": null,
    "kind": "place",
    "sample": "thud",
@@ -105,7 +105,7 @@
    "bus": "sfx"
   },
   {
-   "t": 11.78,
+   "t": 9.173,
    "event": null,
    "kind": "place",
    "sample": "pop",
@@ -113,7 +113,7 @@
    "bus": "sfx"
   },
   {
-   "t": 12.5,
+   "t": 9.601,
    "event": null,
    "kind": "place",
    "sample": "chirp",
@@ -121,7 +121,7 @@
    "bus": "sfx"
   },
   {
-   "t": 16.2,
+   "t": 11.475,
    "event": null,
    "kind": "place",
    "sample": "squeak",
@@ -129,7 +129,7 @@
    "bus": "sfx"
   },
   {
-   "t": 18.12,
+   "t": 12.874,
    "event": null,
    "kind": "place",
    "sample": "boing",
@@ -137,7 +137,7 @@
    "bus": "sfx"
   },
   {
-   "t": 18.3,
+   "t": 13.046,
    "event": null,
    "kind": "place",
    "sample": "whoosh",
@@ -145,7 +145,7 @@
    "bus": "sfx"
   },
   {
-   "t": 20.02,
+   "t": 14.678,
    "event": null,
    "kind": "place",
    "sample": "wood",
@@ -153,7 +153,7 @@
    "bus": "sfx"
   },
   {
-   "t": 20.05,
+   "t": 14.7,
    "event": null,
    "kind": "place",
    "sample": "pop",
@@ -161,7 +161,7 @@
    "bus": "sfx"
   },
   {
-   "t": 20.8,
+   "t": 15.235,
    "event": null,
    "kind": "place",
    "sample": "munch",
@@ -169,7 +169,7 @@
    "bus": "sfx"
   },
   {
-   "t": 24.1,
+   "t": 17.43,
    "event": null,
    "kind": "place",
    "sample": "ding",
@@ -177,7 +177,7 @@
    "bus": "sfx"
   },
   {
-   "t": 24.25,
+   "t": 17.582,
    "event": null,
    "kind": "place",
    "sample": "ratchet",
@@ -185,7 +185,7 @@
    "bus": "sfx"
   },
   {
-   "t": 26.6,
+   "t": 19.882,
    "event": null,
    "kind": "place",
    "sample": "bonk",
@@ -193,7 +193,7 @@
    "bus": "sfx"
   },
   {
-   "t": 26.65,
+   "t": 19.926,
    "event": null,
    "kind": "place",
    "sample": "boing",
@@ -201,7 +201,7 @@
    "bus": "sfx"
   },
   {
-   "t": 28.4,
+   "t": 21.423,
    "event": null,
    "kind": "place",
    "sample": "chirp",
@@ -209,7 +209,7 @@
    "bus": "sfx"
   },
   {
-   "t": 30.55,
+   "t": 23.192,
    "event": null,
    "kind": "place",
    "sample": "bonk",
@@ -217,7 +217,7 @@
    "bus": "sfx"
   },
   {
-   "t": 30.9,
+   "t": 24.746,
    "event": null,
    "kind": "place",
    "sample": "munch",
@@ -225,23 +225,7 @@
    "bus": "sfx"
   },
   {
-   "t": 32.15,
-   "event": null,
-   "kind": "place",
-   "sample": "chirp",
-   "gain_db": -6,
-   "bus": "sfx"
-  },
-  {
-   "t": 33.0,
-   "event": null,
-   "kind": "place",
-   "sample": "chirp",
-   "gain_db": -8,
-   "bus": "sfx"
-  },
-  {
-   "t": 34.2,
+   "t": 28.344,
    "event": null,
    "kind": "place",
    "sample": "ding",
@@ -249,7 +233,7 @@
    "bus": "sfx"
   },
   {
-   "t": 34.95,
+   "t": 28.905,
    "event": null,
    "kind": "place",
    "sample": "ding",
@@ -257,7 +241,7 @@
    "bus": "sfx"
   },
   {
-   "t": 36.1,
+   "t": 29.745,
    "event": null,
    "kind": "place",
    "sample": "squeak",
@@ -265,7 +249,7 @@
    "bus": "sfx"
   },
   {
-   "t": 36.9,
+   "t": 30.193,
    "event": null,
    "kind": "place",
    "sample": "beep",
@@ -273,7 +257,7 @@
    "bus": "sfx"
   },
   {
-   "t": 38.2,
+   "t": 30.977,
    "event": null,
    "kind": "place",
    "sample": "whoosh",
@@ -281,7 +265,7 @@
    "bus": "sfx"
   },
   {
-   "t": 38.75,
+   "t": 31.439,
    "event": null,
    "kind": "place",
    "sample": "whoosh",
@@ -289,7 +273,7 @@
    "bus": "sfx"
   },
   {
-   "t": 39.3,
+   "t": 31.902,
    "event": null,
    "kind": "place",
    "sample": "whoosh",
@@ -297,7 +281,7 @@
    "bus": "sfx"
   },
   {
-   "t": 42.2,
+   "t": 33.759,
    "event": null,
    "kind": "place",
    "sample": "whoosh",
@@ -305,7 +289,7 @@
    "bus": "sfx"
   },
   {
-   "t": 42.8,
+   "t": 34.208,
    "event": null,
    "kind": "place",
    "sample": "whoosh",
@@ -313,7 +297,7 @@
    "bus": "sfx"
   },
   {
-   "t": 43.4,
+   "t": 34.656,
    "event": null,
    "kind": "place",
    "sample": "whoosh",
@@ -321,7 +305,7 @@
    "bus": "sfx"
   },
   {
-   "t": 44.05,
+   "t": 35.146,
    "event": null,
    "kind": "place",
    "sample": "lowbat",
@@ -329,7 +313,7 @@
    "bus": "sfx"
   },
   {
-   "t": 44.1,
+   "t": 35.188,
    "event": null,
    "kind": "place",
    "sample": "winddown",
@@ -337,7 +321,7 @@
    "bus": "sfx"
   },
   {
-   "t": 46.6,
+   "t": 37.121,
    "event": null,
    "kind": "place",
    "sample": "munch",
@@ -345,7 +329,15 @@
    "bus": "sfx"
   },
   {
-   "t": 48.3,
+   "t": 26.515,
+   "event": null,
+   "kind": "place",
+   "sample": "thud",
+   "gain_db": -12,
+   "bus": "sfx"
+  },
+  {
+   "t": 38.043,
    "event": null,
    "kind": "place",
    "sample": "chirp",
@@ -353,7 +345,7 @@
    "bus": "sfx"
   },
   {
-   "t": 50.17,
+   "t": 38.939,
    "event": null,
    "kind": "place",
    "sample": "hammer",
@@ -361,7 +353,7 @@
    "bus": "sfx"
   },
   {
-   "t": 50.87,
+   "t": 39.407,
    "event": null,
    "kind": "place",
    "sample": "hammer",
@@ -369,7 +361,7 @@
    "bus": "sfx"
   },
   {
-   "t": 52.5,
+   "t": 40.393,
    "event": null,
    "kind": "place",
    "sample": "chirp",
@@ -377,7 +369,7 @@
    "bus": "sfx"
   },
   {
-   "t": 54.1,
+   "t": 41.183,
    "event": null,
    "kind": "place",
    "sample": "whoosh",
@@ -385,7 +377,7 @@
    "bus": "sfx"
   },
   {
-   "t": 55.2,
+   "t": 42.287,
    "event": null,
    "kind": "place",
    "sample": "boing",
@@ -393,7 +385,7 @@
    "bus": "sfx"
   },
   {
-   "t": 55.75,
+   "t": 42.839,
    "event": null,
    "kind": "place",
    "sample": "wood",
@@ -401,7 +393,7 @@
    "bus": "sfx"
   },
   {
-   "t": 56.1,
+   "t": 43.149,
    "event": null,
    "kind": "place",
    "sample": "chirp",
@@ -409,7 +401,7 @@
    "bus": "sfx"
   },
   {
-   "t": 56.7,
+   "t": 43.5,
    "event": null,
    "kind": "place",
    "sample": "chirp",
@@ -417,7 +409,7 @@
    "bus": "sfx"
   },
   {
-   "t": 57.4,
+   "t": 43.91,
    "event": null,
    "kind": "place",
    "sample": "chirp",
@@ -425,7 +417,7 @@
    "bus": "sfx"
   },
   {
-   "t": 58.0,
+   "t": 44.261,
    "event": null,
    "kind": "place",
    "sample": "munch",
@@ -433,7 +425,7 @@
    "bus": "sfx"
   },
   {
-   "t": 58.62,
+   "t": 44.831,
    "event": null,
    "kind": "place",
    "sample": "pop",
@@ -441,7 +433,7 @@
    "bus": "sfx"
   },
   {
-   "t": 38.02,
+   "t": 30.826,
    "event": null,
    "kind": "place",
    "sample": "whir",
@@ -453,15 +445,15 @@
  "buses": {
   "sfx": {
    "peak_dbfs": -8.0,
-   "rms_dbfs": -35.47
+   "rms_dbfs": -34.66
   },
   "amb": {
-   "peak_dbfs": -20.99,
-   "rms_dbfs": -46.98
+   "peak_dbfs": -21.03,
+   "rms_dbfs": -47.07
   },
   "music": {
    "peak_dbfs": -17.75,
-   "rms_dbfs": -35.34
+   "rms_dbfs": -35.39
   }
  },
  "ambience": [
@@ -469,9 +461,9 @@
    "name": "am.garden",
    "file": "audio/assets/ambience/fs-538598_ambiencesuburban-ext-suburban-ambience-t.mp3",
    "at": 0.0,
-   "until": 60.0,
+   "until": 46.1,
    "looped": false,
-   "body_rms_dbfs": -59.0
+   "body_rms_dbfs": -58.1
   },
   {
    "name": "am.birds",
@@ -485,40 +477,22 @@
    "name": "am.birds2",
    "file": "audio/assets/ambience/fs-189470_garden-ambience.mp3",
    "at": 23,
-   "until": 47,
+   "until": 46.1,
    "looped": false,
-   "body_rms_dbfs": -40.6
-  },
-  {
-   "name": "am.birds3",
-   "file": "audio/assets/ambience/fs-189470_garden-ambience.mp3",
-   "at": 46,
-   "until": 60.0,
-   "looped": false,
-   "body_rms_dbfs": -42.4
+   "body_rms_dbfs": -41.5
   }
  ],
  "music_segments": [
   {
    "label": "Numskull (CC0): playful quirky bed (owner 2026-12-17: old track did not match)",
    "src_from": 0.0,
-   "src_to": 50.6,
+   "src_to": 46.15,
    "at": 0.0,
    "fade_in": 0.2,
-   "fade_out": 0.3,
-   "stretched_from": 0.0,
-   "film_start": 0.0
-  },
-  {
-   "label": "Numskull, 12 bars back, to fill 60 s",
-   "src_from": 12.7,
-   "src_to": 22.450000000000006,
-   "at": 50.3,
-   "fade_in": 0.3,
    "fade_out": 0.05,
    "tail_fade": 1.6,
-   "stretched_from": 12.4,
-   "film_start": 50.0
+   "stretched_from": 0.0,
+   "film_start": 0.0
   }
  ],
  "files_used": [
@@ -543,5 +517,5 @@
   "audio/assets/tech/fs-852934_dyingdcmotor-wav.mp3",
   "audio/assets/tech/fs-882939_low-battery-warning.mp3"
  ],
- "premaster_peak_dbfs": -7.33
+ "premaster_peak_dbfs": -7.74
 }
