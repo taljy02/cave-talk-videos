@@ -1,8 +1,8 @@
-"""raw.mp4 (picture + narration from the render) + out/audio/soundtrack.wav (real-sound) -> antikythera-story.mp4.
+"""raw.mp4 (picture + narration from the render) + out/audio/soundtrack.wav (real-sound) -> squirrel-feeder.mp4.
 The soundtrack sits 9 LU under the voice and ducks a little under it (so the music, already 14 dB under the effects, lands about 25 LU under the voice);
 then a two-pass loudnorm to -14 LUFS with a limiter."""
 import json, re, subprocess, pathlib
-HERE = pathlib.Path(__file__).parent; RAW, ST, OUT = HERE / "raw.mp4", HERE / "out/audio/soundtrack.wav", HERE / "antikythera-story.mp4"
+HERE = pathlib.Path(__file__).parent; RAW, ST, OUT = HERE / "raw.mp4", HERE / "out/audio/soundtrack.wav", HERE / "squirrel-feeder.mp4"
 def lufs(args):
     e = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", *args, "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr
     return float(re.findall(r"I:\s+(-?[\d.]+) LUFS", e)[-1])
