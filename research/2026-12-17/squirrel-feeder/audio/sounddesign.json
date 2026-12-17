@@ -1,6 +1,6 @@
 {
- "_doc": "The Backyard Bird Feeder Escalation: CC0 recordings + earshot accents placed on each shot (sound.py writes this file). Narration is mixed on top afterwards; music sits well under it.",
- "duration": 57.77,
+ "_doc": "The Backyard Bird Feeder Escalation: CC0 recordings + earshot accents placed on each shot (sound.py writes this file). Narration is mixed on top afterwards; music (Numskull, quirky funk) is the bed.",
+ "duration": 45.05,
  "samples": {
   "munch": {
    "file": "audio/assets/foley/fs-75166_mouse-eating-cracker-wav.mp3",
@@ -47,7 +47,7 @@
   "whir": {
    "file": "audio/assets/tech/fs-841250_milk-frother-spinning.mp3",
    "start": 2.0,
-   "end": 7.851,
+   "end": 6.728,
    "norm_peak_db": -12,
    "fade_in": 0.15,
    "fade_out": 0.4,
@@ -142,252 +142,252 @@
   },
   {
    "sample": "squeak",
-   "at": 2.005,
+   "at": 1.61,
    "gain_db": -14,
    "pan": 0,
    "align": "attack"
   },
   {
    "sample": "pop",
-   "at": 2.813,
+   "at": 2.239,
    "gain_db": -4,
    "pan": 0,
    "align": "attack"
   },
   {
    "sample": "munch",
-   "at": 2.908,
+   "at": 2.315,
    "gain_db": -4,
    "pan": 0,
    "align": "attack"
   },
   {
    "sample": "crunch",
-   "at": 5.816,
+   "at": 4.629,
    "gain_db": -4,
    "pan": 0,
    "align": "attack"
   },
   {
    "sample": "whoosh",
-   "at": 6.216,
+   "at": 5.029,
    "gain_db": -6,
    "pan": 0,
    "align": "attack"
   },
   {
    "sample": "squeak",
-   "at": 7.721,
+   "at": 6.139,
    "gain_db": -2,
    "pan": 0,
    "align": "attack"
   },
   {
    "sample": "whoosh",
-   "at": 9.121,
+   "at": 6.975,
    "gain_db": -8,
    "pan": 0,
    "align": "attack"
   },
   {
    "sample": "thud",
-   "at": 11.721,
+   "at": 9.011,
    "gain_db": -1,
    "pan": 0,
    "align": "attack"
   },
   {
    "sample": "whoosh",
-   "at": 15.718,
+   "at": 11.728,
    "gain_db": -2,
    "pan": 0,
    "align": "attack"
   },
   {
    "sample": "pop",
-   "at": 16.551,
+   "at": 12.363,
    "gain_db": -4,
    "pan": 0,
    "align": "attack"
   },
   {
    "sample": "munch",
-   "at": 19.071,
+   "at": 14.355,
    "gain_db": -4,
    "pan": 0,
    "align": "attack"
   },
   {
    "sample": "ding",
-   "at": 22.671,
+   "at": 17.077,
    "gain_db": -6,
    "pan": 0,
    "align": "attack"
   },
   {
    "sample": "bonk",
-   "at": 24.871,
+   "at": 18.866,
    "gain_db": 0,
    "pan": 0,
    "align": "attack"
   },
   {
    "sample": "boing",
-   "at": 24.921,
+   "at": 18.916,
    "gain_db": -6,
    "pan": 0,
    "align": "attack"
   },
   {
    "sample": "whoosh",
-   "at": 28.271,
+   "at": 21.442,
    "gain_db": -3,
    "pan": 0,
    "align": "attack"
   },
   {
    "sample": "bonk",
-   "at": 29.196,
+   "at": 22.162,
    "gain_db": -10,
    "pan": 0,
    "align": "attack"
   },
   {
    "sample": "pop",
-   "at": 29.196,
+   "at": 22.162,
    "gain_db": -4,
    "pan": 0,
    "align": "attack"
   },
   {
    "sample": "chirp",
-   "at": 30.071,
+   "at": 22.831,
    "gain_db": -6,
    "pan": -0.2,
    "align": "attack"
   },
   {
    "sample": "boing",
-   "at": 34.173,
+   "at": 26.215,
    "gain_db": -4,
    "pan": 0,
    "align": "attack"
   },
   {
    "sample": "whir",
-   "at": 35.924,
+   "at": 27.606,
    "gain_db": -2,
    "pan": 0,
    "align": "start"
   },
   {
    "sample": "whoosh",
-   "at": 36.374,
+   "at": 28.056,
    "gain_db": -6,
    "pan": 0,
    "align": "attack"
   },
   {
    "sample": "whoosh",
-   "at": 36.974,
+   "at": 28.656,
    "gain_db": -8,
    "pan": 0,
    "align": "attack"
   },
   {
    "sample": "whoosh",
-   "at": 38.175,
+   "at": 29.498,
    "gain_db": -10,
    "pan": -0.3,
    "align": "attack"
   },
   {
    "sample": "whoosh",
-   "at": 38.625,
+   "at": 29.948,
    "gain_db": -10,
    "pan": 0.3,
    "align": "attack"
   },
   {
    "sample": "whoosh",
-   "at": 39.075,
+   "at": 30.398,
    "gain_db": -10,
    "pan": -0.3,
    "align": "attack"
   },
   {
    "sample": "whoosh",
-   "at": 39.525,
+   "at": 30.848,
    "gain_db": -10,
    "pan": 0.3,
    "align": "attack"
   },
   {
    "sample": "lowbat",
-   "at": 41.625,
+   "at": 32.184,
    "gain_db": -4,
    "pan": 0,
    "align": "attack"
   },
   {
    "sample": "winddown",
-   "at": 41.675,
+   "at": 32.235,
    "gain_db": -4,
    "pan": 0,
    "align": "attack"
   },
   {
    "sample": "munch",
-   "at": 43.625,
+   "at": 33.803,
    "gain_db": -4,
    "pan": 0,
    "align": "attack"
   },
   {
    "sample": "wood",
-   "at": 45.575,
+   "at": 35.371,
    "gain_db": -4,
    "pan": 0.3,
    "align": "attack"
   },
   {
    "sample": "whoosh",
-   "at": 51.175,
+   "at": 39.486,
    "gain_db": -3,
    "pan": 0,
    "align": "attack"
   },
   {
    "sample": "pop",
-   "at": 52.192,
+   "at": 40.231,
    "gain_db": -4,
    "pan": 0,
    "align": "attack"
   },
   {
    "sample": "chirp",
-   "at": 52.875,
+   "at": 40.691,
    "gain_db": -4,
    "pan": 0.2,
    "align": "attack"
   },
   {
    "sample": "chirp",
-   "at": 53.975,
+   "at": 41.791,
    "gain_db": -8,
    "pan": -0.2,
    "align": "attack"
   },
   {
    "sample": "munch",
-   "at": 55.566,
+   "at": 43.154,
    "gain_db": -4,
    "pan": 0,
    "align": "attack"
   },
   {
    "sample": "pop",
-   "at": 56.07,
+   "at": 43.35,
    "gain_db": -6,
    "pan": 0,
    "align": "attack"
@@ -398,9 +398,9 @@
    "name": "am.garden",
    "file": "audio/assets/ambience/fs-538598_ambiencesuburban-ext-suburban-ambience-t.mp3",
    "src_start": 10,
-   "src_end": 68.77000000000001,
+   "src_end": 56.05,
    "at": 0.0,
-   "until": 57.77,
+   "until": 45.05,
    "fade_in": 0.2,
    "fade_out": 0.8,
    "gain_db": -2,
@@ -428,26 +428,11 @@
    "name": "am.birds2",
    "file": "audio/assets/ambience/fs-189470_garden-ambience.mp3",
    "src_start": 0,
-   "src_end": 24,
+   "src_end": 22.549999999999997,
    "at": 23,
-   "until": 47,
+   "until": 45.05,
    "fade_in": 1.0,
    "fade_out": 1.0,
-   "gain_db": -8,
-   "width": 0.9,
-   "eq": {
-    "hp": 300
-   }
-  },
-  {
-   "name": "am.birds3",
-   "file": "audio/assets/ambience/fs-189470_garden-ambience.mp3",
-   "src_start": 0,
-   "src_end": 12.270000000000003,
-   "at": 46,
-   "until": 57.77,
-   "fade_in": 1.0,
-   "fade_out": 0.8,
    "gain_db": -8,
    "width": 0.9,
    "eq": {
@@ -456,19 +441,19 @@
   }
  ],
  "music": {
-  "file": "audio/assets/music/fs-666720_cute-happy-background-music.mp3",
-  "src_bpm": 120,
-  "target_bpm": 120,
+  "file": "audio/assets/music/fs-650939_numskull.mp3",
+  "src_bpm": 76,
+  "target_bpm": 76,
   "stretch": "none",
-  "gain_db": -15,
+  "gain_db": -13,
   "eq": {
    "hp": 40
   },
   "segments": [
    {
-    "label": "light bed, whole film",
+    "label": "Numskull (CC0): playful quirky bed, whole film (owner 2026-12-17: old track did not match)",
     "src_from": 0.0,
-    "src_to": 57.82,
+    "src_to": 45.099999999999994,
     "at": 0.0,
     "fade_in": 0.2,
     "fade_out": 0.05,

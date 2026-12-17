@@ -1,11 +1,11 @@
 """Builds hf/index.html (1080x1920, 30 fps) for "The Backyard Bird Feeder Escalation" from script.json + words.json (owner's script, 2026-12-17).
-Each turn = one narrator line + a short silent beat where the gag lands (the owner's "short pause after each sentence"); four shots per turn.
+Each turn = one narrator line + a 0.7 s beat (owner, 2026-12-17: no long gaps between lines); four shots per turn.
 Labels sit on the physical object (anchored in 3D, see scenes.js ANCH). Captions one word at a time. --half writes hf/animatic.html (540x960)."""
 import json, re, subprocess, pathlib, sys
 HERE = pathlib.Path(__file__).parent
 HALF = "--half" in sys.argv
 S = json.loads((HERE / "script.json").read_text()); WD = json.loads((HERE / "words.json").read_text())
-LEAD, BEAT, MIN_TURN, TAIL = 0.05, 1.8, 7.4, 2.8
+LEAD, BEAT, MIN_TURN, TAIL = 0.05, 0.7, 0, 2.4
 LABEL_SHOT = {"t1": 0, "t2": 0, "t3": 3, "t4": 0, "t5": 1, "t6": 2, "t7": 0}  # which of the turn's four shots shows the label
 
 def dur(p): return float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(p)]))
@@ -51,7 +51,7 @@ html = f"""<!doctype html>
       html, body {{ width: {Wd}px; height: {Ht}px; overflow: hidden; background: #bfe0ff; }}
       #root {{ position: relative; width: {Wd}px; height: {Ht}px; overflow: hidden; }}
       #scale {{ position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform: scale({SCALE}); transform-origin: 0 0; }}
-      #gl {{ position: absolute; inset: 0; width: {Wd}px; height: {Ht}px; filter: contrast(1.04); }}
+      #gl {{ position: absolute; inset: 0; width: {Wd}px; height: {Ht}px; filter: saturate(1.08) contrast(1.06); }}
       #cap {{ position: absolute; left: 40px; right: 40px; top: 1260px; height: 130px; display: flex; align-items: center; justify-content: center; white-space: nowrap; transform-origin: 50% 50%; font-family: var(--font); font-weight: 900; font-size: 96px; line-height: 1; letter-spacing: 1px; color: #fff;
              -webkit-text-stroke: 14px var(--ink); paint-order: stroke fill; text-shadow: 0 8px 0 rgba(0,0,0,0.35); }}
       #brand {{ position: absolute; left: 0; right: 0; top: 330px; text-align: center; font-family: var(--font); font-weight: 900; }}

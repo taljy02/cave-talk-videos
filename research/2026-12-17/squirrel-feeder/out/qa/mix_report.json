@@ -9,7 +9,7 @@
    "bus": "sfx"
   },
   {
-   "t": 2.005,
+   "t": 1.61,
    "event": null,
    "kind": "place",
    "sample": "squeak",
@@ -17,7 +17,7 @@
    "bus": "sfx"
   },
   {
-   "t": 2.813,
+   "t": 2.239,
    "event": null,
    "kind": "place",
    "sample": "pop",
@@ -25,7 +25,7 @@
    "bus": "sfx"
   },
   {
-   "t": 2.908,
+   "t": 2.315,
    "event": null,
    "kind": "place",
    "sample": "munch",
@@ -33,7 +33,7 @@
    "bus": "sfx"
   },
   {
-   "t": 5.816,
+   "t": 4.629,
    "event": null,
    "kind": "place",
    "sample": "crunch",
@@ -41,7 +41,7 @@
    "bus": "sfx"
   },
   {
-   "t": 6.216,
+   "t": 5.029,
    "event": null,
    "kind": "place",
    "sample": "whoosh",
@@ -49,7 +49,7 @@
    "bus": "sfx"
   },
   {
-   "t": 7.721,
+   "t": 6.139,
    "event": null,
    "kind": "place",
    "sample": "squeak",
@@ -57,7 +57,7 @@
    "bus": "sfx"
   },
   {
-   "t": 9.121,
+   "t": 6.975,
    "event": null,
    "kind": "place",
    "sample": "whoosh",
@@ -65,7 +65,7 @@
    "bus": "sfx"
   },
   {
-   "t": 11.721,
+   "t": 9.011,
    "event": null,
    "kind": "place",
    "sample": "thud",
@@ -73,7 +73,7 @@
    "bus": "sfx"
   },
   {
-   "t": 15.718,
+   "t": 11.728,
    "event": null,
    "kind": "place",
    "sample": "whoosh",
@@ -81,7 +81,7 @@
    "bus": "sfx"
   },
   {
-   "t": 16.551,
+   "t": 12.363,
    "event": null,
    "kind": "place",
    "sample": "pop",
@@ -89,7 +89,7 @@
    "bus": "sfx"
   },
   {
-   "t": 19.071,
+   "t": 14.355,
    "event": null,
    "kind": "place",
    "sample": "munch",
@@ -97,7 +97,7 @@
    "bus": "sfx"
   },
   {
-   "t": 22.671,
+   "t": 17.077,
    "event": null,
    "kind": "place",
    "sample": "ding",
@@ -105,7 +105,7 @@
    "bus": "sfx"
   },
   {
-   "t": 24.871,
+   "t": 18.866,
    "event": null,
    "kind": "place",
    "sample": "bonk",
@@ -113,7 +113,7 @@
    "bus": "sfx"
   },
   {
-   "t": 24.921,
+   "t": 18.916,
    "event": null,
    "kind": "place",
    "sample": "boing",
@@ -121,7 +121,7 @@
    "bus": "sfx"
   },
   {
-   "t": 28.271,
+   "t": 21.442,
    "event": null,
    "kind": "place",
    "sample": "whoosh",
@@ -129,7 +129,7 @@
    "bus": "sfx"
   },
   {
-   "t": 29.196,
+   "t": 22.162,
    "event": null,
    "kind": "place",
    "sample": "bonk",
@@ -137,7 +137,7 @@
    "bus": "sfx"
   },
   {
-   "t": 29.196,
+   "t": 22.162,
    "event": null,
    "kind": "place",
    "sample": "pop",
@@ -145,7 +145,7 @@
    "bus": "sfx"
   },
   {
-   "t": 30.071,
+   "t": 22.831,
    "event": null,
    "kind": "place",
    "sample": "chirp",
@@ -153,7 +153,7 @@
    "bus": "sfx"
   },
   {
-   "t": 34.173,
+   "t": 26.215,
    "event": null,
    "kind": "place",
    "sample": "boing",
@@ -161,7 +161,7 @@
    "bus": "sfx"
   },
   {
-   "t": 35.924,
+   "t": 27.606,
    "event": null,
    "kind": "place",
    "sample": "whir",
@@ -169,7 +169,7 @@
    "bus": "sfx"
   },
   {
-   "t": 36.374,
+   "t": 28.056,
    "event": null,
    "kind": "place",
    "sample": "whoosh",
@@ -177,7 +177,7 @@
    "bus": "sfx"
   },
   {
-   "t": 36.974,
+   "t": 28.656,
    "event": null,
    "kind": "place",
    "sample": "whoosh",
@@ -185,7 +185,7 @@
    "bus": "sfx"
   },
   {
-   "t": 38.175,
+   "t": 29.498,
    "event": null,
    "kind": "place",
    "sample": "whoosh",
@@ -193,7 +193,7 @@
    "bus": "sfx"
   },
   {
-   "t": 38.625,
+   "t": 29.948,
    "event": null,
    "kind": "place",
    "sample": "whoosh",
@@ -201,7 +201,7 @@
    "bus": "sfx"
   },
   {
-   "t": 39.075,
+   "t": 30.398,
    "event": null,
    "kind": "place",
    "sample": "whoosh",
@@ -209,7 +209,7 @@
    "bus": "sfx"
   },
   {
-   "t": 39.525,
+   "t": 30.848,
    "event": null,
    "kind": "place",
    "sample": "whoosh",
@@ -217,7 +217,7 @@
    "bus": "sfx"
   },
   {
-   "t": 41.625,
+   "t": 32.184,
    "event": null,
    "kind": "place",
    "sample": "lowbat",
@@ -225,7 +225,7 @@
    "bus": "sfx"
   },
   {
-   "t": 41.675,
+   "t": 32.235,
    "event": null,
    "kind": "place",
    "sample": "winddown",
@@ -233,7 +233,7 @@
    "bus": "sfx"
   },
   {
-   "t": 43.625,
+   "t": 33.803,
    "event": null,
    "kind": "place",
    "sample": "munch",
@@ -241,7 +241,7 @@
    "bus": "sfx"
   },
   {
-   "t": 45.575,
+   "t": 35.371,
    "event": null,
    "kind": "place",
    "sample": "wood",
@@ -249,7 +249,7 @@
    "bus": "sfx"
   },
   {
-   "t": 51.175,
+   "t": 39.486,
    "event": null,
    "kind": "place",
    "sample": "whoosh",
@@ -257,7 +257,7 @@
    "bus": "sfx"
   },
   {
-   "t": 52.192,
+   "t": 40.231,
    "event": null,
    "kind": "place",
    "sample": "pop",
@@ -265,7 +265,7 @@
    "bus": "sfx"
   },
   {
-   "t": 52.875,
+   "t": 40.691,
    "event": null,
    "kind": "place",
    "sample": "chirp",
@@ -273,7 +273,7 @@
    "bus": "sfx"
   },
   {
-   "t": 53.975,
+   "t": 41.791,
    "event": null,
    "kind": "place",
    "sample": "chirp",
@@ -281,7 +281,7 @@
    "bus": "sfx"
   },
   {
-   "t": 55.566,
+   "t": 43.154,
    "event": null,
    "kind": "place",
    "sample": "munch",
@@ -289,7 +289,7 @@
    "bus": "sfx"
   },
   {
-   "t": 56.07,
+   "t": 43.35,
    "event": null,
    "kind": "place",
    "sample": "pop",
@@ -301,15 +301,15 @@
  "buses": {
   "sfx": {
    "peak_dbfs": -7.0,
-   "rms_dbfs": -34.94
+   "rms_dbfs": -34.08
   },
   "amb": {
    "peak_dbfs": -20.99,
-   "rms_dbfs": -46.65
+   "rms_dbfs": -46.6
   },
   "music": {
-   "peak_dbfs": -15.28,
-   "rms_dbfs": -34.54
+   "peak_dbfs": -17.75,
+   "rms_dbfs": -35.39
   }
  },
  "ambience": [
@@ -317,9 +317,9 @@
    "name": "am.garden",
    "file": "audio/assets/ambience/fs-538598_ambiencesuburban-ext-suburban-ambience-t.mp3",
    "at": 0.0,
-   "until": 57.77,
+   "until": 45.05,
    "looped": false,
-   "body_rms_dbfs": -58.8
+   "body_rms_dbfs": -58.0
   },
   {
    "name": "am.birds",
@@ -333,24 +333,16 @@
    "name": "am.birds2",
    "file": "audio/assets/ambience/fs-189470_garden-ambience.mp3",
    "at": 23,
-   "until": 47,
+   "until": 45.05,
    "looped": false,
-   "body_rms_dbfs": -40.6
-  },
-  {
-   "name": "am.birds3",
-   "file": "audio/assets/ambience/fs-189470_garden-ambience.mp3",
-   "at": 46,
-   "until": 57.77,
-   "looped": false,
-   "body_rms_dbfs": -40.5
+   "body_rms_dbfs": -40.4
   }
  ],
  "music_segments": [
   {
-   "label": "light bed, whole film",
+   "label": "Numskull (CC0): playful quirky bed, whole film (owner 2026-12-17: old track did not match)",
    "src_from": 0.0,
-   "src_to": 57.82,
+   "src_to": 45.099999999999994,
    "at": 0.0,
    "fade_in": 0.2,
    "fade_out": 0.05,
@@ -373,10 +365,10 @@
   "audio/assets/foley/fs-467886_drawers-wav.mp3",
   "audio/assets/foley/fs-75166_mouse-eating-cracker-wav.mp3",
   "audio/assets/foley/fs-867605_rubrmvmt-rubber-squeak-01-kospak.mp3",
-  "audio/assets/music/fs-666720_cute-happy-background-music.mp3",
+  "audio/assets/music/fs-650939_numskull.mp3",
   "audio/assets/tech/fs-841250_milk-frother-spinning.mp3",
   "audio/assets/tech/fs-852934_dyingdcmotor-wav.mp3",
   "audio/assets/tech/fs-882939_low-battery-warning.mp3"
  ],
- "premaster_peak_dbfs": -6.93
+ "premaster_peak_dbfs": -7.29
 }

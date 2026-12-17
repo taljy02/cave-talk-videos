@@ -48,11 +48,10 @@ e = TURNS["end"]; cut = min(e["vo"] + 0.3, e["b"] - 2.2); at("chirp", e["a"] + 0
 whir_len = shot("t6", 2)[0] + 0.15 - shot("t5", 3)[0]; samples["whir"]["end"] = round(samples["whir"]["start"] + whir_len, 3)
 amb = [{"name": "am.garden", "file": F("ambience/fs-538598"), "src_start": 10, "src_end": 10 + END + 1, "at": 0.0, "until": END, "fade_in": 0.2, "fade_out": 0.8, "gain_db": -2, "width": 0.9, "eq": {"hp": 80}},
        {"name": "am.birds", "file": F("ambience/fs-189470"), "src_start": 0, "src_end": 24, "at": 0.0, "until": 24, "fade_in": 0.2, "fade_out": 1.0, "gain_db": -8, "width": 0.9, "eq": {"hp": 300}},
-       {"name": "am.birds2", "file": F("ambience/fs-189470"), "src_start": 0, "src_end": 24, "at": 23, "until": 47, "fade_in": 1.0, "fade_out": 1.0, "gain_db": -8, "width": 0.9, "eq": {"hp": 300}},
-       {"name": "am.birds3", "file": F("ambience/fs-189470"), "src_start": 0, "src_end": END - 46 + 0.5, "at": 46, "until": END, "fade_in": 1.0, "fade_out": 0.8, "gain_db": -8, "width": 0.9, "eq": {"hp": 300}}]
-design = {"_doc": "The Backyard Bird Feeder Escalation: CC0 recordings + earshot accents placed on each shot (sound.py writes this file). Narration is mixed on top afterwards; music sits well under it.",
+       {"name": "am.birds2", "file": F("ambience/fs-189470"), "src_start": 0, "src_end": END - 23 + 0.5, "at": 23, "until": END, "fade_in": 1.0, "fade_out": 1.0, "gain_db": -8, "width": 0.9, "eq": {"hp": 300}}]
+design = {"_doc": "The Backyard Bird Feeder Escalation: CC0 recordings + earshot accents placed on each shot (sound.py writes this file). Narration is mixed on top afterwards; music (Numskull, quirky funk) is the bed.",
   "duration": END, "samples": samples, "place": P, "ambience": amb,
-  "music": {"file": F("music/fs-666720"), "src_bpm": 120, "target_bpm": 120, "stretch": "none", "gain_db": -15, "eq": {"hp": 40},
-            "segments": [{"label": "light bed, whole film", "src_from": 0.0, "src_to": END + 0.05, "at": 0.0, "fade_in": 0.2, "fade_out": 0.05, "tail_fade": 1.6}]},
+  "music": {"file": F("music/fs-650939"), "src_bpm": 76, "target_bpm": 76, "stretch": "none", "gain_db": -13, "eq": {"hp": 40},
+            "segments": [{"label": "Numskull (CC0): playful quirky bed, whole film (owner 2026-12-17: old track did not match)", "src_from": 0.0, "src_to": END + 0.05, "at": 0.0, "fade_in": 0.2, "fade_out": 0.05, "tail_fade": 1.6}]},
   "buses": {"music": {"gain_db": 0.0}, "amb": {"gain_db": -6.0}, "sfx": {"gain_db": 0.0}}, "master": {"lufs": -14, "ceiling": 0.77, "no_glue": True}}
 (HERE / "audio/sounddesign.json").write_text(json.dumps(design, indent=1)); print(len(P), "placements,", len(amb), "beds")

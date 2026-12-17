@@ -177,7 +177,7 @@
   "licence_in_manifest": "CC0 1.0",
   "licence": "cc0",
   "licence_status": "allowed",
-  "licence_seen": "Freesound page https://freesound.org/people/GiovanniProvenzale/sounds/548200/: licence link -> https://creativecommons.org/publicdomain/zero/1.0/ (read 2026-12-16 by source.py, CC0 filter and page check); page author 'GiovanniProvenzale', title 'Sea \u200b\u200bwaves in the foreground boat engine in background.wav'",
+  "licence_seen": "Freesound page https://freesound.org/people/GiovanniProvenzale/sounds/548200/: licence link -> https://creativecommons.org/publicdomain/zero/1.0/ (read 2026-12-16 by source.py, CC0 filter and page check); page author 'GiovanniProvenzale', title 'Sea ​​waves in the foreground boat engine in background.wav'",
   "licence_confirmed": true,
   "attribution_required": false,
   "attribution_ok": true,
@@ -310,7 +310,7 @@
   "need": "garden ambience birds",
   "rank": null,
   "in_scope": true,
-  "severity": "blocker",
+  "severity": "warning",
   "licence_in_manifest": "CC0 1.0",
   "licence": "cc0",
   "licence_status": "allowed",
@@ -331,9 +331,7 @@
    "decodes_clean": true,
    "max_volume_db": -25.6
   },
-  "problems": [
-   "no licence record in audit.json: read the licence on the item page and record \"licence_seen\""
-  ],
+  "problems": [],
   "warnings": [
    "MP3 at 186 kbps: look for a lossless or higher-rate source"
   ],
@@ -346,7 +344,7 @@
   "need": "garden ambience birds",
   "rank": null,
   "in_scope": true,
-  "severity": "blocker",
+  "severity": "warning",
   "licence_in_manifest": "CC0 1.0",
   "licence": "cc0",
   "licence_status": "allowed",
@@ -367,9 +365,7 @@
    "decodes_clean": true,
    "max_volume_db": -7.0
   },
-  "problems": [
-   "no licence record in audit.json: read the licence on the item page and record \"licence_seen\""
-  ],
+  "problems": [],
   "warnings": [
    "MP3 at 184 kbps: look for a lossless or higher-rate source"
   ],
@@ -748,10 +744,10 @@
   "need": "bonk",
   "rank": null,
   "in_scope": true,
-  "severity": "blocker",
-  "licence_in_manifest": "own work",
-  "licence": "unknown",
-  "licence_status": "unknown",
+  "severity": "ok",
+  "licence_in_manifest": "CC0 1.0 (own work: generated with earshot, MIT; earshot's bank only admits CC0/public-domain sources)",
+  "licence": "cc0",
+  "licence_status": "allowed",
   "licence_seen": "Own work, generated locally with earshot make (MIT-licensed tool, no network); earshot/forge/bank.py only admits CC0/public-domain sources. Checked 2026-12-17.",
   "licence_confirmed": true,
   "attribution_required": false,
@@ -769,13 +765,8 @@
    "decodes_clean": true,
    "max_volume_db": -1.0
   },
-  "problems": [
-   "licence unknown: not a licence this skill recognises: read the item page and record the exact licence",
-   "no licence record in audit.json: read the licence on the item page and record \"licence_seen\""
-  ],
-  "warnings": [
-   "missing \"page_url\""
-  ],
+  "problems": [],
+  "warnings": [],
   "agent_notes": [],
   "audit_tool": "real-sound audit.py v2"
  },
@@ -785,10 +776,10 @@
   "need": "boing",
   "rank": null,
   "in_scope": true,
-  "severity": "blocker",
-  "licence_in_manifest": "own work",
-  "licence": "unknown",
-  "licence_status": "unknown",
+  "severity": "ok",
+  "licence_in_manifest": "CC0 1.0 (own work: generated with earshot, MIT; earshot's bank only admits CC0/public-domain sources)",
+  "licence": "cc0",
+  "licence_status": "allowed",
   "licence_seen": "Own work, generated locally with earshot make (MIT-licensed tool, no network); earshot/forge/bank.py only admits CC0/public-domain sources. Checked 2026-12-17.",
   "licence_confirmed": true,
   "attribution_required": false,
@@ -806,13 +797,8 @@
    "decodes_clean": true,
    "max_volume_db": -1.0
   },
-  "problems": [
-   "licence unknown: not a licence this skill recognises: read the item page and record the exact licence",
-   "no licence record in audit.json: read the licence on the item page and record \"licence_seen\""
-  ],
-  "warnings": [
-   "missing \"page_url\""
-  ],
+  "problems": [],
+  "warnings": [],
   "agent_notes": [],
   "audit_tool": "real-sound audit.py v2"
  },
@@ -822,10 +808,10 @@
   "need": "thud",
   "rank": null,
   "in_scope": true,
-  "severity": "blocker",
-  "licence_in_manifest": "own work",
-  "licence": "unknown",
-  "licence_status": "unknown",
+  "severity": "ok",
+  "licence_in_manifest": "CC0 1.0 (own work: generated with earshot, MIT; earshot's bank only admits CC0/public-domain sources)",
+  "licence": "cc0",
+  "licence_status": "allowed",
   "licence_seen": "Own work, generated locally with earshot make (MIT-licensed tool, no network); earshot/forge/bank.py only admits CC0/public-domain sources. Checked 2026-12-17.",
   "licence_confirmed": true,
   "attribution_required": false,
@@ -843,13 +829,8 @@
    "decodes_clean": true,
    "max_volume_db": -1.6
   },
-  "problems": [
-   "licence unknown: not a licence this skill recognises: read the item page and record the exact licence",
-   "no licence record in audit.json: read the licence on the item page and record \"licence_seen\""
-  ],
-  "warnings": [
-   "missing \"page_url\""
-  ],
+  "problems": [],
+  "warnings": [],
   "agent_notes": [],
   "audit_tool": "real-sound audit.py v2"
  },
@@ -859,10 +840,10 @@
   "need": "whoosh",
   "rank": null,
   "in_scope": true,
-  "severity": "blocker",
-  "licence_in_manifest": "own work",
-  "licence": "unknown",
-  "licence_status": "unknown",
+  "severity": "ok",
+  "licence_in_manifest": "CC0 1.0 (own work: generated with earshot, MIT; earshot's bank only admits CC0/public-domain sources)",
+  "licence": "cc0",
+  "licence_status": "allowed",
   "licence_seen": "Own work, generated locally with earshot make (MIT-licensed tool, no network); earshot/forge/bank.py only admits CC0/public-domain sources. Checked 2026-12-17.",
   "licence_confirmed": true,
   "attribution_required": false,
@@ -880,13 +861,8 @@
    "decodes_clean": true,
    "max_volume_db": -1.5
   },
-  "problems": [
-   "licence unknown: not a licence this skill recognises: read the item page and record the exact licence",
-   "no licence record in audit.json: read the licence on the item page and record \"licence_seen\""
-  ],
-  "warnings": [
-   "missing \"page_url\""
-  ],
+  "problems": [],
+  "warnings": [],
   "agent_notes": [],
   "audit_tool": "real-sound audit.py v2"
  },
@@ -896,10 +872,10 @@
   "need": "chirp",
   "rank": null,
   "in_scope": true,
-  "severity": "blocker",
-  "licence_in_manifest": "own work",
-  "licence": "unknown",
-  "licence_status": "unknown",
+  "severity": "ok",
+  "licence_in_manifest": "CC0 1.0 (own work: generated with earshot, MIT; earshot's bank only admits CC0/public-domain sources)",
+  "licence": "cc0",
+  "licence_status": "allowed",
   "licence_seen": "Own work, generated locally with earshot make (MIT-licensed tool, no network); earshot/forge/bank.py only admits CC0/public-domain sources. Checked 2026-12-17.",
   "licence_confirmed": true,
   "attribution_required": false,
@@ -917,13 +893,8 @@
    "decodes_clean": true,
    "max_volume_db": -6.8
   },
-  "problems": [
-   "licence unknown: not a licence this skill recognises: read the item page and record the exact licence",
-   "no licence record in audit.json: read the licence on the item page and record \"licence_seen\""
-  ],
-  "warnings": [
-   "missing \"page_url\""
-  ],
+  "problems": [],
+  "warnings": [],
   "agent_notes": [],
   "audit_tool": "real-sound audit.py v2"
  },
@@ -933,10 +904,10 @@
   "need": "pop",
   "rank": null,
   "in_scope": true,
-  "severity": "blocker",
-  "licence_in_manifest": "own work",
-  "licence": "unknown",
-  "licence_status": "unknown",
+  "severity": "ok",
+  "licence_in_manifest": "CC0 1.0 (own work: generated with earshot, MIT; earshot's bank only admits CC0/public-domain sources)",
+  "licence": "cc0",
+  "licence_status": "allowed",
   "licence_seen": "Own work, generated locally with earshot make (MIT-licensed tool, no network); earshot/forge/bank.py only admits CC0/public-domain sources. Checked 2026-12-17.",
   "licence_confirmed": true,
   "attribution_required": false,
@@ -954,13 +925,8 @@
    "decodes_clean": true,
    "max_volume_db": -1.5
   },
-  "problems": [
-   "licence unknown: not a licence this skill recognises: read the item page and record the exact licence",
-   "no licence record in audit.json: read the licence on the item page and record \"licence_seen\""
-  ],
-  "warnings": [
-   "missing \"page_url\""
-  ],
+  "problems": [],
+  "warnings": [],
   "agent_notes": [],
   "audit_tool": "real-sound audit.py v2"
  },
@@ -1268,7 +1234,7 @@
   "need": "nibble crunch",
   "rank": null,
   "in_scope": true,
-  "severity": "blocker",
+  "severity": "ok",
   "licence_in_manifest": "CC0 1.0",
   "licence": "cc0",
   "licence_status": "allowed",
@@ -1289,9 +1255,7 @@
    "decodes_clean": true,
    "max_volume_db": -5.6
   },
-  "problems": [
-   "no licence record in audit.json: read the licence on the item page and record \"licence_seen\""
-  ],
+  "problems": [],
   "warnings": [],
   "agent_notes": [],
   "audit_tool": "real-sound audit.py v2"
@@ -1302,7 +1266,7 @@
   "need": "nibble crunch",
   "rank": null,
   "in_scope": true,
-  "severity": "blocker",
+  "severity": "warning",
   "licence_in_manifest": "CC0 1.0",
   "licence": "cc0",
   "licence_status": "allowed",
@@ -1323,9 +1287,7 @@
    "decodes_clean": true,
    "max_volume_db": -0.7
   },
-  "problems": [
-   "no licence record in audit.json: read the licence on the item page and record \"licence_seen\""
-  ],
+  "problems": [],
   "warnings": [
    "MP3 at 153 kbps: look for a lossless or higher-rate source"
   ],
@@ -1338,7 +1300,7 @@
   "need": "squeak slide",
   "rank": null,
   "in_scope": true,
-  "severity": "blocker",
+  "severity": "ok",
   "licence_in_manifest": "CC0 1.0",
   "licence": "cc0",
   "licence_status": "allowed",
@@ -1359,9 +1321,7 @@
    "decodes_clean": true,
    "max_volume_db": -6.4
   },
-  "problems": [
-   "no licence record in audit.json: read the licence on the item page and record \"licence_seen\""
-  ],
+  "problems": [],
   "warnings": [],
   "agent_notes": [],
   "audit_tool": "real-sound audit.py v2"
@@ -1372,7 +1332,7 @@
   "need": "squeak slide",
   "rank": null,
   "in_scope": true,
-  "severity": "blocker",
+  "severity": "warning",
   "licence_in_manifest": "CC0 1.0",
   "licence": "cc0",
   "licence_status": "allowed",
@@ -1393,9 +1353,7 @@
    "decodes_clean": true,
    "max_volume_db": -13.6
   },
-  "problems": [
-   "no licence record in audit.json: read the licence on the item page and record \"licence_seen\""
-  ],
+  "problems": [],
   "warnings": [
    "MP3 at 185 kbps: look for a lossless or higher-rate source"
   ],
@@ -1408,7 +1366,7 @@
   "need": "wood box set down",
   "rank": null,
   "in_scope": true,
-  "severity": "blocker",
+  "severity": "warning",
   "licence_in_manifest": "CC0 1.0",
   "licence": "cc0",
   "licence_status": "allowed",
@@ -1429,9 +1387,7 @@
    "decodes_clean": true,
    "max_volume_db": -3.0
   },
-  "problems": [
-   "no licence record in audit.json: read the licence on the item page and record \"licence_seen\""
-  ],
+  "problems": [],
   "warnings": [
    "MP3 at 154 kbps: look for a lossless or higher-rate source"
   ],
@@ -1444,7 +1400,7 @@
   "need": "wood box set down",
   "rank": null,
   "in_scope": true,
-  "severity": "blocker",
+  "severity": "warning",
   "licence_in_manifest": "CC0 1.0",
   "licence": "cc0",
   "licence_status": "allowed",
@@ -1465,9 +1421,7 @@
    "decodes_clean": true,
    "max_volume_db": -0.2
   },
-  "problems": [
-   "no licence record in audit.json: read the licence on the item page and record \"licence_seen\""
-  ],
+  "problems": [],
   "warnings": [
    "MP3 at 189 kbps: look for a lossless or higher-rate source"
   ],
@@ -2318,7 +2272,7 @@
   "need": "electric motor spin whir",
   "rank": null,
   "in_scope": true,
-  "severity": "blocker",
+  "severity": "ok",
   "licence_in_manifest": "CC0 1.0",
   "licence": "cc0",
   "licence_status": "allowed",
@@ -2339,9 +2293,7 @@
    "decodes_clean": true,
    "max_volume_db": -3.3
   },
-  "problems": [
-   "no licence record in audit.json: read the licence on the item page and record \"licence_seen\""
-  ],
+  "problems": [],
   "warnings": [],
   "agent_notes": [],
   "audit_tool": "real-sound audit.py v2"
@@ -2352,7 +2304,7 @@
   "need": "electric motor spin whir",
   "rank": null,
   "in_scope": true,
-  "severity": "blocker",
+  "severity": "warning",
   "licence_in_manifest": "CC0 1.0",
   "licence": "cc0",
   "licence_status": "allowed",
@@ -2373,9 +2325,7 @@
    "decodes_clean": true,
    "max_volume_db": -30.1
   },
-  "problems": [
-   "no licence record in audit.json: read the licence on the item page and record \"licence_seen\""
-  ],
+  "problems": [],
   "warnings": [
    "MP3 at 182 kbps: look for a lossless or higher-rate source"
   ],
@@ -2388,7 +2338,7 @@
   "need": "electric motor spin whir",
   "rank": null,
   "in_scope": true,
-  "severity": "blocker",
+  "severity": "warning",
   "licence_in_manifest": "CC0 1.0",
   "licence": "cc0",
   "licence_status": "allowed",
@@ -2409,9 +2359,7 @@
    "decodes_clean": true,
    "max_volume_db": -15.9
   },
-  "problems": [
-   "no licence record in audit.json: read the licence on the item page and record \"licence_seen\""
-  ],
+  "problems": [],
   "warnings": [
    "MP3 at 179 kbps: look for a lossless or higher-rate source"
   ],
@@ -2424,7 +2372,7 @@
   "need": "low battery beep",
   "rank": null,
   "in_scope": true,
-  "severity": "blocker",
+  "severity": "warning",
   "licence_in_manifest": "CC0 1.0",
   "licence": "cc0",
   "licence_status": "allowed",
@@ -2445,9 +2393,7 @@
    "decodes_clean": true,
    "max_volume_db": 0.0
   },
-  "problems": [
-   "no licence record in audit.json: read the licence on the item page and record \"licence_seen\""
-  ],
+  "problems": [],
   "warnings": [
    "MP3 at 180 kbps: look for a lossless or higher-rate source"
   ],
@@ -2460,7 +2406,7 @@
   "need": "low battery beep",
   "rank": null,
   "in_scope": true,
-  "severity": "blocker",
+  "severity": "warning",
   "licence_in_manifest": "CC0 1.0",
   "licence": "cc0",
   "licence_status": "allowed",
@@ -2481,9 +2427,7 @@
    "decodes_clean": true,
    "max_volume_db": -12.3
   },
-  "problems": [
-   "no licence record in audit.json: read the licence on the item page and record \"licence_seen\""
-  ],
+  "problems": [],
   "warnings": [
    "MP3 at 188 kbps: look for a lossless or higher-rate source"
   ],
@@ -2534,7 +2478,7 @@
   "licence_in_manifest": "CC0 1.0",
   "licence": "cc0",
   "licence_status": "allowed",
-  "licence_seen": "Freesound page https://freesound.org/people/qubodup/sounds/741029/: licence link -> https://creativecommons.org/publicdomain/zero/1.0/ (read 2026-12-16 by source.py, CC0 filter and page check); page author 'qubodup', title 'Community Garden Park Caf\u00e9 Ambiance - Villa Kuriosum'",
+  "licence_seen": "Freesound page https://freesound.org/people/qubodup/sounds/741029/: licence link -> https://creativecommons.org/publicdomain/zero/1.0/ (read 2026-12-16 by source.py, CC0 filter and page check); page author 'qubodup', title 'Community Garden Park Café Ambiance - Villa Kuriosum'",
   "licence_confirmed": true,
   "attribution_required": false,
   "attribution_ok": true,

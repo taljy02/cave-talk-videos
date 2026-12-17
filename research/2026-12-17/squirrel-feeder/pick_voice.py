@@ -6,7 +6,7 @@ from faster_whisper import WhisperModel
 HERE = pathlib.Path(__file__).parent; S = json.loads((HERE / "script.json").read_text())
 NUM = {"10": "ten", "10x": "ten"}
 norm = lambda t: [NUM.get(w, w) for w in re.sub(r"[^a-z0-9' ]", " ", t.lower().replace("-", " ")).split()]
-PAUSE = 0.24
+PAUSE = 0.1
 m = WhisperModel("small.en", device="cpu", compute_type="int8"); words, pick = {}, {}
 for tr in S["turns"]:
     want = norm(tr["line"]); best = None
@@ -26,7 +26,7 @@ for tr in S["turns"]:
         parts.append(f"[0]atrim=start={edges[i]}" + (f":end={edges[i + 1]}" if edges[i + 1] else "") + f",asetpts=PTS-STARTPTS[p{i}]")
     n = len(edges) - 1; chain = "".join(f"[p{i}]" + (f"[g{i}]" if i < n - 1 else "") for i in range(n))
     gaps = "".join(f";anullsrc=r=24000:cl=mono,atrim=0:{PAUSE}[g{i}]" for i in range(n - 1))
-    span = ws[-1].end - ws[0].start + PAUSE * len(cuts); tempo = max(0.85, min(1.0, 3.5 * span / len(toks)))
+    span = ws[-1].end - ws[0].start + PAUSE * len(cuts); tempo = max(0.9, min(1.0, 3.7 * span / len(toks)))
     fc = ";".join(parts) + gaps + f";{chain}concat=n={2 * n - 1}:v=0:a=1,aresample=24000,rubberband=tempo={tempo:.3f},silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse[o]"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(f), "-filter_complex", fc, "-map", "[o]", "-ar", "48000", str(out)], check=True)
     segs, _ = m.transcribe(str(out), word_timestamps=True)

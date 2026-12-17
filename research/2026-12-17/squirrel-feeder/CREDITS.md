@@ -4,7 +4,7 @@ All credits live here and in the video description (CC BY credits are required t
 
 ## Music
 
-- "Cute Happy Background Music" by Seth_Makes_Sounds (https://freesound.org/people/Seth_Makes_Sounds/sounds/666720/), licensed under CC0 1.0 (public domain dedication) (https://creativecommons.org/publicdomain/zero/1.0/).
+- "Numskull" by Beetlemuse (https://freesound.org/people/Beetlemuse/sounds/650939/), licensed under CC0 1.0 (public domain dedication) (https://creativecommons.org/publicdomain/zero/1.0/).
   Edited for the film: cut to fit the picture and levels adjusted.
 
 ## Sound effects and ambience

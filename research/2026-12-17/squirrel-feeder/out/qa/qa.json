@@ -1,18 +1,18 @@
 {
- "summary": "QA WARN: clicks warn, harshness warn, sync warn. Master gain over the stems +14.1 dB (levels below are at master scale).",
+ "summary": "QA WARN: clicks warn, harshness warn, sync warn. Master gain over the stems +13.6 dB (levels below are at master scale).",
  "status": "warn",
  "note": null,
  "sections": {
   "clicks": {
    "status": "warn",
-   "summary": "3 click(s) in the master, 4 in the stems; 0 at a placement edge (a cut: fix the trim / fade), the rest inside a recording (its own crisp transient or a defect in the source)",
+   "summary": "3 click(s) in the master, 3 in the stems; 0 at a placement edge (a cut: fix the trim / fade), the rest inside a recording (its own crisp transient or a defect in the source)",
    "counts": {
     "master": {
      "clicks": 3,
-     "attacks": 1
+     "attacks": 0
     },
     "sfx": {
-     "clicks": 4,
+     "clicks": 3,
      "attacks": 0
     },
     "amb": {
@@ -27,10 +27,10 @@
    "items": [
     {
      "in": "master",
-     "t": 2.9564,
-     "ch": 1,
-     "level_db": -20.4,
-     "conc": 0.81,
+     "t": 14.4034,
+     "ch": 0,
+     "level_db": -20.0,
+     "conc": 0.9,
      "kind": "click",
      "owners": [
       {
@@ -46,9 +46,28 @@
     },
     {
      "in": "master",
-     "t": 19.1194,
+     "t": 33.8514,
      "ch": 0,
-     "level_db": -19.2,
+     "level_db": -22.1,
+     "conc": 0.86,
+     "kind": "click",
+     "owners": [
+      {
+       "bus": "sfx",
+       "what": "munch",
+       "rule": "place",
+       "where": "body",
+       "from_start_ms": 111.4,
+       "level_db": -34.9
+      }
+     ],
+     "at_edge": false
+    },
+    {
+     "in": "master",
+     "t": 43.2024,
+     "ch": 0,
+     "level_db": -20.0,
      "conc": 0.89,
      "kind": "click",
      "owners": [
@@ -64,62 +83,8 @@
      "at_edge": false
     },
     {
-     "in": "master",
-     "t": 26.667,
-     "ch": 0,
-     "level_db": -38.6,
-     "conc": 0.8,
-     "kind": "click",
-     "owners": [
-      {
-       "bus": "amb",
-       "what": "am.birds2",
-       "rule": "ambience",
-       "where": "body",
-       "from_start_ms": 3667.0,
-       "from_end_ms": -20333.0
-      },
-      {
-       "bus": "amb",
-       "what": "am.garden",
-       "rule": "ambience",
-       "where": "body",
-       "from_start_ms": 26667.0,
-       "from_end_ms": -31103.0
-      },
-      {
-       "bus": "music",
-       "what": "light bed, whole film",
-       "rule": "music",
-       "where": "body",
-       "from_start_ms": 26667.0,
-       "from_end_ms": -31203.0
-      }
-     ],
-     "at_edge": false
-    },
-    {
      "in": "sfx",
-     "t": 2.9564,
-     "ch": 1,
-     "level_db": -35.0,
-     "conc": 0.81,
-     "kind": "click",
-     "owners": [
-      {
-       "bus": "sfx",
-       "what": "munch",
-       "rule": "place",
-       "where": "body",
-       "from_start_ms": 111.4,
-       "level_db": -34.9
-      }
-     ],
-     "at_edge": false
-    },
-    {
-     "in": "sfx",
-     "t": 19.1194,
+     "t": 14.4034,
      "ch": 0,
      "level_db": -34.9,
      "conc": 0.9,
@@ -138,29 +103,29 @@
     },
     {
      "in": "sfx",
-     "t": 43.6734,
+     "t": 33.8514,
+     "ch": 0,
+     "level_db": -34.9,
+     "conc": 0.86,
+     "kind": "click",
+     "owners": [
+      {
+       "bus": "sfx",
+       "what": "munch",
+       "rule": "place",
+       "where": "body",
+       "from_start_ms": 111.4,
+       "level_db": -34.9
+      }
+     ],
+     "at_edge": false
+    },
+    {
+     "in": "sfx",
+     "t": 43.2024,
      "ch": 0,
      "level_db": -34.8,
-     "conc": 0.87,
-     "kind": "click",
-     "owners": [
-      {
-       "bus": "sfx",
-       "what": "munch",
-       "rule": "place",
-       "where": "body",
-       "from_start_ms": 111.4,
-       "level_db": -34.9
-      }
-     ],
-     "at_edge": false
-    },
-    {
-     "in": "sfx",
-     "t": 55.6144,
-     "ch": 0,
-     "level_db": -34.9,
-     "conc": 0.9,
+     "conc": 0.89,
      "kind": "click",
      "owners": [
       {
@@ -180,73 +145,61 @@
    "lufs": -14.03,
    "target": -14,
    "true_peak_dbtp": -2.27,
-   "lra_lu": 7.3,
-   "premaster_lufs": -28.11,
-   "loudest_momentary": -5.7,
-   "loudest_at": 8.6,
-   "loudest_frac": 0.15,
+   "lra_lu": 6.5,
+   "premaster_lufs": -27.68,
+   "loudest_momentary": -6.6,
+   "loudest_at": 7.0,
+   "loudest_frac": 0.16,
    "short_term_per_s": [
-    -14.0,
-    -15.0,
-    -18.3,
-    -20.2,
-    -19.2,
-    -18.5,
-    -12.0,
-    -11.9,
-    -12.0,
-    -17.7,
-    -18.4,
-    -17.1,
-    -16.9,
-    -16.3,
-    -15.8,
-    -15.7,
-    -16.5,
-    -16.9,
-    -16.9,
-    -16.9,
-    -15.4,
-    -15.5,
-    -15.0,
-    -15.9,
+    -13.4,
+    -14.3,
     -16.1,
+    -16.9,
+    -13.6,
+    -12.0,
+    -12.2,
+    -14.1,
     -17.0,
-    -16.5,
-    -16.2,
-    -14.0,
-    -13.2,
-    -13.3,
-    -14.9,
+    -16.6,
+    -16.0,
+    -16.4,
+    -16.7,
+    -17.4,
+    -17.3,
+    -15.4,
+    -15.0,
+    -15.0,
+    -16.8,
+    -16.6,
     -16.1,
-    -16.1,
-    -13.2,
-    -11.9,
-    -10.8,
-    -10.6,
-    -10.2,
-    -9.6,
-    -9.7,
-    -10.2,
-    -11.6,
-    -13.3,
+    -14.2,
+    -13.9,
+    -14.4,
     -15.3,
     -15.5,
-    -15.8,
-    -15.8,
-    -16.2,
+    -13.0,
+    -12.1,
+    -11.2,
+    -11.1,
+    -10.6,
+    -10.2,
+    -10.9,
+    -12.7,
+    -16.0,
+    -17.9,
+    -17.6,
+    -16.5,
     -15.4,
-    -15.2,
-    -13.2,
-    -11.9,
-    -11.6,
-    -12.7
+    -12.8,
+    -12.0,
+    -12.0,
+    -14.7
    ],
-   "head_5ms_peak_dbfs": -81.1,
-   "tail_50ms_rms_dbfs": -62.5,
+   "head_5ms_peak_dbfs": -87.4,
+   "tail_50ms_rms_dbfs": -61.3,
    "tail_10ms_peak_dbfs": -240.0,
    "status": "ok",
-   "summary": "-14.0 LUFS (target -14), true peak -2.3 dBTP, LRA 7.3 LU, loudest momentary -5.7 LUFS at 0:08.60 (15% of the runtime)"
+   "summary": "-14.0 LUFS (target -14), true peak -2.3 dBTP, LRA 6.5 LU, loudest momentary -6.6 LUFS at 0:07.00 (16% of the runtime)"
   },
   "coverage": {
    "status": "ok",
@@ -398,19 +351,19 @@
      "name": "whir",
      "file": "fs-841250_milk-frother-spinning.mp3",
      "start": 2.0,
-     "end": 7.851,
+     "end": 6.728,
      "head_db": -20.7,
-     "tail_db": -16.0,
-     "pre20_db": -17.5,
-     "post20_db": -15.1,
+     "tail_db": -18.0,
+     "pre20_db": -17.4,
+     "post20_db": -14.5,
      "attack_ms": 0.0,
      "late_onset": null,
      "fade_in": 0.15,
      "fade_out": 0.4,
      "issues": [],
      "notes": [
-      "the trim cuts into a sound already playing (source 20 ms before at -17.5 dB re peak), softened by the fade-in",
-      "the sound continues after the trim (tail -16.0 dB, source after -15.1 dB): decay faded early"
+      "the trim cuts into a sound already playing (source 20 ms before at -17.4 dB re peak), softened by the fade-in",
+      "the sound continues after the trim (tail -18.0 dB, source after -14.5 dB): decay faded early"
      ]
     },
     {
@@ -465,506 +418,452 @@
    "summary": "33 events: clear 33, ok 0, barely 0, masked 0",
    "items": [
     {
-     "t": 39.525,
+     "t": 30.848,
      "label": "place:whoosh",
      "kind": "place",
      "n_layers": 1,
      "rules": [
       "place"
      ],
-     "peak_db": -4.3,
-     "vs_bed_db": 24.2,
-     "vs_bed_hz": 1995,
-     "vs_all_db": 9.8,
-     "first20_db": 11.9,
-     "first20_hz": 1259,
-     "read_db": 11.9,
-     "verdict": "clear",
-     "covered_by": "other effects"
-    },
-    {
-     "t": 45.575,
-     "label": "place:wood",
-     "kind": "place",
-     "n_layers": 1,
-     "rules": [
-      "place"
-     ],
-     "peak_db": 1.7,
-     "vs_bed_db": 12.8,
+     "peak_db": -4.7,
+     "vs_bed_db": 31.9,
      "vs_bed_hz": 12589,
-     "vs_all_db": 12.8,
-     "first20_db": 11.6,
-     "first20_hz": 12589,
-     "read_db": 12.8,
+     "vs_all_db": 12.7,
+     "first20_db": 14.4,
+     "first20_hz": 1995,
+     "read_db": 14.4,
      "verdict": "clear",
      "covered_by": "other effects"
     },
     {
-     "t": 55.566,
-     "label": "place:munch",
-     "kind": "place",
-     "n_layers": 1,
-     "rules": [
-      "place"
-     ],
-     "peak_db": 0.1,
-     "vs_bed_db": 15.5,
-     "vs_bed_hz": 10000,
-     "vs_all_db": 15.5,
-     "first20_db": 17.8,
-     "first20_hz": 10000,
-     "read_db": 17.8,
-     "verdict": "clear",
-     "covered_by": "other effects"
-    },
-    {
-     "t": 38.175,
+     "t": 30.398,
      "label": "place:whoosh",
      "kind": "place",
      "n_layers": 1,
      "rules": [
       "place"
      ],
-     "peak_db": -4.3,
-     "vs_bed_db": 23.5,
-     "vs_bed_hz": 1995,
-     "vs_all_db": 18.2,
-     "first20_db": 17.3,
+     "peak_db": -4.7,
+     "vs_bed_db": 33.6,
+     "vs_bed_hz": 12589,
+     "vs_all_db": 19.4,
+     "first20_db": 20.6,
      "first20_hz": 1259,
-     "read_db": 18.2,
+     "read_db": 20.6,
      "verdict": "clear",
      "covered_by": "other effects"
     },
     {
-     "t": 43.625,
-     "label": "place:munch",
-     "kind": "place",
-     "n_layers": 1,
-     "rules": [
-      "place"
-     ],
-     "peak_db": 0.1,
-     "vs_bed_db": 19.1,
-     "vs_bed_hz": 10000,
-     "vs_all_db": 14.4,
-     "first20_db": 20.0,
-     "first20_hz": 10000,
-     "read_db": 20.0,
-     "verdict": "clear",
-     "covered_by": "other effects"
-    },
-    {
-     "t": 39.075,
+     "t": 29.498,
      "label": "place:whoosh",
      "kind": "place",
      "n_layers": 1,
      "rules": [
       "place"
      ],
-     "peak_db": -4.3,
-     "vs_bed_db": 21.4,
-     "vs_bed_hz": 1259,
-     "vs_all_db": 19.7,
-     "first20_db": 20.7,
+     "peak_db": -4.7,
+     "vs_bed_db": 32.3,
+     "vs_bed_hz": 12589,
+     "vs_all_db": 19.3,
+     "first20_db": 21.0,
      "first20_hz": 1259,
-     "read_db": 20.7,
+     "read_db": 21.0,
      "verdict": "clear",
      "covered_by": "other effects"
     },
     {
-     "t": 35.989,
-     "label": "place:whir",
-     "kind": "place",
-     "n_layers": 1,
-     "rules": [
-      "place"
-     ],
-     "peak_db": 0.1,
-     "vs_bed_db": 21.3,
-     "vs_bed_hz": 7943,
-     "vs_all_db": 21.3,
-     "first20_db": 20.4,
-     "first20_hz": 7943,
-     "read_db": 21.3,
-     "verdict": "clear",
-     "covered_by": "other effects"
-    },
-    {
-     "t": 36.974,
+     "t": 6.975,
      "label": "place:whoosh",
      "kind": "place",
      "n_layers": 1,
      "rules": [
       "place"
      ],
-     "peak_db": -3.9,
-     "vs_bed_db": 24.9,
-     "vs_bed_hz": 1995,
-     "vs_all_db": 21.5,
-     "first20_db": 20.5,
-     "first20_hz": 1259,
-     "read_db": 21.5,
-     "verdict": "clear",
-     "covered_by": "other effects"
-    },
-    {
-     "t": 53.975,
-     "label": "place:chirp",
-     "kind": "place",
-     "n_layers": 1,
-     "rules": [
-      "place"
-     ],
-     "peak_db": -4.8,
-     "vs_bed_db": 22.1,
-     "vs_bed_hz": 10000,
-     "vs_all_db": 22.0,
-     "first20_db": 16.9,
-     "first20_hz": 5012,
-     "read_db": 22.0,
-     "verdict": "clear",
-     "covered_by": "other effects"
-    },
-    {
-     "t": 38.625,
-     "label": "place:whoosh",
-     "kind": "place",
-     "n_layers": 1,
-     "rules": [
-      "place"
-     ],
-     "peak_db": -4.3,
-     "vs_bed_db": 23.7,
-     "vs_bed_hz": 1259,
-     "vs_all_db": 22.4,
-     "first20_db": 20.8,
-     "first20_hz": 1259,
-     "read_db": 22.4,
-     "verdict": "clear",
-     "covered_by": "other effects"
-    },
-    {
-     "t": 36.374,
-     "label": "place:whoosh",
-     "kind": "place",
-     "n_layers": 1,
-     "rules": [
-      "place"
-     ],
-     "peak_db": -1.9,
-     "vs_bed_db": 26.5,
-     "vs_bed_hz": 1995,
-     "vs_all_db": 22.8,
-     "first20_db": 24.1,
-     "first20_hz": 1259,
-     "read_db": 24.1,
-     "verdict": "clear",
-     "covered_by": "other effects"
-    },
-    {
-     "t": 52.875,
-     "label": "place:chirp",
-     "kind": "place",
-     "n_layers": 1,
-     "rules": [
-      "place"
-     ],
-     "peak_db": -1.2,
-     "vs_bed_db": 23.6,
-     "vs_bed_hz": 10000,
-     "vs_all_db": 23.6,
-     "first20_db": 25.2,
-     "first20_hz": 6310,
-     "read_db": 25.2,
-     "verdict": "clear",
-     "covered_by": "other effects"
-    },
-    {
-     "t": 56.07,
-     "label": "place:pop",
-     "kind": "place",
-     "n_layers": 1,
-     "rules": [
-      "place"
-     ],
-     "peak_db": -1.9,
-     "vs_bed_db": 21.0,
-     "vs_bed_hz": 2512,
-     "vs_all_db": 20.5,
-     "first20_db": 26.4,
-     "first20_hz": 3162,
-     "read_db": 26.4,
-     "verdict": "clear",
-     "covered_by": "other effects"
-    },
-    {
-     "t": 52.192,
-     "label": "place:pop",
-     "kind": "place",
-     "n_layers": 1,
-     "rules": [
-      "place"
-     ],
-     "peak_db": 0.1,
-     "vs_bed_db": 19.8,
-     "vs_bed_hz": 1259,
-     "vs_all_db": 19.8,
-     "first20_db": 27.6,
-     "first20_hz": 631,
-     "read_db": 27.6,
-     "verdict": "clear",
-     "covered_by": "other effects"
-    },
-    {
-     "t": 16.551,
-     "label": "place:pop",
-     "kind": "place",
-     "n_layers": 1,
-     "rules": [
-      "place"
-     ],
-     "peak_db": 0.1,
-     "vs_bed_db": 25.1,
-     "vs_bed_hz": 631,
-     "vs_all_db": 25.1,
-     "first20_db": 27.8,
-     "first20_hz": 3162,
-     "read_db": 27.8,
-     "verdict": "clear",
-     "covered_by": "other effects"
-    },
-    {
-     "t": 30.071,
-     "label": "place:chirp",
-     "kind": "place",
-     "n_layers": 1,
-     "rules": [
-      "place"
-     ],
-     "peak_db": -2.8,
-     "vs_bed_db": 25.1,
-     "vs_bed_hz": 10000,
-     "vs_all_db": 25.1,
-     "first20_db": 28.8,
-     "first20_hz": 6310,
-     "read_db": 28.8,
-     "verdict": "clear",
-     "covered_by": "other effects"
-    },
-    {
-     "t": 51.175,
-     "label": "place:whoosh",
-     "kind": "place",
-     "n_layers": 1,
-     "rules": [
-      "place"
-     ],
-     "peak_db": 1.1,
-     "vs_bed_db": 26.0,
-     "vs_bed_hz": 1259,
-     "vs_all_db": 26.0,
-     "first20_db": 29.4,
+     "peak_db": -4.4,
+     "vs_bed_db": 35.1,
+     "vs_bed_hz": 12589,
+     "vs_all_db": 16.6,
+     "first20_db": 21.6,
      "first20_hz": 1585,
+     "read_db": 21.6,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 29.948,
+     "label": "place:whoosh",
+     "kind": "place",
+     "n_layers": 1,
+     "rules": [
+      "place"
+     ],
+     "peak_db": -4.7,
+     "vs_bed_db": 32.5,
+     "vs_bed_hz": 12589,
+     "vs_all_db": 20.7,
+     "first20_db": 23.2,
+     "first20_hz": 1259,
+     "read_db": 23.2,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 33.803,
+     "label": "place:munch",
+     "kind": "place",
+     "n_layers": 1,
+     "rules": [
+      "place"
+     ],
+     "peak_db": -0.4,
+     "vs_bed_db": 35.9,
+     "vs_bed_hz": 12589,
+     "vs_all_db": 17.7,
+     "first20_db": 23.4,
+     "first20_hz": 10000,
+     "read_db": 23.4,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 28.656,
+     "label": "place:whoosh",
+     "kind": "place",
+     "n_layers": 1,
+     "rules": [
+      "place"
+     ],
+     "peak_db": -4.4,
+     "vs_bed_db": 35.0,
+     "vs_bed_hz": 12589,
+     "vs_all_db": 24.3,
+     "first20_db": 23.1,
+     "first20_hz": 1259,
+     "read_db": 24.3,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 28.056,
+     "label": "place:whoosh",
+     "kind": "place",
+     "n_layers": 1,
+     "rules": [
+      "place"
+     ],
+     "peak_db": -2.4,
+     "vs_bed_db": 37.4,
+     "vs_bed_hz": 12589,
+     "vs_all_db": 27.3,
+     "first20_db": 26.1,
+     "first20_hz": 1259,
+     "read_db": 27.3,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 43.35,
+     "label": "place:pop",
+     "kind": "place",
+     "n_layers": 1,
+     "rules": [
+      "place"
+     ],
+     "peak_db": -2.4,
+     "vs_bed_db": 28.8,
+     "vs_bed_hz": 6310,
+     "vs_all_db": 27.7,
+     "first20_db": 29.4,
+     "first20_hz": 2512,
      "read_db": 29.4,
      "verdict": "clear",
      "covered_by": "other effects"
     },
     {
-     "t": 34.173,
-     "label": "place:boing",
-     "kind": "place",
-     "n_layers": 1,
-     "rules": [
-      "place"
-     ],
-     "peak_db": 0.1,
-     "vs_bed_db": 31.0,
-     "vs_bed_hz": 126,
-     "vs_all_db": 31.0,
-     "first20_db": 26.6,
-     "first20_hz": 100,
-     "read_db": 31.0,
-     "verdict": "clear",
-     "covered_by": "other effects"
-    },
-    {
-     "t": 5.816,
+     "t": 4.629,
      "label": "place:crunch",
      "kind": "place",
      "n_layers": 1,
      "rules": [
       "place"
      ],
-     "peak_db": 0.1,
-     "vs_bed_db": 27.3,
+     "peak_db": -0.4,
+     "vs_bed_db": 27.4,
      "vs_bed_hz": 10000,
-     "vs_all_db": 27.3,
-     "first20_db": 31.1,
+     "vs_all_db": 27.4,
+     "first20_db": 31.0,
      "first20_hz": 10000,
-     "read_db": 31.1,
+     "read_db": 31.0,
      "verdict": "clear",
      "covered_by": "other effects"
     },
     {
-     "t": 41.625,
+     "t": 9.011,
+     "label": "place:thud",
+     "kind": "place",
+     "n_layers": 1,
+     "rules": [
+      "place"
+     ],
+     "peak_db": 6.6,
+     "vs_bed_db": 33.1,
+     "vs_bed_hz": 7943,
+     "vs_all_db": 33.1,
+     "first20_db": 32.0,
+     "first20_hz": 200,
+     "read_db": 33.1,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 32.184,
      "label": "place:lowbat",
      "kind": "place",
      "n_layers": 2,
      "rules": [
       "place"
      ],
-     "peak_db": 1.2,
-     "vs_bed_db": 32.4,
+     "peak_db": 0.8,
+     "vs_bed_db": 34.0,
      "vs_bed_hz": 1259,
-     "vs_all_db": 32.7,
-     "first20_db": 32.1,
+     "vs_all_db": 33.3,
+     "first20_db": 31.7,
      "first20_hz": 1259,
-     "read_db": 32.7,
+     "read_db": 33.3,
      "verdict": "clear",
      "covered_by": "other effects"
     },
     {
-     "t": 2.813,
+     "t": 35.371,
+     "label": "place:wood",
+     "kind": "place",
+     "n_layers": 1,
+     "rules": [
+      "place"
+     ],
+     "peak_db": 1.3,
+     "vs_bed_db": 33.7,
+     "vs_bed_hz": 12589,
+     "vs_all_db": 33.7,
+     "first20_db": 32.2,
+     "first20_hz": 12589,
+     "read_db": 33.7,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 40.231,
      "label": "place:pop",
      "kind": "place",
-     "n_layers": 2,
-     "rules": [
-      "place"
-     ],
-     "peak_db": 0.1,
-     "vs_bed_db": 33.5,
-     "vs_bed_hz": 631,
-     "vs_all_db": 33.8,
-     "first20_db": 33.5,
-     "first20_hz": 631,
-     "read_db": 33.8,
-     "verdict": "clear",
-     "covered_by": "other effects"
-    },
-    {
-     "t": 9.121,
-     "label": "place:whoosh",
-     "kind": "place",
      "n_layers": 1,
      "rules": [
       "place"
      ],
-     "peak_db": -3.9,
-     "vs_bed_db": 34.8,
-     "vs_bed_hz": 7943,
-     "vs_all_db": 34.8,
-     "first20_db": 34.6,
-     "first20_hz": 12589,
-     "read_db": 34.8,
+     "peak_db": -0.4,
+     "vs_bed_db": 29.8,
+     "vs_bed_hz": 2512,
+     "vs_all_db": 29.8,
+     "first20_db": 33.7,
+     "first20_hz": 2512,
+     "read_db": 33.7,
      "verdict": "clear",
      "covered_by": "other effects"
     },
     {
-     "t": 29.196,
-     "label": "place:bonk",
-     "kind": "place",
-     "n_layers": 2,
-     "rules": [
-      "place"
-     ],
-     "peak_db": 3.7,
-     "vs_bed_db": 36.4,
-     "vs_bed_hz": 10000,
-     "vs_all_db": 36.4,
-     "first20_db": 33.1,
-     "first20_hz": 10000,
-     "read_db": 36.4,
-     "verdict": "clear",
-     "covered_by": "other effects"
-    },
-    {
-     "t": 6.216,
-     "label": "place:whoosh",
-     "kind": "place",
-     "n_layers": 1,
-     "rules": [
-      "place"
-     ],
-     "peak_db": -1.9,
-     "vs_bed_db": 37.3,
-     "vs_bed_hz": 12589,
-     "vs_all_db": 24.7,
-     "first20_db": 36.6,
-     "first20_hz": 12589,
-     "read_db": 36.6,
-     "verdict": "clear",
-     "covered_by": "other effects"
-    },
-    {
-     "t": 19.071,
-     "label": "place:munch",
-     "kind": "place",
-     "n_layers": 1,
-     "rules": [
-      "place"
-     ],
-     "peak_db": 0.1,
-     "vs_bed_db": 35.2,
-     "vs_bed_hz": 12589,
-     "vs_all_db": 35.2,
-     "first20_db": 37.9,
-     "first20_hz": 12589,
-     "read_db": 37.9,
-     "verdict": "clear",
-     "covered_by": "other effects"
-    },
-    {
-     "t": 2.005,
+     "t": 1.61,
      "label": "place:squeak",
      "kind": "place",
      "n_layers": 1,
      "rules": [
       "place"
      ],
-     "peak_db": -11.9,
-     "vs_bed_db": 38.2,
+     "peak_db": -12.4,
+     "vs_bed_db": 37.8,
      "vs_bed_hz": 7943,
-     "vs_all_db": 38.2,
-     "first20_db": 31.0,
+     "vs_all_db": 35.6,
+     "first20_db": 5.1,
      "first20_hz": 7943,
+     "read_db": 35.6,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 5.029,
+     "label": "place:whoosh",
+     "kind": "place",
+     "n_layers": 1,
+     "rules": [
+      "place"
+     ],
+     "peak_db": -2.4,
+     "vs_bed_db": 37.5,
+     "vs_bed_hz": 12589,
+     "vs_all_db": 25.7,
+     "first20_db": 37.5,
+     "first20_hz": 12589,
+     "read_db": 37.5,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 2.239,
+     "label": "place:pop",
+     "kind": "place",
+     "n_layers": 2,
+     "rules": [
+      "place"
+     ],
+     "peak_db": -0.4,
+     "vs_bed_db": 34.5,
+     "vs_bed_hz": 3162,
+     "vs_all_db": 32.2,
+     "first20_db": 38.2,
+     "first20_hz": 631,
      "read_db": 38.2,
      "verdict": "clear",
      "covered_by": "other effects"
     },
     {
-     "t": 28.271,
-     "label": "place:whoosh",
+     "t": 41.791,
+     "label": "place:chirp",
      "kind": "place",
      "n_layers": 1,
      "rules": [
       "place"
      ],
-     "peak_db": 1.1,
-     "vs_bed_db": 27.6,
-     "vs_bed_hz": 1995,
-     "vs_all_db": 27.6,
-     "first20_db": 39.7,
-     "first20_hz": 12589,
-     "read_db": 39.7,
+     "peak_db": -5.2,
+     "vs_bed_db": 42.4,
+     "vs_bed_hz": 10000,
+     "vs_all_db": 38.3,
+     "first20_db": 24.6,
+     "first20_hz": 5012,
+     "read_db": 38.3,
      "verdict": "clear",
      "covered_by": "other effects"
     },
     {
-     "t": 15.718,
+     "t": 12.363,
+     "label": "place:pop",
+     "kind": "place",
+     "n_layers": 1,
+     "rules": [
+      "place"
+     ],
+     "peak_db": -0.4,
+     "vs_bed_db": 34.3,
+     "vs_bed_hz": 631,
+     "vs_all_db": 34.3,
+     "first20_db": 39.8,
+     "first20_hz": 631,
+     "read_db": 39.8,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 39.486,
      "label": "place:whoosh",
      "kind": "place",
      "n_layers": 1,
      "rules": [
       "place"
      ],
-     "peak_db": 2.1,
+     "peak_db": 0.6,
+     "vs_bed_db": 40.2,
+     "vs_bed_hz": 12589,
+     "vs_all_db": 40.2,
+     "first20_db": 39.8,
+     "first20_hz": 12589,
+     "read_db": 40.2,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 21.442,
+     "label": "place:whoosh",
+     "kind": "place",
+     "n_layers": 1,
+     "rules": [
+      "place"
+     ],
+     "peak_db": 0.6,
      "vs_bed_db": 40.3,
      "vs_bed_hz": 12589,
      "vs_all_db": 40.3,
-     "first20_db": 40.1,
+     "first20_db": 40.7,
+     "first20_hz": 6310,
+     "read_db": 40.7,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 43.154,
+     "label": "place:munch",
+     "kind": "place",
+     "n_layers": 1,
+     "rules": [
+      "place"
+     ],
+     "peak_db": -0.4,
+     "vs_bed_db": 38.2,
+     "vs_bed_hz": 10000,
+     "vs_all_db": 35.0,
+     "first20_db": 40.7,
+     "first20_hz": 10000,
+     "read_db": 40.7,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 14.355,
+     "label": "place:munch",
+     "kind": "place",
+     "n_layers": 1,
+     "rules": [
+      "place"
+     ],
+     "peak_db": -0.4,
+     "vs_bed_db": 37.0,
+     "vs_bed_hz": 10000,
+     "vs_all_db": 37.0,
+     "first20_db": 40.8,
+     "first20_hz": 10000,
+     "read_db": 40.8,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 11.728,
+     "label": "place:whoosh",
+     "kind": "place",
+     "n_layers": 1,
+     "rules": [
+      "place"
+     ],
+     "peak_db": 1.6,
+     "vs_bed_db": 40.9,
+     "vs_bed_hz": 12589,
+     "vs_all_db": 40.9,
+     "first20_db": 40.6,
      "first20_hz": 12589,
-     "read_db": 40.3,
+     "read_db": 40.9,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 22.162,
+     "label": "place:bonk",
+     "kind": "place",
+     "n_layers": 2,
+     "rules": [
+      "place"
+     ],
+     "peak_db": 3.3,
+     "vs_bed_db": 39.3,
+     "vs_bed_hz": 6310,
+     "vs_all_db": 39.3,
+     "first20_db": 42.2,
+     "first20_hz": 6310,
+     "read_db": 42.2,
      "verdict": "clear",
      "covered_by": "other effects"
     },
@@ -976,85 +875,139 @@
      "rules": [
       "place"
      ],
-     "peak_db": -2.7,
-     "vs_bed_db": 43.0,
+     "peak_db": -3.2,
+     "vs_bed_db": 42.9,
      "vs_bed_hz": 10000,
-     "vs_all_db": 43.0,
+     "vs_all_db": 42.9,
      "first20_db": 40.4,
      "first20_hz": 6310,
-     "read_db": 43.0,
+     "read_db": 42.9,
      "verdict": "clear",
      "covered_by": "other effects"
     },
     {
-     "t": 11.721,
-     "label": "place:thud",
+     "t": 26.215,
+     "label": "place:boing",
      "kind": "place",
      "n_layers": 1,
      "rules": [
       "place"
      ],
-     "peak_db": 7.1,
-     "vs_bed_db": 41.9,
-     "vs_bed_hz": 200,
-     "vs_all_db": 41.9,
-     "first20_db": 43.5,
-     "first20_hz": 158,
-     "read_db": 43.5,
+     "peak_db": -0.4,
+     "vs_bed_db": 42.9,
+     "vs_bed_hz": 100,
+     "vs_all_db": 42.9,
+     "first20_db": 43.0,
+     "first20_hz": 100,
+     "read_db": 43.0,
      "verdict": "clear",
      "covered_by": "other effects"
     },
     {
-     "t": 7.721,
+     "t": 22.831,
+     "label": "place:chirp",
+     "kind": "place",
+     "n_layers": 1,
+     "rules": [
+      "place"
+     ],
+     "peak_db": -3.2,
+     "vs_bed_db": 44.1,
+     "vs_bed_hz": 10000,
+     "vs_all_db": 44.1,
+     "first20_db": 33.6,
+     "first20_hz": 6310,
+     "read_db": 44.1,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 27.671,
+     "label": "place:whir",
+     "kind": "place",
+     "n_layers": 1,
+     "rules": [
+      "place"
+     ],
+     "peak_db": -0.4,
+     "vs_bed_db": 44.2,
+     "vs_bed_hz": 7943,
+     "vs_all_db": 44.2,
+     "first20_db": 40.2,
+     "first20_hz": 7943,
+     "read_db": 44.2,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 40.691,
+     "label": "place:chirp",
+     "kind": "place",
+     "n_layers": 1,
+     "rules": [
+      "place"
+     ],
+     "peak_db": -1.6,
+     "vs_bed_db": 46.3,
+     "vs_bed_hz": 10000,
+     "vs_all_db": 46.3,
+     "first20_db": 42.8,
+     "first20_hz": 6310,
+     "read_db": 46.3,
+     "verdict": "clear",
+     "covered_by": "other effects"
+    },
+    {
+     "t": 6.139,
      "label": "place:squeak",
      "kind": "place",
      "n_layers": 1,
      "rules": [
       "place"
      ],
-     "peak_db": 0.1,
-     "vs_bed_db": 44.8,
+     "peak_db": -0.4,
+     "vs_bed_db": 48.9,
      "vs_bed_hz": 7943,
-     "vs_all_db": 44.8,
-     "first20_db": 43.8,
+     "vs_all_db": 48.9,
+     "first20_db": 44.6,
      "first20_hz": 7943,
-     "read_db": 44.8,
+     "read_db": 48.9,
      "verdict": "clear",
      "covered_by": "other effects"
     },
     {
-     "t": 24.871,
+     "t": 18.866,
      "label": "place:bonk",
      "kind": "place",
      "n_layers": 2,
      "rules": [
       "place"
      ],
-     "peak_db": 6.1,
-     "vs_bed_db": 40.6,
-     "vs_bed_hz": 10000,
-     "vs_all_db": 40.6,
-     "first20_db": 49.1,
+     "peak_db": 5.6,
+     "vs_bed_db": 46.1,
+     "vs_bed_hz": 6310,
+     "vs_all_db": 46.1,
+     "first20_db": 53.5,
      "first20_hz": 10000,
-     "read_db": 49.1,
+     "read_db": 53.5,
      "verdict": "clear",
      "covered_by": "other effects"
     },
     {
-     "t": 22.671,
+     "t": 17.077,
      "label": "place:ding",
      "kind": "place",
      "n_layers": 1,
      "rules": [
       "place"
      ],
-     "peak_db": -5.9,
-     "vs_bed_db": 48.8,
+     "peak_db": -6.4,
+     "vs_bed_db": 54.0,
      "vs_bed_hz": 10000,
-     "vs_all_db": 48.8,
-     "first20_db": 52.7,
+     "vs_all_db": 54.0,
+     "first20_db": 54.6,
      "first20_hz": 12589,
-     "read_db": 52.7,
+     "read_db": 54.6,
      "verdict": "clear",
      "covered_by": "other effects"
     }
@@ -1068,589 +1021,589 @@
      "rules": [
       "place"
      ],
-     "peak_db": -2.7,
-     "vs_bed_db": 43.0,
+     "peak_db": -3.2,
+     "vs_bed_db": 42.9,
      "vs_bed_hz": 10000,
-     "vs_all_db": 43.0,
+     "vs_all_db": 42.9,
      "first20_db": 40.4,
      "first20_hz": 6310,
-     "read_db": 43.0,
+     "read_db": 42.9,
      "verdict": "clear",
      "covered_by": "other effects"
     },
     {
-     "t": 2.005,
+     "t": 1.61,
      "label": "place:squeak",
      "kind": "place",
      "n_layers": 1,
      "rules": [
       "place"
      ],
-     "peak_db": -11.9,
-     "vs_bed_db": 38.2,
+     "peak_db": -12.4,
+     "vs_bed_db": 37.8,
      "vs_bed_hz": 7943,
-     "vs_all_db": 38.2,
-     "first20_db": 31.0,
+     "vs_all_db": 35.6,
+     "first20_db": 5.1,
      "first20_hz": 7943,
-     "read_db": 38.2,
+     "read_db": 35.6,
      "verdict": "clear",
      "covered_by": "other effects"
     },
     {
-     "t": 2.813,
+     "t": 2.239,
      "label": "place:pop",
      "kind": "place",
      "n_layers": 2,
      "rules": [
       "place"
      ],
-     "peak_db": 0.1,
-     "vs_bed_db": 33.5,
-     "vs_bed_hz": 631,
-     "vs_all_db": 33.8,
-     "first20_db": 33.5,
+     "peak_db": -0.4,
+     "vs_bed_db": 34.5,
+     "vs_bed_hz": 3162,
+     "vs_all_db": 32.2,
+     "first20_db": 38.2,
      "first20_hz": 631,
-     "read_db": 33.8,
+     "read_db": 38.2,
      "verdict": "clear",
      "covered_by": "other effects"
     },
     {
-     "t": 5.816,
+     "t": 4.629,
      "label": "place:crunch",
      "kind": "place",
      "n_layers": 1,
      "rules": [
       "place"
      ],
-     "peak_db": 0.1,
-     "vs_bed_db": 27.3,
+     "peak_db": -0.4,
+     "vs_bed_db": 27.4,
      "vs_bed_hz": 10000,
-     "vs_all_db": 27.3,
-     "first20_db": 31.1,
+     "vs_all_db": 27.4,
+     "first20_db": 31.0,
      "first20_hz": 10000,
-     "read_db": 31.1,
+     "read_db": 31.0,
      "verdict": "clear",
      "covered_by": "other effects"
     },
     {
-     "t": 6.216,
+     "t": 5.029,
      "label": "place:whoosh",
      "kind": "place",
      "n_layers": 1,
      "rules": [
       "place"
      ],
-     "peak_db": -1.9,
-     "vs_bed_db": 37.3,
+     "peak_db": -2.4,
+     "vs_bed_db": 37.5,
      "vs_bed_hz": 12589,
-     "vs_all_db": 24.7,
-     "first20_db": 36.6,
+     "vs_all_db": 25.7,
+     "first20_db": 37.5,
      "first20_hz": 12589,
-     "read_db": 36.6,
+     "read_db": 37.5,
      "verdict": "clear",
      "covered_by": "other effects"
     },
     {
-     "t": 7.721,
+     "t": 6.139,
      "label": "place:squeak",
      "kind": "place",
      "n_layers": 1,
      "rules": [
       "place"
      ],
-     "peak_db": 0.1,
-     "vs_bed_db": 44.8,
+     "peak_db": -0.4,
+     "vs_bed_db": 48.9,
      "vs_bed_hz": 7943,
-     "vs_all_db": 44.8,
-     "first20_db": 43.8,
+     "vs_all_db": 48.9,
+     "first20_db": 44.6,
      "first20_hz": 7943,
-     "read_db": 44.8,
+     "read_db": 48.9,
      "verdict": "clear",
      "covered_by": "other effects"
     },
     {
-     "t": 9.121,
+     "t": 6.975,
      "label": "place:whoosh",
      "kind": "place",
      "n_layers": 1,
      "rules": [
       "place"
      ],
-     "peak_db": -3.9,
-     "vs_bed_db": 34.8,
-     "vs_bed_hz": 7943,
-     "vs_all_db": 34.8,
-     "first20_db": 34.6,
-     "first20_hz": 12589,
-     "read_db": 34.8,
+     "peak_db": -4.4,
+     "vs_bed_db": 35.1,
+     "vs_bed_hz": 12589,
+     "vs_all_db": 16.6,
+     "first20_db": 21.6,
+     "first20_hz": 1585,
+     "read_db": 21.6,
      "verdict": "clear",
      "covered_by": "other effects"
     },
     {
-     "t": 11.721,
+     "t": 9.011,
      "label": "place:thud",
      "kind": "place",
      "n_layers": 1,
      "rules": [
       "place"
      ],
-     "peak_db": 7.1,
-     "vs_bed_db": 41.9,
-     "vs_bed_hz": 200,
-     "vs_all_db": 41.9,
-     "first20_db": 43.5,
-     "first20_hz": 158,
-     "read_db": 43.5,
+     "peak_db": 6.6,
+     "vs_bed_db": 33.1,
+     "vs_bed_hz": 7943,
+     "vs_all_db": 33.1,
+     "first20_db": 32.0,
+     "first20_hz": 200,
+     "read_db": 33.1,
      "verdict": "clear",
      "covered_by": "other effects"
     },
     {
-     "t": 15.718,
+     "t": 11.728,
      "label": "place:whoosh",
      "kind": "place",
      "n_layers": 1,
      "rules": [
       "place"
      ],
-     "peak_db": 2.1,
-     "vs_bed_db": 40.3,
+     "peak_db": 1.6,
+     "vs_bed_db": 40.9,
      "vs_bed_hz": 12589,
-     "vs_all_db": 40.3,
-     "first20_db": 40.1,
+     "vs_all_db": 40.9,
+     "first20_db": 40.6,
      "first20_hz": 12589,
-     "read_db": 40.3,
+     "read_db": 40.9,
      "verdict": "clear",
      "covered_by": "other effects"
     },
     {
-     "t": 16.551,
+     "t": 12.363,
      "label": "place:pop",
      "kind": "place",
      "n_layers": 1,
      "rules": [
       "place"
      ],
-     "peak_db": 0.1,
-     "vs_bed_db": 25.1,
+     "peak_db": -0.4,
+     "vs_bed_db": 34.3,
      "vs_bed_hz": 631,
-     "vs_all_db": 25.1,
-     "first20_db": 27.8,
-     "first20_hz": 3162,
-     "read_db": 27.8,
+     "vs_all_db": 34.3,
+     "first20_db": 39.8,
+     "first20_hz": 631,
+     "read_db": 39.8,
      "verdict": "clear",
      "covered_by": "other effects"
     },
     {
-     "t": 19.071,
+     "t": 14.355,
      "label": "place:munch",
      "kind": "place",
      "n_layers": 1,
      "rules": [
       "place"
      ],
-     "peak_db": 0.1,
-     "vs_bed_db": 35.2,
-     "vs_bed_hz": 12589,
-     "vs_all_db": 35.2,
-     "first20_db": 37.9,
-     "first20_hz": 12589,
-     "read_db": 37.9,
+     "peak_db": -0.4,
+     "vs_bed_db": 37.0,
+     "vs_bed_hz": 10000,
+     "vs_all_db": 37.0,
+     "first20_db": 40.8,
+     "first20_hz": 10000,
+     "read_db": 40.8,
      "verdict": "clear",
      "covered_by": "other effects"
     },
     {
-     "t": 22.671,
+     "t": 17.077,
      "label": "place:ding",
      "kind": "place",
      "n_layers": 1,
      "rules": [
       "place"
      ],
-     "peak_db": -5.9,
-     "vs_bed_db": 48.8,
+     "peak_db": -6.4,
+     "vs_bed_db": 54.0,
      "vs_bed_hz": 10000,
-     "vs_all_db": 48.8,
-     "first20_db": 52.7,
+     "vs_all_db": 54.0,
+     "first20_db": 54.6,
      "first20_hz": 12589,
-     "read_db": 52.7,
+     "read_db": 54.6,
      "verdict": "clear",
      "covered_by": "other effects"
     },
     {
-     "t": 24.871,
+     "t": 18.866,
      "label": "place:bonk",
      "kind": "place",
      "n_layers": 2,
      "rules": [
       "place"
      ],
-     "peak_db": 6.1,
-     "vs_bed_db": 40.6,
-     "vs_bed_hz": 10000,
-     "vs_all_db": 40.6,
-     "first20_db": 49.1,
+     "peak_db": 5.6,
+     "vs_bed_db": 46.1,
+     "vs_bed_hz": 6310,
+     "vs_all_db": 46.1,
+     "first20_db": 53.5,
      "first20_hz": 10000,
-     "read_db": 49.1,
+     "read_db": 53.5,
      "verdict": "clear",
      "covered_by": "other effects"
     },
     {
-     "t": 28.271,
+     "t": 21.442,
      "label": "place:whoosh",
      "kind": "place",
      "n_layers": 1,
      "rules": [
       "place"
      ],
-     "peak_db": 1.1,
-     "vs_bed_db": 27.6,
-     "vs_bed_hz": 1995,
-     "vs_all_db": 27.6,
-     "first20_db": 39.7,
-     "first20_hz": 12589,
-     "read_db": 39.7,
+     "peak_db": 0.6,
+     "vs_bed_db": 40.3,
+     "vs_bed_hz": 12589,
+     "vs_all_db": 40.3,
+     "first20_db": 40.7,
+     "first20_hz": 6310,
+     "read_db": 40.7,
      "verdict": "clear",
      "covered_by": "other effects"
     },
     {
-     "t": 29.196,
+     "t": 22.162,
      "label": "place:bonk",
      "kind": "place",
      "n_layers": 2,
      "rules": [
       "place"
      ],
-     "peak_db": 3.7,
-     "vs_bed_db": 36.4,
-     "vs_bed_hz": 10000,
-     "vs_all_db": 36.4,
-     "first20_db": 33.1,
-     "first20_hz": 10000,
-     "read_db": 36.4,
+     "peak_db": 3.3,
+     "vs_bed_db": 39.3,
+     "vs_bed_hz": 6310,
+     "vs_all_db": 39.3,
+     "first20_db": 42.2,
+     "first20_hz": 6310,
+     "read_db": 42.2,
      "verdict": "clear",
      "covered_by": "other effects"
     },
     {
-     "t": 30.071,
+     "t": 22.831,
      "label": "place:chirp",
      "kind": "place",
      "n_layers": 1,
      "rules": [
       "place"
      ],
-     "peak_db": -2.8,
-     "vs_bed_db": 25.1,
+     "peak_db": -3.2,
+     "vs_bed_db": 44.1,
      "vs_bed_hz": 10000,
-     "vs_all_db": 25.1,
-     "first20_db": 28.8,
+     "vs_all_db": 44.1,
+     "first20_db": 33.6,
      "first20_hz": 6310,
-     "read_db": 28.8,
+     "read_db": 44.1,
      "verdict": "clear",
      "covered_by": "other effects"
     },
     {
-     "t": 34.173,
+     "t": 26.215,
      "label": "place:boing",
      "kind": "place",
      "n_layers": 1,
      "rules": [
       "place"
      ],
-     "peak_db": 0.1,
-     "vs_bed_db": 31.0,
-     "vs_bed_hz": 126,
-     "vs_all_db": 31.0,
-     "first20_db": 26.6,
+     "peak_db": -0.4,
+     "vs_bed_db": 42.9,
+     "vs_bed_hz": 100,
+     "vs_all_db": 42.9,
+     "first20_db": 43.0,
      "first20_hz": 100,
-     "read_db": 31.0,
+     "read_db": 43.0,
      "verdict": "clear",
      "covered_by": "other effects"
     },
     {
-     "t": 35.989,
+     "t": 27.671,
      "label": "place:whir",
      "kind": "place",
      "n_layers": 1,
      "rules": [
       "place"
      ],
-     "peak_db": 0.1,
-     "vs_bed_db": 21.3,
+     "peak_db": -0.4,
+     "vs_bed_db": 44.2,
      "vs_bed_hz": 7943,
-     "vs_all_db": 21.3,
-     "first20_db": 20.4,
+     "vs_all_db": 44.2,
+     "first20_db": 40.2,
      "first20_hz": 7943,
-     "read_db": 21.3,
+     "read_db": 44.2,
      "verdict": "clear",
      "covered_by": "other effects"
     },
     {
-     "t": 36.374,
+     "t": 28.056,
      "label": "place:whoosh",
      "kind": "place",
      "n_layers": 1,
      "rules": [
       "place"
      ],
-     "peak_db": -1.9,
-     "vs_bed_db": 26.5,
-     "vs_bed_hz": 1995,
-     "vs_all_db": 22.8,
-     "first20_db": 24.1,
+     "peak_db": -2.4,
+     "vs_bed_db": 37.4,
+     "vs_bed_hz": 12589,
+     "vs_all_db": 27.3,
+     "first20_db": 26.1,
      "first20_hz": 1259,
-     "read_db": 24.1,
+     "read_db": 27.3,
      "verdict": "clear",
      "covered_by": "other effects"
     },
     {
-     "t": 36.974,
+     "t": 28.656,
      "label": "place:whoosh",
      "kind": "place",
      "n_layers": 1,
      "rules": [
       "place"
      ],
-     "peak_db": -3.9,
-     "vs_bed_db": 24.9,
-     "vs_bed_hz": 1995,
-     "vs_all_db": 21.5,
-     "first20_db": 20.5,
+     "peak_db": -4.4,
+     "vs_bed_db": 35.0,
+     "vs_bed_hz": 12589,
+     "vs_all_db": 24.3,
+     "first20_db": 23.1,
      "first20_hz": 1259,
-     "read_db": 21.5,
+     "read_db": 24.3,
      "verdict": "clear",
      "covered_by": "other effects"
     },
     {
-     "t": 38.175,
+     "t": 29.498,
      "label": "place:whoosh",
      "kind": "place",
      "n_layers": 1,
      "rules": [
       "place"
      ],
-     "peak_db": -4.3,
-     "vs_bed_db": 23.5,
-     "vs_bed_hz": 1995,
-     "vs_all_db": 18.2,
-     "first20_db": 17.3,
+     "peak_db": -4.7,
+     "vs_bed_db": 32.3,
+     "vs_bed_hz": 12589,
+     "vs_all_db": 19.3,
+     "first20_db": 21.0,
      "first20_hz": 1259,
-     "read_db": 18.2,
+     "read_db": 21.0,
      "verdict": "clear",
      "covered_by": "other effects"
     },
     {
-     "t": 38.625,
+     "t": 29.948,
      "label": "place:whoosh",
      "kind": "place",
      "n_layers": 1,
      "rules": [
       "place"
      ],
-     "peak_db": -4.3,
-     "vs_bed_db": 23.7,
-     "vs_bed_hz": 1259,
-     "vs_all_db": 22.4,
-     "first20_db": 20.8,
+     "peak_db": -4.7,
+     "vs_bed_db": 32.5,
+     "vs_bed_hz": 12589,
+     "vs_all_db": 20.7,
+     "first20_db": 23.2,
      "first20_hz": 1259,
-     "read_db": 22.4,
+     "read_db": 23.2,
      "verdict": "clear",
      "covered_by": "other effects"
     },
     {
-     "t": 39.075,
+     "t": 30.398,
      "label": "place:whoosh",
      "kind": "place",
      "n_layers": 1,
      "rules": [
       "place"
      ],
-     "peak_db": -4.3,
-     "vs_bed_db": 21.4,
-     "vs_bed_hz": 1259,
-     "vs_all_db": 19.7,
-     "first20_db": 20.7,
+     "peak_db": -4.7,
+     "vs_bed_db": 33.6,
+     "vs_bed_hz": 12589,
+     "vs_all_db": 19.4,
+     "first20_db": 20.6,
      "first20_hz": 1259,
-     "read_db": 20.7,
+     "read_db": 20.6,
      "verdict": "clear",
      "covered_by": "other effects"
     },
     {
-     "t": 39.525,
+     "t": 30.848,
      "label": "place:whoosh",
      "kind": "place",
      "n_layers": 1,
      "rules": [
       "place"
      ],
-     "peak_db": -4.3,
-     "vs_bed_db": 24.2,
-     "vs_bed_hz": 1995,
-     "vs_all_db": 9.8,
-     "first20_db": 11.9,
-     "first20_hz": 1259,
-     "read_db": 11.9,
+     "peak_db": -4.7,
+     "vs_bed_db": 31.9,
+     "vs_bed_hz": 12589,
+     "vs_all_db": 12.7,
+     "first20_db": 14.4,
+     "first20_hz": 1995,
+     "read_db": 14.4,
      "verdict": "clear",
      "covered_by": "other effects"
     },
     {
-     "t": 41.625,
+     "t": 32.184,
      "label": "place:lowbat",
      "kind": "place",
      "n_layers": 2,
      "rules": [
       "place"
      ],
-     "peak_db": 1.2,
-     "vs_bed_db": 32.4,
+     "peak_db": 0.8,
+     "vs_bed_db": 34.0,
      "vs_bed_hz": 1259,
-     "vs_all_db": 32.7,
-     "first20_db": 32.1,
+     "vs_all_db": 33.3,
+     "first20_db": 31.7,
      "first20_hz": 1259,
-     "read_db": 32.7,
+     "read_db": 33.3,
      "verdict": "clear",
      "covered_by": "other effects"
     },
     {
-     "t": 43.625,
+     "t": 33.803,
      "label": "place:munch",
      "kind": "place",
      "n_layers": 1,
      "rules": [
       "place"
      ],
-     "peak_db": 0.1,
-     "vs_bed_db": 19.1,
-     "vs_bed_hz": 10000,
-     "vs_all_db": 14.4,
-     "first20_db": 20.0,
+     "peak_db": -0.4,
+     "vs_bed_db": 35.9,
+     "vs_bed_hz": 12589,
+     "vs_all_db": 17.7,
+     "first20_db": 23.4,
      "first20_hz": 10000,
-     "read_db": 20.0,
+     "read_db": 23.4,
      "verdict": "clear",
      "covered_by": "other effects"
     },
     {
-     "t": 45.575,
+     "t": 35.371,
      "label": "place:wood",
      "kind": "place",
      "n_layers": 1,
      "rules": [
       "place"
      ],
-     "peak_db": 1.7,
-     "vs_bed_db": 12.8,
+     "peak_db": 1.3,
+     "vs_bed_db": 33.7,
      "vs_bed_hz": 12589,
-     "vs_all_db": 12.8,
-     "first20_db": 11.6,
+     "vs_all_db": 33.7,
+     "first20_db": 32.2,
      "first20_hz": 12589,
-     "read_db": 12.8,
+     "read_db": 33.7,
      "verdict": "clear",
      "covered_by": "other effects"
     },
     {
-     "t": 51.175,
+     "t": 39.486,
      "label": "place:whoosh",
      "kind": "place",
      "n_layers": 1,
      "rules": [
       "place"
      ],
-     "peak_db": 1.1,
-     "vs_bed_db": 26.0,
-     "vs_bed_hz": 1259,
-     "vs_all_db": 26.0,
-     "first20_db": 29.4,
-     "first20_hz": 1585,
-     "read_db": 29.4,
+     "peak_db": 0.6,
+     "vs_bed_db": 40.2,
+     "vs_bed_hz": 12589,
+     "vs_all_db": 40.2,
+     "first20_db": 39.8,
+     "first20_hz": 12589,
+     "read_db": 40.2,
      "verdict": "clear",
      "covered_by": "other effects"
     },
     {
-     "t": 52.192,
+     "t": 40.231,
      "label": "place:pop",
      "kind": "place",
      "n_layers": 1,
      "rules": [
       "place"
      ],
-     "peak_db": 0.1,
-     "vs_bed_db": 19.8,
-     "vs_bed_hz": 1259,
-     "vs_all_db": 19.8,
-     "first20_db": 27.6,
-     "first20_hz": 631,
-     "read_db": 27.6,
+     "peak_db": -0.4,
+     "vs_bed_db": 29.8,
+     "vs_bed_hz": 2512,
+     "vs_all_db": 29.8,
+     "first20_db": 33.7,
+     "first20_hz": 2512,
+     "read_db": 33.7,
      "verdict": "clear",
      "covered_by": "other effects"
     },
     {
-     "t": 52.875,
+     "t": 40.691,
      "label": "place:chirp",
      "kind": "place",
      "n_layers": 1,
      "rules": [
       "place"
      ],
-     "peak_db": -1.2,
-     "vs_bed_db": 23.6,
+     "peak_db": -1.6,
+     "vs_bed_db": 46.3,
      "vs_bed_hz": 10000,
-     "vs_all_db": 23.6,
-     "first20_db": 25.2,
+     "vs_all_db": 46.3,
+     "first20_db": 42.8,
      "first20_hz": 6310,
-     "read_db": 25.2,
+     "read_db": 46.3,
      "verdict": "clear",
      "covered_by": "other effects"
     },
     {
-     "t": 53.975,
+     "t": 41.791,
      "label": "place:chirp",
      "kind": "place",
      "n_layers": 1,
      "rules": [
       "place"
      ],
-     "peak_db": -4.8,
-     "vs_bed_db": 22.1,
+     "peak_db": -5.2,
+     "vs_bed_db": 42.4,
      "vs_bed_hz": 10000,
-     "vs_all_db": 22.0,
-     "first20_db": 16.9,
+     "vs_all_db": 38.3,
+     "first20_db": 24.6,
      "first20_hz": 5012,
-     "read_db": 22.0,
+     "read_db": 38.3,
      "verdict": "clear",
      "covered_by": "other effects"
     },
     {
-     "t": 55.566,
+     "t": 43.154,
      "label": "place:munch",
      "kind": "place",
      "n_layers": 1,
      "rules": [
       "place"
      ],
-     "peak_db": 0.1,
-     "vs_bed_db": 15.5,
+     "peak_db": -0.4,
+     "vs_bed_db": 38.2,
      "vs_bed_hz": 10000,
-     "vs_all_db": 15.5,
-     "first20_db": 17.8,
+     "vs_all_db": 35.0,
+     "first20_db": 40.7,
      "first20_hz": 10000,
-     "read_db": 17.8,
+     "read_db": 40.7,
      "verdict": "clear",
      "covered_by": "other effects"
     },
     {
-     "t": 56.07,
+     "t": 43.35,
      "label": "place:pop",
      "kind": "place",
      "n_layers": 1,
      "rules": [
       "place"
      ],
-     "peak_db": -1.9,
-     "vs_bed_db": 21.0,
-     "vs_bed_hz": 2512,
-     "vs_all_db": 20.5,
-     "first20_db": 26.4,
-     "first20_hz": 3162,
-     "read_db": 26.4,
+     "peak_db": -2.4,
+     "vs_bed_db": 28.8,
+     "vs_bed_hz": 6310,
+     "vs_all_db": 27.7,
+     "first20_db": 29.4,
+     "first20_hz": 2512,
+     "read_db": 29.4,
      "verdict": "clear",
      "covered_by": "other effects"
     }
@@ -1658,214 +1611,358 @@
   },
   "harshness": {
    "status": "warn",
-   "music_max_db": -20.7,
-   "summary": "11 event(s) more than 6 dB over the music's loudest 2-6 kHz peak (-20.7 dBFS): 24.87 place:bonk, 15.72 place:whoosh, 29.20 place:bonk, 28.27 place:whoosh, 51.17 place:whoosh, 2.81 place:pop; note: 6 bright event(s) (centroid > 6.5 kHz, above launch-film effects)",
+   "music_max_db": -36.6,
+   "summary": "27 event(s) more than 6 dB over the music's loudest 2-6 kHz peak (-36.6 dBFS): 18.87 place:bonk, 11.73 place:whoosh, 22.16 place:bonk, 21.44 place:whoosh, 39.49 place:whoosh, 2.24 place:pop; note: 6 bright event(s) (centroid > 6.5 kHz, above launch-film effects)",
    "items": [
     {
-     "t": 24.871,
+     "t": 18.866,
      "label": "place:bonk",
      "rules": [
       "place"
      ],
-     "pres_db": -3.7,
+     "pres_db": -4.2,
      "pres_minus_low_db": 4.1,
      "centroid_hz": 3091,
-     "music_pres_db": -40.5,
-     "over_music_max_db": 17.0,
+     "music_pres_db": -45.5,
+     "over_music_max_db": 32.5,
      "issues": [
-      "2-6 kHz peak -3.7 dBFS, +17.0 dB over the music's loudest"
+      "2-6 kHz peak -4.2 dBFS, +32.5 dB over the music's loudest"
      ],
      "bright": false
     },
     {
-     "t": 15.718,
+     "t": 11.728,
      "label": "place:whoosh",
      "rules": [
       "place"
      ],
-     "pres_db": -9.4,
+     "pres_db": -9.9,
      "pres_minus_low_db": 26.7,
      "centroid_hz": 2003,
-     "music_pres_db": -36.1,
-     "over_music_max_db": 11.3,
+     "music_pres_db": -46.7,
+     "over_music_max_db": 26.8,
      "issues": [
-      "2-6 kHz peak -9.4 dBFS, +11.3 dB over the music's loudest"
+      "2-6 kHz peak -9.9 dBFS, +26.8 dB over the music's loudest"
      ],
      "bright": false
     },
     {
-     "t": 29.196,
+     "t": 22.162,
      "label": "place:bonk",
      "rules": [
       "place"
      ],
-     "pres_db": -10.3,
+     "pres_db": -10.8,
      "pres_minus_low_db": 1.5,
      "centroid_hz": 928,
-     "music_pres_db": -39.4,
-     "over_music_max_db": 10.4,
+     "music_pres_db": -45.5,
+     "over_music_max_db": 25.9,
      "issues": [
-      "2-6 kHz peak -10.3 dBFS, +10.4 dB over the music's loudest"
+      "2-6 kHz peak -10.8 dBFS, +25.9 dB over the music's loudest"
      ],
      "bright": false
     },
     {
-     "t": 28.271,
+     "t": 21.442,
      "label": "place:whoosh",
      "rules": [
       "place"
      ],
-     "pres_db": -10.4,
+     "pres_db": -10.9,
      "pres_minus_low_db": 26.7,
      "centroid_hz": 2003,
-     "music_pres_db": -40.0,
-     "over_music_max_db": 10.3,
+     "music_pres_db": -45.6,
+     "over_music_max_db": 25.8,
      "issues": [
-      "2-6 kHz peak -10.4 dBFS, +10.3 dB over the music's loudest"
+      "2-6 kHz peak -10.9 dBFS, +25.8 dB over the music's loudest"
      ],
      "bright": false
     },
     {
-     "t": 51.175,
+     "t": 39.486,
      "label": "place:whoosh",
      "rules": [
       "place"
      ],
-     "pres_db": -10.4,
+     "pres_db": -10.9,
      "pres_minus_low_db": 26.7,
      "centroid_hz": 2003,
-     "music_pres_db": -34.2,
-     "over_music_max_db": 10.3,
+     "music_pres_db": -45.0,
+     "over_music_max_db": 25.8,
      "issues": [
-      "2-6 kHz peak -10.4 dBFS, +10.3 dB over the music's loudest"
+      "2-6 kHz peak -10.9 dBFS, +25.8 dB over the music's loudest"
      ],
      "bright": false
     },
     {
-     "t": 2.813,
+     "t": 2.239,
      "label": "place:pop",
      "rules": [
       "place"
      ],
-     "pres_db": -11.3,
+     "pres_db": -11.8,
      "pres_minus_low_db": 0.5,
      "centroid_hz": 852,
-     "music_pres_db": -51.7,
-     "over_music_max_db": 9.4,
+     "music_pres_db": -46.7,
+     "over_music_max_db": 24.9,
      "issues": [
-      "2-6 kHz peak -11.3 dBFS, +9.4 dB over the music's loudest"
+      "2-6 kHz peak -11.8 dBFS, +24.9 dB over the music's loudest"
      ],
      "bright": false
     },
     {
-     "t": 16.551,
+     "t": 12.363,
      "label": "place:pop",
      "rules": [
       "place"
      ],
-     "pres_db": -11.3,
+     "pres_db": -11.8,
      "pres_minus_low_db": 0.5,
      "centroid_hz": 851,
-     "music_pres_db": -39.1,
-     "over_music_max_db": 9.4,
+     "music_pres_db": -46.9,
+     "over_music_max_db": 24.9,
      "issues": [
-      "2-6 kHz peak -11.3 dBFS, +9.4 dB over the music's loudest"
+      "2-6 kHz peak -11.8 dBFS, +24.9 dB over the music's loudest"
      ],
      "bright": false
     },
     {
-     "t": 52.192,
+     "t": 40.231,
      "label": "place:pop",
      "rules": [
       "place"
      ],
-     "pres_db": -11.3,
+     "pres_db": -11.8,
      "pres_minus_low_db": 0.5,
      "centroid_hz": 851,
-     "music_pres_db": -36.7,
-     "over_music_max_db": 9.4,
+     "music_pres_db": -48.3,
+     "over_music_max_db": 24.9,
      "issues": [
-      "2-6 kHz peak -11.3 dBFS, +9.4 dB over the music's loudest"
+      "2-6 kHz peak -11.8 dBFS, +24.9 dB over the music's loudest"
      ],
      "bright": false
     },
     {
-     "t": 56.07,
+     "t": 43.35,
      "label": "place:pop",
      "rules": [
       "place"
      ],
-     "pres_db": -13.3,
+     "pres_db": -13.8,
      "pres_minus_low_db": 0.5,
      "centroid_hz": 851,
-     "music_pres_db": -34.1,
-     "over_music_max_db": 7.4,
+     "music_pres_db": -71.3,
+     "over_music_max_db": 22.9,
      "issues": [
-      "2-6 kHz peak -13.3 dBFS, +7.4 dB over the music's loudest"
+      "2-6 kHz peak -13.8 dBFS, +22.9 dB over the music's loudest"
      ],
      "bright": false
     },
     {
-     "t": 6.216,
+     "t": 5.029,
      "label": "place:whoosh",
      "rules": [
       "place"
      ],
-     "pres_db": -13.4,
+     "pres_db": -13.9,
      "pres_minus_low_db": 26.7,
      "centroid_hz": 2003,
-     "music_pres_db": -50.6,
-     "over_music_max_db": 7.3,
+     "music_pres_db": -49.3,
+     "over_music_max_db": 22.8,
      "issues": [
-      "2-6 kHz peak -13.4 dBFS, +7.3 dB over the music's loudest"
+      "2-6 kHz peak -13.9 dBFS, +22.8 dB over the music's loudest"
      ],
      "bright": false
     },
     {
-     "t": 36.374,
+     "t": 28.056,
      "label": "place:whoosh",
      "rules": [
       "place"
      ],
-     "pres_db": -13.4,
+     "pres_db": -13.9,
      "pres_minus_low_db": 26.7,
      "centroid_hz": 2003,
-     "music_pres_db": -34.4,
-     "over_music_max_db": 7.3,
+     "music_pres_db": -61.6,
+     "over_music_max_db": 22.8,
      "issues": [
-      "2-6 kHz peak -13.4 dBFS, +7.3 dB over the music's loudest"
+      "2-6 kHz peak -13.9 dBFS, +22.8 dB over the music's loudest"
+     ],
+     "bright": false
+    },
+    {
+     "t": 6.975,
+     "label": "place:whoosh",
+     "rules": [
+      "place"
+     ],
+     "pres_db": -15.9,
+     "pres_minus_low_db": 26.7,
+     "centroid_hz": 2003,
+     "music_pres_db": -46.5,
+     "over_music_max_db": 20.8,
+     "issues": [
+      "2-6 kHz peak -15.9 dBFS, +20.8 dB over the music's loudest"
+     ],
+     "bright": false
+    },
+    {
+     "t": 28.656,
+     "label": "place:whoosh",
+     "rules": [
+      "place"
+     ],
+     "pres_db": -15.9,
+     "pres_minus_low_db": 26.7,
+     "centroid_hz": 2003,
+     "music_pres_db": -46.7,
+     "over_music_max_db": 20.8,
+     "issues": [
+      "2-6 kHz peak -15.9 dBFS, +20.8 dB over the music's loudest"
+     ],
+     "bright": false
+    },
+    {
+     "t": 17.077,
+     "label": "place:ding",
+     "rules": [
+      "place"
+     ],
+     "pres_db": -17.9,
+     "pres_minus_low_db": 33.3,
+     "centroid_hz": 7493,
+     "music_pres_db": -44.9,
+     "over_music_max_db": 18.8,
+     "issues": [
+      "2-6 kHz peak -17.9 dBFS, +18.8 dB over the music's loudest"
+     ],
+     "bright": true
+    },
+    {
+     "t": 26.215,
+     "label": "place:boing",
+     "rules": [
+      "place"
+     ],
+     "pres_db": -18.0,
+     "pres_minus_low_db": -11.7,
+     "centroid_hz": 328,
+     "music_pres_db": -45.7,
+     "over_music_max_db": 18.7,
+     "issues": [
+      "2-6 kHz peak -18.0 dBFS, +18.7 dB over the music's loudest"
+     ],
+     "bright": false
+    },
+    {
+     "t": 29.498,
+     "label": "place:whoosh",
+     "rules": [
+      "place"
+     ],
+     "pres_db": -18.1,
+     "pres_minus_low_db": 26.7,
+     "centroid_hz": 2003,
+     "music_pres_db": -46.1,
+     "over_music_max_db": 18.5,
+     "issues": [
+      "2-6 kHz peak -18.1 dBFS, +18.5 dB over the music's loudest"
+     ],
+     "bright": false
+    },
+    {
+     "t": 29.948,
+     "label": "place:whoosh",
+     "rules": [
+      "place"
+     ],
+     "pres_db": -18.1,
+     "pres_minus_low_db": 26.7,
+     "centroid_hz": 2004,
+     "music_pres_db": -46.0,
+     "over_music_max_db": 18.5,
+     "issues": [
+      "2-6 kHz peak -18.1 dBFS, +18.5 dB over the music's loudest"
+     ],
+     "bright": false
+    },
+    {
+     "t": 30.398,
+     "label": "place:whoosh",
+     "rules": [
+      "place"
+     ],
+     "pres_db": -18.1,
+     "pres_minus_low_db": 26.7,
+     "centroid_hz": 2003,
+     "music_pres_db": -53.2,
+     "over_music_max_db": 18.5,
+     "issues": [
+      "2-6 kHz peak -18.1 dBFS, +18.5 dB over the music's loudest"
+     ],
+     "bright": false
+    },
+    {
+     "t": 30.848,
+     "label": "place:whoosh",
+     "rules": [
+      "place"
+     ],
+     "pres_db": -18.1,
+     "pres_minus_low_db": 26.7,
+     "centroid_hz": 2004,
+     "music_pres_db": -46.7,
+     "over_music_max_db": 18.5,
+     "issues": [
+      "2-6 kHz peak -18.1 dBFS, +18.5 dB over the music's loudest"
+     ],
+     "bright": false
+    },
+    {
+     "t": 9.011,
+     "label": "place:thud",
+     "rules": [
+      "place"
+     ],
+     "pres_db": -19.8,
+     "pres_minus_low_db": -22.7,
+     "centroid_hz": 271,
+     "music_pres_db": -50.4,
+     "over_music_max_db": 16.9,
+     "issues": [
+      "2-6 kHz peak -19.8 dBFS, +16.9 dB over the music's loudest"
      ],
      "bright": false
     }
    ],
    "bright": [
     {
-     "t": 22.671,
+     "t": 17.077,
      "label": "place:ding",
      "centroid_hz": 7493
     },
     {
-     "t": 19.071,
+     "t": 14.355,
      "label": "place:munch",
      "centroid_hz": 9176
     },
     {
-     "t": 43.625,
+     "t": 33.803,
      "label": "place:munch",
      "centroid_hz": 9176
     },
     {
-     "t": 55.566,
+     "t": 43.154,
      "label": "place:munch",
      "centroid_hz": 9176
     },
     {
-     "t": 7.721,
+     "t": 6.139,
      "label": "place:squeak",
      "centroid_hz": 7159
     },
     {
-     "t": 2.005,
+     "t": 1.61,
      "label": "place:squeak",
      "centroid_hz": 7159
     }
@@ -1888,7 +1985,7 @@
      "issue": "peak +726 ms (lands late)"
     },
     {
-     "t_cue": 2.005,
+     "t_cue": 1.61,
      "label": "place:squeak",
      "kind": "place",
      "test": "impact",
@@ -1900,7 +1997,7 @@
      "issue": "peak +780 ms (lands late)"
     },
     {
-     "t_cue": 5.816,
+     "t_cue": 4.629,
      "label": "place:crunch",
      "kind": "place",
      "test": "impact",
@@ -1912,7 +2009,7 @@
      "issue": "peak +393 ms (lands late)"
     },
     {
-     "t_cue": 7.721,
+     "t_cue": 6.139,
      "label": "place:squeak",
      "kind": "place",
      "test": "impact",
@@ -1924,7 +2021,7 @@
      "issue": "peak +780 ms (lands late)"
     },
     {
-     "t_cue": 19.071,
+     "t_cue": 14.355,
      "label": "place:munch",
      "kind": "place",
      "test": "impact",
@@ -1936,7 +2033,7 @@
      "issue": "peak +1069 ms (lands late)"
     },
     {
-     "t_cue": 30.071,
+     "t_cue": 22.831,
      "label": "place:chirp",
      "kind": "place",
      "test": "impact",
@@ -1948,31 +2045,31 @@
      "issue": "peak +591 ms (lands late)"
     },
     {
-     "t_cue": 41.625,
+     "t_cue": 32.184,
      "label": "place:lowbat",
      "kind": "place",
      "test": "impact",
      "align": "attack",
-     "attack_ms": 50,
+     "attack_ms": 51,
      "peak_ms": 532,
-     "apex_ms": 435,
+     "apex_ms": 436,
      "long": false,
      "issue": "peak +532 ms (lands late)"
     },
     {
-     "t_cue": 43.625,
+     "t_cue": 33.803,
      "label": "place:munch",
      "kind": "place",
      "test": "impact",
      "align": "attack",
      "attack_ms": 0,
-     "peak_ms": 1069,
+     "peak_ms": 1070,
      "apex_ms": 1057,
      "long": false,
-     "issue": "peak +1069 ms (lands late)"
+     "issue": "peak +1070 ms (lands late)"
     },
     {
-     "t_cue": 45.575,
+     "t_cue": 35.371,
      "label": "place:wood",
      "kind": "place",
      "test": "impact",
@@ -1984,31 +2081,31 @@
      "issue": "peak +579 ms (lands late)"
     },
     {
-     "t_cue": 52.875,
+     "t_cue": 40.691,
      "label": "place:chirp",
      "kind": "place",
      "test": "impact",
      "align": "attack",
      "attack_ms": 0,
-     "peak_ms": 727,
+     "peak_ms": 726,
      "apex_ms": 586,
      "long": false,
-     "issue": "peak +727 ms (lands late)"
+     "issue": "peak +726 ms (lands late)"
     },
     {
-     "t_cue": 53.975,
+     "t_cue": 41.791,
      "label": "place:chirp",
      "kind": "place",
      "test": "impact",
      "align": "attack",
      "attack_ms": 0,
-     "peak_ms": 591,
+     "peak_ms": 592,
      "apex_ms": 586,
      "long": false,
-     "issue": "peak +591 ms (lands late)"
+     "issue": "peak +592 ms (lands late)"
     },
     {
-     "t_cue": 55.566,
+     "t_cue": 43.154,
      "label": "place:munch",
      "kind": "place",
      "test": "impact",
@@ -2021,24 +2118,26 @@
     }
    ],
    "deliberate": [],
-   "summary": "32 events checked, 12 off their cue: 0.35 place:chirp peak +726 ms (lands late), 2.00 place:squeak peak +780 ms (lands late), 5.82 place:crunch peak +393 ms (lands late), 7.72 place:squeak peak +780 ms (lands late), 19.07 place:munch peak +1069 ms (lands late); 0 more sit off the cue by exactly a rule offset or carry a qa_ok note (check those on the frames)"
+   "summary": "32 events checked, 12 off their cue: 0.35 place:chirp peak +726 ms (lands late), 1.61 place:squeak peak +780 ms (lands late), 4.63 place:crunch peak +393 ms (lands late), 6.14 place:squeak peak +780 ms (lands late), 14.36 place:munch peak +1069 ms (lands late); 0 more sit off the cue by exactly a rule offset or carry a qa_ok note (check those on the frames)"
   },
   "density": {
    "status": "ok",
    "events_per_s": [
     1,
+    1,
+    1,
     0,
+    1,
+    1,
     2,
     0,
     0,
     1,
+    0,
     1,
     1,
     0,
     1,
-    0,
-    1,
-    0,
     0,
     0,
     1,
@@ -2046,34 +2145,20 @@
     0,
     0,
     1,
-    0,
-    0,
-    1,
-    0,
-    1,
-    0,
-    0,
-    0,
-    1,
-    1,
-    1,
+    2,
     0,
     0,
     0,
     1,
     1,
     2,
-    0,
     2,
     2,
     0,
     1,
-    0,
     1,
     0,
     1,
-    0,
-    0,
     0,
     0,
     0,
@@ -2081,29 +2166,29 @@
     2,
     1,
     0,
-    1,
-    1,
+    2,
+    0,
     0
    ],
    "busiest_s": [
     [
-     2,
+     6,
      2
     ],
     [
-     36,
+     22,
      2
     ],
     [
-     38,
+     28,
      2
     ],
     [
-     39,
+     29,
      2
     ],
     [
-     52,
+     30,
      2
     ]
    ],
@@ -2143,13 +2228,13 @@
    ],
    "rules": [],
    "machine_gun": [],
-   "summary": "33 effect events in 58 s (5.7 per 10 s); busiest seconds 2s:2, 36s:2, 38s:2, 39s:2, 52s:2; 0 machine-gun rule(s)"
+   "summary": "33 effect events in 45 s (7.3 per 10 s); busiest seconds 6s:2, 22s:2, 28s:2, 29s:2, 30s:2; 0 machine-gun rule(s)"
   }
  },
  "inputs": {
   "design": "audio/sounddesign.json",
   "report": "out/qa/mix_report.json",
-  "trace": "out/qa/adds.json",
+  "trace": "out/qa/trace.json",
   "stems": "out/audio/stems",
   "master": "out/audio/soundtrack.wav",
   "only": null

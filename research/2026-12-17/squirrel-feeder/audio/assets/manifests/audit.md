@@ -1,9 +1,10 @@
 # Licence and file audit
 
-77 manifest entries, 58 in scope: 20 ok, 38 with warnings, 0 blocked. Licences in scope: cc0 58.
+78 manifest entries, 59 in scope: 20 ok, 38 with warnings, 1 blocked. Licences in scope: cc0 59. Fix every blocker before publishing (see the table).
 
 | id | in film | severity | licence | verified | credit | file | issues |
 |---|---|---|---|---|---|---|---|
+| fs-650939 | yes | blocker | cc0 | NO | n/a | mp3 44k 2ch 51.252s | no licence record in audit.json: read the licence on the item page and record "licence_seen"; MP3 at 185 kbps: look for a lossless or higher-rate source |
 | fs-166710 | yes | warning | cc0 | yes | n/a | mp3 44k 2ch 15.02s | MP3 at 176 kbps: look for a lossless or higher-rate source |
 | fs-173938 | yes | warning | cc0 | yes | n/a | mp3 48k 1ch 56.376s | MP3 at 119 kbps: look for a lossless or higher-rate source |
 | fs-189470 | yes | warning | cc0 | yes | n/a | mp3 44k 2ch 24.033s | MP3 at 184 kbps: look for a lossless or higher-rate source |

@@ -1,31 +1,31 @@
 1
-00:00:00,050 --> 00:00:05,871
+00:00:00,050 --> 00:00:05,389
 You hang a bird feeder in your yard, so a squirrel immediately climbs the pole and eats all the seeds.
 
 2
-00:00:07,671 --> 00:00:12,544
+00:00:06,089 --> 00:00:10,534
 So you grease the pole with cooking oil, which sends the squirrel sliding right back to the grass.
 
 3
-00:00:15,071 --> 00:00:20,299
+00:00:11,234 --> 00:00:16,177
 But the squirrel just jumps from a nearby tree branch, since squirrels can leap ten times their body length.
 
 4
-00:00:22,471 --> 00:00:27,811
+00:00:16,877 --> 00:00:21,931
 To stop this, you slide a giant metal dome under the feeder so anything climbing up hits a wall.
 
 5
-00:00:29,871 --> 00:00:36,075
+00:00:22,631 --> 00:00:28,498
 However, the dome turns out to be a great landing pad, so you buy a motorized perch that spins under heavy weight.
 
 6
-00:00:37,875 --> 00:00:43,350
+00:00:29,198 --> 00:00:34,371
 It sends the squirrel flying at first, but he just grips tighter and waits until the motor battery dies.
 
 7
-00:00:45,275 --> 00:00:50,377
+00:00:35,071 --> 00:00:39,791
 So you give up, buy a second cheaper feeder, and put it ten feet away just for him.
 
 8
-00:00:52,675 --> 00:00:54,966
+00:00:40,491 --> 00:00:42,654
 And now the birds eat his seeds instead.
