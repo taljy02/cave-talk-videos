@@ -122,3 +122,9 @@
 {"event": "step", "kind": "daily", "name": "report", "status": "ok", "note": "", "at": "2026-12-16T10:55:57+00:00"}
 {"event": "step", "kind": "daily", "name": "saved", "status": "ok", "note": "", "at": "2026-12-16T10:56:00+00:00"}
 {"event": "finish", "kind": "daily", "status": "no_script", "note": "Payday Critters rejected 75/100 (concept 28/35; gate needs 4 approaches)", "at": "2026-12-16T10:56:00+00:00"}
+{"event": "preflight", "kind": "daily", "status": "ok", "checks": {"research_writable": "ok", "youtube_search": "ok (25 results)", "git_remote": "ok"}, "at": "2026-12-18T10:47:46+00:00"}
+{"event": "start", "kind": "daily", "attempt": 1, "at": "2026-12-18T10:47:46+00:00"}
+{"event": "step", "kind": "daily", "name": "research", "status": "ok", "note": "", "at": "2026-12-18T10:48:37+00:00"}
+{"event": "step", "kind": "daily", "name": "market", "status": "ok", "note": "", "at": "2026-12-18T10:48:37+00:00"}
+{"event": "step", "kind": "daily", "name": "concepts", "status": "ok", "note": "", "at": "2026-12-18T10:48:37+00:00"}
+{"event": "step", "kind": "daily", "name": "report", "status": "ok", "note": "", "at": "2026-12-18T10:48:46+00:00"}
