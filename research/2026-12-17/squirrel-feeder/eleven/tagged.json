@@ -1,0 +1,10 @@
+{"voice": "TX3LPaxmHKxFdv7VOQHJ", "voice_name": "Liam", "model": "eleven_v3",
+ "settings": {"stability": 0.5, "similarity_boost": 0.75, "style": 0.6, "use_speaker_boost": true, "speed": 1.08},
+ "lines": {
+ "b1": "[excited] You hang a bird feeder in your yard, so a squirrel climbs the pole in SECONDS... [amused] and cleans out the tray before breakfast.",
+ "b2": "So you coat the pole in cooking oil, which cuts friction and sends him [excited] zipping straight back to the grass.",
+ "b3": "[disbelieving] But squirrels can leap up to TEN times their body length, so he launches right off a nearby branch and lands on the roof.",
+ "b4": "To stop this, you slide a wide metal baffle dome below the feeder to block anything climbing up. [sarcastic] However, the dome only stops climbers from BELOW. [amused] He drops straight onto the top of it like a balcony... and reaches over anyway.",
+ "b5": "[energetic] So you install a motorized perch that spins fast whenever something heavy steps on. It flings him sideways at first, but he locks his claws in, rides out the spin... [deadpan] and waits until the cheap battery drains.",
+ "b6": "[frustrated] So you give up, stake a second feeder ten feet away just for him... [pause] [deadpan] and watch him ignore it while the birds eat HIS seeds instead."
+ }}

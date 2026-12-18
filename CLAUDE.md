@@ -77,4 +77,5 @@ The video work itself follows `.claude/skills/yt-studio/SKILL.md`, North star fi
 
 15. **ElevenLabs** (key added 2026-12-18): network secret for `api.elevenlabs.io`, header `xi-api-key`. Send `xi-api-key: proxy-injected` and the proxy inserts the real key.
     - Tested: text to speech works (`POST /v1/text-to-speech/<voice_id>`, model `eleven_multilingual_v2`).
+    - Voice and delivery settings: `research/reference/elevenlabs_voice.md` (Liam, Eleven v3).
     - Plan is **free**: 10,000 characters a month. The free plan has no commercial licence and requires crediting ElevenLabs. So don't use it in a published video, which may be monetized, unless the owner upgrades or says so. Tests and previews are fine.
