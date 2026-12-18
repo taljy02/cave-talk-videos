@@ -74,3 +74,7 @@ The video work itself follows `.claude/skills/yt-studio/SKILL.md`, North star fi
     - Use the **VoxCPM2** engine only (Apache-2.0). Never use the default OmniVoice model: its weights are CC-BY-NC (non-commercial).
     - Narrator: `POST /generate` with `engine=voxcpm2`, `language=en`, `seed=7`, `instruct="A warm, deep, middle-aged American male documentary narrator, calm and confident, slight smile in the voice"`.
     - Speed on CPU: about 4.7 s of compute per second of audio. The first run downloads the weights from Hugging Face (hosts allowed 2026-12-14).
+
+15. **ElevenLabs** (key added 2026-12-18): network secret for `api.elevenlabs.io`, header `xi-api-key`. Send `xi-api-key: proxy-injected` and the proxy inserts the real key.
+    - Tested: text to speech works (`POST /v1/text-to-speech/<voice_id>`, model `eleven_multilingual_v2`).
+    - Plan is **free**: 10,000 characters a month. The free plan has no commercial licence and requires crediting ElevenLabs. So don't use it in a published video, which may be monetized, unless the owner upgrades or says so. Tests and previews are fine.
