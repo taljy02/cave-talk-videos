@@ -1,23 +1,23 @@
 1
-00:00:00,120 --> 00:00:05,838
+00:00:00,120 --> 00:00:05,280
 You hang a bird feeder in your yard, so a squirrel climbs the pole in seconds and cleans out the tray before breakfast.
 
 2
-00:00:06,098 --> 00:00:11,112
+00:00:05,540 --> 00:00:09,899
 So you coat the pole in cooking oil, which cuts friction and sends him zipping straight back to the grass.
 
 3
-00:00:11,372 --> 00:00:17,109
+00:00:10,159 --> 00:00:15,502
 But squirrels can leap up to ten times their body length, so he launches right off a nearby branch and lands on the roof.
 
 4
-00:00:17,369 --> 00:00:27,975
+00:00:15,762 --> 00:00:26,201
 To stop this, you slide a wide metal baffle dome below the feeder to block anything climbing up. However, the dome only stops climbers from below. He drops straight onto the top of it like a balcony and reaches over anyway.
 
 5
-00:00:28,235 --> 00:00:37,685
+00:00:26,461 --> 00:00:36,087
 So you install a motorized perch that spins fast whenever something heavy steps on. It flings him sideways at first, but he locks his claws in, rides out the spin, and waits until the cheap battery drains.
 
 6
-00:00:37,945 --> 00:00:44,501
+00:00:36,347 --> 00:00:42,469
 So you give up, stake a second feeder ten feet away just for him, and watch him ignore it while the birds eat his seeds instead.

@@ -25,4 +25,9 @@ squirrel vs bird feeder, squirrel proof bird feeder, how to keep squirrels off b
 He tried grease, a dome, a weight perch and a motor. The squirrel won. 🐿️🪨
 #squirrel #birdfeeder #squirrelproof #animation #shorts
 
-Music: "Numskull" (CC0). All sound effects CC0, no credit required.
+Music (v5): built from openly licensed tracks. Sound effects are CC0.
+"Inspiring Dramatic Beat #05" by tyops, CC BY 4.0, https://freesound.org/s/420631/ (https://creativecommons.org/licenses/by/4.0/)
+"Groovy Bass Action Theme Music" by jjmarsan, CC BY 4.0, https://freesound.org/s/476069/
+"Election Time, Funky Brass Instrumentals" by kjartan_abel, CC BY 4.0, https://freesound.org/s/542939/
+Also used, CC0 (no credit needed): "Pizzicato Intrigue" (younoise), "Numskull" (Beetlemuse), "Spy-Game" (InAvision), "Short Pizzicato Song" (DanJFilms).
+Voice: ElevenLabs (free plan: no commercial licence; upgrade before monetizing).

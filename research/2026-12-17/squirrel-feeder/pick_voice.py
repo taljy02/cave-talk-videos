@@ -26,7 +26,7 @@ for tr in S["turns"]:
         parts.append(f"[0]atrim=start={edges[i]}" + (f":end={edges[i + 1]}" if edges[i + 1] else "") + f",asetpts=PTS-STARTPTS[p{i}]")
     n = len(edges) - 1; chain = "".join(f"[p{i}]" + (f"[g{i}]" if i < n - 1 else "") for i in range(n))
     gaps = "".join(f";anullsrc=r=24000:cl=mono,atrim=0:{PAUSE}[g{i}]" for i in range(n - 1))
-    span = ws[-1].end - ws[0].start + PAUSE * len(cuts); tempo = max(0.95, min(1.12, 4.0 * span / len(toks)))  # v4: speed up toward 4 words/s (owner: faster, packed)
+    span = ws[-1].end - ws[0].start + PAUSE * len(cuts); tempo = max(1.0, min(1.12, 4.0 * span / len(toks)))  # ElevenLabs Will at speed 1.15: keep its own pace, never slow it
     fc = ";".join(parts) + gaps + f";{chain}concat=n={2 * n - 1}:v=0:a=1,aresample=24000,rubberband=tempo={tempo:.3f},silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse[o]"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(f), "-filter_complex", fc, "-map", "[o]", "-ar", "48000", str(out)], check=True)
     segs, _ = m.transcribe(str(out), word_timestamps=True)

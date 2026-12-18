@@ -1,0 +1,101 @@
+{
+ "composition_plan": {
+  "positive_global_styles": [
+   "fast-paced hilarious cartoon comedy instrumental",
+   "quirky orchestral comedy",
+   "playful video-game boss battle music",
+   "modern meme energy",
+   "pizzicato strings",
+   "plucked bass",
+   "quirky woodwinds",
+   "bouncy marimba",
+   "punchy cartoon percussion",
+   "uncluttered arrangement leaving room for narration"
+  ],
+  "negative_global_styles": [
+   "vocals",
+   "lyrics",
+   "speech",
+   "choir",
+   "corporate",
+   "nursery rhyme",
+   "serious drama"
+  ],
+  "sections": [
+   {
+    "section_name": "Opening sneak",
+    "positive_local_styles": [
+     "sneaky pizzicato strings",
+     "curious mischievous woodwinds",
+     "tiny criminal planning a robbery",
+     "tiptoe plucked bass"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 5500,
+    "lines": []
+   },
+   {
+    "section_name": "Greased pole",
+    "positive_local_styles": [
+     "bouncy slippery cartoon energy",
+     "marimba runs",
+     "slide whistle feel",
+     "playful rhythmic movement"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 4619,
+    "lines": []
+   },
+   {
+    "section_name": "Giant leap",
+    "positive_local_styles": [
+     "building excitement",
+     "dramatic action-adventure brass flourish",
+     "rising strings",
+     "orchestral hit on the landing"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 5603,
+    "lines": []
+   },
+   {
+    "section_name": "Baffle dome",
+    "positive_local_styles": [
+     "brief comedic suspense",
+     "sparse ticking pizzicato",
+     "sudden surprising orchestral hit",
+     "unexpected pause then playful restart"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 10699,
+    "lines": []
+   },
+   {
+    "section_name": "Boss battle perch",
+    "positive_local_styles": [
+     "ridiculous video-game boss battle",
+     "faster drums",
+     "dramatic driving strings",
+     "energetic synth bass",
+     "chaotic cartoon action"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 9886,
+    "lines": []
+   },
+   {
+    "section_name": "Cheeky triumph",
+    "positive_local_styles": [
+     "cheeky triumphant comedy",
+     "bouncy marimba and brass",
+     "ends on a memorable funny musical sting",
+     "clean ending, no fade"
+    ],
+    "negative_local_styles": [],
+    "duration_ms": 8362,
+    "lines": []
+   }
+  ]
+ },
+ "model_id": "music_v1"
+}
