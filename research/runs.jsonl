@@ -128,3 +128,5 @@
 {"event": "step", "kind": "daily", "name": "market", "status": "ok", "note": "", "at": "2026-12-18T10:48:37+00:00"}
 {"event": "step", "kind": "daily", "name": "concepts", "status": "ok", "note": "", "at": "2026-12-18T10:48:37+00:00"}
 {"event": "step", "kind": "daily", "name": "report", "status": "ok", "note": "", "at": "2026-12-18T10:48:46+00:00"}
+{"event": "step", "kind": "daily", "name": "saved", "status": "ok", "note": "", "at": "2026-12-18T10:48:48+00:00"}
+{"event": "finish", "kind": "daily", "status": "no_script", "note": "3 ideas, none clearly strong; 2 salvaged", "at": "2026-12-18T10:48:48+00:00"}
