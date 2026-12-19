@@ -56,7 +56,7 @@ function cardBody(rig) { const geo = new THREE.PlaneGeometry(CW / PXM, CH / PXM)
   m.castShadow = true; m.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: bodyT, alphaTest: 0.5 }); rig.add(m); }
 const cpx = (x, y) => [(x - CX) / PXM, -(y - CY) / PXM];
 
-export function mosquito({ scale = 1, style = "card" } = {}) {
+export function mosquito({ scale = 1, style = "cardreal" } = {}) {
   const root = new THREE.Group(), rig = new THREE.Group(); rig.scale.setScalar(scale); root.add(rig);
   const isCard = style === "card" || style === "cardreal"; let head, legs = [];
   if (isCard) { cardBody(rig); const [hx, hy] = cpx(372, 146); head = head3d({ r: style === "card" ? 0.0095 : 0.0062, color: style === "card" ? 0x9a948c : 0x2f2b28, outline: 0.1, px: 256 }); head.position.set(hx, hy, 0.001); rig.add(head); }
