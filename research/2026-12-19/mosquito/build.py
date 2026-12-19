@@ -73,7 +73,7 @@ html = f"""<!doctype html>
       tl.to({{}}, {{ duration: 0.01 }}, {END - 0.01});
       window.__timelines["main"] = tl;
     </script>
-    <script type="module" src="./assets/scenes.js"></script>
+    <script type="module" src="./assets/scenes.js?v=4"></script>
   </body>
 </html>
 """

@@ -5,7 +5,7 @@
 // API: mosquito({scale}) -> Group (body along +x, head turned to camera); setMosquito(m, {expr, t, flap, facing, legs, roll, glow}); m.userData.faceCam(cam)
 // expr: smug | manic | happy | wow | target (red bullseye eyes) | dizzy. flap: "blur" (flight) | "slow" (slow motion) | "fold" (wings back, diving).
 import * as THREE from "three";
-import { head3d } from "./head3d.js";
+import { head3d } from "./head3d.js?v=4";
 const INK = "#1b1f26";
 const cvTex = (w, h, fn) => { const c = document.createElement("canvas"); c.width = w; c.height = h; fn(c.getContext("2d"), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 1; return t; };
 const stripeT = cvTex(128, 32, (g, w, h) => { g.fillStyle = "#2b2d33"; g.fillRect(0, 0, w, h); g.fillStyle = "#e9ebee"; for (let x = 8; x < w; x += 16) g.fillRect(x, 0, 6, h); });

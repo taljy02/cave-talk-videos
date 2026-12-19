@@ -33,3 +33,7 @@ npx --yes hyperframes@0.10.29 render -o ../raw.mp4 -f 30 -q high   # full MP4, p
 In the cloud container one frame takes about 4 s; a desktop GPU is far faster. For a quick look, add `?ssaa=1` (no supersampling), or build `--half` and open `animatic.html`.
 
 To change a move: edit that shot's `case` in `scenes.js`. Local time `lt` runs 0→2 across each shot, so a move written for 2 s plays faster in a shorter shot.
+
+## Renderer cache (found 2026-12-19)
+
+The HyperFrames renderer's browser can keep an old copy of an asset module: v4 rendered the old 3D mosquito although `mosquito.js` said design D. The imports in `scenes.js` (and `scenes.js` itself in `build.py`) carry a version tag (`?v=4`). After changing any file in `hf/assets/`, raise the number in all of them, then check one frame with `snapshot --at <s>` before a full render.

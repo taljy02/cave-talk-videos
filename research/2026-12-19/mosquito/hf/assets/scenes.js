@@ -4,12 +4,12 @@
 // Lighting arc: moonlight blue > moonlight + hallway rim > harsh ceiling white > warm amber lamp and candle > dark room, blue phone glow.
 // Characters: the hero (stick.js: 2D body, 3D head, bedhead tuft; navy tee + gray shorts, then red pajamas) and the mosquito (mosquito.js).
 import * as THREE from "three";
-import { stage, fitShadow, rng, boot, ease, toScreen, blob } from "./stone-kit.js";
-import { post } from "./look.js";
-import { puppet, setPuppet, drawHead } from "./stick.js";
-import { mosquito, setMosquito } from "./mosquito.js";
-import { HERO } from "./moves.js";
-import { head3d, inked } from "./head3d.js";
+import { stage, fitShadow, rng, boot, ease, toScreen, blob } from "./stone-kit.js?v=4";
+import { post } from "./look.js?v=4";
+import { puppet, setPuppet, drawHead } from "./stick.js?v=4";
+import { mosquito, setMosquito } from "./mosquito.js?v=4";
+import { HERO } from "./moves.js?v=4";
+import { head3d, inked } from "./head3d.js?v=4";
 
 const T = window.TIMING, END = T.end;
 window.__hf = window.__hf || {}; window.__hf.buildReady = window.__hf.buildReady || {}; let ready; window.__hf.buildReady.sets = new Promise((r) => (ready = r));
