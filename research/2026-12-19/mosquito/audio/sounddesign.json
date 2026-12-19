@@ -99,6 +99,44 @@
    "norm_peak_db": -10,
    "fade_out": 0.2
   },
+  "boing": {
+   "file": "audio/assets/earshot/boing.wav",
+   "start": 0.0,
+   "end": 0.708,
+   "norm_peak_db": -10
+  },
+  "boom": {
+   "file": "audio/assets/earshot/boom.wav",
+   "start": 0.0,
+   "end": 0.506,
+   "norm_peak_db": -10
+  },
+  "poof": {
+   "file": "audio/assets/earshot/poof.wav",
+   "start": 0.0,
+   "end": 0.4,
+   "norm_peak_db": -10
+  },
+  "pop": {
+   "file": "audio/assets/earshot/pop.wav",
+   "start": 0.0,
+   "end": 0.274,
+   "norm_peak_db": -10
+  },
+  "sting": {
+   "file": "audio/assets/earshot/sting.wav",
+   "start": 0.0,
+   "end": 1.463,
+   "norm_peak_db": -10
+  },
+  "gust": {
+   "file": "audio/assets/earshot/gust.wav",
+   "start": 0.0,
+   "end": 3.0,
+   "norm_peak_db": -10,
+   "fade_in": 0.08,
+   "fade_out": 0.8
+  },
   "buzz": {
    "file": "audio/assets/earshot/buzz.wav",
    "start": 0.0,
@@ -267,10 +305,31 @@
    "align": "start"
   },
   {
-   "sample": "whoosh",
-   "at": 10.502,
+   "sample": "gust",
+   "at": 10.62,
+   "gain_db": -2,
+   "pan": 0.3,
+   "align": "start"
+  },
+  {
+   "sample": "boom",
+   "at": 10.649,
    "gain_db": -8,
    "pan": 0,
+   "align": "attack"
+  },
+  {
+   "sample": "swoosh",
+   "at": 10.667,
+   "gain_db": -2,
+   "pan": -0.4,
+   "align": "attack"
+  },
+  {
+   "sample": "zip",
+   "at": 10.738,
+   "gain_db": -8,
+   "pan": -0.6,
    "align": "attack"
   },
   {
@@ -288,16 +347,37 @@
    "align": "attack"
   },
   {
-   "sample": "swoosh",
-   "at": 19.936,
-   "gain_db": -2,
+   "sample": "whoosh",
+   "at": 19.824,
+   "gain_db": -12,
    "pan": 0,
    "align": "attack"
   },
   {
-   "sample": "whoosh",
-   "at": 20.096,
+   "sample": "swoosh",
+   "at": 19.92,
+   "gain_db": 0,
+   "pan": 0,
+   "align": "attack"
+  },
+  {
+   "sample": "pop",
+   "at": 20.048,
    "gain_db": -4,
+   "pan": -0.3,
+   "align": "attack"
+  },
+  {
+   "sample": "poof",
+   "at": 20.08,
+   "gain_db": -6,
+   "pan": 0,
+   "align": "attack"
+  },
+  {
+   "sample": "boing",
+   "at": 20.176,
+   "gain_db": -12,
    "pan": 0,
    "align": "attack"
   },
@@ -309,16 +389,58 @@
    "align": "start"
   },
   {
+   "sample": "whoosh",
+   "at": 23.193,
+   "gain_db": -6,
+   "pan": 0,
+   "align": "attack"
+  },
+  {
    "sample": "whack",
-   "at": 23.249,
+   "at": 23.417,
+   "gain_db": 0,
+   "pan": 0,
+   "align": "attack"
+  },
+  {
+   "sample": "boom",
+   "at": 23.417,
    "gain_db": -2,
    "pan": 0,
    "align": "attack"
   },
   {
+   "sample": "poof",
+   "at": 23.454,
+   "gain_db": -4,
+   "pan": 0,
+   "align": "attack"
+  },
+  {
    "sample": "clatter",
+   "at": 23.473,
+   "gain_db": -6,
+   "pan": 0,
+   "align": "attack"
+  },
+  {
+   "sample": "swoosh",
+   "at": 23.454,
+   "gain_db": -4,
+   "pan": -0.5,
+   "align": "attack"
+  },
+  {
+   "sample": "zip",
    "at": 23.529,
    "gain_db": -8,
+   "pan": -0.7,
+   "align": "attack"
+  },
+  {
+   "sample": "boing",
+   "at": 23.566,
+   "gain_db": -10,
    "pan": 0,
    "align": "attack"
   },
@@ -351,9 +473,30 @@
    "align": "attack"
   },
   {
+   "sample": "whoosh",
+   "at": 30.577,
+   "gain_db": -12,
+   "pan": 0,
+   "align": "attack"
+  },
+  {
+   "sample": "zip",
+   "at": 30.694,
+   "gain_db": -10,
+   "pan": 0.4,
+   "align": "attack"
+  },
+  {
    "sample": "slap",
    "at": 30.767,
    "gain_db": 0,
+   "pan": 0,
+   "align": "attack"
+  },
+  {
+   "sample": "boom",
+   "at": 30.767,
+   "gain_db": -10,
    "pan": 0,
    "align": "attack"
   },
@@ -365,18 +508,32 @@
    "align": "attack"
   },
   {
-   "sample": "tick",
-   "at": 34.647,
-   "gain_db": -2,
-   "pan": 0,
-   "align": "attack"
-  },
-  {
    "sample": "buzzshort",
    "at": 34.199,
    "gain_db": -12,
    "pan": 0.3,
    "align": "start"
+  },
+  {
+   "sample": "tick",
+   "at": 34.66,
+   "gain_db": 0,
+   "pan": 0,
+   "align": "attack"
+  },
+  {
+   "sample": "sting",
+   "at": 34.66,
+   "gain_db": -6,
+   "pan": 0,
+   "align": "attack"
+  },
+  {
+   "sample": "boing",
+   "at": 34.711,
+   "gain_db": -14,
+   "pan": 0,
+   "align": "attack"
   },
   {
    "sample": "buzzshort",
@@ -509,7 +666,7 @@
     "at": 0.0,
     "fade_in": 0.1,
     "fade_out": 0.05,
-    "tail_fade": 0.45
+    "tail_fade": 0.8
    }
   ]
  },
