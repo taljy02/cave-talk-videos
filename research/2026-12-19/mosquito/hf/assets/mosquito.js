@@ -31,8 +31,36 @@ function face(expr, blink) { return (g, W) => { const s = W / 512, cx = W / 2, c
       g.beginPath(); g.moveTo(ex - 88 * s, ey - 15 * s - sx * 12 * s); g.lineTo(ex + 88 * s, ey - 15 * s + sx * 12 * s); g.strokeStyle = INK; g.lineWidth = 16 * s; g.stroke(); }
     if (expr === "manic") { g.beginPath(); g.moveTo(ex - 90 * s, ey - 150 * s - sx * 30 * s); g.lineTo(ex + 90 * s, ey - 125 * s + sx * 30 * s); g.strokeStyle = INK; g.lineWidth = 28 * s; g.stroke(); } } }; }
 
-export function mosquito({ scale = 1 } = {}) {
+
+// ---- style "card": a crisp drawn side-view body (like the hero's 2D body) with the 3D head on top ----
+const PXM = 5090, CW = 560, CH = 360, CX = 300, CY = 150; // canvas px per metre; thorax centre in the canvas
+function drawBody(g) { g.lineCap = g.lineJoin = "round"; const ink = (w) => { g.strokeStyle = INK; g.lineWidth = w; g.stroke(); };
+  const leg = (pts) => { g.beginPath(); g.moveTo(...pts[0]); for (const p of pts.slice(1)) g.lineTo(...p); ink(7); g.strokeStyle = "#f2f2f2"; g.lineWidth = 3; g.setLineDash([5, 16]); g.stroke(); g.setLineDash([]); };
+  // legs: front pair reaching forward-down, mid pair down, hind pair raised up and back (the Aedes pose)
+  leg([[312, 172], [372, 142], [456, 250], [486, 340]]); leg([[306, 176], [352, 156], [420, 262], [442, 342]]);
+  leg([[296, 180], [258, 146], [222, 262], [210, 342]]); leg([[292, 182], [300, 146], [304, 262], [298, 344]]);
+  leg([[284, 176], [222, 136], [146, 108], [100, 52]]); leg([[288, 179], [232, 150], [164, 136], [130, 86]]);
+  // abdomen: long, tapered, angled down and back, black with white bands
+  g.beginPath(); g.moveTo(268, 128); g.bezierCurveTo(215, 140, 150, 170, 92, 204); g.quadraticCurveTo(84, 214, 98, 222); g.bezierCurveTo(160, 206, 222, 186, 272, 172); g.closePath(); g.fillStyle = "#24262b"; g.fill(); ink(6);
+  g.save(); g.clip(); g.strokeStyle = "#eef0f2"; g.lineWidth = 7; for (let k = 0; k < 7; k++) { const x = 250 - k * 24, y = 150 + k * 9; g.beginPath(); g.moveTo(x + 6, y - 26); g.lineTo(x - 6, y + 26); g.stroke(); } g.restore();
+  // thorax: humped, dark, with the white lyre marking
+  g.beginPath(); g.ellipse(CX, CY, 42, 36, -0.25, 0, 7); g.fillStyle = "#2f2b28"; g.fill(); ink(6);
+  g.strokeStyle = "#f4f4f4"; g.lineWidth = 4; g.beginPath(); g.moveTo(292, 124); g.quadraticCurveTo(276, 146, 294, 170); g.stroke(); g.beginPath(); g.moveTo(312, 122); g.quadraticCurveTo(326, 144, 310, 168); g.stroke();
+  // needle proboscis, palps, feathery antennae (from where the 3D head sits)
+  g.beginPath(); g.moveTo(392, 166); g.lineTo(512, 226); ink(6); g.beginPath(); g.moveTo(392, 166); g.lineTo(512, 226); g.strokeStyle = "#4a4540"; g.lineWidth = 2.5; g.stroke();
+  g.beginPath(); g.moveTo(390, 160); g.lineTo(432, 176); ink(5);
+  for (const [x1, y1] of [[436, 66], [422, 58]]) { g.beginPath(); g.moveTo(378, 128); g.lineTo(x1, y1); ink(3); for (let k = 1; k < 7; k++) { const x = 378 + (x1 - 378) * k / 7, y = 128 + (y1 - 128) * k / 7; g.beginPath(); g.moveTo(x - 7, y - 3); g.lineTo(x + 7, y + 3); ink(2); } } }
+const bodyT = cvTex(CW, CH, drawBody);
+function cardBody(rig) { const geo = new THREE.PlaneGeometry(CW / PXM, CH / PXM); geo.translate((CW / 2 - CX) / PXM, -(CH / 2 - CY) / PXM, 0);
+  const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: bodyT, alphaTest: 0.5, side: THREE.DoubleSide, roughness: 0.9, emissive: 0xffffff, emissiveMap: bodyT, emissiveIntensity: 0.3 }));
+  m.castShadow = true; m.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: bodyT, alphaTest: 0.5 }); rig.add(m); }
+const cpx = (x, y) => [(x - CX) / PXM, -(y - CY) / PXM];
+
+export function mosquito({ scale = 1, style = "card" } = {}) {
   const root = new THREE.Group(), rig = new THREE.Group(); rig.scale.setScalar(scale); root.add(rig);
+  const isCard = style === "card" || style === "cardreal"; let head, legs = [];
+  if (isCard) { cardBody(rig); const [hx, hy] = cpx(372, 146); head = head3d({ r: style === "card" ? 0.0095 : 0.0062, color: style === "card" ? 0x9a948c : 0x2f2b28, outline: 0.1, px: 256 }); head.position.set(hx, hy, 0.001); rig.add(head); }
+  else {
   // humped thorax, slender abdomen angled down and back
   const thorax = ink(new THREE.SphereGeometry(0.009, 16, 12), darkM); thorax.scale.set(1.15, 1.05, 0.95); thorax.position.set(0, 0.002, 0); rig.add(thorax);
   for (const [x, y] of [[-0.002, 0.009], [0.004, 0.0085]]) { const sp = new THREE.Mesh(new THREE.SphereGeometry(0.0018, 8, 6), new THREE.MeshStandardMaterial({ color: 0xf2f2f2 })); sp.position.set(x, y, 0.004); rig.add(sp); }
@@ -40,20 +68,20 @@ export function mosquito({ scale = 1 } = {}) {
   const abd = ink(new THREE.CylinderGeometry(0.0042, 0.0026, 0.046, 14, 1), new THREE.MeshStandardMaterial({ map: stripeT, roughness: 0.85, emissive: 0x20242c, emissiveIntensity: 0.5 }), 1.25); abd.rotation.z = Math.PI / 2; abd.position.x = -0.022; ab.add(abd);
   const tip = ink(new THREE.SphereGeometry(0.0035, 10, 8), darkM, 1.25); tip.position.x = -0.045; ab.add(tip);
   // small head: mostly eyes
-  const head = head3d({ r: 0.0085, color: 0x9a948c, outline: 0.12, px: 256 }); head.position.set(0.012, 0.005, 0.002); rig.add(head);
-  const prob = ink(new THREE.CylinderGeometry(0.0007, 0.0012, 0.03, 6), darkM, 1.6); prob.position.set(0.026, -0.004, 0.003); prob.rotation.z = Math.PI / 2 + 0.55; rig.add(prob);
+  head = head3d({ r: style === "toon" ? 0.017 : 0.0085, color: 0x9a948c, outline: 0.12, px: 256 }); head.position.set(style === "toon" ? 0.02 : 0.012, style === "toon" ? 0.012 : 0.005, 0.002); rig.add(head);
+  const pl = style === "toon" ? 0.05 : 0.03; const prob = ink(new THREE.CylinderGeometry(0.0007, 0.0012, pl, 6), darkM, 1.6); prob.position.set(style === "toon" ? 0.045 : 0.026, style === "toon" ? -0.006 : -0.004, 0.003); prob.rotation.z = Math.PI / 2 + 0.55; rig.add(prob);
   for (const sz of [-1, 1]) { const an = new THREE.Group(); an.position.set(0.017, 0.011, 0.003 + sz * 0.003); an.rotation.set(sz * 0.35, 0, -0.45); rig.add(an);
     const st = new THREE.Mesh(new THREE.CylinderGeometry(0.0004, 0.0006, 0.016, 5), darkM); st.position.y = 0.008; an.add(st);
     for (let k = 0; k < 5; k++) { const f = new THREE.Mesh(new THREE.CylinderGeometry(0.0003, 0.0003, 0.005, 4), darkM); f.position.set(0, 0.004 + k * 0.0025, 0); f.rotation.z = Math.PI / 2; an.add(f); } }
   // six long legs: thigh up and out, shin down; the hind pair curls up behind
-  const legs = [];
   [[0.004, 0.55, 1, 0], [0.0, 0.05, 1, 0], [-0.004, -0.6, 1, 1], [0.004, 0.55, -1, 0], [0.0, 0.05, -1, 0], [-0.004, -0.6, -1, 1]].forEach(([x, sp, sz, hind]) => {
     const hip = new THREE.Group(); hip.position.set(x, -0.004, sz * 0.004); hip.rotation.set(sz * 0.45, sp * 0.7, 0); rig.add(hip);
     const ug = new THREE.Group(); ug.rotation.z = hind ? 1.9 : -0.55 - sp * 0.5; hip.add(ug); const up = new THREE.Mesh(new THREE.CylinderGeometry(0.0006, 0.0008, 0.032, 5), legM); up.position.y = 0.016; ug.add(up);
     const kn = new THREE.Group(); kn.position.y = 0.032; ug.add(kn); const lg = new THREE.Group(); lg.rotation.z = hind ? -1.2 : 2.25; kn.add(lg); const lo = new THREE.Mesh(new THREE.CylinderGeometry(0.0004, 0.0006, 0.04, 5), legM); lo.position.y = 0.02; lg.add(lo);
     legs.push({ ug, lg, sp, hind }); });
+  }
   // narrow wings over the abdomen, and the blur fan for flight
-  const wings = [-1, 1].map((sz) => { const pv = new THREE.Group(); pv.position.set(-0.002, 0.009, sz * 0.003); rig.add(pv);
+  const wings = [-1, 1].map((sz) => { const pv = new THREE.Group(); pv.position.set(isCard ? 0.0 : -0.002, isCard ? 0.006 : 0.009, sz * 0.003); rig.add(pv);
     const w = new THREE.Mesh(new THREE.PlaneGeometry(0.042, 0.009), new THREE.MeshBasicMaterial({ map: wingT, transparent: true, depthWrite: false, side: THREE.DoubleSide })); w.position.x = -0.021; pv.add(w);
     const fan = new THREE.Mesh(new THREE.PlaneGeometry(0.045, 0.045), new THREE.MeshBasicMaterial({ map: fanT, transparent: true, depthWrite: false, side: THREE.DoubleSide })); fan.position.set(-0.0225, 0.0225, 0); fan.rotation.z = Math.PI / 2; fan.scale.x = -1; pv.add(fan);
     return { pv, w, fan, sz }; });
