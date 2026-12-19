@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=540, height=960" />
+<script type="importmap">{ "imports": { "three": "./assets/three.module.min.js" } }</script><script src="assets/gsap.min.js"></script>
+<style>* { margin: 0; padding: 0; box-sizing: border-box; } html, body { width: 540px; height: 960px; overflow: hidden; background: #0b1020; }
+#root { position: relative; width: 540px; height: 960px; overflow: hidden; } #gl { position: absolute; inset: 0; width: 540px; height: 960px; filter: saturate(1.08) contrast(1.06); }
+#flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+#rflash { position: absolute; inset: 0; opacity: 0; pointer-events: none; background: radial-gradient(ellipse 70% 55% at 50% 45%, rgba(255,40,30,0.15) 30%, rgba(200,0,0,0.75) 100%); }
+#pov { display: none; }</style></head>
+<body><div id="root" data-composition-id="main" data-start="0" data-duration="4.6" data-width="540" data-height="960">
+<canvas id="gl" class="clip" data-layout-allow-overflow data-start="0" data-duration="4.6" data-track-index="0" width="540" height="960"></canvas>
+<div id="rflash" class="clip" data-start="0" data-duration="4.6" data-track-index="5"></div><div id="flash" class="clip" data-start="0" data-duration="4.6" data-track-index="5"></div>
+<div id="pov" class="clip" data-start="0" data-duration="4.6" data-track-index="4"><div id="ret"></div></div></div>
+<script>window.TIMING = {"end": 4.6, "shots": [[101, 0.0, 1.0, 0], [102, 1.0, 1.8, 0], [103, 1.8, 2.6, 0], [104, 2.6, 3.7, 0], [105, 3.7, 4.6, 0]], "opener": true}; window.__timelines = window.__timelines || {}; const tl = gsap.timeline({ paused: true }); tl.to({}, { duration: 4.6 }, 0); window.__timelines["main"] = tl;</script>
+<script type="module" src="./assets/scenes.js?v=7"></script></body></html>
