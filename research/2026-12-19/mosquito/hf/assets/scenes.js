@@ -4,7 +4,7 @@
 // Lighting arc: moonlight blue > moonlight + hallway rim > harsh ceiling white > warm amber lamp and candle > dark room, blue phone glow.
 // Characters: the hero (stick.js: 2D body, 3D head, bedhead tuft; navy tee + gray shorts, then red pajamas) and the mosquito (mosquito.js).
 import * as THREE from "three";
-import { stage, fitShadow, rng, boot, ease, toScreen } from "./stone-kit.js";
+import { stage, fitShadow, rng, boot, ease, toScreen, blob } from "./stone-kit.js";
 import { post } from "./look.js";
 import { puppet, setPuppet, drawHead } from "./stick.js";
 import { mosquito, setMosquito } from "./mosquito.js";
@@ -146,10 +146,21 @@ const curtains = [-1, 1].map((sx) => { const geo = new THREE.PlaneGeometry(0.5, 
 box(WW + 1.2, 0.03, 0.03, std(0x2b2f36), WX, WY + 0.68, RZ0 + 0.09);
 function setCurtains(t, wind = 0.15, inward = 0) { curtains.forEach((c) => { const p = c.geometry.attributes.position, b = c.userData.base;
   for (let i = 0; i < p.count; i++) { const x = b[i * 3], y = b[i * 3 + 1], hang = (0.725 - y) / 1.45; const w = Math.sin(t * 2.3 + y * 3 + c.userData.sx) * 0.05 * wind + Math.sin(x * 30 + t) * 0.015;
-    p.setXYZ(i, x + Math.sin(t * 1.7 + y * 2) * 0.04 * wind * hang - c.userData.sx * 0.08 * inward * hang, y + 0.03 * inward * hang * hang, Math.sin(x * 26) * 0.02 + (w + inward * 0.45) * hang); }
+    p.setXYZ(i, x + Math.sin(t * 1.7 + y * 2) * 0.04 * wind * hang - c.userData.sx * 0.08 * inward * hang, y + 0.03 * inward * hang * hang, Math.sin(x * 26) * 0.035 + (w + inward * 0.45) * hang); }
   p.needsUpdate = true; c.geometry.computeVertexNormals(); }); }
 
+// ---------------- one ink style for the room: outlines on furniture and props, soft contact shadows ----------------
+const inkBack = new THREE.MeshBasicMaterial({ color: 0x1b1f26, side: THREE.BackSide });
+const SKIP = new Set([wallM, floor.material, ceil.material, rug.material, night.material, hall.material, glassM, duvet.material]);
+function inkOutline(root, w = 0.01) { const list = []; root.traverse((o) => { if (!o.isMesh || SKIP.has(o.material) || o.material.transparent || o.material.isMeshBasicMaterial || o.material.side === THREE.BackSide) return; o.geometry.computeBoundingBox(); const b = o.geometry.boundingBox, sz = b.getSize(new THREE.Vector3());
+  if (Math.min(sz.x, sz.y, sz.z) < 0.004) return; list.push([o, sz]); }); for (const [o, sz] of list) { const h = new THREE.Mesh(o.geometry, inkBack); h.scale.set(1 + 2 * w / sz.x, 1 + 2 * w / sz.y, 1 + 2 * w / sz.z); h.castShadow = false; h.receiveShadow = false; o.add(h); } }
+inkOutline(scene, 0.008);
+for (const [w, d, x, z] of [[1.7, 2.4, BX, (BED.z0 + BED.z1) / 2], [0.7, 0.6, NS.x, NS.z], [0.7, 0.7, -0.35, 0.75], [0.6, 0.6, FAN.x, FAN.z]]) { const b = blob(w, d); b.position.set(x, 0.004, z); scene.add(b); }
+// crown moulding so the walls read finished
+for (const [w, d, x, z] of [[RX1 - RX0, 0.06, 0, RZ0 + 0.03], [0.06, RZ1 - RZ0, RX0 + 0.03, (RZ0 + RZ1) / 2], [0.06, RZ1 - RZ0, RX1 - 0.03, (RZ0 + RZ1) / 2]]) box(w, 0.07, d, trimM, x, RH - 0.035, z);
+
 // ---------------- cast ----------------
+const heroShadow = blob(0.55, 0.4); scene.add(heroShadow);
 const heroA = puppet({ shirt: "#24365e", pants: "#8b919b", hat: "tuft", shorts: true, pj: true }); scene.add(heroA);
 const heroB = puppet({ shirt: "#d8322c", pants: "#d8322c", hat: "tuft", pj: true, buttons: true, long: true }); scene.add(heroB);
 // the hero's head on the pillow (lying shots): same face and tuft, ears so the buzz has somewhere to go
@@ -160,7 +171,7 @@ let bhFace = ""; function bedFace(expr, blink = 0) { const k = expr + blink; if 
 const bug = mosquito({ scale: 1 }); scene.add(bug); const swarm = [0, 1, 2].map(() => { const m = mosquito({ scale: 1 }); scene.add(m); return m; });
 
 // ---------------- props in hands ----------------
-const pillowProp = new THREE.Group(); { const p = mesh(new THREE.SphereGeometry(0.28, 20, 12), pillowM, 0, 0.2, 0, pillowProp); p.scale.set(0.6, 1, 0.3); }
+const pillowProp = new THREE.Group(); { const p = mesh(new THREE.SphereGeometry(0.28, 24, 14), pillowM, 0, 0.2, 0, pillowProp); p.scale.set(0.6, 1, 0.3); const h = new THREE.Mesh(p.geometry, inkBack); h.scale.setScalar(1.05); p.add(h); }
 const match = new THREE.Group(); { mesh(new THREE.BoxGeometry(0.006, 0.07, 0.006), std(0xe8c890), 0, 0.03, 0, match); mesh(new THREE.SphereGeometry(0.008, 8, 6), std(0xb03028), 0, 0.068, 0, match); const f = mesh(new THREE.SphereGeometry(0.012, 8, 6), flameM, 0, 0.085, 0, match); f.scale.set(1, 1.8, 1); f.castShadow = false; match.userData.f = f; }
 const phoneProp = new THREE.Group(); { box(0.075, 0.15, 0.01, std(0x15171c, { roughness: 0.35 }), 0, 0.07, 0, phoneProp); const s = mesh(new THREE.PlaneGeometry(0.066, 0.135), new THREE.MeshBasicMaterial({ color: 0x9fd0ff }), 0, 0.07, 0.006, phoneProp); s.castShadow = false;
   const gl = new THREE.Sprite(new THREE.SpriteMaterial({ map: softDot, color: 0x7fb4ff, transparent: true, opacity: 0.55, depthWrite: false, blending: THREE.AdditiveBlending })); gl.scale.set(0.3, 0.3, 1); gl.position.set(0, 0.07, 0.03); gl.material.opacity = 0.3; phoneProp.add(gl); }
@@ -172,7 +183,7 @@ const bump = mesh(new THREE.SphereGeometry(0.025, 12, 8), std(0xe0504a, { roughn
 
 // ---------------- effects ----------------
 const SP = (n, col, size, add = true) => { const pts = new THREE.Points(new THREE.BufferGeometry().setAttribute("position", new THREE.BufferAttribute(new Float32Array(n * 3), 3)), new THREE.PointsMaterial({ map: softDot, color: col, size, transparent: true, depthWrite: false, blending: add ? THREE.AdditiveBlending : THREE.NormalBlending })); pts.frustumCulled = false; scene.add(pts); pts.userData.s = Array.from({ length: n }, () => [R(), R(), R(), R()]); return pts; };
-const motes = SP(140, 0xcfe0ff, 0.012);           // dust in the moonbeam
+const motes = SP(90, 0xcfe0ff, 0.01); motes.material.opacity = 0.55;           // dust in the moonbeam
 const plume = SP(90, 0x7ff0ff, 0.035);             // the breath plume she tracks
 const smoke = SP(80, 0x9a948c, 0.22, false);      // citronella smoke
 const heat = SP(40, 0xff9a40, 0.03);              // heat shimmer sparks over the flame
@@ -184,7 +195,7 @@ const pocket = new THREE.Mesh(new THREE.RingGeometry(0.2, 0.215, 48), new THREE.
 const puff = SP(20, 0xd8c8c0, 0.05, false);
 const ALL_FX = [motes, plume, smoke, heat, airDots, shimmer, pocket, puff, ...feathers, ...streaks];
 
-post(st, { bloom: 0.45, bloomThreshold: 0.85, dof: { focus: 2, aperture: 0.001, maxblur: 0.009 }, ao: false });
+post(st, { bloom: 0.45, bloomThreshold: 0.93, dof: { focus: 2, aperture: 0.001, maxblur: 0.009 }, ao: false });
 
 // ---------------- lighting states ----------------
 const ceilLight = new THREE.PointLight(0xffffff, 0, 9, 1.0); ceilLight.position.set(0, RH - 0.25, -0.2); scene.add(ceilLight);
@@ -194,7 +205,7 @@ const moonFill = new THREE.PointLight(0x7a9cff, 0, 4, 1.5); moonFill.position.se
 const L = {
   LAMP:  { moon: 0.9, hs: 0x2a3a66, hg: 0x0e1018, hi: 0.35, lamp: 2.4, exp: 1.0, fill: [0xffc08a, 0.55] },
   BLUE:  { moon: 2.2, hs: 0x3a4f8c, hg: 0x0c1020, hi: 0.55, mf: 1.2, exp: 1.05, fill: [0x9fb4ff, 0.75] },
-  RIM:   { moon: 1.5, hs: 0x34487e, hg: 0x0c1020, hi: 0.5, mf: 0.9, hall: 22, exp: 1.05, fill: [0xa8bcff, 0.7] },
+  RIM:   { moon: 1.5, hs: 0x34487e, hg: 0x0c1020, hi: 0.5, mf: 0.9, hall: 11, exp: 1.05, fill: [0xa8bcff, 0.7] },
   WHITE: { moon: 0.2, hs: 0xffffff, hg: 0xcfd3da, hi: 0.95, ceil: 3.2, exp: 0.98, fill: [0xffffff, 0.35] },
   AMBER: { moon: 0.3, hs: 0x5a3418, hg: 0x1a0c06, hi: 0.45, lamp: 1.3, exp: 1.02, fill: [0xffb878, 0.7] },
   NIGHT: { moon: 1.4, hs: 0x24345e, hg: 0x080a12, hi: 0.35, mf: 0.6, exp: 1.0, fill: [0x8fa8ff, 0.65] },
@@ -210,8 +221,11 @@ function look(pos, tgt, fov, focusAt) { G.tgt = tgt.clone(); G.focus = (focusAt 
   if (st.dof) { st.dof.uniforms.focus.value = camera.position.distanceTo(focusAt || tgt); st.dof.uniforms.aperture.value = aperture; } }
 const move = (p0, p1, t0, t1, k, e = ease.inOut) => [lerpV(p0, p1, e(k)), lerpV(t0, t1, e(k))];
 const blinkAt = (t, seed) => ((t + seed * 1.37) % 3.1 < 0.12 ? 1 : 0);
-function heroAt(h, x, z, pose, expr, t, o = {}) { h.visible = true; h.position.set(x, o.y || 0, z); h.rotation.set(0, 0, 0); setPuppet(h, { pose, expr, blink: o.noBlink ? 0 : blinkAt(t, 1), breathe: t, look: o.look ?? 0, blend: o.blend, over: o.over }); return h; }
-function bugAt(m, pos, expr, t, o = {}) { m.visible = true; m.position.copy(pos); m.scale.setScalar(o.s || 1); setMosquito(m, { expr, t, flap: o.flap || "blur", facing: o.facing ?? 1, legs: o.legs || 0, roll: o.roll || 0, blink: o.blink ? blinkAt(t, 3) : 0, glow: o.glow || 0 }); return m; }
+function heroAt(h, x, z, pose, expr, t, o = {}) { h.visible = true; h.position.set(x, o.y || 0, z); h.rotation.set(0, 0, 0); setPuppet(h, { pose, expr, blink: o.noBlink ? 0 : blinkAt(t, 1), breathe: t, look: o.look ?? 0, blend: o.blend, over: o.over });
+  const d = h.userData, m = o.still ? 0.3 : 1; d.head.rotation.z += Math.sin(t * 1.9) * 0.05 * m; d.headCard.position.y = 0.25 + Math.abs(Math.sin(t * 3.1)) * 0.008 * m; d.hips.rotation.z += Math.sin(t * 1.3) * 0.02 * m;
+  d.arms.forEach((a, i) => { a.sh.rotation.z += Math.sin(t * 2.2 + i * 1.7) * 0.05 * m; a.el.rotation.z += Math.sin(t * 2.6 + i) * 0.04 * m; });
+  if (!o.y) { heroShadow.visible = true; heroShadow.position.set(x, 0.005, z); } return h; }
+function bugAt(m, pos, expr, t, o = {}) { m.visible = true; const j = o.flap === "slow" ? 0.2 : o.flap === "fold" ? 0.3 : 1; m.position.copy(pos).add(V((Math.sin(t * 13.1) * 0.012 + Math.sin(t * 29.7) * 0.006) * j, (Math.sin(t * 17.3) * 0.01 + Math.sin(t * 41.1) * 0.004) * j, Math.sin(t * 11.2) * 0.008 * j)); m.scale.setScalar(o.s || 1); setMosquito(m, { expr, t, flap: o.flap || "blur", facing: o.facing ?? 1, legs: o.legs || 0, roll: o.roll || 0, blink: o.blink ? blinkAt(t, 3) : 0, glow: o.glow || 0 }); return m; }
 function hold(h, obj, side, pos = [0, 0, 0], rot = [0, 0, 0]) { h.userData.hold(obj, side); obj.position.set(...pos); obj.rotation.set(...rot); obj.visible = true; }
 const HEAD_PILLOW = V(BX + 0.02, BED.top + 0.24, BED.z0 + 0.42);
 function lying(expr, t, o = {}) { bedHead.visible = true; bedHead.position.copy(HEAD_PILLOW); bedHead.rotation.set(-Math.PI / 2 + 0.55, o.turn || 0, 0); bedFace(expr, o.noBlink ? 0 : blinkAt(t, 2)); }
@@ -232,7 +246,7 @@ const flashEl = document.getElementById("flash"), povEl = document.getElementByI
 
 // world state per shot: which things exist, which light, where the lamp, duvet and outfit are
 function world(idx, t) {
-  [heroA, heroB, bedHead, bug, ...swarm, bedArm, bump, candle].forEach((o) => (o.visible = false)); ALL_FX.forEach((o) => (o.visible = false));
+  [heroA, heroB, bedHead, bug, ...swarm, bedArm, bump, candle, heroShadow].forEach((o) => (o.visible = false)); ALL_FX.forEach((o) => (o.visible = false));
   HELD.forEach((o) => { o.visible = false; scene.add(o); });
   setLight(idx <= 4 ? "BLUE" : idx <= 10 ? "RIM" : idx <= 14 ? "WHITE" : idx <= 21 ? "AMBER" : idx <= 23 ? "NIGHT" : "PHONE", t);
   const fanOn = idx >= 5 && idx <= 14; fan.userData.on = fanOn; blades.rotation.z = fanOn ? -t * 40 : 0.3; blurDisc.material.opacity = fanOn ? 0.35 : 0; fanHead.rotation.y = fanOn ? Math.sin(t * 0.8) * 0.35 : 0;
@@ -305,14 +319,14 @@ function draw(t) {
     case 10: { // baseball wind-up with a pillow, then a full swing across the room; feathers puff. Dynamic low-angle tracking on the swing
       const sw = ease.in(seg(lt, 0.7, 1.15)), wind = ease.out(seg(lt, 0, 0.6)); const H = heroAt(heroA, 0.1, -0.5, "stand", "shout", t, { noBlink: true,
         over: { l: [lerp(-0.03, 0.18, wind) - sw * 0.4, lerp(-0.41, 0.3, wind) - sw * 0.5], r: [lerp(0.03, 0.25, wind) - sw * 0.6, lerp(-0.41, 0.34, wind) - sw * 0.5], lean: 0.08 * wind - 0.15 * sw } });
-      hold(H, pillowProp, 1, [0, 0, 0.05], [0, 0, 0]); pillowProp.scale.set(1 + 0.6 * Math.sin(Math.PI * sw), 1 - 0.25 * Math.sin(Math.PI * sw), 1); featherFx(t, H.position.clone().add(V(-0.3, 1.2, 0.1)), (lt - 1.0) * 0.5);
+      hold(H, pillowProp, 1, [0, 0.05, 0.2], [0, 0, 0]); pillowProp.scale.set(1 + 0.6 * Math.sin(Math.PI * sw), 1 - 0.25 * Math.sin(Math.PI * sw), 1); featherFx(t, H.position.clone().add(V(-0.3, 1.2, 0.1)), (lt - 1.0) * 0.5);
       const c = V(0.0, 1.2, -0.5); look(c.clone().add(V(lerp(0.9, 0.2, k), -0.75, 1.9)), c, 46, c); fs = [0, 0.8, -0.5]; fr = 1.6; if (lt > 1.15) hit(1.15, 0.01); break; }
     case 111: { // slow motion: her wings blur into halos as she floats an inch above the rushing pillow. Extreme close-up push-in. Badge 600 HZ WINGS
       const p = V(-0.4, 1.1 + 0.02 * ease.out(k), -0.9); bugAt(bug, p, "smug", t * 0.35, { flap: "slow", facing: 1 }); pillowProp.visible = true; pillowProp.scale.set(1.3, 0.8, 1); pillowProp.position.copy(p).add(V(lerp(0.45, -0.45, k), -0.17, 0)); pillowProp.rotation.set(0, 0, 1.4);
       featherFx(t, p.clone().add(V(0.1, -0.1, 0.05)), 0.3 + k * 0.2); const c = p.clone().add(V(-0.01, 0.0, 0)); look(c.clone().add(V(0.05, 0.03, lerp(0.42, 0.3, k))), c, 38, p); aperture = 0.0022; fs = [-0.4, 1, -0.9]; fr = 0.8; break; }
     case 112: { // real speed: the pillow slams the nightstand and knocks the lamp sideways; he freezes in disbelief. Wide pull-out
       const hitK = seg(lt, 0.1, 0.4), tip = backOut(seg(lt, 0.3, 0.8)); lamp.rotation.z = 0.9 * tip; lamp.position.x = NS.x - 0.08 - 0.05 * tip;
-      const H = heroAt(heroA, -0.15, -0.75, "stand", lt < 0.5 ? "shout" : "disbelief", t, { noBlink: true, over: { r: [-0.5, -0.05], l: [-0.35, 0.0], lean: -0.12 } }); hold(H, pillowProp, 1, [0, 0, 0.05]);
+      const H = heroAt(heroA, -0.15, -0.75, "stand", lt < 0.5 ? "shout" : "disbelief", t, { noBlink: true, over: { r: [-0.5, -0.05], l: [-0.35, 0.0], lean: -0.12 } }); hold(H, pillowProp, 1, [0, 0.05, 0.2]);
       bugAt(bug, V(-0.45, 1.25 + 0.05 * k, -1.2), "smug", t, { facing: 1 }); featherFx(t, V(NS.x, 0.75, NS.z + 0.2), lt * 0.6);
       if (lt > 0.4) hit(0.4, 0.014); const [p, g] = move(V(0.4, 1.1, 0.4), V(0.9, 1.4, 1.5), V(-0.4, 0.9, -1.2), V(-0.4, 0.95, -1.1), k); look(p, g, 44, V(-0.3, 1.0, -1)); fs = [-0.4, 0.8, -1.2]; fr = 1.6; break; }
     case 12: { // he whips on the red pajamas, pops the collar, thumbs up. Snappy tilt from feet to face, crash-zoom on the chest
@@ -344,7 +358,7 @@ function draw(t) {
     case 17: { // a red bump swells on his wrist; his eyes drift down to it, shoulders slump in total defeat. Whip-pan onto the wrist, tilt up to the face
       const H = heroAt(heroB, NS.x + 0.6, NS.z + 0.65, "stand", lt < 0.8 ? "neutral" : "weary", t, { noBlink: true, over: { r: [0.12, -0.25], l: [-0.03, -0.41] } }); smokeFx(t, candle.position.clone().add(V(0, 0.2, 0)), 0.9, 1.3);
       H.userData.chest.position.y -= 0.04 * ease.out(seg(lt, 0.8, 1.4)); const w = H.userData.arms[1].hand.getWorldPosition(V(0, 0, 0)); bump.visible = true; bump.position.copy(w).add(V(0.0, 0.04, 0.04)); bump.scale.setScalar(0.2 + 0.8 * backOut(seg(lt, 0.15, 0.6)));
-      const wp = 1 - ease.out(seg(lt, 0, 0.3)), tl = ease.inOut(seg(lt, 0.7, 1.6)); const c = lerpV(w, H.position.clone().add(V(0, 1.35, 0)), tl); look(c.clone().add(V(0.35 + wp * 0.8, 0.1, 0.85)), c.clone().add(V(wp * 0.6, 0, 0)), 40, c); fs = [NS.x, 0.8, NS.z]; fr = 1.2; break; }
+      const wp = 1 - ease.out(seg(lt, 0, 0.3)), tl = ease.inOut(seg(lt, 0.7, 1.6)); const c = lerpV(w, H.position.clone().add(V(0, 1.35, 0)), tl); look(c.clone().add(V(0.35 + wp * 0.8, 0.15, 1.25)), c.clone().add(V(wp * 0.6, 0.12, 0)), 44, c); fs = [NS.x, 0.8, NS.z]; fr = 1.2; break; }
     case 18: { // he trudges to the window, shoves the sash up and waves her out like a tired waiter. Wide tracking from behind
       const walk = ease.inOut(seg(lt, 0, 0.8)), up = ease.out(seg(lt, 0.8, 1.15)); sash.position.y = WY - WH / 4 + up * (WH / 2 - 0.06); setCurtains(t, 0.6, up);
       const H = heroAt(heroB, lerp(WX + 0.2, WX + 0.05, walk), lerp(-0.3, RZ0 + 0.5, walk), "stand", "tired", t, { over: lt < 0.8 ? undefined : lt < 1.2 ? { l: [-0.1, 0.38], r: [0.1, 0.38] } : { r: [0.3, 0.1 + 0.08 * Math.sin(lt * 9)], l: [-0.03, -0.41] } });
@@ -361,9 +375,9 @@ function draw(t) {
       look(lerpV(face.clone().add(V(0.1, 0.0, 1.5)), face.clone().add(V(0.05, -0.02, 1.0)), ease.linear(k)), face.clone().add(V(0, -0.08, 0)), 40, face); fs = [BX, 0.9, -1.5]; fr = 1.4; break; }
   }
   // motion: a slow orbit and roll on every shot without its own big move, an impact shake on hits
-  if (G.tgt && !NOORBIT.has(n)) { const sg = si % 2 ? 1 : -1, off = camera.position.clone().sub(G.tgt); off.applyAxisAngle(V(0, 1, 0), sg * 0.18 * (kio - 0.5)); off.multiplyScalar(1 - 0.08 * kio); camera.position.copy(G.tgt).add(off); camera.lookAt(G.tgt);
+  if (G.tgt && !NOORBIT.has(n)) { const sg = si % 2 ? 1 : -1, off = camera.position.clone().sub(G.tgt); off.applyAxisAngle(V(0, 1, 0), sg * 0.3 * (kio - 0.5)); off.multiplyScalar(1 - 0.14 * kio); camera.position.copy(G.tgt).add(off); camera.lookAt(G.tgt);
     if (st.dof) st.dof.uniforms.focus.value = camera.position.distanceTo(G.focus); }
-  camera.rotateZ((si % 2 ? 1 : -1) * 0.03 * (kio - 0.5)); let fl = 0;
+  camera.rotateZ((si % 2 ? 1 : -1) * 0.045 * (kio - 0.5)); { const dd = camera.position.distanceTo(G.tgt || camera.position) * 0.004; camera.translateX(Math.sin(t * 1.7) * dd + Math.sin(t * 4.3) * dd * 0.3); camera.translateY(Math.sin(t * 2.3) * dd * 0.8); } let fl = 0;
   if (HIT && lt >= HIT.at) { const dr = (lt - HIT.at) * D / 2, d = camera.position.distanceTo(G.tgt || camera.position), e = HIT.amp * d * Math.exp(-dr * 9) * Math.sin(dr * 55); camera.translateY(e); camera.translateX(e * 0.6); camera.rotateZ(e * 0.8); fl = (HIT.flash || 0) * Math.max(0, 1 - dr / 0.12); }
   if (flashEl) flashEl.style.opacity = fl.toFixed(3);
   if (povEl) { povEl.style.opacity = pov ? "1" : "0"; if (pov && ret) { camera.updateMatrixWorld(); const s = toScreen(st, ret.p.toArray(), 1080, 1920); retEl.style.transform = `translate(${s.x.toFixed(1)}px, ${s.y.toFixed(1)}px) scale(${ret.s.toFixed(3)})`; } }
@@ -373,6 +387,6 @@ function draw(t) {
 boot(st, (t) => {
   for (const h of [heroA, heroB]) { h.userData.headCard.position.y = 0.25; h.userData.chest.position.y = 0.5; h.userData.rig.scale.set(1, 1, 1); h.traverse((o) => { if (o.material && o.material.emissiveMap && o.material !== h.userData.headCard?.userData?.face?.material) o.material.emissiveIntensity = 0.28; }); }
   for (const h of [heroA, heroB]) h.userData.headCard.userData.face.material.emissiveIntensity = 0.12;
-  bug.scale.setScalar(1); bug.userData.head.rotation.set(0, 0, 0); pillowProp.scale.set(1, 1, 1); flame.visible = true; flameGlow.visible = true; lampBtn.position.y = 0.035; knob.rotation.z = 0; motes.material.size = 0.012;
+  bug.scale.setScalar(1); bug.userData.head.rotation.set(0, 0, 0); pillowProp.scale.set(1, 1, 1); flame.visible = true; flameGlow.visible = true; lampBtn.position.y = 0.035; knob.rotation.z = 0; motes.material.size = 0.01;
   return draw(t); });
 ready();

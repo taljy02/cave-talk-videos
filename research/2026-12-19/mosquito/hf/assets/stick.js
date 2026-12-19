@@ -34,8 +34,8 @@ export function drawHead(expr, look = 0, blink = 0) { return (g, W, H) => {
       const eh = 14 * s; g.beginPath(); g.ellipse(ex, ey, 10 * s, eh, 0, 0, 7); g.fillStyle = INK; g.fill();
       g.beginPath(); g.arc(ex - 3 * s, ey - 5 * s, 3.2 * s, 0, 7); g.fillStyle = "#fff"; g.fill(); // a glint so the eyes look alive
       if (lid > 0.2) { const ly = ey - eh + eh * 2 * lid, tilt = expr === "frown" || expr === "plot" ? sx * 4 * s : expr === "tired" || expr === "weary" ? -sx * 3 * s : 0;
-        g.fillStyle = "#fff"; g.beginPath(); g.moveTo(ex - 15 * s, ey - eh - 3 * s); g.lineTo(ex + 15 * s, ey - eh - 3 * s); g.lineTo(ex + 15 * s, ly + tilt); g.lineTo(ex - 15 * s, ly - tilt); g.closePath(); g.fill();
-        g.beginPath(); g.moveTo(ex - 15 * s, ly - tilt); g.lineTo(ex + 15 * s, ly + tilt); stroke(g, 6 * s); } }
+        g.save(); g.beginPath(); g.ellipse(ex, ey, 11 * s, eh + 1 * s, 0, 0, 7); g.clip(); g.fillStyle = "#fff"; g.beginPath(); g.moveTo(ex - 15 * s, ey - eh - 3 * s); g.lineTo(ex + 15 * s, ey - eh - 3 * s); g.lineTo(ex + 15 * s, ly + tilt); g.lineTo(ex - 15 * s, ly - tilt); g.closePath(); g.fill(); g.restore();
+        g.beginPath(); g.moveTo(ex - 12 * s, ly - tilt * 0.8); g.quadraticCurveTo(ex, ly - 2 * s, ex + 12 * s, ly + tilt * 0.8); stroke(g, 6 * s); } }
     const lift = { wow: 44, surprise: 44, disbelief: 50, worried: 36, hopeful: 38, weary: 34, dread: 40 }[expr] || 30;
     const tilt = { focus: 1, sly: 0.8, proud: 0.4, shout: 1.2, frown: 1.3, plot: 1.1, smirk: 0.6, worried: -0.9, hopeful: -0.8, weary: -0.7, dread: -1, tired: -0.4 }[expr] || 0;
     const by = ey - lift * s; g.beginPath(); g.moveTo(ex - 20 * s, by - tilt * sx * -7 * s); g.lineTo(ex + 20 * s, by + tilt * sx * -7 * s); stroke(g, 10 * s); }
@@ -122,7 +122,7 @@ export function puppet(spec = {}) {
   const T = 0.56, HIP = 2 * LEG - 0.02;
   const hips = new THREE.Group(); hips.position.y = HIP; rig.add(hips);
   const legs = [-1, 1].map((sx) => { const th = new THREE.Group(); th.position.set(sx * 0.07, 0.04, -0.01); hips.add(th); th.add(card(0.07, LEG + 0.02, [0.5, 0.02], drawLimb("jean", spec.pants, spec)));
-    const kn = new THREE.Group(); kn.position.y = -LEG + 0.01; th.add(kn); const sh = card(0.08, LEG + 0.04, [0.5, 0.02], drawLimb("shin", spec.pants, spec)); sh.position.z = 0.002; kn.add(sh); return { th, kn }; });
+    const kn = new THREE.Group(); kn.position.y = -LEG + 0.01; th.add(kn); const kc = new THREE.Mesh(new THREE.CircleGeometry(0.022, 16), new THREE.MeshBasicMaterial({ color: INK })); kc.position.z = 0.004; kn.add(kc); const sh = card(0.08, LEG + 0.04, [0.5, 0.02], drawLimb("shin", spec.pants, spec)); sh.position.z = 0.002; kn.add(sh); return { th, kn }; });
   const torso = card(0.46, T, [0.5, 1.0], drawTorso(spec)); torso.position.set(0, -0.06, 0.01); hips.add(torso);
   const chest = new THREE.Group(); chest.position.y = -0.06 + T; hips.add(chest);
   const head = new THREE.Group(); head.position.set(0, -0.06, 0.03); chest.add(head);
@@ -133,8 +133,8 @@ export function puppet(spec = {}) {
     const band = new THREE.Mesh(new THREE.CylinderGeometry(0.205, 0.205, 0.035, 28), new THREE.MeshStandardMaterial({ color: 0x2f6b33, roughness: 0.6 })); band.position.set(0, 0.19, 0); headCard.add(band);
     const stitch = new THREE.Mesh(new THREE.TorusGeometry(0.25, 0.003, 4, 48), new THREE.MeshBasicMaterial({ color: 0x2f6b33 })); stitch.rotation.x = Math.PI / 2 - 0.12; stitch.position.set(0, 0.182, 0.012); headCard.add(stitch);
     headCard.rotation.x = -0.08; }
-  if (spec.hat === "tuft") { for (const [x, z, rz, h] of [[-0.05, 0.02, 0.5, 0.11], [0.0, 0.0, -0.1, 0.14], [0.06, 0.02, -0.6, 0.1]]) { const c = inked(new THREE.ConeGeometry(0.035, h, 8), spec.hair || 0x3b2a1e, 0.12); c.position.set(x, 0.26, z); c.rotation.z = rz; headCard.add(c); } }
-  const arms = [-1, 1].map((sx) => { const sh = new THREE.Group(); sh.position.set(sx * 0.17, -0.13, -0.006); chest.add(sh); sh.add(card(0.08, A, [0.5, 0.05], drawLimb("sleeve", spec.shirt, spec))); const el = new THREE.Group(); el.position.y = -A + 0.02; sh.add(el);
+  if (spec.hat === "tuft") { for (const [x, z, rz, h] of [[-0.05, 0.02, 0.5, 0.11], [0.0, 0.0, -0.1, 0.14], [0.06, 0.02, -0.6, 0.1]]) { const c = inked(new THREE.ConeGeometry(0.035, h, 20), spec.hair || 0x3b2a1e, 0.1); c.position.set(x, 0.26, z); c.rotation.z = rz; headCard.add(c); } }
+  const arms = [-1, 1].map((sx) => { const sh = new THREE.Group(); sh.position.set(sx * 0.17, -0.13, -0.006); chest.add(sh); sh.add(card(0.08, A, [0.5, 0.05], drawLimb("sleeve", spec.shirt, spec))); const el = new THREE.Group(); el.position.y = -A + 0.02; sh.add(el); const ec = new THREE.Mesh(new THREE.CircleGeometry(0.02, 16), new THREE.MeshBasicMaterial({ color: INK })); ec.position.z = 0.004; el.add(ec);
     const fo = card(0.06, A, [0.5, 0.05], drawLimb("hand", spec.shirt, spec)); fo.position.z = 0.002; el.add(fo); const hand = new THREE.Group(); hand.position.set(0, -A + 0.02, 0.004); el.add(hand); return { sh, el, hand, sx }; });
   root.userData = { spec, rig, hips, chest, head, headCard, arms, legs, face, pose: null, HIP,
     faceCam: (cam) => { const d = new THREE.Vector3().subVectors(cam.position, root.getWorldPosition(new THREE.Vector3())); root.rotation.y = Math.atan2(d.x, d.z); },

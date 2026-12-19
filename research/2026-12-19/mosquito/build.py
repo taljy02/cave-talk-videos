@@ -35,14 +35,14 @@ html = f"""<!doctype html>
       #scale {{ position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform: scale({SCALE}); transform-origin: 0 0; }}
       #gl {{ position: absolute; inset: 0; width: {Wd}px; height: {Ht}px; filter: saturate(1.08) contrast(1.06); }}
       #cap {{ position: absolute; left: 40px; right: 40px; top: 1260px; height: 130px; display: flex; align-items: center; justify-content: center; white-space: nowrap; transform-origin: 50% 50%; font-family: var(--font); font-weight: 900; font-size: 96px; line-height: 1; letter-spacing: 1px; color: #fff;
-             -webkit-text-stroke: 14px var(--ink); paint-order: stroke fill; text-shadow: 0 8px 0 rgba(0,0,0,0.35); }}
+             -webkit-text-stroke: 14px var(--ink); paint-order: stroke fill; text-shadow: 0 8px 0 rgba(0,0,0,0.35), 0 0 28px rgba(0,0,0,0.55); }}
       #pov {{ position: absolute; inset: 0; opacity: 0; pointer-events: none; background: radial-gradient(ellipse 60% 45% at 50% 48%, rgba(0,0,0,0) 40%, rgba(40,0,0,0.75) 100%); }}
       #ret {{ position: absolute; left: 0; top: 0; width: 360px; height: 360px; margin: -180px 0 0 -180px; border: 10px solid #ff3a2e; border-radius: 50%; box-shadow: 0 0 30px #ff3a2e, inset 0 0 20px rgba(255,58,46,0.6); }}
       #ret::before, #ret::after {{ content: ""; position: absolute; background: #ff3a2e; }}
       #ret::before {{ left: 50%; top: -60px; bottom: -60px; width: 8px; margin-left: -4px; }}
       #ret::after {{ top: 50%; left: -60px; right: -60px; height: 8px; margin-top: -4px; }}
       #flash {{ position: absolute; inset: 0; background: #ffffff; opacity: 0; pointer-events: none; }}
-      .tag {{ position: absolute; left: 540px; top: 470px; width: 0; height: 0; font-family: var(--font); font-weight: 900; }}
+      .tag {{ position: absolute; left: 540px; top: 360px; width: 0; height: 0; font-family: var(--font); font-weight: 900; }}
       .tag span {{ position: absolute; left: 50%; bottom: 0; transform: translateX(-50%) rotate(-2deg); white-space: nowrap; font-size: 68px; letter-spacing: 3px; color: #fff; background: #e0322f; border: 8px solid #fff; border-radius: 16px; padding: 8px 28px; box-shadow: 0 10px 18px rgba(0,0,0,0.45), 0 0 0 4px #9c1c1a; }}
     </style>
   </head>

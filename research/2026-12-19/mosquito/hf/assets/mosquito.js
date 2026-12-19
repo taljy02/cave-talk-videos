@@ -11,8 +11,8 @@ const legT = cvTex(16, 128, (g, w, h) => { g.fillStyle = "#24262b"; g.fillRect(0
 const wingT = cvTex(128, 64, (g, w, h) => { const gr = g.createLinearGradient(0, 0, w, h); gr.addColorStop(0, "rgba(190,230,255,0.55)"); gr.addColorStop(0.5, "rgba(240,200,255,0.45)"); gr.addColorStop(1, "rgba(200,255,230,0.5)"); g.fillStyle = gr;
   g.beginPath(); g.ellipse(w / 2, h / 2, w / 2 - 3, h / 2 - 6, 0, 0, 7); g.fill(); g.strokeStyle = "rgba(30,40,60,0.75)"; g.lineWidth = 3; g.stroke(); g.lineWidth = 1.5; for (let k = 1; k < 5; k++) { g.beginPath(); g.moveTo(6, h / 2); g.quadraticCurveTo(w * 0.5, h / 2 + (k - 2.5) * 9, w - 8, h / 2 + (k - 2.5) * 5); g.stroke(); } });
 // motion-blur fan: what a wing beating hundreds of times a second looks like on camera
-const fanT = cvTex(128, 128, (g, w, h) => { const gr = g.createRadialGradient(0, h, 4, 0, h, w); gr.addColorStop(0, "rgba(220,235,255,0.0)"); gr.addColorStop(0.25, "rgba(220,235,255,0.45)"); gr.addColorStop(0.9, "rgba(230,220,255,0.35)"); gr.addColorStop(1, "rgba(230,220,255,0)"); g.fillStyle = gr;
-  g.beginPath(); g.moveTo(0, h); g.arc(0, h, w, -Math.PI / 2, 0); g.closePath(); g.fill(); g.strokeStyle = "rgba(255,255,255,0.35)"; g.lineWidth = 2; for (let k = 1; k < 4; k++) { g.beginPath(); g.arc(0, h, w * k / 4, -Math.PI / 2, 0); g.stroke(); } });
+const fanT = cvTex(128, 128, (g, w, h) => { const gr = g.createRadialGradient(0, h, 4, 0, h, w); gr.addColorStop(0, "rgba(220,235,255,0.0)"); gr.addColorStop(0.3, "rgba(220,235,255,0.28)"); gr.addColorStop(0.75, "rgba(230,220,255,0.18)"); gr.addColorStop(1, "rgba(230,220,255,0)"); g.fillStyle = gr;
+  g.beginPath(); g.moveTo(0, h); g.arc(0, h, w, -Math.PI / 2, 0); g.closePath(); g.fill(); });
 
 function face(expr, blink) { return (g, W) => { const s = W / 512, cx = W / 2, cy = W / 2;
   for (const sx of [-1, 1]) { const ex = cx + sx * 92 * s, ey = cy - 20 * s;
@@ -35,7 +35,7 @@ function face(expr, blink) { return (g, W) => { const s = W / 512, cx = W / 2, c
 export function mosquito({ scale = 1 } = {}) {
   const root = new THREE.Group(), rig = new THREE.Group(); rig.scale.setScalar(scale); root.add(rig);
   const ab = new THREE.Group(); ab.position.set(-0.055, 0.004, 0); ab.rotation.z = 0.18; rig.add(ab);
-  const abM = new THREE.MeshStandardMaterial({ map: stripeT, roughness: 0.9 }); const abd = inked(new THREE.SphereGeometry(0.03, 20, 14), 0, 0.08, abM); abd.scale.set(2.4, 0.62, 0.62); ab.add(abd);
+  const abM = new THREE.MeshStandardMaterial({ map: stripeT, roughness: 0.9, emissive: 0x2a3040, emissiveIntensity: 0.6 }); const abd = inked(new THREE.SphereGeometry(0.03, 20, 14), 0, 0.08, abM); abd.scale.set(2.4, 0.62, 0.62); ab.add(abd);
   const thorax = inked(new THREE.SphereGeometry(0.026, 20, 14), 0x4a4440, 0.08); thorax.position.set(0.005, 0.008, 0); rig.add(thorax);
   for (const [x, y] of [[0.0, 0.03], [0.014, 0.028]]) { const sp = new THREE.Mesh(new THREE.SphereGeometry(0.005, 8, 6), new THREE.MeshStandardMaterial({ color: 0xf2f2f2 })); sp.position.set(x, y, 0.012); rig.add(sp); }
   const head = head3d({ r: 0.026, color: 0x55504c, outline: 0.09, px: 512 }); head.position.set(0.038, 0.016, 0.004); rig.add(head);
@@ -67,6 +67,6 @@ export function setMosquito(m, { expr, t = 0, flap = "blur", facing = 1, legs = 
   d.legs.forEach((L, i) => { L.ug.rotation.z = -0.9 - L.sp * 0.6 + legs * (i % 2 ? 0.5 : -0.4) + Math.sin(t * 7 + i) * 0.05; });
   const slow = flap === "slow", fold = flap === "fold";
   d.wings.forEach((W, i) => { const a = fold ? 0.15 : slow ? 0.9 * Math.sin(t * Math.PI * 2 * 3) : 0.7 * Math.sin(t * 61.3 + i * 0.4); W.pv.rotation.set(W.sz * (fold ? 0.25 : 0.9), 0, fold ? 0.05 : a);
-    W.w.visible = fold || slow; W.fan.visible = !fold && !slow; W.fan.material.opacity = 0.85 + 0.15 * Math.sin(t * 37 + i); });
+    W.w.visible = fold || slow; W.fan.visible = !fold && !slow; W.fan.material.opacity = 0.7 + 0.12 * Math.sin(t * 37 + i); });
   d.halo.material.opacity = slow ? 0.35 + 0.2 * Math.sin(t * 8) : 0; d.halo.scale.setScalar(slow ? 1 + 0.1 * Math.sin(t * 6) : 1); d.halo.rotation.y = Math.PI / 2;
 }
