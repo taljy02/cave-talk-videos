@@ -4,12 +4,12 @@
 // Lighting arc: moonlight blue > moonlight + hallway rim > harsh ceiling white > warm amber lamp and candle > dark room, blue phone glow.
 // Characters: the hero (stick.js: 2D body, 3D head, bedhead tuft; navy tee + gray shorts, then red pajamas) and the mosquito (mosquito.js).
 import * as THREE from "three";
-import { stage, fitShadow, rng, boot, ease, toScreen, blob } from "./stone-kit.js?v=5";
-import { post } from "./look.js?v=5";
-import { puppet, setPuppet, drawHead } from "./stick.js?v=5";
-import { mosquito, setMosquito } from "./mosquito.js?v=5";
-import { HERO } from "./moves.js?v=5";
-import { head3d, inked } from "./head3d.js?v=5";
+import { stage, fitShadow, rng, boot, ease, toScreen, blob } from "./stone-kit.js?v=6";
+import { post } from "./look.js?v=6";
+import { puppet, setPuppet, drawHead } from "./stick.js?v=6";
+import { mosquito, setMosquito } from "./mosquito.js?v=6";
+import { HERO } from "./moves.js?v=6";
+import { head3d, inked } from "./head3d.js?v=6";
 
 const T = window.TIMING, END = T.end;
 window.__hf = window.__hf || {}; window.__hf.buildReady = window.__hf.buildReady || {}; let ready; window.__hf.buildReady.sets = new Promise((r) => (ready = r));
@@ -189,7 +189,7 @@ const plume = SP(90, 0x7ff0ff, 0.035);             // the breath plume she track
 const smoke = SP(80, 0x9a948c, 0.22, false);      // citronella smoke
 const heat = SP(40, 0xff9a40, 0.03);              // heat shimmer sparks over the flame
 const airDots = SP(160, 0xffffff, 0.06);         // wind streamlines in the cross-section
-const feathers = Array.from({ length: 8 }, () => { const f = mesh(new THREE.PlaneGeometry(0.05, 0.02), new THREE.MeshStandardMaterial({ color: 0xffffff, side: THREE.DoubleSide }), 0, 0, 0); f.castShadow = false; f.visible = false; return f; });
+const feathers = Array.from({ length: 22 }, () => { const f = mesh(new THREE.PlaneGeometry(0.05, 0.02), new THREE.MeshStandardMaterial({ color: 0xffffff, side: THREE.DoubleSide }), 0, 0, 0); f.castShadow = false; f.visible = false; return f; });
 const streaks = Array.from({ length: 10 }, () => { const m = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 0.008), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.5, depthWrite: false })); m.visible = false; scene.add(m); return m; });
 const shimmer = new THREE.Mesh(new THREE.PlaneGeometry(0.22, 0.7, 6, 20), new THREE.MeshBasicMaterial({ color: 0xffb060, transparent: true, opacity: 0.05, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending })); shimmer.userData.base = shimmer.geometry.attributes.position.array.slice(); scene.add(shimmer);
 const pocket = new THREE.Mesh(new THREE.RingGeometry(0.2, 0.215, 48), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.6, depthWrite: false, side: THREE.DoubleSide })); scene.add(pocket);
@@ -206,8 +206,8 @@ const swooshT = cvTex(512, 128, (g, w, h) => { g.lineCap = "round"; for (let k =
 const painT = cvTex(128, 128, (g) => { g.strokeStyle = "#1b1f26"; g.lineCap = "round"; g.lineWidth = 9; for (const [x0, y0, x1, y1] of [[20, 70, 54, 56], [34, 34, 62, 44], [70, 18, 74, 46]]) { g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); } });
 const sparkT = cvTex(64, 64, (g) => { g.fillStyle = "#fff3a0"; g.beginPath(); g.moveTo(32, 2); g.quadraticCurveTo(36, 28, 62, 32); g.quadraticCurveTo(36, 36, 32, 62); g.quadraticCurveTo(28, 36, 2, 32); g.quadraticCurveTo(28, 28, 32, 2); g.fill(); g.strokeStyle = "#e08a1e"; g.lineWidth = 3; g.stroke(); });
 const SPR = (map, n, add = false) => Array.from({ length: n }, () => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map, transparent: true, depthWrite: false, depthTest: false, blending: add ? THREE.AdditiveBlending : THREE.NormalBlending })); s.renderOrder = 10; s.visible = false; scene.add(s); return s; });
-const fxStar = SPR(starT, 2), fxRing = SPR(ringT, 3), fxSwoosh = SPR(swooshT, 18), fxPain = SPR(painT, 2), fxSpark = SPR(sparkT, 14);
-const FX_ALL = [...fxStar, ...fxRing, ...fxSwoosh, ...fxPain, ...fxSpark];
+const fxStar = SPR(starT, 2), fxRing = SPR(ringT, 3), fxSwoosh = SPR(swooshT, 18), fxPain = SPR(painT, 2), fxSpark = SPR(sparkT, 14), fxSwirl = SPR(swooshT, 12);
+const FX_ALL = [...fxStar, ...fxRing, ...fxSwoosh, ...fxPain, ...fxSpark, ...fxSwirl];
 const easeO = (x) => 1 - (1 - x) ** 3;
 function starAt(i, p, age, size = 0.35) { const s = fxStar[i]; if (age < 0 || age > 0.32) return; s.visible = true; s.position.copy(p); const k = age / 0.32; s.scale.setScalar(size * (0.35 + 0.9 * easeO(Math.min(1, age / 0.08))) * (1 - 0.3 * k)); s.material.opacity = 1 - k * k; s.material.rotation = age * 3; }
 function ringAt(i, p, age, size = 0.6, col = 0xffffff, life = 0.4) { const s = fxRing[i]; if (age < 0 || age > life) return; s.visible = true; s.position.copy(p); const k = age / life; s.scale.setScalar(size * (0.15 + easeO(k))); s.material.color.set(col); s.material.opacity = 0.85 * (1 - k); }
@@ -219,6 +219,16 @@ function windFx(t, from, dir, n = 18, len = 2.4, spread = [0.5, 0.8], op = 0.85,
   fxSwoosh.forEach((s, i) => { if (i >= n) return; const r = rng(300 + i), u = (r() + t * speed * (0.8 + r() * 0.4)) % 1; s.visible = true;
     s.position.copy(from).add(d.clone().multiplyScalar(u * len)).add(V(0, (r() - 0.5) * spread[0], (r() - 0.5) * spread[1])); s.scale.set(0.55 + r() * 0.4, 0.14, 1); s.material.rotation = ang; s.material.opacity = op * Math.sin(u * Math.PI); }); }
 const rflashEl = document.getElementById("rflash");
+// swirling wind ribbons around a point (in the camera's plane), for knockbacks
+function swirlFx(t, c, rad = 0.25, op = 0.9, n = 12, spin = 7) { camera.updateMatrixWorld(); const rt = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0), up = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 1);
+  fxSwirl.forEach((s, i) => { if (i >= n) return; const a = (i / n) * Math.PI * 2 + t * spin, rr = rad * (0.75 + 0.35 * ((i * 5) % 3) / 2); s.visible = true; s.position.copy(c).add(rt.clone().multiplyScalar(Math.cos(a) * rr)).add(up.clone().multiplyScalar(Math.sin(a) * rr * 0.75));
+    s.scale.set(rr * 1.3, rr * 0.3, 1); s.material.rotation = a + Math.PI / 2; s.material.opacity = op * (0.55 + 0.45 * Math.sin(a * 2 + i)); }); }
+// feather and debris burst: radial spray, drag, slow fall, tumbling
+function featherBurst(o, age, power = 1) { if (age < 0) return; feathers.forEach((f, i) => { const r = rng(80 + i), th = r() * Math.PI * 2, ph = r() * 1.2 + 0.2, sp = (0.5 + r() * 0.6) * power, d = sp * (1 - Math.exp(-age * 7)) / 1.0;
+  f.visible = age < 2.2; f.position.set(o.x + Math.cos(th) * Math.cos(ph) * d + Math.sin(age * 3 + i) * 0.03 * age, o.y + Math.sin(ph) * d * 0.8 - 0.1 * age * age, o.z + Math.sin(th) * Math.cos(ph) * d * 0.7); f.rotation.set(age * (4 + i % 5), age * 3 + i, Math.sin(age * 6 + i) * 1.2); }); }
+// hit-stop: freeze the action for a few frames at an impact (lt units); spring: damped wobble for recoils and settles
+const hstop = (L, at, frames, D) => { const h = frames / 30 / (D / 2); return L < at ? L : L < at + h ? at : L - h; };
+const spring = (a) => (a < 0 ? 0 : Math.exp(-5 * a) * Math.sin(16 * a));
 
 post(st, { bloom: 0.45, bloomThreshold: 0.93, dof: { focus: 2, aperture: 0.001, maxblur: 0.009 }, ao: false });
 
@@ -296,7 +306,7 @@ function world(idx, t) {
 const SHOTS = T.shots, NOORBIT = new Set([2, 5, 9, 72, 83, 111, 13, 162, 20]);
 function draw(t) {
   let si = SHOTS.findIndex((x) => t < x[2]); if (si < 0) si = SHOTS.length - 1; const [n, a0, b0] = SHOTS[si], D = b0 - a0, idx = ORDER.indexOf(n);
-  const lt = clamp((t - a0) / D) * 2, k = clamp(lt / 2), kio = ease.inOut(k), ke = ease.out(k);
+  const lt = clamp((t - a0) / D) * 2, k = clamp(lt / 2), kio = ease.inOut(k), ke = ease.out(k), LT = lt;
   HIT = null; world(idx, t); aperture = 0.001; let fs = [-0.6, 0.6, -1.0], fr = 3.2, pov = 0, ret = null, rfl = 0; const A = (x) => (lt - x) * D / 2;
   switch (n) {
     case 1: { // lamp switch slammed down: lamp light to moonlight; relieved smile, eyes shut. Low-angle push-in from the foot of the bed toward the nightstand
@@ -325,9 +335,13 @@ function draw(t) {
       { const wk = lt < 0.45, g = HERO["walk"](t).over, wx = lerp(-0.45, 0, ease.out(clamp(lt / 0.45)));
         const H6 = heroAt(heroA, FAN.x - 0.55 + wx, FAN.z + 0.5 + wx * 0.4, wk ? "stand" : "tap", lt < 0.8 ? "focus" : "shout", t, { over: wk ? g : { r: [lerp(0.2, 0.36, slap), lerp(0.25, -0.1, slap)] } }); if (wk) H6.position.y = 0.02 * Math.abs(Math.sin(t * 2 * Math.PI)); } setCurtains(t, 0.4 + 2.5 * spin, 0);
       if (lt > 0.9) windFx(t, V(FAN.x - 0.2, 1.1, FAN.z + 0.2), V(-1, 0, 0.45), Math.round(6 + 12 * spin), 2.2, [0.5, 0.5], 0.8 * spin); if (lt > 0.8) hit(0.8, 0.012); const [p, g] = move(V(0.6, 0.4, 1.8), V(0.8, 0.42, 1.1), V(0.4, 0.7, -0.8), V(FAN.x - 0.35, 0.95, FAN.z + 0.3), k); look(p, g, 46, V(FAN.x - 0.3, 0.9, FAN.z + 0.3)); fs = [1.0, 0.6, -1.0]; fr = 1.8; break; }
-    case 71: { // she hits the wall of wind and tumbles backward, legs flailing. Handheld macro tracking
-      const c = V(0.6, 1.05, -0.9), u = ease.out(k); const p = c.clone().add(V(-1.1 * u, Math.sin(lt * 6) * 0.06, 0.15 * u)); bugAt(bug, p, "dizzy", t, { roll: lt * 4.5, legs: Math.sin(lt * 30), facing: 1 });
-      streakFx(t, V(1.2, 1.1, -1.1), V(-1, 0, 0.35), 10, 2.0, 0.55); look(V(lerp(0.75, 0.55, k), 1.3, 0.75), V(0.1, 1.0, -0.95), 50, p); windFx(t, V(1.1, 1.05, -1.05), V(-1, 0.02, 0.2), 18, 2.2, [0.45, 0.4], 0.95, 1.6); sparksAt(p.clone().add(V(0.12, 0.06, 0)), A(0.15), 0.18, 0xdff2ff); ringAt(0, p.clone().add(V(0.05, 0, 0)), A(0.1), 0.35, 0xdff2ff); fs = [0, 1, -0.9]; fr = 1.2; break; }
+    case 71: { // the gust hits her: she braces (squash), 2-frame hit-stop, then tumbles away smeared inside swirling wind ribbons and is blasted off frame
+      const lt = hstop(LT, 0.45, 2, D); const c = V(0.45, 1.05, -0.9), brace = seg(lt, 0.1, 0.45), u = ease.out(seg(lt, 0.45, 1.9)), fly = lt >= 0.45;
+      const p = fly ? c.clone().add(V(-2.5 * u, 0.18 * Math.sin(Math.PI * u) + 0.04 * Math.sin(lt * 9), 0.2 * u)) : c.clone().add(V(0.03 * brace, -0.01 * brace, 0));
+      const smear = fly ? Math.max(0, 1 - u * 1.6) : 0; bugAt(bug, p, fly ? "dizzy" : "wow", t, { roll: fly ? -(lt - 0.45) * 9 : 0.15 * brace, facing: 1, sx: fly ? 1 + 0.7 * smear : 1 + 0.12 * brace, sy: fly ? 1 - 0.35 * smear : 1 - 0.16 * brace, still: !fly });
+      windFx(t, V(1.2, 1.05, -1.05), V(-1, 0.04, 0.2), 18, 2.8, [0.45, 0.4], fly ? 0.95 : 0.5, fly ? 2.2 : 1.2); if (fly) { swirlFx(t, p, 0.2, 0.85 * (1 - u * 0.5)); windFx(t, p.clone().add(V(0.15, 0, 0)), V(1, -0.1, -0.1), 6, 0.45, [0.1, 0.05], 0.9 * smear, 3); }
+      ringAt(0, c, A(0.45), 0.55, 0xdff2ff); ringAt(1, c, A(0.52), 0.35, 0xffffff); sparksAt(c, A(0.45), 0.25, 0xdff2ff); if (LT > 0.45) hit(0.45, 0.02, 0.25);
+      look(V(lerp(0.7, 0.6, k), 1.3, 0.8), V(0.0, 1.0, -0.95), 50, c); fs = [0, 1, -0.9]; fr = 1.4; break; }
     case 72: { // he stands in the gale, tuft blown back, arms crossed, smug. Fast orbit around him
       const H = heroAt(heroA, -0.35, -0.3, "cross", "smugshut", t, { noBlink: true }); H.userData.headCard.rotation.z = 0; streakFx(t, V(1.4, 1.2, -1.0), V(-1, 0, 0.3), 10, 3.0, 0.4); windFx(t, V(1.0, 1.25, -0.8), V(-1, 0, 0.35), 14, 2.6, [0.9, 0.7], 0.75);
       for (const c of H.userData.headCard.children) if (c.isGroup && c.children[0]?.geometry?.type === "ConeGeometry") c.rotation.x = -0.9 + Math.sin(t * 20) * 0.1;
@@ -348,20 +362,27 @@ function draw(t) {
     case 9: { // he palms the wall switch up; harsh white floods in; he squints. Whip-tilt from the switch to his face
       const on = lt > 0.5; if (!on) setLight("RIM", t); swToggle.position.y = SW.y + (on ? 0.012 : -0.012); const H = heroAt(heroA, SW.x - 0.45, SW.z + 0.15, "tap", on ? "frown" : "focus", t, { over: { r: [0.38, 0.12] }, noBlink: true });
       bugAt(bug, V(SW.x - 0.25, 1.75, SW.z - 0.45), "smug", t, { facing: -1 }); const c = V(SW.x - 0.3, 1.25, SW.z + 0.0); look(V(SW.x - lerp(1.75, 1.6, k), 1.3, SW.z + 1.0), c, 48, c); fs = [1.6, 1, 0.6]; fr = 1.4; if (on) hit(0.5, 0.01, 0.7); break; }
-    case 10: { // baseball wind-up with a pillow, then a full swing across the room; feathers puff. Dynamic low-angle tracking on the swing
-      const sw = ease.in(seg(lt, 0.7, 1.15)), wind = ease.out(seg(lt, 0, 0.6)); const H = heroAt(heroA, 0.1, -0.5, "stand", "shout", t, { noBlink: true,
-        over: { l: [lerp(-0.03, 0.18, wind) - sw * 0.4, lerp(-0.41, 0.3, wind) - sw * 0.5], r: [lerp(0.03, 0.25, wind) - sw * 0.6, lerp(-0.41, 0.34, wind) - sw * 0.5], lean: 0.08 * wind - 0.15 * sw } });
-      bugAt(bug, V(-0.55 + 0.1 * Math.sin(lt * 2), 1.3, -0.75), lt < 1.1 ? "smug" : "happy", t, { facing: 1 }); hold(H, pillowProp, 1, [0, 0.05, 0.2], [0, 0, 0]); pillowProp.scale.set(1 + 0.6 * Math.sin(Math.PI * sw), 1 - 0.25 * Math.sin(Math.PI * sw), 1); featherFx(t, H.position.clone().add(V(-0.3, 1.2, 0.1)), (lt - 1.0) * 0.5);
-      const c = V(0.0, 1.2, -0.5); look(c.clone().add(V(lerp(0.9, 0.2, k), -0.75, 1.9)), c, 46, c); fs = [0, 0.8, -0.5]; fr = 1.6; if (lt > 1.15) hit(1.15, 0.01);
-      if (lt > 0.7 && lt < 1.35) windFx(t, H.position.clone().add(V(0.35, 1.3, 0.2)), V(-1, -0.25, 0.1), 7, 0.9, [0.35, 0.2], 0.9 * Math.sin(Math.PI * seg(lt, 0.7, 1.35)), 2.2); const bp = bug.position.clone(); ringAt(0, bp, A(1.1), 0.5); sparksAt(bp, A(1.1), 0.22); break; }
+    case 10: { // full pull-back wind-up (pillow stretching backward), smeared swing, near-miss shockwave as she pops aside, springy follow-through
+      const lt = LT, wind = ease.out(seg(lt, 0, 0.55)), pull = seg(lt, 0.55, 0.68), sw = ease.in(seg(lt, 0.68, 0.88)), fol = seg(lt, 0.88, 1.15), ra = (lt - 0.88) * D / 2;
+      const back = wind + 0.15 * pull, hx = (b, w) => lerp(-0.03, b, back) - w * sw - 0.15 * fol, sp = 0.14 * spring(ra);
+      const H = heroAt(heroA, 0.1, -0.5, "stand", lt < 0.68 ? "focus" : "shout", t, { noBlink: true, over: { l: [hx(0.2, 0.45), lerp(-0.41, 0.32, back) - 0.55 * sw - 0.1 * fol], r: [hx(0.27, 0.65), lerp(-0.41, 0.37, back) - 0.55 * sw - 0.1 * fol], lean: 0.1 * back - 0.2 * sw + sp } });
+      hold(H, pillowProp, 1, [0, 0.05, 0.2], [0, 0, 0]); const st = Math.sin(Math.PI * sw); pillowProp.scale.set(lt < 0.68 ? 0.85 - 0.1 * pull : 1 + 0.8 * st, lt < 0.68 ? 1.15 + 0.25 * pull : 1 - 0.35 * st, 1);
+      const pop = backOut(seg(lt, 0.8, 0.95)); bugAt(bug, V(-0.55 + 0.08 * Math.sin(lt * 2) - 0.12 * pop, 1.3 + 0.16 * pop, -0.75), lt < 0.8 ? "smug" : "happy", t, { facing: 1, sx: 1 + 0.4 * Math.sin(Math.PI * seg(lt, 0.8, 0.95)), sy: 1 - 0.25 * Math.sin(Math.PI * seg(lt, 0.8, 0.95)) });
+      if (lt > 0.66 && lt < 1.3) windFx(t, H.position.clone().add(V(0.4, 1.35, 0.25)), V(-1, -0.3, 0.1), 9, 1.1, [0.35, 0.2], Math.sin(Math.PI * seg(lt, 0.66, 1.3)), 2.6);
+      const bp = bug.position.clone(); ringAt(0, bp, A(0.84), 0.6); ringAt(1, bp, A(0.9), 0.4, 0xdff2ff); sparksAt(bp, A(0.84), 0.25); featherBurst(H.position.clone().add(V(-0.35, 1.2, 0.15)), A(0.88), 0.5);
+      if (lt > 0.88) hit(0.88, 0.012); const c = V(-0.1, 1.15, -0.5); look(c.clone().add(V(lerp(1.0, 0.65, k), -0.6, 2.4)), c, 48, c); fs = [0, 0.8, -0.5]; fr = 1.6; break; }
     case 111: { // slow motion: her wings blur into halos as she floats an inch above the rushing pillow. Extreme close-up push-in. Badge 600 HZ WINGS
       const p = V(-0.4, 1.1 + 0.02 * ease.out(k), -0.9); bugAt(bug, p, "smug", t * 0.35, { flap: "slow", facing: 1 }); pillowProp.visible = true; pillowProp.position.copy(p).add(V(lerp(0.5, -0.5, k), -0.34, -0.05)); pillowProp.rotation.set(0, 0, 1.4); pillowProp.scale.set(0.9, 0.6, 0.8);
       featherFx(t, p.clone().add(V(0.1, -0.1, 0.05)), 0.3 + k * 0.2); ringAt(0, p.clone().add(V(0, -0.05, 0)), ((lt * 0.6) % 0.8), 0.45, 0xdff2ff, 0.8); windFx(t * 0.35, pillowProp.position.clone().add(V(0.3, 0.05, 0.05)), V(1, 0, 0), 6, 0.6, [0.15, 0.1], 0.7, 1); const c = p.clone().add(V(-0.02, -0.03, 0)); look(c.clone().add(V(0.08, 0.06, lerp(0.75, 0.6, k))), c, 42, p); aperture = 0.0014; fs = [-0.4, 1, -0.9]; fr = 0.8; break; }
-    case 112: { // real speed: the pillow slams the nightstand and knocks the lamp sideways; he freezes in disbelief. Wide pull-out
-      const hitK = seg(lt, 0.1, 0.4), tip = backOut(seg(lt, 0.3, 0.8)); lamp.rotation.z = 0.9 * tip; lamp.position.x = NS.x - 0.08 - 0.05 * tip;
-      const H = heroAt(heroA, -0.15, -0.75, "stand", lt < 0.5 ? "shout" : "disbelief", t, { noBlink: true, over: { r: [-0.5, -0.05], l: [-0.35, 0.0], lean: -0.12 } }); hold(H, pillowProp, 1, [0, 0.05, 0.2]);
-      bugAt(bug, V(-0.45, 1.25 + 0.05 * k, -1.2), "smug", t, { facing: 1 }); featherFx(t, V(NS.x, 0.75, NS.z + 0.2), lt * 0.6); const ip = V(NS.x + 0.15, 0.75, NS.z + 0.25); starAt(0, ip, A(0.12), 0.55); ringAt(0, ip, A(0.12), 0.9); sparksAt(ip, A(0.14), 0.4); puffFx(V(NS.x, 0.6, NS.z + 0.2), A(0.2));
-      if (lt > 0.4) hit(0.4, 0.014); const [p, g] = move(V(0.4, 1.1, 0.4), V(0.9, 1.4, 1.5), V(-0.4, 0.9, -1.2), V(-0.4, 0.95, -1.1), k); look(p, g, 44, V(-0.3, 1.0, -1)); fs = [-0.4, 0.8, -1.2]; fr = 1.6; break; }
+    case 112: { // payoff: the pillow slams the nightstand. 2-frame hit-stop, shockwave, pillow squashes flat, feathers and dust burst, lamp knocked; the air blast tumbles her off frame; he recoils and springs back
+      const lt = hstop(LT, 0.28, 2, D), sw = ease.in(seg(lt, 0, 0.28)), hitd = lt >= 0.28, ra = (LT - 0.28) * D / 2, sp = spring(ra);
+      const tip = backOut(seg(lt, 0.3, 0.75)); lamp.rotation.z = 0.9 * tip; lamp.position.x = NS.x - 0.08 - 0.05 * tip;
+      const H = heroAt(heroA, -0.15, -0.75, "stand", lt < 0.28 ? "shout" : "disbelief", t, { noBlink: true, over: { r: [lerp(0.3, -0.5, sw), lerp(0.3, -0.05, sw) + 0.12 * sp], l: [lerp(0.1, -0.35, sw), lerp(0.25, 0.0, sw) + 0.1 * sp], lean: lerp(0.06, -0.14, sw) + 0.12 * sp } });
+      H.userData.rig.scale.set(1 + 0.06 * sp, 1 - 0.06 * sp, 1); hold(H, pillowProp, 1, [0, 0.05, 0.2]); const sq = hitd ? Math.max(0, 1 - ra * 4) : 0; pillowProp.scale.set(1 + 0.7 * sq + 0.5 * Math.sin(Math.PI * sw) * (1 - sq), 1 - 0.6 * sq, 1 + 0.3 * sq);
+      const ip = V(NS.x + 0.12, 0.72, NS.z + 0.25); starAt(0, ip, A(0.28), 0.6); ringAt(0, ip, A(0.28), 1.1); ringAt(1, ip, A(0.36), 0.7, 0xfff3c0); sparksAt(ip, A(0.28), 0.45); featherBurst(ip, A(0.28), 1.1); puffFx(V(NS.x, 0.6, NS.z + 0.2), A(0.3));
+      const b0 = V(-0.85, 1.35, -0.95), u = ease.out(seg(lt, 0.3, 1.5)), bl = lt >= 0.3, bpos = bl ? b0.clone().add(V(-1.6 * u, 0.55 * u - 0.25 * u * u + 0.05 * Math.sin(lt * 10), 0.35 * u)) : b0.clone().add(V(0, 0.01 * Math.sin(t * 2), 0)), sm = bl ? Math.max(0, 1 - u * 1.5) : 0;
+      bugAt(bug, bpos, bl ? "dizzy" : "smug", t, { facing: 1, roll: bl ? (lt - 0.3) * 10 : 0, sx: 1 + 0.7 * sm, sy: 1 - 0.35 * sm }); if (bl && u < 0.98) { swirlFx(t, bpos, 0.22, 0.9 * (1 - u * 0.6)); windFx(t, ip.clone().add(V(0.05, 0.25, 0)), V(-0.7, 0.55, 0.3), 12, 1.6, [0.3, 0.3], 0.9 * (1 - u * 0.7), 2.4); }
+      if (LT > 0.28) hit(0.28, 0.022, 0.35); const [p, g] = move(V(0.75, 1.2, 0.55), V(1.05, 1.4, 1.35), V(-0.5, 0.95, -1.15), V(-0.6, 1.05, -1.05), k); look(p, g, 48, V(-0.4, 0.9, -1.1)); fs = [-0.4, 0.8, -1.2]; fr = 1.6; break; }
     case 12: { // he whips on the red pajamas, pops the collar, thumbs up. Snappy tilt from feet to face, crash-zoom on the chest
       const sw = lt < 0.35; const H = heroAt(sw ? heroA : heroB, 0.3, 0.2, sw ? "stand" : "point", lt < 1.2 ? "proud" : "grin", t, { over: sw ? undefined : { r: [0.18, 0.12], l: [-0.1, 0.32] } });
       H.userData.rig.scale.set(1 - 0.12 * Math.sin(Math.PI * seg(lt, 0.25, 0.55)), 1 + 0.12 * Math.sin(Math.PI * seg(lt, 0.25, 0.55)), 1);
@@ -370,21 +391,28 @@ function draw(t) {
       setLight("PHONE", t); hemi.intensity = 0.06; const H = heroAt(heroB, 0.3, 0.2, "stand", "proud", t); H.traverse((o) => { if (o.material && o.material.emissiveMap) o.material.emissiveIntensity = 0.9; });
       const p = V(0.3, 1.25, 1.4).add(V(-0.12, 0.05, 0)); bugAt(bug, p, "target", t, { facing: 1, glow: 1.2 });
       const c = V(0.3, 1.05, 0.2); look(lerpV(V(0.22, 1.3, 2.05), V(0.25, 1.2, 1.65), ease.out(k)), c, 42, c); aperture = 0.0012; pov = 1; ret = { p: V(0.3, 0.95, 0.2), s: lerp(1.6, 0.8, ease.out(seg(lt, 0.2, 1.2))) }; break; }
-    case 14: { // she lands on the red cuff; he slaps his own arm and winces. Whip-cut tight to the forearm and face
-      const slap = seg(lt, 0.7, 0.9); const H = heroAt(heroB, 0.4, 0.0, "stand", lt < 0.9 ? "worried" : "shout", t, { noBlink: true, over: { r: [0.3, -0.15], l: [lerp(-0.1, 0.42, slap), lerp(-0.2, -0.12, slap)] } });
-      const cuff = H.userData.arms[1].hand.getWorldPosition(V(0, 0, 0)).add(V(0, 0.05, 0.04));
-      if (lt < 0.76) landOn(bug, cuff, cuff.clone().add(V(0.35, 0.3, 0.2)), lt, 0, 0.45, t, "manic", { landed: "smug" });
-      else { const u = ease.out(seg(lt, 0.76, 1.3)); bugAt(bug, cuff.clone().add(V(0.086 * 0 + 0.25 * u, 0.086 + 0.3 * u, 0.12 * u)), "happy", t, { facing: 1, roll: 0.3 * (1 - u) }); }
-      puffFx(cuff, (lt - 0.9) * 0.5); if (lt > 0.85) hit(0.85, 0.015); starAt(0, cuff, A(0.84), 0.5); sparksAt(cuff, A(0.85), 0.3); painAt(0, H.position.clone().add(V(0.42, 1.62, 0.1)), A(0.9), 1, 0.7); if (lt > 0.8) windFx(t, bug.position.clone().add(V(-0.05, -0.05, 0)), V(-1, -0.9, -0.3), 5, 0.4, [0.08, 0.05], 0.9 * (1 - seg(lt, 1.0, 1.6)), 3); const c = V(0.5, 1.1, 0.0); look(c.clone().add(V(lerp(0.5, 0.35, k), 0.1, 1.75)), c, 46, c); fs = [0.4, 1, 0]; fr = 1.0; break; }
+    case 14: { // she lands on the cuff; he pulls his hand back (anticipation), she pops off, SLAP: 2-frame hit-stop, starburst, shockwave, he winces with a springy recoil
+      const lt = hstop(LT, 0.86, 2, D), pull = ease.out(seg(lt, 0.5, 0.74)), slap = ease.in(seg(lt, 0.74, 0.86)), ra = (LT - 0.86) * D / 2, sp = spring(ra);
+      const H = heroAt(heroB, 0.4, 0.0, "stand", lt < 0.5 ? "worried" : lt < 0.86 ? "frown" : "shout", t, { noBlink: true, over: { r: [0.3, -0.15 + 0.05 * sp], l: [lerp(lerp(-0.1, -0.28, pull), 0.42, slap), lerp(lerp(-0.2, 0.12, pull), -0.12, slap)], lean: -0.05 * pull + 0.1 * sp } });
+      H.userData.rig.scale.set(1 + 0.05 * sp, 1 - 0.05 * sp, 1); const cuff = H.userData.arms[1].hand.getWorldPosition(V(0, 0, 0)).add(V(0, 0.05, 0.04));
+      if (lt < 0.76) landOn(bug, cuff, cuff.clone().add(V(0.35, 0.3, 0.2)), lt, 0, 0.45, t, "manic", { landed: lt > 0.6 ? "wow" : "smug" });
+      else { const u = ease.out(seg(lt, 0.76, 1.4)), sm = Math.max(0, 1 - u * 1.5); bugAt(bug, cuff.clone().add(V(0.3 * u, 0.086 + 0.35 * u, 0.12 * u)), "happy", t, { facing: 1, roll: 0.4 * (1 - u), sx: 1 + 0.5 * sm, sy: 1 - 0.3 * sm }); windFx(t, bug.position.clone().add(V(-0.06, -0.06, 0)), V(-1, -1, -0.3), 5, 0.4, [0.08, 0.05], 0.9 * sm, 3); }
+      puffFx(cuff, A(0.86)); starAt(0, cuff, A(0.86), 0.6); ringAt(0, cuff, A(0.86), 0.7); sparksAt(cuff, A(0.86), 0.35); painAt(0, H.position.clone().add(V(0.42, 1.62, 0.1)), A(0.9), 1, 0.8); if (LT > 0.86) hit(0.86, 0.022, 0.3);
+      const c = V(0.5, 1.1, 0.0); look(c.clone().add(V(lerp(0.5, 0.35, k), 0.1, 1.75)), c, 46, c); fs = [0.4, 1, 0]; fr = 1.0; break; }
     case 15: { // he strikes a match and lights the chunky citronella candle; thick smoke curls up like a shield. Low-angle push-in to the nightstand
       const lit = lt > 0.9; candleLight.intensity *= lit ? 1 : 0; flame.visible = lit; flameGlow.visible = lit; const H = heroAt(heroB, NS.x + 0.42, NS.z + 0.4, "tap", "tired", t, { over: { r: [lerp(0.25, 0.4, seg(lt, 0, 0.5)), lerp(-0.05, -0.2, seg(lt, 0.5, 0.9))] } });
       hold(H, match, 1, [0, 0, 0.02], [0, 0, -0.4]); match.userData.f.visible = lt > 0.35; if (lit) smokeFx(t, candle.position.clone().add(V(0, 0.2, 0)), ease.out(seg(lt, 0.9, 2)) * 0.8);
       const c = V(NS.x + 0.25, 0.9, NS.z + 0.15); const [p, g] = move(c.clone().add(V(-0.9, -0.25, 2.0)), c.clone().add(V(-0.7, -0.15, 1.5)), c, c, k); look(p, g, 46, candle.position); fs = [NS.x, 0.8, NS.z]; fr = 1.2; break; }
-    case 161: { // she lands on his neck and jabs; his eyes bulge. Snap crash-zoom, high angle
-      const H = heroAt(heroB, NS.x + 0.55, NS.z + 0.6, "stand", lt < 0.8 ? "tired" : "disbelief", t, { noBlink: true }); smokeFx(t, candle.position.clone().add(V(0, 0.2, 0)), 1, 1.2);
-      const nk = H.position.clone().add(V(0.2, 1.26, 0.06)); const jab = Math.sin(Math.PI * seg(lt, 0.62, 0.8));
-      if (landOn(bug, nk.clone().add(V(0.02 * jab, -0.015 * jab, 0)), nk.clone().add(V(0.35, 0.3, 0.2)), lt, 0, 0.45, t, "manic", { landed: "manic", roll: -0.35 * jab })) {}
-      if (lt > 0.75) hit(0.75, 0.016); const bp = nk.clone().add(V(0.12, -0.08, 0.05)); ringAt(0, bp, A(0.72), 0.32, 0xff3a2e, 0.45); ringAt(1, bp, A(0.82), 0.22, 0xff6a5e, 0.4); sparksAt(bp, A(0.72), 0.18, 0xffb0a0); starAt(0, bp, A(0.72), 0.17); painAt(0, H.position.clone().add(V(-0.38, 1.66, 0.1)), A(0.78), -1, 1.0); painAt(1, H.position.clone().add(V(0.4, 1.7, 0.1)), A(0.8), 1, 1.0); rfl = Math.max(0, 1 - A(0.72) / 0.35) * (lt > 0.72 ? 0.55 : 0); const c = nk.clone().add(V(-0.15, -0.15, 0)); look(c.clone().add(V(0.45, 0.3, lerp(1.6, 1.4, k))), c, 46, c); fs = [NS.x, 0.8, NS.z]; fr = 1.2; break; }
+    case 161: { // she lands on his neck, rears back (anticipation), JAB: 2-frame hit-stop, red pulse, he jolts and springs back with his eyes bulging
+      const lt = hstop(LT, 0.72, 2, D), rear = ease.out(seg(lt, 0.48, 0.64)), jabIn = ease.in(seg(lt, 0.64, 0.72)), ra = (LT - 0.72) * D / 2, sp = spring(ra);
+      const H = heroAt(heroB, NS.x + 0.55, NS.z + 0.6, "stand", lt < 0.72 ? "tired" : "disbelief", t, { noBlink: true, over: { lean: 0.12 * sp, l: [-0.03 - 0.12 * Math.max(0, sp), -0.41 + 0.2 * Math.max(0, sp)], r: [0.03 + 0.12 * Math.max(0, sp), -0.41 + 0.2 * Math.max(0, sp)] } });
+      H.userData.headCard.position.y = 0.25 + 0.05 * Math.max(0, sp); H.userData.rig.scale.set(1 - 0.05 * sp, 1 + 0.07 * sp, 1); smokeFx(t, candle.position.clone().add(V(0, 0.2, 0)), 1, 1.2);
+      const nk = H.position.clone().add(V(0.2, 1.26, 0.06)); const off = V(0.03 * rear - 0.05 * jabIn, 0.02 * rear - 0.03 * jabIn, 0);
+      landOn(bug, nk.clone().add(off), nk.clone().add(V(0.35, 0.3, 0.2)), lt, 0, 0.45, t, "manic", { landed: "manic", roll: 0.25 * rear - 0.5 * jabIn });
+      if (lt > 0.48) { bug.scale.x *= 1 + 0.2 * rear - 0.1 * jabIn + 0.25 * jabIn; bug.scale.y *= 1 - 0.1 * rear; }
+      const bp = nk.clone().add(V(0.12, -0.08, 0.05)); ringAt(0, bp, A(0.72), 0.4, 0xff3a2e, 0.45); ringAt(1, bp, A(0.8), 0.26, 0xff6a5e, 0.4); sparksAt(bp, A(0.72), 0.2, 0xffb0a0); starAt(0, bp, A(0.72), 0.2);
+      painAt(0, H.position.clone().add(V(-0.38, 1.66, 0.1)), A(0.78), -1, 1.0); painAt(1, H.position.clone().add(V(0.4, 1.7, 0.1)), A(0.8), 1, 1.0); rfl = LT > 0.72 ? Math.max(0, 1 - A(0.72) / 0.35) * 0.55 : 0; if (LT > 0.72) hit(0.72, 0.024, 0.2);
+      const c = nk.clone().add(V(-0.15, -0.15, 0)); look(c.clone().add(V(0.45, 0.3, lerp(1.6, 1.4, k))), c, 46, c); fs = [NS.x, 0.8, NS.z]; fr = 1.2; break; }
     case 162: { // macro spiral up from the flame into the shimmering heat; she dives happily through the smoke toward the warmth. Badge HEAT TRAP
       const f = candle.position.clone().add(V(0, 0.18, 0)); smokeFx(t, f, 1, 1.4); shimmer.visible = true; shimmer.position.copy(f).add(V(0, 0.38, 0)); shimmer.lookAt(camera.position.x, shimmer.position.y, camera.position.z);
       { const p2 = shimmer.geometry.attributes.position, b = shimmer.userData.base; for (let i = 0; i < p2.count; i++) p2.setX(i, b[i * 3] + Math.sin(b[i * 3 + 1] * 18 - t * 9) * 0.02); p2.needsUpdate = true; }

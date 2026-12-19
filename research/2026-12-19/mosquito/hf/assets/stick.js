@@ -3,7 +3,7 @@
 // Limbs are two-segment sticks driven by IK: a pose names where each hand sits relative to its own shoulder and each foot relative to its hip.
 // API: puppet(spec) -> Group; setPuppet(p, {pose, expr, look, blink, blend:[a,b,k], breathe, over:{...}}); p.userData.faceCam(cam), hold(obj, side).
 import * as THREE from "three";
-import { head3d, inked } from "./head3d.js?v=5";
+import { head3d, inked } from "./head3d.js?v=6";
 
 const INK = "#1b1f26", PX = 640;
 function card(wM, hM, pivot, draw) {
