@@ -19,6 +19,7 @@
       #ret::before, #ret::after { content: ""; position: absolute; background: #ff3a2e; }
       #ret::before { left: 50%; top: -60px; bottom: -60px; width: 8px; margin-left: -4px; }
       #ret::after { top: 50%; left: -60px; right: -60px; height: 8px; margin-top: -4px; }
+      #rflash { position: absolute; inset: 0; opacity: 0; pointer-events: none; background: radial-gradient(ellipse 70% 55% at 50% 45%, rgba(255,40,30,0.15) 30%, rgba(200,0,0,0.75) 100%); }
       #flash { position: absolute; inset: 0; background: #ffffff; opacity: 0; pointer-events: none; }
       .tag { position: absolute; left: 540px; top: 360px; width: 0; height: 0; font-family: var(--font); font-weight: 900; }
       .tag span { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%) rotate(-2deg); white-space: nowrap; font-size: 68px; letter-spacing: 3px; color: #fff; background: #e0322f; border: 8px solid #fff; border-radius: 16px; padding: 8px 28px; box-shadow: 0 10px 18px rgba(0,0,0,0.45), 0 0 0 4px #9c1c1a; }
@@ -35,6 +36,7 @@
         <div class="tag clip" data-start="27.799" data-duration="2.320" data-track-index="6"><span>RED TARGET</span></div>
         <div class="tag clip" data-start="35.559" data-duration="2.080" data-track-index="6"><span>HEAT TRAP</span></div>
         <div id="pov" class="clip" data-start="0" data-duration="45.11" data-track-index="4"><div id="ret"></div></div>
+        <div id="rflash" class="clip" data-start="0" data-duration="45.11" data-track-index="5"></div>
         <div id="flash" class="clip" data-start="0" data-duration="45.11" data-track-index="5"></div>
         <div id="capwrap" class="clip" data-start="0" data-duration="45.11" data-track-index="6"><div id="cap"></div></div>
       </div>
@@ -56,6 +58,6 @@
       tl.to({}, { duration: 0.01 }, 45.1);
       window.__timelines["main"] = tl;
     </script>
-    <script type="module" src="./assets/scenes.js?v=4"></script>
+    <script type="module" src="./assets/scenes.js?v=5"></script>
   </body>
 </html>
