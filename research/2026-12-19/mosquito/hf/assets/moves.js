@@ -7,6 +7,7 @@
 const S = Math.sin, C = Math.cos, PI = Math.PI, cl = (x) => Math.min(1, Math.max(0, x)), ph = (t) => (t % 2) / 2;
 const io = (x) => (x < 0.5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2), out = (x) => 1 - (1 - x) ** 3, inn = (x) => x * x * x;
 const seg = (k, a, b) => cl((k - a) / (b - a)), lerp = (a, b, k) => a + (b - a) * k;
+const FOOT = 0.086; // drawn legs reach 3.7 cm below the body centre at scale 1, x2.3
 const backOut = (x) => 1 + 2.70158 * Math.pow(x - 1, 3) + 1.70158 * Math.pow(x - 1, 2);
 const stand = { l: [-0.03, -0.41], r: [0.03, -0.41], lf: [-0.02, -0.64], rf: [0.02, -0.64] };
 const gait = (t, f, stride, lift, swing) => { const w = t * f * 2 * PI; return {
@@ -57,8 +58,13 @@ export const BUG = {
   "climb":            (t) => ({ p: [0.05 * S(t * 3), lerp(-0.25, 0.25, io(ph(t))), 0], expr: "focus", roll: 0.6 }),
   "tumble":           (t) => ({ p: [lerp(0.3, -0.3, out(ph(t))), 0.05 * S(t * 7), 0], expr: "dizzy", roll: t * 9 }),
   "stall and drop":   (t) => { const k = ph(t), drop = inn(seg(k, 0.2, 0.55)), rec = out(seg(k, 0.55, 0.9)); return { p: [0, 0.15 - 0.3 * drop + 0.2 * rec, 0], expr: k < 0.55 ? "wow" : "smug", flap: k > 0.2 && k < 0.55 ? "fold" : "blur", roll: k > 0.2 && k < 0.55 ? 0.8 * S(t * 12) : 0 }; },
-  "land":             (t) => { const k = ph(t), d = out(seg(k, 0, 0.5)), sq = S(PI * seg(k, 0.5, 0.62)); return { p: [0, lerp(0.2, -0.16, d), 0], expr: "smug", flap: k > 0.5 ? "fold" : "blur", sy: 1 - 0.12 * sq, ground: true }; },
-  "take off":         (t) => { const k = ph(t), c = S(PI * seg(k, 0, 0.15)), u = out(seg(k, 0.15, 0.8)); return { p: [0.1 * u, -0.16 + 0.38 * u, 0], expr: "smug", flap: k < 0.1 ? "fold" : "blur", sy: 1 - 0.1 * c + 0.08 * S(PI * seg(k, 0.15, 0.35)), ground: true }; },
+  // landing: feet (not the body) meet the floor. FOOT = body-centre height above the floor when standing (legs of the drawn body at scale 2.3)
+  "land":             (t) => { const k = ph(t), a = seg(k, 0, 0.45), x = lerp(-0.32, 0, out(a)), y = lerp(0.22, 0, io(a)) + 0.05 * S(PI * a), touch = k >= 0.45,
+                          sq = S(PI * seg(k, 0.45, 0.55)), bounce = 0.012 * S(PI * seg(k, 0.53, 0.66)), settle = touch ? 0.003 * S(t * 3) : 0;
+                          return { p: [x, -0.16 + FOOT + (touch ? bounce + settle : y), 0], expr: touch ? "smug" : "focus", flap: k < 0.45 ? "blur" : k < 0.6 ? "slow" : "fold", tScale: k < 0.45 ? 1 : 2.5,
+                            roll: touch ? 0 : -0.25 * (1 - a), sy: 1 - 0.16 * sq, sx: 1 + 0.08 * sq, puff: k - 0.45, ground: true, noJitter: touch }; },
+  "take off":         (t) => { const k = ph(t), c = S(PI * seg(k, 0.1, 0.25)), u = out(seg(k, 0.25, 0.85)); return { p: [0.12 * u, -0.16 + FOOT + 0.36 * u - 0.006 * c, 0], expr: k < 0.25 ? "focus" : "happy", flap: k < 0.12 ? "fold" : k < 0.25 ? "slow" : "blur",
+                          tScale: k < 0.25 ? 2.5 : 1, roll: 0.3 * S(PI * seg(k, 0.25, 0.6)), sy: 1 - 0.12 * c + 0.1 * S(PI * seg(k, 0.25, 0.4)), sx: 1 + 0.06 * c, puff: k - 0.25, ground: true, noJitter: k < 0.25 }; },
   "bite jab":         (t) => { const k = ph(t), a = out(seg(k, 0, 0.35)), j = S(PI * seg(k, 0.4, 0.55)), r = seg(k, 0.7, 1); return { p: [lerp(-0.25, -0.05, a) + 0.03 * j - 0.15 * r, lerp(0.15, 0.0, a) + 0.1 * r, 0], expr: "manic", roll: -0.35 * a * (1 - r) - 0.2 * j, facing: 1, target: true }; },
   "dodge sidestep":   (t) => { const k = ph(t), s = backOut(seg(k, 0.4, 0.5)); return { p: [0, 0.08 * s, 0], expr: "smug", swat: k }; },
   "spiral up":        (t) => { const a = t * 4; return { p: [0.18 * C(a), lerp(-0.25, 0.25, ph(t)), 0.18 * S(a)], expr: "happy", facing: S(a) > 0 ? 1 : -1 }; },
