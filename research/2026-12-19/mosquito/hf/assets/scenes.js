@@ -8,6 +8,7 @@ import { stage, fitShadow, rng, boot, ease, toScreen, blob } from "./stone-kit.j
 import { post } from "./look.js";
 import { puppet, setPuppet, drawHead } from "./stick.js";
 import { mosquito, setMosquito } from "./mosquito.js";
+import { HERO } from "./moves.js";
 import { head3d, inked } from "./head3d.js";
 
 const T = window.TIMING, END = T.end;
@@ -225,7 +226,13 @@ function heroAt(h, x, z, pose, expr, t, o = {}) { h.visible = true; h.position.s
   const d = h.userData, m = o.still ? 0.3 : 1; d.head.rotation.z += Math.sin(t * 1.9) * 0.05 * m; d.headCard.position.y = 0.25 + Math.abs(Math.sin(t * 3.1)) * 0.008 * m; d.hips.rotation.z += Math.sin(t * 1.3) * 0.02 * m;
   d.arms.forEach((a, i) => { a.sh.rotation.z += Math.sin(t * 2.2 + i * 1.7) * 0.05 * m; a.el.rotation.z += Math.sin(t * 2.6 + i) * 0.04 * m; });
   if (!o.y) { heroShadow.visible = true; heroShadow.position.set(x, 0.005, z); } return h; }
-function bugAt(m, pos, expr, t, o = {}) { m.visible = true; const j = o.flap === "slow" ? 0.2 : o.flap === "fold" ? 0.3 : 1; m.position.copy(pos).add(V((Math.sin(t * 13.1) * 0.012 + Math.sin(t * 29.7) * 0.006) * j, (Math.sin(t * 17.3) * 0.01 + Math.sin(t * 41.1) * 0.004) * j, Math.sin(t * 11.2) * 0.008 * j)); m.scale.setScalar((o.s || 1) * 2.3); setMosquito(m, { expr, t, flap: o.flap || "blur", facing: o.facing ?? 1, legs: o.legs || 0, roll: o.roll || 0, blink: o.blink ? blinkAt(t, 3) : 0, glow: o.glow || 0 }); return m; }
+function bugAt(m, pos, expr, t, o = {}) { m.visible = true; const j = o.still ? 0 : o.flap === "slow" ? 0.2 : o.flap === "fold" ? 0.3 : 1; m.position.copy(pos).add(V((Math.sin(t * 13.1) * 0.012 + Math.sin(t * 29.7) * 0.006) * j, (Math.sin(t * 17.3) * 0.01 + Math.sin(t * 41.1) * 0.004) * j, Math.sin(t * 11.2) * 0.008 * j)); m.scale.setScalar((o.s || 1) * 2.3); m.scale.x *= o.sx || 1; m.scale.y *= o.sy || 1; setMosquito(m, { expr, t, flap: o.flap || "blur", facing: o.facing ?? 1, legs: o.legs || 0, roll: o.roll || 0, blink: o.blink ? blinkAt(t, 3) : 0, glow: o.glow || 0 }); return m; }
+// landOn: the library landing on any spot. spot = where her feet touch; a0..a1 = approach (lt); returns true once she has touched down
+function landOn(m, spot, from, lt, a0, a1, t, expr, o = {}) { const a = clamp((lt - a0) / (a1 - a0)), touched = lt >= a1, FOOT = 0.086;
+  const sq = Math.sin(Math.PI * clamp((lt - a1) / 0.2)), bounce = 0.012 * Math.sin(Math.PI * clamp((lt - a1 - 0.15) / 0.25));
+  const pos = touched ? spot.clone().add(V(0, FOOT + bounce, 0)) : lerpV(from, spot.clone().add(V(0, FOOT, 0)), ease.out(a)).add(V(0, 0.06 * Math.sin(Math.PI * a), 0));
+  bugAt(m, pos, touched ? (o.landed || expr) : expr, touched ? t * 2.5 : t, { facing: o.facing ?? -1, still: touched, flap: !touched ? "blur" : lt < a1 + 0.3 ? "slow" : "fold", roll: touched ? (o.roll || 0) : -0.25 * (1 - a), sy: 1 - 0.16 * sq, sx: 1 + 0.08 * sq });
+  return touched; }
 function hold(h, obj, side, pos = [0, 0, 0], rot = [0, 0, 0]) { h.userData.hold(obj, side); obj.position.set(...pos); obj.rotation.set(...rot); obj.visible = true; }
 const HEAD_PILLOW = V(BX + 0.02, BED.top + 0.24, BED.z0 + 0.42);
 function lying(expr, t, o = {}) { bedHead.visible = true; bedHead.position.copy(HEAD_PILLOW); bedHead.rotation.set(-Math.PI / 2 + 0.55, o.turn || 0, 0); bedFace(expr, o.noBlink ? 0 : blinkAt(t, 2)); }
@@ -291,8 +298,9 @@ function draw(t) {
       look(lerpV(V(-0.2, 1.1, 0.1), V(1.9, 2.1, 2.4), out), c, lerp(42, 60, out), p); fs = [0, 0.8, -0.6]; fr = 3.0; if (lt > 1.85) hit(1.85, 0.006); break; }
     case 6: { // he slaps the fan dial straight to HIGH, brows furrowed; blades roar up; curtains whip sideways. Low-angle tracking pan across the floor to the fan. Badge 10 MPH WIND
       const slap = seg(lt, 0.5, 0.8), spin = ease.in(seg(lt, 0.8, 2)); blades.rotation.z = -spin * spin * 30; blurDisc.material.opacity = 0.35 * spin; knob.rotation.z = slap * 2.2;
-      heroAt(heroA, FAN.x - 0.55, FAN.z + 0.5, "tap", lt < 0.8 ? "focus" : "shout", t, { over: { r: [lerp(0.2, 0.36, slap), lerp(0.25, -0.1, slap)] } }); setCurtains(t, 0.4 + 2.5 * spin, 0);
-      if (lt > 0.8) hit(0.8, 0.012); const [p, g] = move(V(0.25, 0.35, 1.7), V(0.7, 0.4, 1.05), V(0.4, 0.7, -0.8), V(FAN.x - 0.35, 0.95, FAN.z + 0.3), k); look(p, g, 46, V(FAN.x - 0.3, 0.9, FAN.z + 0.3)); fs = [1.0, 0.6, -1.0]; fr = 1.8; break; }
+      { const wk = lt < 0.45, g = HERO["walk"](t).over, wx = lerp(-0.45, 0, ease.out(clamp(lt / 0.45)));
+        const H6 = heroAt(heroA, FAN.x - 0.55 + wx, FAN.z + 0.5 + wx * 0.4, wk ? "stand" : "tap", lt < 0.8 ? "focus" : "shout", t, { over: wk ? g : { r: [lerp(0.2, 0.36, slap), lerp(0.25, -0.1, slap)] } }); if (wk) H6.position.y = 0.02 * Math.abs(Math.sin(t * 2 * Math.PI)); } setCurtains(t, 0.4 + 2.5 * spin, 0);
+      if (lt > 0.8) hit(0.8, 0.012); const [p, g] = move(V(0.6, 0.4, 1.8), V(0.8, 0.42, 1.1), V(0.4, 0.7, -0.8), V(FAN.x - 0.35, 0.95, FAN.z + 0.3), k); look(p, g, 46, V(FAN.x - 0.3, 0.9, FAN.z + 0.3)); fs = [1.0, 0.6, -1.0]; fr = 1.8; break; }
     case 71: { // she hits the wall of wind and tumbles backward, legs flailing. Handheld macro tracking
       const c = V(0.6, 1.05, -0.9), u = ease.out(k); const p = c.clone().add(V(-1.1 * u, Math.sin(lt * 6) * 0.06, 0.15 * u)); bugAt(bug, p, "dizzy", t, { roll: lt * 4.5, legs: Math.sin(lt * 30), facing: 1 });
       streakFx(t, V(1.2, 1.1, -1.1), V(-1, 0, 0.35), 10, 2.0, 0.55); look(V(lerp(0.75, 0.55, k), 1.3, 0.75), V(0.1, 1.0, -0.95), 50, p); fs = [0, 1, -0.9]; fr = 1.2; break; }
@@ -339,7 +347,9 @@ function draw(t) {
       const c = V(0.3, 1.05, 0.2); look(lerpV(V(0.22, 1.3, 2.05), V(0.25, 1.2, 1.65), ease.out(k)), c, 42, c); aperture = 0.0012; pov = 1; ret = { p: V(0.3, 0.95, 0.2), s: lerp(1.6, 0.8, ease.out(seg(lt, 0.2, 1.2))) }; break; }
     case 14: { // she lands on the red cuff; he slaps his own arm and winces. Whip-cut tight to the forearm and face
       const slap = seg(lt, 0.7, 0.9); const H = heroAt(heroB, 0.4, 0.0, "stand", lt < 0.9 ? "worried" : "shout", t, { noBlink: true, over: { r: [0.3, -0.15], l: [lerp(-0.1, 0.42, slap), lerp(-0.2, -0.12, slap)] } });
-      const cuff = H.userData.arms[1].hand.getWorldPosition(V(0, 0, 0)); if (lt < 0.85) bugAt(bug, lerpV(cuff.clone().add(V(0.25, 0.25, 0.2)), cuff.clone().add(V(0, 0.04, 0.03)), ease.out(seg(lt, 0, 0.6))), "manic", t, { facing: -1 });
+      const cuff = H.userData.arms[1].hand.getWorldPosition(V(0, 0, 0)).add(V(0, 0.05, 0.04));
+      if (lt < 0.76) landOn(bug, cuff, cuff.clone().add(V(0.35, 0.3, 0.2)), lt, 0, 0.45, t, "manic", { landed: "smug" });
+      else { const u = ease.out(seg(lt, 0.76, 1.3)); bugAt(bug, cuff.clone().add(V(0.086 * 0 + 0.25 * u, 0.086 + 0.3 * u, 0.12 * u)), "happy", t, { facing: 1, roll: 0.3 * (1 - u) }); }
       puffFx(cuff, (lt - 0.9) * 0.5); if (lt > 0.85) hit(0.85, 0.015); const c = V(0.5, 1.1, 0.0); look(c.clone().add(V(lerp(0.5, 0.35, k), 0.1, 1.75)), c, 46, c); fs = [0.4, 1, 0]; fr = 1.0; break; }
     case 15: { // he strikes a match and lights the chunky citronella candle; thick smoke curls up like a shield. Low-angle push-in to the nightstand
       const lit = lt > 0.9; candleLight.intensity *= lit ? 1 : 0; flame.visible = lit; flameGlow.visible = lit; const H = heroAt(heroB, NS.x + 0.42, NS.z + 0.4, "tap", "tired", t, { over: { r: [lerp(0.25, 0.4, seg(lt, 0, 0.5)), lerp(-0.05, -0.2, seg(lt, 0.5, 0.9))] } });
@@ -347,7 +357,8 @@ function draw(t) {
       const c = V(NS.x + 0.25, 0.9, NS.z + 0.15); const [p, g] = move(c.clone().add(V(-0.9, -0.25, 2.0)), c.clone().add(V(-0.7, -0.15, 1.5)), c, c, k); look(p, g, 46, candle.position); fs = [NS.x, 0.8, NS.z]; fr = 1.2; break; }
     case 161: { // she lands on his neck and jabs; his eyes bulge. Snap crash-zoom, high angle
       const H = heroAt(heroB, NS.x + 0.55, NS.z + 0.6, "stand", lt < 0.8 ? "tired" : "disbelief", t, { noBlink: true }); smokeFx(t, candle.position.clone().add(V(0, 0.2, 0)), 1, 1.2);
-      const nk = H.position.clone().add(V(0.18, 1.32, 0.05)); bugAt(bug, lerpV(nk.clone().add(V(0.3, 0.25, 0.2)), nk, ease.out(seg(lt, 0, 0.7))), "manic", t, { facing: -1, roll: lt > 0.7 ? 0.5 : 0 });
+      const nk = H.position.clone().add(V(0.2, 1.26, 0.06)); const jab = Math.sin(Math.PI * seg(lt, 0.62, 0.8));
+      if (landOn(bug, nk.clone().add(V(0.02 * jab, -0.015 * jab, 0)), nk.clone().add(V(0.35, 0.3, 0.2)), lt, 0, 0.45, t, "manic", { landed: "manic", roll: -0.35 * jab })) {}
       if (lt > 0.75) hit(0.75, 0.016); const c = nk.clone().add(V(-0.15, -0.15, 0)); look(c.clone().add(V(0.45, 0.3, lerp(1.6, 1.4, k))), c, 46, c); fs = [NS.x, 0.8, NS.z]; fr = 1.2; break; }
     case 162: { // macro spiral up from the flame into the shimmering heat; she dives happily through the smoke toward the warmth. Badge HEAT TRAP
       const f = candle.position.clone().add(V(0, 0.18, 0)); smokeFx(t, f, 1, 1.4); shimmer.visible = true; shimmer.position.copy(f).add(V(0, 0.38, 0)); shimmer.lookAt(camera.position.x, shimmer.position.y, camera.position.z);
@@ -361,8 +372,8 @@ function draw(t) {
       const c = H.position.clone().add(V(0.08, 1.05, 0)); look(c.clone().add(V(lerp(0.45, 0.3, k), 0.15, lerp(1.6, 1.45, k))), c, 46, c); fs = [NS.x, 0.8, NS.z]; fr = 1.2; break; }
     case 18: { // he trudges to the window, shoves the sash up and waves her out like a tired waiter. Wide tracking from behind
       const walk = ease.inOut(seg(lt, 0, 0.8)), up = ease.out(seg(lt, 0.8, 1.15)); sash.position.y = WY - WH / 4 + up * (WH / 2 - 0.06); setCurtains(t, 0.6, up);
-      const H = heroAt(heroB, lerp(WX + 0.2, WX + 0.05, walk), lerp(-0.3, RZ0 + 0.5, walk), "stand", "tired", t, { over: lt < 0.8 ? undefined : lt < 1.2 ? { l: [-0.1, 0.38], r: [0.1, 0.38] } : { r: [0.3, 0.1 + 0.08 * Math.sin(lt * 9)], l: [-0.03, -0.41] } });
-      H.position.y = Math.abs(Math.sin(walk * Math.PI * 3)) * 0.02 * (lt < 0.8); if (lt > 1.2) bugAt(bug, V(WX + 0.1, 1.5, lerp(RZ0 + 0.3, RZ0 - 1.0, seg(lt, 1.2, 2))), "happy", t, { facing: 1 });
+      const H = heroAt(heroB, lerp(WX + 0.2, WX + 0.05, walk), lerp(-0.3, RZ0 + 0.5, walk), "stand", "tired", t, { over: lt < 0.8 ? HERO["trudge"](t).over : lt < 1.2 ? { l: [-0.1, 0.38], r: [0.1, 0.38] } : { r: [0.3, 0.1 + 0.08 * Math.sin(lt * 9)], l: [-0.03, -0.41] } });
+      H.position.y = lt < 0.8 ? 0.012 * Math.abs(Math.sin(t * 0.6 * 2 * Math.PI)) : 0; if (lt < 0.8) H.userData.chest.position.y -= 0.04; if (lt > 1.2) bugAt(bug, V(WX + 0.1, 1.5, lerp(RZ0 + 0.3, RZ0 - 1.0, seg(lt, 1.2, 2))), "happy", t, { facing: 1 });
       if (lt > 1.15 && lt < 1.3) hit(1.15, 0.008); const c = V(WX + 0.05, 1.25, RZ0 + 0.3); look(V(lerp(1.0, 0.7, k), 1.55, lerp(1.6, 1.1, k)), c, 46, H.position); fs = [WX, 1, -1.5]; fr = 1.6; break; }
     case 19: { // three mosquitoes fly in formation through the open window like fighter jets, over his unaware head toward the bed. Pull-back rack-focus
       setCurtains(t, 1.0, 1); const H = heroAt(heroB, WX + 0.05, RZ0 + 0.85, "stand", "tired", t, { over: { l: [-0.03, -0.41], r: [0.03, -0.41] } });
