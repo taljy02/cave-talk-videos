@@ -298,7 +298,7 @@ function draw(t) {
       setPts(airDots, (s, i) => { const u = (s[0] + t * 0.6) % 1, lane = Math.floor(s[1] * 5); const y0 = 0.62 + lane * 0.1; const x = lerp(1.2, -2.0, u); let y = y0;
         if (x < BED.x1 + 0.4) y = y0 + Math.max(0, Math.min(1, (BED.x1 + 0.4 - x) / 0.4)) * 0.1; return V(x, y + Math.sin(t * 3 + s[2] * 9) * 0.01, -0.9 + (s[3] - 0.5) * 0.6); });
       pocket.visible = true; pocket.position.copy(p).add(V(0, 0.02, 0.05)); pocket.lookAt(camera.position); pocket.scale.setScalar(1 + 0.04 * Math.sin(t * 4));
-      const c = V(BED.x1 + 0.15, 0.6, -0.9); look(c.clone().add(V(lerp(-0.15, 0.2, kio), 0.12, 1.5)), c, 46, p); fs = [-0.6, 0.5, -0.9]; fr = 1.6; break; }
+      const c = V(BED.x1 + 0.15, 0.6, -0.9); look(c.clone().add(V(lerp(0.35, 0.65, kio), 0.18, 1.5)), c, 46, p); fs = [-0.6, 0.5, -0.9]; fr = 1.6; break; }
     case 9: { // he palms the wall switch up; harsh white floods in; he squints. Whip-tilt from the switch to his face
       const on = lt > 0.5; if (!on) setLight("RIM", t); swToggle.position.y = SW.y + (on ? 0.012 : -0.012); const H = heroAt(heroA, SW.x - 0.45, SW.z + 0.15, "tap", on ? "frown" : "focus", t, { over: { r: [0.38, 0.12] }, noBlink: true });
       const tl = ease.inOut(seg(lt, 0.6, 1.6)); const c = lerpV(SW, V(SW.x - 0.45, 1.45, SW.z + 0.15), tl); look(V(SW.x - 1.2, lerp(1.2, 1.4, tl), SW.z + 0.6), c, 40, c); fs = [1.6, 1, 0.6]; fr = 1.4; if (on) hit(0.5, 0.01, 0.7); break; }
@@ -306,7 +306,7 @@ function draw(t) {
       const sw = ease.in(seg(lt, 0.7, 1.15)), wind = ease.out(seg(lt, 0, 0.6)); const H = heroAt(heroA, 0.1, -0.5, "stand", "shout", t, { noBlink: true,
         over: { l: [lerp(-0.03, 0.18, wind) - sw * 0.4, lerp(-0.41, 0.3, wind) - sw * 0.5], r: [lerp(0.03, 0.25, wind) - sw * 0.6, lerp(-0.41, 0.34, wind) - sw * 0.5], lean: 0.08 * wind - 0.15 * sw } });
       hold(H, pillowProp, 1, [0, 0, 0.05], [0, 0, 0]); pillowProp.scale.set(1 + 0.6 * Math.sin(Math.PI * sw), 1 - 0.25 * Math.sin(Math.PI * sw), 1); featherFx(t, H.position.clone().add(V(-0.3, 1.2, 0.1)), (lt - 1.0) * 0.5);
-      const c = V(0.0, 1.2, -0.5); look(c.clone().add(V(lerp(0.6, -0.4, k), -0.75, 1.4)), c, 46, c); fs = [0, 0.8, -0.5]; fr = 1.6; if (lt > 1.15) hit(1.15, 0.01); break; }
+      const c = V(0.0, 1.2, -0.5); look(c.clone().add(V(lerp(0.9, 0.2, k), -0.75, 1.9)), c, 46, c); fs = [0, 0.8, -0.5]; fr = 1.6; if (lt > 1.15) hit(1.15, 0.01); break; }
     case 111: { // slow motion: her wings blur into halos as she floats an inch above the rushing pillow. Extreme close-up push-in. Badge 600 HZ WINGS
       const p = V(-0.4, 1.1 + 0.02 * ease.out(k), -0.9); bugAt(bug, p, "smug", t * 0.35, { flap: "slow", facing: 1 }); pillowProp.visible = true; pillowProp.scale.set(1.3, 0.8, 1); pillowProp.position.copy(p).add(V(lerp(0.45, -0.45, k), -0.17, 0)); pillowProp.rotation.set(0, 0, 1.4);
       featherFx(t, p.clone().add(V(0.1, -0.1, 0.05)), 0.3 + k * 0.2); const c = p.clone().add(V(-0.01, 0.0, 0)); look(c.clone().add(V(0.05, 0.03, lerp(0.42, 0.3, k))), c, 38, p); aperture = 0.0022; fs = [-0.4, 1, -0.9]; fr = 0.8; break; }
