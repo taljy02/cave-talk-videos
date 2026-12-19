@@ -1,0 +1,152 @@
+{
+ "title": "Why You Can't Out-Smart a Mosquito",
+ "source": "Owner's script and production breakdown (2026-12-19, breakdown_owner.md); voiceover used word for word. Shot plan: package.md v2.",
+ "voice": {
+  "engine": "ElevenLabs eleven_turbo_v2_5, voice Will (free plan: no commercial licence)",
+  "settings": "stability 0, similarity 0.75, style 1.0, speaker boost, speed 1.2",
+  "takes": "vo/hype (pick.txt)"
+ },
+ "_doc": "Each shot starts on a word: [scene case, word index in the line's whisper words]. Cases 71/72, 81/82, 111/112 are the a/b splits of shots 7, 8 and 11. 81/82/83 and 161/162 split the two longest lines further.",
+ "lines": [
+  {
+   "shots": [
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     7
+    ]
+   ]
+  },
+  {
+   "shots": [
+    [
+     3,
+     0
+    ],
+    [
+     4,
+     8
+    ],
+    [
+     5,
+     16
+    ]
+   ]
+  },
+  {
+   "shots": [
+    [
+     6,
+     0
+    ],
+    [
+     71,
+     8
+    ],
+    [
+     72,
+     13
+    ]
+   ]
+  },
+  {
+   "shots": [
+    [
+     81,
+     0
+    ],
+    [
+     82,
+     6
+    ],
+    [
+     83,
+     13
+    ]
+   ]
+  },
+  {
+   "shots": [
+    [
+     9,
+     0
+    ],
+    [
+     10,
+     5
+    ],
+    [
+     111,
+     12
+    ],
+    [
+     112,
+     21
+    ]
+   ]
+  },
+  {
+   "shots": [
+    [
+     12,
+     0
+    ],
+    [
+     13,
+     12
+    ],
+    [
+     14,
+     22
+    ]
+   ]
+  },
+  {
+   "shots": [
+    [
+     15,
+     0
+    ],
+    [
+     161,
+     13
+    ],
+    [
+     162,
+     17
+    ],
+    [
+     17,
+     24
+    ]
+   ]
+  },
+  {
+   "shots": [
+    [
+     18,
+     0
+    ],
+    [
+     19,
+     11
+    ],
+    [
+     20,
+     17
+    ]
+   ]
+  }
+ ],
+ "badges": {
+  "4": "CO2 TRACKER",
+  "6": "10 MPH WIND",
+  "82": "DEAD AIR",
+  "111": "600 HZ WINGS",
+  "13": "RED TARGET",
+  "162": "HEAT TRAP"
+ }
+}

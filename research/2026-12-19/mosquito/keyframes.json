@@ -1,0 +1,1267 @@
+{
+ "title": "Why You Can't Out-Smart a Mosquito",
+ "fps": 30,
+ "end": 45.11,
+ "shots": [
+  {
+   "owner_shot": "1",
+   "case": 1,
+   "start": 0.0,
+   "end": 0.88,
+   "dur": 0.88,
+   "vo": "You turn off the lights to sleep",
+   "light": "LAMP>BLUE",
+   "camera": {
+    "from": "foot of bed, low, wide",
+    "to": "closer on the nightstand, head on pillow in frame",
+    "move": "inOut push-in"
+   },
+   "keys": [
+    {
+     "t": 0.0,
+     "frac": 0.0,
+     "action": "head on pillow, smile; arm out of duvet hovering over lamp button",
+     "timing": ""
+    },
+    {
+     "t": 0.13,
+     "frac": 0.15,
+     "action": "arm lifts 3 cm (anticipation)",
+     "timing": "4 f"
+    },
+    {
+     "t": 0.26,
+     "frac": 0.3,
+     "action": "palm slams button down 8 mm",
+     "timing": "in-cubic"
+    },
+    {
+     "t": 0.26,
+     "frac": 0.3,
+     "action": "lamp light cuts to moonlight; camera shake 1 %",
+     "timing": "1 f snap"
+    },
+    {
+     "t": 0.4,
+     "frac": 0.45,
+     "action": "eyes shut, relieved smugshut smile",
+     "timing": "hold to cut"
+    }
+   ],
+   "sfx": [
+    {
+     "t": 0.26,
+     "cue": "plastic CLICK"
+    },
+    {
+     "t": 0.35,
+     "cue": "whispered 'Finally…' (optional)"
+    }
+   ]
+  },
+  {
+   "owner_shot": "2",
+   "case": 2,
+   "start": 0.88,
+   "end": 3.26,
+   "dur": 2.38,
+   "vo": "and a mosquito immediately buzzes right past your ear.",
+   "light": "BLUE",
+   "camera": {
+    "from": "pointed off to the side",
+    "to": "extreme close-up on ear and face",
+    "move": "whip-pan out-cubic in the first 0.17"
+   },
+   "keys": [
+    {
+     "t": 0.88,
+     "frac": 0.0,
+     "action": "eyes shut; mosquito enters frame left",
+     "timing": ""
+    },
+    {
+     "t": 1.36,
+     "frac": 0.2,
+     "action": "figure-eight loop 1 past the ear, roll ±0.3",
+     "timing": "sine path"
+    },
+    {
+     "t": 1.95,
+     "frac": 0.45,
+     "action": "eyes SNAP open to dread, brows up",
+     "timing": "2 f, hold"
+    },
+    {
+     "t": 2.07,
+     "frac": 0.5,
+     "action": "mosquito face goes smug > manic",
+     "timing": ""
+    },
+    {
+     "t": 3.26,
+     "frac": 1.0,
+     "action": "loop 2 exits frame right",
+     "timing": ""
+    }
+   ],
+   "sfx": [
+    {
+     "t": 1.24,
+     "cue": "bzzzz-ZING panned L>R"
+    },
+    {
+     "t": 1.95,
+     "cue": "tiny eye-snap tick"
+    }
+   ]
+  },
+  {
+   "owner_shot": "3",
+   "case": 3,
+   "start": 3.26,
+   "end": 4.64,
+   "dur": 1.38,
+   "vo": "So you pull the sheet over your head,",
+   "light": "BLUE",
+   "camera": {
+    "from": "low, beside bed, looking at chest",
+    "to": "tilted up to the pillow",
+    "move": "out-cubic upward tilt"
+   },
+   "keys": [
+    {
+     "t": 3.26,
+     "frac": 0.0,
+     "action": "smug grin, duvet at chest",
+     "timing": ""
+    },
+    {
+     "t": 3.37,
+     "frac": 0.08,
+     "action": "duvet dips 2 cm (anticipation)",
+     "timing": "3 f"
+    },
+    {
+     "t": 3.37,
+     "frac": 0.08,
+     "action": "duvet whips up, billows like a parachute 0.35 m",
+     "timing": "sine lift"
+    },
+    {
+     "t": 3.88,
+     "frac": 0.45,
+     "action": "grin still visible over the edge",
+     "timing": "hold 3 f"
+    },
+    {
+     "t": 4.02,
+     "frac": 0.55,
+     "action": "duvet lands over the head, head lump forms",
+     "timing": "back-out settle"
+    },
+    {
+     "t": 4.02,
+     "frac": 0.55,
+     "action": "camera shake 0.8 %",
+     "timing": ""
+    }
+   ],
+   "sfx": [
+    {
+     "t": 3.4,
+     "cue": "fabric FWIP"
+    },
+    {
+     "t": 4.09,
+     "cue": "muffled 'Nice try.' (optional)"
+    }
+   ]
+  },
+  {
+   "owner_shot": "4",
+   "case": 4,
+   "start": 4.64,
+   "end": 6.32,
+   "dur": 1.68,
+   "vo": "but she tracks the warm carbon dioxide plume",
+   "light": "BLUE",
+   "camera": {
+    "from": "side-track beside her as she drifts",
+    "to": "follows her down to the sheet seam",
+    "move": "out-cubic"
+   },
+   "keys": [
+    {
+     "t": 4.64,
+     "frac": 0.0,
+     "action": "mosquito high near ceiling, manic eyes",
+     "timing": ""
+    },
+    {
+     "t": 4.98,
+     "frac": 0.2,
+     "action": "breath wisps curl out of the sheet gap (cyan)",
+     "timing": "drift"
+    },
+    {
+     "t": 5.31,
+     "frac": 0.4,
+     "action": "antennae twitch like radar ±0.15",
+     "timing": "14 rad/s"
+    },
+    {
+     "t": 6.32,
+     "frac": 1.0,
+     "action": "she locks onto the trail, 30 cm above the seam",
+     "timing": ""
+    }
+   ],
+   "sfx": [
+    {
+     "t": 4.98,
+     "cue": "low radar-ping hum"
+    },
+    {
+     "t": 5.65,
+     "cue": "ping"
+    }
+   ]
+  },
+  {
+   "owner_shot": "5",
+   "case": 5,
+   "start": 6.32,
+   "end": 8.424,
+   "dur": 2.1,
+   "vo": "leaking from your breath from up to 50 feet away.",
+   "light": "BLUE",
+   "camera": {
+    "from": "mid-room",
+    "to": "pulled out wide high in the corner, then snapped back to the mattress",
+    "move": "sine out then in-cubic snap"
+   },
+   "keys": [
+    {
+     "t": 6.32,
+     "frac": 0.0,
+     "action": "plume revealed snaking from the sheet to the window/door",
+     "timing": ""
+    },
+    {
+     "t": 6.53,
+     "frac": 0.1,
+     "action": "she starts down the trail (scale 1.8 for the wide)",
+     "timing": "inOut"
+    },
+    {
+     "t": 8.11,
+     "frac": 0.85,
+     "action": "wings fold, missile dive",
+     "timing": ""
+    },
+    {
+     "t": 8.28,
+     "frac": 0.93,
+     "action": "tap on the fabric at the sheet gap; camera shake",
+     "timing": "1 f"
+    }
+   ],
+   "sfx": [
+    {
+     "t": 6.53,
+     "cue": "accelerating jet whine"
+    },
+    {
+     "t": 8.28,
+     "cue": "sharp tap on fabric"
+    }
+   ]
+  },
+  {
+   "owner_shot": "6",
+   "case": 6,
+   "start": 8.424,
+   "end": 10.384,
+   "dur": 1.96,
+   "vo": "You crank the bedroom fan to full blast,",
+   "light": "RIM",
+   "camera": {
+    "from": "low on the floor near the chair",
+    "to": "rising toward the fan dial",
+    "move": "inOut tracking pan"
+   },
+   "keys": [
+    {
+     "t": 8.42,
+     "frac": 0.0,
+     "action": "hero at fan, focus brows, hand cocked back",
+     "timing": ""
+    },
+    {
+     "t": 8.91,
+     "frac": 0.25,
+     "action": "hand dips back (anticipation)",
+     "timing": "3 f"
+    },
+    {
+     "t": 9.21,
+     "frac": 0.4,
+     "action": "palm slaps dial to HIGH, knob turns 2.2 rad",
+     "timing": "in-cubic, shake 1.2 %"
+    },
+    {
+     "t": 9.21,
+     "frac": 0.4,
+     "action": "face snaps to shout/determined",
+     "timing": ""
+    },
+    {
+     "t": 9.21,
+     "frac": 0.4,
+     "action": "blades spin up (in-cubic), curtains start whipping",
+     "timing": ""
+    }
+   ],
+   "sfx": [
+    {
+     "t": 9.21,
+     "cue": "heavy plastic CLACK-CLACK-CLACK"
+    },
+    {
+     "t": 9.25,
+     "cue": "fan roar spin-up"
+    }
+   ]
+  },
+  {
+   "owner_shot": "7a",
+   "case": 71,
+   "start": 10.384,
+   "end": 11.564,
+   "dur": 1.18,
+   "vo": "because mosquitoes are weak flyers",
+   "light": "RIM",
+   "camera": {
+    "from": "handheld macro 0.8 m from her",
+    "to": "drifts with her",
+    "move": "jitter 1 cm, 23 rad/s"
+   },
+   "keys": [
+    {
+     "t": 10.38,
+     "frac": 0.0,
+     "action": "she hits the invisible wind wall",
+     "timing": ""
+    },
+    {
+     "t": 10.38,
+     "frac": 0.0,
+     "action": "tumble starts, roll 4.5 rad/lt, dizzy eyes",
+     "timing": "out-cubic travel 0.55 m back"
+    },
+    {
+     "t": 10.97,
+     "frac": 0.5,
+     "action": "legs flail ±0.5 at 30 rad/s",
+     "timing": ""
+    },
+    {
+     "t": 11.56,
+     "frac": 1.0,
+     "action": "still tumbling, lint streaks past",
+     "timing": ""
+    }
+   ],
+   "sfx": [
+    {
+     "t": 10.44,
+     "cue": "tiny panicked whine, doppler away"
+    }
+   ]
+  },
+  {
+   "owner_shot": "7b",
+   "case": 72,
+   "start": 11.564,
+   "end": 13.329,
+   "dur": 1.77,
+   "vo": "and can't beat a 10 mile an hour breeze.",
+   "light": "RIM",
+   "camera": {
+    "from": "orbit start −0.9 rad",
+    "to": "orbit end +0.9 rad",
+    "move": "inOut orbit 1.6 m"
+   },
+   "keys": [
+    {
+     "t": 11.56,
+     "frac": 0.0,
+     "action": "hero stands in the gale, arms crossed, smugshut",
+     "timing": ""
+    },
+    {
+     "t": 11.56,
+     "frac": 0.0,
+     "action": "tuft bent back 0.9 rad, flutter 20 Hz",
+     "timing": "continuous"
+    },
+    {
+     "t": 12.45,
+     "frac": 0.5,
+     "action": "duvet ripples like a flag behind him",
+     "timing": ""
+    },
+    {
+     "t": 13.33,
+     "frac": 1.0,
+     "action": "hold smug",
+     "timing": ""
+    }
+   ],
+   "sfx": [
+    {
+     "t": 13.15,
+     "cue": "'Stay out.' (optional, Option A gap)"
+    }
+   ]
+  },
+  {
+   "owner_shot": "8a",
+   "case": 81,
+   "start": 13.329,
+   "end": 15.069,
+   "dur": 1.74,
+   "vo": "However, she drops down into the",
+   "light": "RIM",
+   "camera": {
+    "from": "at mattress height",
+    "to": "craned down to the floor gap",
+    "move": "inOut crane"
+   },
+   "keys": [
+    {
+     "t": 13.33,
+     "frac": 0.0,
+     "action": "she tucks wings (fold), nose-down roll −1.2, stretch y 1.25",
+     "timing": ""
+    },
+    {
+     "t": 13.33,
+     "frac": 0.0,
+     "action": "dive",
+     "timing": "in-cubic"
+    },
+    {
+     "t": 14.46,
+     "frac": 0.65,
+     "action": "brakes into hover",
+     "timing": "back-out, squash 0.85 > 1.0"
+    },
+    {
+     "t": 14.46,
+     "frac": 0.65,
+     "action": "face manic > smug",
+     "timing": ""
+    }
+   ],
+   "sfx": [
+    {
+     "t": 13.33,
+     "cue": "dive whoosh"
+    },
+    {
+     "t": 14.46,
+     "cue": "wind roar muffles to near-silence"
+    }
+   ]
+  },
+  {
+   "owner_shot": "8b",
+   "case": 82,
+   "start": 15.069,
+   "end": 17.089,
+   "dur": 2.02,
+   "vo": "dead air pocket right beside your mattress,",
+   "light": "RIM",
+   "camera": {
+    "from": "floor level, 0.65 m out",
+    "to": "closer along the frame",
+    "move": "linear slow dolly"
+   },
+   "keys": [
+    {
+     "t": 15.07,
+     "frac": 0.0,
+     "action": "she hovers calm beside the bed frame, smug, slow blink",
+     "timing": "bob ±1 cm"
+    },
+    {
+     "t": 15.07,
+     "frac": 0.0,
+     "action": "wind streaks rush above",
+     "timing": ""
+    },
+    {
+     "t": 17.09,
+     "frac": 1.0,
+     "action": "tiny smirk held",
+     "timing": ""
+    }
+   ],
+   "sfx": [
+    {
+     "t": 15.07,
+     "cue": "muffled eerie quiet, faint wind above"
+    }
+   ]
+  },
+  {
+   "owner_shot": "8c",
+   "case": 83,
+   "start": 17.089,
+   "end": 18.656,
+   "dur": 1.57,
+   "vo": "where the wind splits around the bed.",
+   "light": "RIM",
+   "camera": {
+    "from": "cross-section, left",
+    "to": "cross-section, right",
+    "move": "inOut lateral dolly"
+   },
+   "keys": [
+    {
+     "t": 17.09,
+     "frac": 0.0,
+     "action": "airflow lines stream from the fan and split over the bed",
+     "timing": "linear flow"
+    },
+    {
+     "t": 17.09,
+     "frac": 0.0,
+     "action": "still bubble ring beside the mattress pulses ±4 %",
+     "timing": ""
+    },
+    {
+     "t": 17.09,
+     "frac": 0.0,
+     "action": "she lounges in it, happy eyes (scale 1.5)",
+     "timing": ""
+    }
+   ],
+   "sfx": [
+    {
+     "t": 17.09,
+     "cue": "steady wind bed"
+    }
+   ]
+  },
+  {
+   "owner_shot": "9",
+   "case": 9,
+   "start": 18.656,
+   "end": 19.376,
+   "dur": 0.72,
+   "vo": "You flip the lights on",
+   "light": "RIM>WHITE",
+   "camera": {
+    "from": "on the wall switch",
+    "to": "tilted up to his squinting face",
+    "move": "inOut whip-tilt from 0.3"
+   },
+   "keys": [
+    {
+     "t": 18.66,
+     "frac": 0.0,
+     "action": "hand on switch, focus face",
+     "timing": ""
+    },
+    {
+     "t": 18.84,
+     "frac": 0.25,
+     "action": "palm slams switch UP",
+     "timing": "in-cubic"
+    },
+    {
+     "t": 18.84,
+     "frac": 0.25,
+     "action": "1-frame white flash, room floods white",
+     "timing": "flash 0.7 > 0 in 0.12"
+    },
+    {
+     "t": 18.87,
+     "frac": 0.3,
+     "action": "face snaps to frown/squint, spots her",
+     "timing": "hold"
+    }
+   ],
+   "sfx": [
+    {
+     "t": 18.84,
+     "cue": "wall-switch SNAP"
+    },
+    {
+     "t": 18.91,
+     "cue": "growled 'Got you.' (optional)"
+    }
+   ]
+  },
+  {
+   "owner_shot": "10",
+   "case": 10,
+   "start": 19.376,
+   "end": 20.976,
+   "dur": 1.6,
+   "vo": "and swing a pillow to swat her.",
+   "light": "WHITE",
+   "camera": {
+    "from": "low angle, right of him",
+    "to": "low angle, left (tracks the arc)",
+    "move": "linear truck"
+   },
+   "keys": [
+    {
+     "t": 19.38,
+     "frac": 0.0,
+     "action": "stance wide, pillow in hand",
+     "timing": ""
+    },
+    {
+     "t": 19.38,
+     "frac": 0.0,
+     "action": "wind-up over the shoulder like a bat",
+     "timing": "out-cubic to 0.3"
+    },
+    {
+     "t": 19.94,
+     "frac": 0.35,
+     "action": "swing",
+     "timing": "in-cubic, 0.22 of shot"
+    },
+    {
+     "t": 20.18,
+     "frac": 0.5,
+     "action": "pillow stretched 1.6x / squashed 0.75 (smear), lean −0.15",
+     "timing": "impact frame, shake 1 %"
+    },
+    {
+     "t": 20.18,
+     "frac": 0.5,
+     "action": "feathers burst",
+     "timing": ""
+    }
+   ],
+   "sfx": [
+    {
+     "t": 19.94,
+     "cue": "deep rushing WHOOSH"
+    },
+    {
+     "t": 20.1,
+     "cue": "grunt 'HNGH!'"
+    }
+   ]
+  },
+  {
+   "owner_shot": "11a",
+   "case": 111,
+   "start": 20.976,
+   "end": 23.156,
+   "dur": 2.18,
+   "vo": "Yet she beats her wings 600 times a second",
+   "light": "WHITE",
+   "camera": {
+    "from": "extreme close-up 0.42 m",
+    "to": "0.30 m",
+    "move": "linear slow push-in"
+   },
+   "keys": [
+    {
+     "t": 20.98,
+     "frac": 0.0,
+     "action": "slow motion: wings sharp, beating 3 Hz, halo rings",
+     "timing": ""
+    },
+    {
+     "t": 20.98,
+     "frac": 0.0,
+     "action": "pillow passes beneath her right to left",
+     "timing": "linear"
+    },
+    {
+     "t": 20.98,
+     "frac": 0.0,
+     "action": "she floats up 2 cm, smug",
+     "timing": "out-cubic"
+    },
+    {
+     "t": 22.07,
+     "frac": 0.5,
+     "action": "feather drifts past",
+     "timing": ""
+    }
+   ],
+   "sfx": [
+    {
+     "t": 20.98,
+     "cue": "high THRRRR hum pitched down (slow motion)"
+    }
+   ]
+  },
+  {
+   "owner_shot": "11b",
+   "case": 112,
+   "start": 23.156,
+   "end": 25.019,
+   "dur": 1.86,
+   "vo": "and dodges before your arms finish moving.",
+   "light": "WHITE",
+   "camera": {
+    "from": "medium",
+    "to": "wide pull-out",
+    "move": "inOut"
+   },
+   "keys": [
+    {
+     "t": 23.25,
+     "frac": 0.05,
+     "action": "pillow slams the nightstand",
+     "timing": "in-cubic"
+    },
+    {
+     "t": 23.53,
+     "frac": 0.2,
+     "action": "lamp tips 0.9 rad + slides 12 cm",
+     "timing": "back-out, stays tipped"
+    },
+    {
+     "t": 23.53,
+     "frac": 0.2,
+     "action": "camera shake 1.4 %",
+     "timing": ""
+    },
+    {
+     "t": 23.62,
+     "frac": 0.25,
+     "action": "hero frozen, disbelief face, arms still extended",
+     "timing": "hold"
+    },
+    {
+     "t": 24.09,
+     "frac": 0.5,
+     "action": "she hovers smugly above, untouched",
+     "timing": ""
+    }
+   ],
+   "sfx": [
+    {
+     "t": 23.25,
+     "cue": "comedic WHACK"
+    },
+    {
+     "t": 23.53,
+     "cue": "lamp clatter"
+    }
+   ]
+  },
+  {
+   "owner_shot": "12",
+   "case": 12,
+   "start": 25.019,
+   "end": 27.719,
+   "dur": 2.7,
+   "vo": "So you slap on bright red pajamas thinking it hides your skin.",
+   "light": "AMBER",
+   "camera": {
+    "from": "at his feet",
+    "to": "at his chest, then crash-zoom",
+    "move": "inOut tilt to 0.65, in-cubic crash-zoom 0.7-0.9"
+   },
+   "keys": [
+    {
+     "t": 25.02,
+     "frac": 0.0,
+     "action": "navy tee + shorts",
+     "timing": ""
+    },
+    {
+     "t": 25.34,
+     "frac": 0.12,
+     "action": "SWAP: squash-stretch pop 0.88/1.12, red pajamas on",
+     "timing": "back-out"
+    },
+    {
+     "t": 25.69,
+     "frac": 0.25,
+     "action": "collar pop, thumbs-up, proud",
+     "timing": ""
+    },
+    {
+     "t": 26.64,
+     "frac": 0.6,
+     "action": "grin",
+     "timing": "hold"
+    }
+   ],
+   "sfx": [
+    {
+     "t": 25.34,
+     "cue": "crisp cloth SNAP"
+    },
+    {
+     "t": 26.64,
+     "cue": "whispered 'Invisible.' (optional)"
+    }
+   ]
+  },
+  {
+   "owner_shot": "13",
+   "case": 13,
+   "start": 27.719,
+   "end": 30.139,
+   "dur": 2.42,
+   "vo": "Only to learn mosquitoes actually lock onto red and orange",
+   "light": "POV dark",
+   "camera": {
+    "from": "behind her, 2 m out",
+    "to": "1.65 m",
+    "move": "out-cubic point-of-view push-in"
+   },
+   "keys": [
+    {
+     "t": 27.72,
+     "frac": 0.0,
+     "action": "room darkens, only the red pajamas glow (emissive 0.9)",
+     "timing": ""
+    },
+    {
+     "t": 27.72,
+     "frac": 0.0,
+     "action": "red vignette fades up",
+     "timing": ""
+    },
+    {
+     "t": 27.96,
+     "frac": 0.1,
+     "action": "reticle shrinks from 1.6x to 0.8x onto his chest",
+     "timing": "out-cubic, locks at 0.6"
+    },
+    {
+     "t": 29.17,
+     "frac": 0.6,
+     "action": "her eyes are red bullseyes, glowing",
+     "timing": ""
+    }
+   ],
+   "sfx": [
+    {
+     "t": 27.96,
+     "cue": "BEEP"
+    },
+    {
+     "t": 29.17,
+     "cue": "lock-on BEEP-BEEP"
+    }
+   ]
+  },
+  {
+   "owner_shot": "14",
+   "case": 14,
+   "start": 30.139,
+   "end": 31.599,
+   "dur": 1.46,
+   "vo": "wavelengths against skin tones.",
+   "light": "AMBER",
+   "camera": {
+    "from": "tight on forearm and face",
+    "to": "slight drift",
+    "move": "slow drift + hit"
+   },
+   "keys": [
+    {
+     "t": 30.14,
+     "frac": 0.0,
+     "action": "she darts onto the red cuff",
+     "timing": "out-cubic, lands at 0.3"
+    },
+    {
+     "t": 30.65,
+     "frac": 0.35,
+     "action": "his free hand winds back (anticipation)",
+     "timing": "3 f"
+    },
+    {
+     "t": 30.77,
+     "frac": 0.43,
+     "action": "SLAP: hand onto his own arm",
+     "timing": "in-cubic, shake 1.5 %"
+    },
+    {
+     "t": 30.8,
+     "frac": 0.45,
+     "action": "face to shout/wince, dust puff off the sleeve",
+     "timing": ""
+    }
+   ],
+   "sfx": [
+    {
+     "t": 30.77,
+     "cue": "loud palm SLAP"
+    },
+    {
+     "t": 30.84,
+     "cue": "'OW—!' (optional, Option A gap)"
+    }
+   ]
+  },
+  {
+   "owner_shot": "15",
+   "case": 15,
+   "start": 31.599,
+   "end": 34.199,
+   "dur": 2.6,
+   "vo": "You finally grab a heavy citronella candle and flood the room with smoke",
+   "light": "AMBER",
+   "camera": {
+    "from": "low, left-front of nightstand",
+    "to": "closer",
+    "move": "inOut push-in"
+   },
+   "keys": [
+    {
+     "t": 31.6,
+     "frac": 0.0,
+     "action": "tired face, match in hand",
+     "timing": ""
+    },
+    {
+     "t": 32.07,
+     "frac": 0.18,
+     "action": "match strikes, flame pops",
+     "timing": "1 f flare"
+    },
+    {
+     "t": 32.38,
+     "frac": 0.3,
+     "action": "match to the wick",
+     "timing": "out-cubic"
+    },
+    {
+     "t": 32.77,
+     "frac": 0.45,
+     "action": "candle lights, flame dances 19 Hz",
+     "timing": ""
+    },
+    {
+     "t": 32.77,
+     "frac": 0.45,
+     "action": "thick smoke curls up like a shield",
+     "timing": "out-cubic build"
+    }
+   ],
+   "sfx": [
+    {
+     "t": 32.07,
+     "cue": "match SCRATCH-WHOOSH"
+    },
+    {
+     "t": 32.9,
+     "cue": "tired exhale 'Stay back.' (optional)"
+    }
+   ]
+  },
+  {
+   "owner_shot": "16a",
+   "case": 161,
+   "start": 34.199,
+   "end": 35.479,
+   "dur": 1.28,
+   "vo": "and still get bitten",
+   "light": "AMBER",
+   "camera": {
+    "from": "high angle 1.6 m",
+    "to": "crash-zoom to 0.8 m",
+    "move": "out-cubic crash-zoom in first 0.18"
+   },
+   "keys": [
+    {
+     "t": 34.2,
+     "frac": 0.0,
+     "action": "she arrows in at his neck",
+     "timing": "out-cubic"
+    },
+    {
+     "t": 34.65,
+     "frac": 0.35,
+     "action": "lands, proboscis jab",
+     "timing": "impact frame, shake 1.6 %"
+    },
+    {
+     "t": 34.71,
+     "frac": 0.4,
+     "action": "his eyes bulge (disbelief)",
+     "timing": "hold"
+    }
+   ],
+   "sfx": [
+    {
+     "t": 34.65,
+     "cue": "tiny stab 'tk'"
+    },
+    {
+     "t": 34.69,
+     "cue": "sting zing"
+    }
+   ]
+  },
+  {
+   "owner_shot": "16b",
+   "case": 162,
+   "start": 35.479,
+   "end": 37.659,
+   "dur": 2.18,
+   "vo": "because the flames extra heat and CO2",
+   "light": "AMBER",
+   "camera": {
+    "from": "orbit low at the flame",
+    "to": "spiral up into the heat",
+    "move": "inOut spiral"
+   },
+   "keys": [
+    {
+     "t": 35.48,
+     "frac": 0.0,
+     "action": "heat shimmer ribbon + sparks rise",
+     "timing": ""
+    },
+    {
+     "t": 35.48,
+     "frac": 0.0,
+     "action": "she spirals in, radius 0.35 > 0.12 m, happy eyes",
+     "timing": "out-cubic radius, inOut height"
+    },
+    {
+     "t": 37.66,
+     "frac": 1.0,
+     "action": "she basks above the flame",
+     "timing": ""
+    }
+   ],
+   "sfx": [
+    {
+     "t": 35.48,
+     "cue": "soft crackling wick"
+    },
+    {
+     "t": 36.57,
+     "cue": "triumphant tiny zzz"
+    }
+   ]
+  },
+  {
+   "owner_shot": "17",
+   "case": 17,
+   "start": 37.659,
+   "end": 39.046,
+   "dur": 1.39,
+   "vo": "just draw her straight back in.",
+   "light": "AMBER",
+   "camera": {
+    "from": "whip onto wrist",
+    "to": "tilt to face",
+    "move": "out-cubic whip in first 0.15, inOut tilt 0.35-0.8"
+   },
+   "keys": [
+    {
+     "t": 37.77,
+     "frac": 0.08,
+     "action": "red bump swells on the wrist",
+     "timing": "back-out pop"
+    },
+    {
+     "t": 38.21,
+     "frac": 0.4,
+     "action": "eyes drift down to it, weary",
+     "timing": ""
+    },
+    {
+     "t": 38.21,
+     "frac": 0.4,
+     "action": "shoulders slump, chest −4 cm",
+     "timing": "out-cubic"
+    }
+   ],
+   "sfx": [
+    {
+     "t": 37.8,
+     "cue": "tiny ting"
+    },
+    {
+     "t": 38.35,
+     "cue": "flat 'Seriously?' (optional, Option A gap)"
+    }
+   ]
+  },
+  {
+   "owner_shot": "18",
+   "case": 18,
+   "start": 39.046,
+   "end": 41.266,
+   "dur": 2.22,
+   "vo": "so you give up, open the window, and let her out.",
+   "light": "NIGHT",
+   "camera": {
+    "from": "wide behind-right",
+    "to": "closer",
+    "move": "inOut tracking"
+   },
+   "keys": [
+    {
+     "t": 39.05,
+     "frac": 0.0,
+     "action": "trudges to the window (3 bouncing steps)",
+     "timing": "inOut to 0.4"
+    },
+    {
+     "t": 39.93,
+     "frac": 0.4,
+     "action": "both hands shove the sash up",
+     "timing": "out-cubic, shake 0.8 % at 0.58"
+    },
+    {
+     "t": 40.38,
+     "frac": 0.6,
+     "action": "tired waiter wave",
+     "timing": "9 rad/s"
+    },
+    {
+     "t": 40.38,
+     "frac": 0.6,
+     "action": "she zips out into the night",
+     "timing": "linear"
+    },
+    {
+     "t": 40.38,
+     "frac": 0.6,
+     "action": "curtains flare inward",
+     "timing": ""
+    }
+   ],
+   "sfx": [
+    {
+     "t": 40.05,
+     "cue": "window CREAK"
+    },
+    {
+     "t": 40.33,
+     "cue": "THUD"
+    },
+    {
+     "t": 40.6,
+     "cue": "weak 'Go. Be free.' (optional)"
+    }
+   ]
+  },
+  {
+   "owner_shot": "19",
+   "case": 19,
+   "start": 41.266,
+   "end": 42.586,
+   "dur": 1.32,
+   "vo": "Right before three more fly in",
+   "light": "NIGHT",
+   "camera": {
+    "from": "over his shoulder, high",
+    "to": "pulled back",
+    "move": "inOut pull-back, focus racks to the swarm"
+   },
+   "keys": [
+    {
+     "t": 41.27,
+     "frac": 0.0,
+     "action": "three mosquitoes enter in a V (scale 1.5), manic",
+     "timing": "inOut"
+    },
+    {
+     "t": 41.93,
+     "frac": 0.5,
+     "action": "they pass over his unaware head toward the bed",
+     "timing": ""
+    },
+    {
+     "t": 41.27,
+     "frac": 0.0,
+     "action": "curtains flared inward",
+     "timing": ""
+    }
+   ],
+   "sfx": [
+    {
+     "t": 41.27,
+     "cue": "three layered rising BZZZ chords"
+    }
+   ]
+  },
+  {
+   "owner_shot": "20",
+   "case": 20,
+   "start": 42.586,
+   "end": 45.11,
+   "dur": 2.52,
+   "vo": "toward the glowing phone screen in your hand.",
+   "light": "PHONE",
+   "camera": {
+    "from": "1.5 m from his face",
+    "to": "1.0 m",
+    "move": "linear deadpan push-in"
+   },
+   "keys": [
+    {
+     "t": 42.59,
+     "frac": 0.0,
+     "action": "sitting up in bed, scrolling, face lit blue, tired",
+     "timing": ""
+    },
+    {
+     "t": 42.96,
+     "frac": 0.15,
+     "action": "mosquito 1 descends",
+     "timing": "out-cubic"
+    },
+    {
+     "t": 43.17,
+     "frac": 0.23,
+     "action": "mosquito 2",
+     "timing": "out-cubic"
+    },
+    {
+     "t": 43.34,
+     "frac": 0.3,
+     "action": "mosquito 3",
+     "timing": "out-cubic"
+    },
+    {
+     "t": 43.85,
+     "frac": 0.5,
+     "action": "he freezes, disbelief, stares into the lens, no blinks",
+     "timing": "hold to the end"
+    },
+    {
+     "t": 45.11,
+     "frac": 1.0,
+     "action": "HARD CUT to black",
+     "timing": ""
+    }
+   ],
+   "sfx": [
+    {
+     "t": 43.09,
+     "cue": "soft notification DING"
+    },
+    {
+     "t": 43.34,
+     "cue": "triple bzzz chorus"
+    }
+   ]
+  }
+ ]
+}
