@@ -1,0 +1,170 @@
+{
+  "version": 1,
+  "historyId": "bd911b35-bd12-411b-82e5-4e9e5ae01b1d",
+  "currentRevision": null,
+  "pendingChanges": false,
+  "files": {
+    "AGENTS.md": {
+      "hash": "41f39587f3f57f27b0752585b841600d7536c80ec39fe29d3c5bd2c051fe8d00",
+      "content": "/root/.cache/hyperframes/history/bd911b35-bd12-411b-82e5-4e9e5ae01b1d/blobs/41/41f39587f3f57f27b0752585b841600d7536c80ec39fe29d3c5bd2c051fe8d00"
+    },
+    "CLAUDE.md": {
+      "hash": "a51de3a9cf393a2a2b9b1912982cca014ca8f01a6e957fdb073ef1c2a9ade812",
+      "content": "/root/.cache/hyperframes/history/bd911b35-bd12-411b-82e5-4e9e5ae01b1d/blobs/a5/a51de3a9cf393a2a2b9b1912982cca014ca8f01a6e957fdb073ef1c2a9ade812"
+    },
+    "animatic.html": {
+      "hash": "e2a7debab8ee0b8c57fc830d7dfe22ce836580a5893bd0c5142c5e892f65b2be",
+      "content": "/root/.cache/hyperframes/history/bd911b35-bd12-411b-82e5-4e9e5ae01b1d/blobs/e2/e2a7debab8ee0b8c57fc830d7dfe22ce836580a5893bd0c5142c5e892f65b2be"
+    },
+    "assets/addons/loaders/GLTFLoader.js": {
+      "hash": "45139faddd5aaf48ed2d62203d976e5cbd703db1a592de40527f9f6cf58abd44",
+      "content": "/root/.cache/hyperframes/history/bd911b35-bd12-411b-82e5-4e9e5ae01b1d/blobs/45/45139faddd5aaf48ed2d62203d976e5cbd703db1a592de40527f9f6cf58abd44"
+    },
+    "assets/addons/math/SimplexNoise.js": {
+      "hash": "9b8d541b77b0ddc79afaa6a1de8941452c191b8b9006f04e7b8fc422e2b263f7",
+      "content": "/root/.cache/hyperframes/history/bd911b35-bd12-411b-82e5-4e9e5ae01b1d/blobs/9b/9b8d541b77b0ddc79afaa6a1de8941452c191b8b9006f04e7b8fc422e2b263f7"
+    },
+    "assets/addons/postprocessing/BokehPass.js": {
+      "hash": "581ad606035764f92a6c5124980ddeb78c09cb076d2bdeb6c760ca9d0a8332ec",
+      "content": "/root/.cache/hyperframes/history/bd911b35-bd12-411b-82e5-4e9e5ae01b1d/blobs/58/581ad606035764f92a6c5124980ddeb78c09cb076d2bdeb6c760ca9d0a8332ec"
+    },
+    "assets/addons/postprocessing/EffectComposer.js": {
+      "hash": "d234e578618fa816955ebdc059c049c577e203e650e33cf22bde3f232c29e669",
+      "content": "/root/.cache/hyperframes/history/bd911b35-bd12-411b-82e5-4e9e5ae01b1d/blobs/d2/d234e578618fa816955ebdc059c049c577e203e650e33cf22bde3f232c29e669"
+    },
+    "assets/addons/postprocessing/GTAOPass.js": {
+      "hash": "980b036767c439cf2aadd0e869b2e51b2ec00736a75a5ad1bb69dddb03254fe8",
+      "content": "/root/.cache/hyperframes/history/bd911b35-bd12-411b-82e5-4e9e5ae01b1d/blobs/98/980b036767c439cf2aadd0e869b2e51b2ec00736a75a5ad1bb69dddb03254fe8"
+    },
+    "assets/addons/postprocessing/MaskPass.js": {
+      "hash": "328cf7db0da5d9be83ffe39d54b01d5ac1fddf108cc98182ddbb056f5c8b537f",
+      "content": "/root/.cache/hyperframes/history/bd911b35-bd12-411b-82e5-4e9e5ae01b1d/blobs/32/328cf7db0da5d9be83ffe39d54b01d5ac1fddf108cc98182ddbb056f5c8b537f"
+    },
+    "assets/addons/postprocessing/OutputPass.js": {
+      "hash": "32f879d2179087676631c799857a885586b3cdd13b9731bd3b13f06428bd58b7",
+      "content": "/root/.cache/hyperframes/history/bd911b35-bd12-411b-82e5-4e9e5ae01b1d/blobs/32/32f879d2179087676631c799857a885586b3cdd13b9731bd3b13f06428bd58b7"
+    },
+    "assets/addons/postprocessing/Pass.js": {
+      "hash": "b3c6128340eaa37e40a6a2f1b738e894c855239417d50959759b34a2b5e89f92",
+      "content": "/root/.cache/hyperframes/history/bd911b35-bd12-411b-82e5-4e9e5ae01b1d/blobs/b3/b3c6128340eaa37e40a6a2f1b738e894c855239417d50959759b34a2b5e89f92"
+    },
+    "assets/addons/postprocessing/RenderPass.js": {
+      "hash": "6c9b8a539ea16e898f65e4760f14937ef9ea94043bd9842c141e0301f41903e8",
+      "content": "/root/.cache/hyperframes/history/bd911b35-bd12-411b-82e5-4e9e5ae01b1d/blobs/6c/6c9b8a539ea16e898f65e4760f14937ef9ea94043bd9842c141e0301f41903e8"
+    },
+    "assets/addons/postprocessing/ShaderPass.js": {
+      "hash": "3b28a1ee27e0eb96c0eab137a1f442ccf127a926904eced2d51e125ec44af781",
+      "content": "/root/.cache/hyperframes/history/bd911b35-bd12-411b-82e5-4e9e5ae01b1d/blobs/3b/3b28a1ee27e0eb96c0eab137a1f442ccf127a926904eced2d51e125ec44af781"
+    },
+    "assets/addons/postprocessing/UnrealBloomPass.js": {
+      "hash": "3bd23a1097af75c7002d0ffc21a6c14f45c4dd701dbaf737030dfc61fb7c64d9",
+      "content": "/root/.cache/hyperframes/history/bd911b35-bd12-411b-82e5-4e9e5ae01b1d/blobs/3b/3bd23a1097af75c7002d0ffc21a6c14f45c4dd701dbaf737030dfc61fb7c64d9"
+    },
+    "assets/addons/shaders/BokehShader.js": {
+      "hash": "a6558cc4baf2c372c192828e9fffcf088d22f80291ac72a13a5be6d3b7a18ddc",
+      "content": "/root/.cache/hyperframes/history/bd911b35-bd12-411b-82e5-4e9e5ae01b1d/blobs/a6/a6558cc4baf2c372c192828e9fffcf088d22f80291ac72a13a5be6d3b7a18ddc"
+    },
+    "assets/addons/shaders/CopyShader.js": {
+      "hash": "4e3346db194db56a596cd074e9bdb39fb5eb52040c333e0d29dc4eb1324d3b1d",
+      "content": "/root/.cache/hyperframes/history/bd911b35-bd12-411b-82e5-4e9e5ae01b1d/blobs/4e/4e3346db194db56a596cd074e9bdb39fb5eb52040c333e0d29dc4eb1324d3b1d"
+    },
+    "assets/addons/shaders/GTAOShader.js": {
+      "hash": "e1f5dd89bca4ee679a4aca50c3ef3513926be71f6860c38e31a62cc9d7120b39",
+      "content": "/root/.cache/hyperframes/history/bd911b35-bd12-411b-82e5-4e9e5ae01b1d/blobs/e1/e1f5dd89bca4ee679a4aca50c3ef3513926be71f6860c38e31a62cc9d7120b39"
+    },
+    "assets/addons/shaders/LuminosityHighPassShader.js": {
+      "hash": "9f4866f9abb2d96fd83eec46ba4bf2165b22155a7a37ff425c0f60eba18007cb",
+      "content": "/root/.cache/hyperframes/history/bd911b35-bd12-411b-82e5-4e9e5ae01b1d/blobs/9f/9f4866f9abb2d96fd83eec46ba4bf2165b22155a7a37ff425c0f60eba18007cb"
+    },
+    "assets/addons/shaders/OutputShader.js": {
+      "hash": "4944cecd49c0d4d1520a4d927bde8a590fd43f041ee913252b9451855a01d0f0",
+      "content": "/root/.cache/hyperframes/history/bd911b35-bd12-411b-82e5-4e9e5ae01b1d/blobs/49/4944cecd49c0d4d1520a4d927bde8a590fd43f041ee913252b9451855a01d0f0"
+    },
+    "assets/addons/shaders/PoissonDenoiseShader.js": {
+      "hash": "3dab419b23529f8fd59e2713458502f9f51d2dd3af3e1285dc671fcc451d49fb",
+      "content": "/root/.cache/hyperframes/history/bd911b35-bd12-411b-82e5-4e9e5ae01b1d/blobs/3d/3dab419b23529f8fd59e2713458502f9f51d2dd3af3e1285dc671fcc451d49fb"
+    },
+    "assets/addons/utils/BufferGeometryUtils.js": {
+      "hash": "c25b7930e570e9ec56173cd3b866ec8d2e10016630db3937efb439daf1cedbf6",
+      "content": "/root/.cache/hyperframes/history/bd911b35-bd12-411b-82e5-4e9e5ae01b1d/blobs/c2/c25b7930e570e9ec56173cd3b866ec8d2e10016630db3937efb439daf1cedbf6"
+    },
+    "assets/gsap.min.js": {
+      "hash": "92bb9a96476f983d212a2bc4f54c889039c1696dd4461d40a736860938570fbb",
+      "content": "/root/.cache/hyperframes/history/bd911b35-bd12-411b-82e5-4e9e5ae01b1d/blobs/92/92bb9a96476f983d212a2bc4f54c889039c1696dd4461d40a736860938570fbb"
+    },
+    "assets/head3d.js": {
+      "hash": "e817d92adf818e18f1edc1af198be9cb9a23e529bf40e7d1a8c3e5f96f0aa7cb",
+      "content": "/root/.cache/hyperframes/history/bd911b35-bd12-411b-82e5-4e9e5ae01b1d/blobs/e8/e817d92adf818e18f1edc1af198be9cb9a23e529bf40e7d1a8c3e5f96f0aa7cb"
+    },
+    "assets/look.js": {
+      "hash": "c40bd9b12f8935b2cb04a462e1671fa8e3f2420b14781b6cec498cf9a19dba98",
+      "content": "/root/.cache/hyperframes/history/bd911b35-bd12-411b-82e5-4e9e5ae01b1d/blobs/c4/c40bd9b12f8935b2cb04a462e1671fa8e3f2420b14781b6cec498cf9a19dba98"
+    },
+    "assets/mosquito.js": {
+      "hash": "9d31dc7c9f8d903db2fb8c7bd20b106eba98a60e8de4219265517a8a8574faa7",
+      "content": "/root/.cache/hyperframes/history/bd911b35-bd12-411b-82e5-4e9e5ae01b1d/blobs/9d/9d31dc7c9f8d903db2fb8c7bd20b106eba98a60e8de4219265517a8a8574faa7"
+    },
+    "assets/moves.js": {
+      "hash": "70acf0e762608a0004447e7f335843fdf103cdc344765b4c335bd2a2639850fb",
+      "content": "/root/.cache/hyperframes/history/bd911b35-bd12-411b-82e5-4e9e5ae01b1d/blobs/70/70acf0e762608a0004447e7f335843fdf103cdc344765b4c335bd2a2639850fb"
+    },
+    "assets/scenes.js": {
+      "hash": "217cd04d7b5340d21f9d2a995c86d86b15d75c10ce9dbf92e8d043595a94ee15",
+      "content": "/root/.cache/hyperframes/history/bd911b35-bd12-411b-82e5-4e9e5ae01b1d/blobs/21/217cd04d7b5340d21f9d2a995c86d86b15d75c10ce9dbf92e8d043595a94ee15"
+    },
+    "assets/stick.js": {
+      "hash": "00f8c266ab6b9eb9e8cc1b7757e4dba03c6b15ba6bf0e3a955d9ab382e4d32e8",
+      "content": "/root/.cache/hyperframes/history/bd911b35-bd12-411b-82e5-4e9e5ae01b1d/blobs/00/00f8c266ab6b9eb9e8cc1b7757e4dba03c6b15ba6bf0e3a955d9ab382e4d32e8"
+    },
+    "assets/stone-kit.js": {
+      "hash": "aef76169c791972794a3897ff75ac99d71b09a1cbb2e0639dca84e9c21e33bc0",
+      "content": "/root/.cache/hyperframes/history/bd911b35-bd12-411b-82e5-4e9e5ae01b1d/blobs/ae/aef76169c791972794a3897ff75ac99d71b09a1cbb2e0639dca84e9c21e33bc0"
+    },
+    "assets/three.module.min.js": {
+      "hash": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7",
+      "content": "/root/.cache/hyperframes/history/bd911b35-bd12-411b-82e5-4e9e5ae01b1d/blobs/08/08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7"
+    },
+    "hyperframes.json": {
+      "hash": "35a6d4ea79ebe911f0d81705f7aace5d8ff0316b745b0311d56af50c9c237cb7",
+      "content": "/root/.cache/hyperframes/history/bd911b35-bd12-411b-82e5-4e9e5ae01b1d/blobs/35/35a6d4ea79ebe911f0d81705f7aace5d8ff0316b745b0311d56af50c9c237cb7"
+    },
+    "index.html": {
+      "hash": "88a6bd7c6d12e6d34fdb00dfd9de43a1b315b0f929c3f748bf3b0d82903b6a92",
+      "content": "/root/.cache/hyperframes/history/bd911b35-bd12-411b-82e5-4e9e5ae01b1d/blobs/88/88a6bd7c6d12e6d34fdb00dfd9de43a1b315b0f929c3f748bf3b0d82903b6a92"
+    },
+    "meta.json": {
+      "hash": "100df52b6fd001167f02d71a43fa301288fe769e6a9b856b1a818443c105397d",
+      "content": "/root/.cache/hyperframes/history/bd911b35-bd12-411b-82e5-4e9e5ae01b1d/blobs/10/100df52b6fd001167f02d71a43fa301288fe769e6a9b856b1a818443c105397d"
+    },
+    "package.json": {
+      "hash": "b1f3858a58e3b68edf0a344ca3878c1191031723e9de21f69dd56bf2b8f78d1e",
+      "content": "/root/.cache/hyperframes/history/bd911b35-bd12-411b-82e5-4e9e5ae01b1d/blobs/b1/b1f3858a58e3b68edf0a344ca3878c1191031723e9de21f69dd56bf2b8f78d1e"
+    },
+    "assets/audio/vo.wav": {
+      "hash": "175df9855896e3f39edeb7175443680641be0b84ebbb32297f3bbfd3457b415d",
+      "content": "/root/.cache/hyperframes/history/bd911b35-bd12-411b-82e5-4e9e5ae01b1d/blobs/17/175df9855896e3f39edeb7175443680641be0b84ebbb32297f3bbfd3457b415d"
+    }
+  },
+  "revisions": {},
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "8545c0d1-6105-44f7-b03e-c26869ad1ebc",
+      "completedAt": 1797751415587,
+      "output": "/home/user/cave-talk-videos/research/2026-12-19/mosquito/opener_raw.mp4",
+      "status": "completed",
+      "revision": null
+    },
+    "retainedRevisions": []
+  },
+  "pendingArtifactCleanup": []
+}
