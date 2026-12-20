@@ -5,10 +5,17 @@
 #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; } #gl { position: absolute; inset: 0; width: 1080px; height: 1920px; filter: saturate(1.08) contrast(1.06); }
 #flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
 #rflash { position: absolute; inset: 0; opacity: 0; pointer-events: none; background: radial-gradient(ellipse 70% 55% at 50% 45%, rgba(255,40,30,0.15) 30%, rgba(200,0,0,0.75) 100%); }
-#pov { display: none; }</style></head>
+#pov { display: none; }
+#scale { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform: scale(1.0); transform-origin: 0 0; }
+#cap { position: absolute; left: 40px; right: 40px; top: 1260px; height: 130px; display: flex; align-items: center; justify-content: center; white-space: nowrap; transform-origin: 50% 50%; font-family: "Inter Display", "Inter", sans-serif; font-weight: 900; font-size: 96px; line-height: 1; letter-spacing: 1px; color: #fff; -webkit-text-stroke: 14px #14181f; paint-order: stroke fill; text-shadow: 0 8px 0 rgba(0,0,0,0.35), 0 0 28px rgba(0,0,0,0.55); }</style></head>
 <body><div id="root" data-composition-id="main" data-start="0" data-duration="4.6" data-width="1080" data-height="1920">
 <canvas id="gl" class="clip" data-layout-allow-overflow data-start="0" data-duration="4.6" data-track-index="0" width="1080" height="1920"></canvas>
 <div id="rflash" class="clip" data-start="0" data-duration="4.6" data-track-index="5"></div><div id="flash" class="clip" data-start="0" data-duration="4.6" data-track-index="5"></div>
+<div id="scale"><div id="capwrap" class="clip" data-start="0" data-duration="4.6" data-track-index="6"><div id="cap"></div></div></div>
 <div id="pov" class="clip" data-start="0" data-duration="4.6" data-track-index="4"><div id="ret"></div></div></div>
-<script>window.TIMING = {"end": 4.6, "shots": [[101, 0.0, 1.0, 0], [102, 1.0, 1.8, 0], [103, 1.8, 2.6, 0], [104, 2.6, 3.7, 0], [105, 3.7, 4.6, 0]], "opener": true}; window.__timelines = window.__timelines || {}; const tl = gsap.timeline({ paused: true }); tl.to({}, { duration: 4.6 }, 0); window.__timelines["main"] = tl;</script>
+<script>window.TIMING = {"end": 4.6, "shots": [[101, 0.0, 1.0, 0], [102, 1.0, 1.8, 0], [103, 1.8, 2.6, 0], [104, 2.6, 3.7, 0], [105, 3.7, 4.6, 0]], "opener": true}; window.__timelines = window.__timelines || {}; const tl = gsap.timeline({ paused: true }); const CAPS = [[0.25, 0.63, "First"], [0.63, 0.67, "you"], [0.67, 0.79, "try"], [0.79, 0.91, "to"], [0.91, 1.11, "fight"], [1.11, 1.21, "it"], [1.21, 1.31, "like"], [1.31, 1.47, "a"], [1.47, 1.65, "KARATE"], [1.65, 2.41, "MASTER"], [2.41, 2.59, "and"], [2.59, 2.67, "the"], [2.67, 2.95, "mosquito"], [2.95, 3.29, "wins"], [3.29, 3.51, "round"], [3.51, 4.31, "one"]]; const capEl = document.getElementById("cap"); let last = null; const clock = { t: 0 };
+tl.to(clock, { t: 4.6, duration: 4.6, ease: "none", onUpdate: () => { const t = clock.t, c = CAPS.find((x) => t >= x[0] && t < x[1]);
+  if (c !== last) { capEl.textContent = c ? c[2] : ""; last = c; const w = capEl.scrollWidth; capEl.dataset.fit = w > 1000 ? 1000 / w : 1; }
+  const k = c ? Math.min(1, (t - c[0]) / 0.08) : 1; capEl.style.transform = `scale(${(1.08 - 0.08 * k) * capEl.dataset.fit})`; } }, 0);
+window.__timelines["main"] = tl;</script>
 <script type="module" src="./assets/scenes.js?v=7"></script></body></html>

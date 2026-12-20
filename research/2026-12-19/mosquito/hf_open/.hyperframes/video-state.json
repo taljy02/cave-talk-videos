@@ -1,7 +1,7 @@
 {
   "version": 1,
   "historyId": "bd911b35-bd12-411b-82e5-4e9e5ae01b1d",
-  "currentRevision": null,
+  "currentRevision": "97be231d-7107-4d78-8d61-17fef5365eda",
   "pendingChanges": false,
   "files": {
     "AGENTS.md": {
@@ -129,8 +129,8 @@
       "content": "/root/.cache/hyperframes/history/bd911b35-bd12-411b-82e5-4e9e5ae01b1d/blobs/35/35a6d4ea79ebe911f0d81705f7aace5d8ff0316b745b0311d56af50c9c237cb7"
     },
     "index.html": {
-      "hash": "88a6bd7c6d12e6d34fdb00dfd9de43a1b315b0f929c3f748bf3b0d82903b6a92",
-      "content": "/root/.cache/hyperframes/history/bd911b35-bd12-411b-82e5-4e9e5ae01b1d/blobs/88/88a6bd7c6d12e6d34fdb00dfd9de43a1b315b0f929c3f748bf3b0d82903b6a92"
+      "hash": "e29ca9c1f4a6ad0a6cb3affae005d5267f40a1afb0c542700b54afb819f39964",
+      "content": "/root/.cache/hyperframes/history/bd911b35-bd12-411b-82e5-4e9e5ae01b1d/blobs/e2/e29ca9c1f4a6ad0a6cb3affae005d5267f40a1afb0c542700b54afb819f39964"
     },
     "meta.json": {
       "hash": "100df52b6fd001167f02d71a43fa301288fe769e6a9b856b1a818443c105397d",
@@ -145,7 +145,23 @@
       "content": "/root/.cache/hyperframes/history/bd911b35-bd12-411b-82e5-4e9e5ae01b1d/blobs/17/175df9855896e3f39edeb7175443680641be0b84ebbb32297f3bbfd3457b415d"
     }
   },
-  "revisions": {},
+  "revisions": {
+    "97be231d-7107-4d78-8d61-17fef5365eda": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1797770038711,
+      "endedAt": 1797770038711,
+      "files": {
+        "index.html": {
+          "before": "/root/.cache/hyperframes/history/bd911b35-bd12-411b-82e5-4e9e5ae01b1d/blobs/88/88a6bd7c6d12e6d34fdb00dfd9de43a1b315b0f929c3f748bf3b0d82903b6a92",
+          "after": "/root/.cache/hyperframes/history/bd911b35-bd12-411b-82e5-4e9e5ae01b1d/blobs/e2/e29ca9c1f4a6ad0a6cb3affae005d5267f40a1afb0c542700b54afb819f39964"
+        }
+      }
+    }
+  },
   "checks": {
     "latest": null,
     "revisions": {},
@@ -158,13 +174,15 @@
   },
   "renders": {
     "latest": {
-      "id": "8545c0d1-6105-44f7-b03e-c26869ad1ebc",
-      "completedAt": 1797751415587,
-      "output": "/home/user/cave-talk-videos/research/2026-12-19/mosquito/opener_raw.mp4",
+      "id": "67379f26-3513-466c-b6c6-7b9372f1682a",
+      "completedAt": 1797770546901,
+      "output": "/home/user/cave-talk-videos/research/2026-12-19/mosquito/opener_raw2.mp4",
       "status": "completed",
-      "revision": null
+      "revision": "97be231d-7107-4d78-8d61-17fef5365eda"
     },
-    "retainedRevisions": []
+    "retainedRevisions": [
+      "97be231d-7107-4d78-8d61-17fef5365eda"
+    ]
   },
   "pendingArtifactCleanup": []
 }
