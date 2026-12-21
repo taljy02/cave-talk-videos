@@ -1,0 +1,12 @@
+{"channel": "UC36saXPIdMKHYqTd-WPPciQ", "date": "2026-12-21",
+ "source": "vidIQ user_channels (free); channel_analytics not fetched",
+ "channel_totals_verified": {"subscriberCount": 15, "viewCount": 30109, "videoCount": 32},
+ "change_since_2026-12-14_verified": {"subscribers": 4, "views": 10283, "videos": 8},
+ "per_video_analytics": "missing: vidIQ balance 1 credit, channel_analytics costs 5 (refill 2027-01-03).",
+ "notes": [
+  "Views grew 52% in 7 days (19,826 -> 30,109, verified) while 8 videos were added: the best week so far in raw views.",
+  "Subscribers +4 on +10.3k views (verified) = about 0.04% conversion (estimate): views are not turning into subscribers; end cards and series hooks matter more than reach right now.",
+  "Without per-video rows we cannot tell which of the 8 new uploads drove the jump; do not credit any single video (missing data).",
+  "Volume correlated with reach this week (8 uploads vs 0-2 in earlier weeks, verified counts): keep shipping cheap-to-make Shorts over polishing one.",
+  "Lesson for ideas: favour recurring-character, series-able concepts that give a reason to subscribe."
+ ]}

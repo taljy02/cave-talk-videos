@@ -1,0 +1,128 @@
+{
+ "topic": "Christmas season in your 20s (gifts, friend dinners) + Zizi the mosquito series",
+ "iteration": 1,
+ "mode": "create-first",
+ "judge": "runner self-assessment, independent: false (lightweight run; no judge agent spent because no angle was clearly strong)",
+ "angles": [
+  {
+   "name": "To Bru, From Bru (the regift loop)",
+   "approach": "surprising_twist",
+   "premise": "At the cave Secret Santa, Bru sneers at a lumpy gift wrapped in dozens of layers (leaves, fur, bark, a carved slab). Unwrapping takes him back through ten years of regifting; the last layer holds a rock with his own old tag: 'To Kip, from Bru'.",
+   "scores": {
+    "interesting": 4,
+    "premise_clarity": 4,
+    "scroll_stop": 3,
+    "reason_to_finish": 4,
+    "differentiation": 3,
+    "visual": 4,
+    "feasibility": 4
+   },
+   "evidence": {
+    "interesting": "Regifting comes back round is a retellable, seasonal sting.",
+    "premise_clarity": "A gift circle and a sneering boss read in about 1 s without text.",
+    "scroll_stop": "A big leafy bundle being handed over is odd but not arresting; there's no shock at frame 0.",
+    "reason_to_finish": "'What's inside all those layers?' holds until the last layer.",
+    "differentiation": "Regift-came-back is a common storytime: dSbtDgeNUPY 10k, FGuYavNUkoU 1.2k, XBONGLxwYy8 1.1k (verified, rounded, titles only). Only the layers-as-years unwrapping is new as far as titles show.",
+    "visual": "Each layer is a clear, different material; the pile of wrapping grows on screen.",
+    "feasibility": "Existing cast plus about 6 wrapping-layer props and one set."
+   },
+   "salvage": "Layers-as-years unwrapping: each wrapping layer is an older era, read like rock strata."
+  },
+  {
+   "name": "I'll Bring Drinks",
+   "approach": "relatable_situation",
+   "premise": "Five cavemen agree on the cave wall 'I'll bring drinks'. At the feast, a long table holds twelve identical berry gourds and no food; the friend who never reads the group wall drags in a whole mammoth.",
+   "scores": {
+    "interesting": 3,
+    "premise_clarity": 4,
+    "scroll_stop": 3,
+    "reason_to_finish": 3,
+    "differentiation": 2,
+    "visual": 4,
+    "feasibility": 4
+   },
+   "evidence": {
+    "interesting": "Familiar to anyone who has organised a friend dinner, but the joke is known.",
+    "premise_clarity": "Twelve identical gourds on a long table read instantly.",
+    "scroll_stop": "The drinks-only table is a good image, but it's the punchline, so it can't be frame 0 without spoiling it.",
+    "reason_to_finish": "Once the table is shown there's little left except the mammoth button.",
+    "differentiation": "Everyone-brought-the-same-thing is an established format: TXxsUiIiPT4 12k (rice), Jn7e01unksc (crisps), teofcIHe0gM 1.3k (cups and drinks) (verified, rounded).",
+    "visual": "A strong table image and a mammoth entrance.",
+    "feasibility": "One set, repeated props, existing cast."
+   },
+   "salvage": "The friend who never reads the chat is the only one who brings food."
+  },
+  {
+   "name": "Zizi vs Seven Layers",
+   "approach": "visual_comedy",
+   "premise": "Zizi the mosquito returns in winter. Tok is wrapped in seven layers, and Zizi drills through each with a bigger tool (straw, drill, jackhammer). At skin, he finds a thermal vest knitted with a picture of skin.",
+   "scores": {
+    "interesting": 3,
+    "premise_clarity": 4,
+    "scroll_stop": 4,
+    "reason_to_finish": 3,
+    "differentiation": 2,
+    "visual": 4,
+    "feasibility": 3
+   },
+   "evidence": {
+    "interesting": "Escalating tools are fun, but the final fake-skin twist is weak.",
+    "premise_clarity": "A tiny mosquito with a jackhammer on a puffer jacket reads at once.",
+    "scroll_stop": "A mosquito holding a jackhammer at frame 0 is a strong stop.",
+    "reason_to_finish": "Layers count down, but the ending doesn't pay off the build.",
+    "differentiation": "A direct stickman competitor posted 1 day ago: GqcgWTI80iQ 'Stickman's Revenge Against Mosquito in Winter' 6.2k; moD3AhpiQ8I 1.2k (verified, rounded).",
+    "visual": "Clear escalation of tools and layers.",
+    "feasibility": "The mosquito rig exists from the 2026-12-19 Short, but tool props and cloth layers are new."
+   },
+   "salvage": "Zizi as a returning series character (owner reports comedy-character Shorts get the most support); a mosquito holding a jackhammer as a frame-0 image."
+  },
+  {
+   "name": "The Gift Receipt Slab",
+   "approach": "contradiction",
+   "premise": "Tok gives Kip a pebble; the gift receipt is a stone slab ten times bigger than the gift, and Kip needs three friends to carry it back to the trader.",
+   "scores": {
+    "interesting": 3,
+    "premise_clarity": 4,
+    "scroll_stop": 3,
+    "reason_to_finish": 2,
+    "differentiation": 3,
+    "visual": 4,
+    "feasibility": 4
+   },
+   "evidence": {
+    "interesting": "A single size gag with no story turn.",
+    "premise_clarity": "A pebble and a giant slab read instantly.",
+    "scroll_stop": "The size contrast is visible, but it's a one-note joke.",
+    "reason_to_finish": "The gag is fully told by the second beat.",
+    "differentiation": "Gift-receipt Shorts exist (MHDcnEHoFvk 14k, s1yKt1vKoUk 1.3k, verified, rounded) but none with the receipt as the big object, as far as titles show.",
+    "visual": "A big, simple size contrast.",
+    "feasibility": "One prop and an existing cast."
+   },
+   "salvage": "The receipt bigger than the gift, as a cutaway gag inside a longer Christmas Short."
+  },
+  {
+   "name": "Home For Christmas",
+   "approach": "emotional_story",
+   "premise": "Tok, 25, comes home to his parents' cave for Christmas and turns back into a 12-year-old: his mum cuts his mammoth steak, his dad asks if he still draws, his old hand-stencil height marks are on the wall. Last beat: he leaves, and his mum adds a new, taller mark.",
+   "scores": {
+    "interesting": 3,
+    "premise_clarity": 3,
+    "scroll_stop": 2,
+    "reason_to_finish": 3,
+    "differentiation": 3,
+    "visual": 3,
+    "feasibility": 4
+   },
+   "evidence": {
+    "interesting": "Warm and true, but gentle rather than surprising.",
+    "premise_clarity": "'Adult regresses at home' needs a couple of beats to read.",
+    "scroll_stop": "A caveman eating at his parents' table has no frame-0 hook.",
+    "reason_to_finish": "The height-mark ending is touching but not set up as a question.",
+    "differentiation": "Not searched this run (search budget kept for the comedy angles); untested.",
+    "visual": "Small domestic images, weak on a phone.",
+    "feasibility": "One set, existing cast."
+   },
+   "salvage": "Height marks as hand stencils on the cave wall, with a new mark added when he leaves."
+  }
+ ]
+}

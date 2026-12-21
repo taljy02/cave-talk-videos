@@ -1,0 +1,30 @@
+{
+ "week_ending": "2026-12-21",
+ "scans": 0,
+ "rising": [],
+ "cooling": [],
+ "saturated": [],
+ "top_opportunities": [],
+ "fastest": [],
+ "formats": {},
+ "new_direct_competitors": [],
+ "lessons": [
+  "Lightweight runs still need 4+ different approach labels in concepts.json or the concept gate cannot pass",
+  "Check the crowd before writing differentiation: search the combined angle (genie + subscriptions) too",
+  "An end card must describe what the picture shows, not the opposite"
+ ],
+ "new_opportunities": [
+  "salv-0032 The cancelled subscription comes back with a FREE TRIAL sash",
+  "visu-0033 MONDAY mammoth on the Sunday horizon",
+  "visu-0034 Snooze on a sabre-tooth"
+ ],
+ "revisit": [],
+ "runs": {
+  "total": 2,
+  "failed": 0
+ },
+ "seed_suggestions": {
+  "drop": [],
+  "add_terms": []
+ }
+}
