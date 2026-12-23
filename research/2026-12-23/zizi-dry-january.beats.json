@@ -1,0 +1,239 @@
+{
+ "runtime": 33.0,
+ "version": "v1",
+ "format": "9:16 comedy Short, HyperFrames + Three.js kit, reusing the 2026-12-19 mosquito build (design D mosquito, hero stick with 3D head, bedroom set) plus one party set; hype narrator; on-screen DAY counter as a progress reloop",
+ "scale_rule": "In close shots the mosquito is >= 25% of frame width; the DAY counter is >= 20% of frame width, top-centre below the safe zone",
+ "hook_elements": [
+  {
+   "what": "the mosquito, close and sweating, hugging a hand-drawn sign NO BLOOD 31 DAYS, with the sleeping hero's huge bare arm filling the background",
+   "size_frac": 0.45,
+   "on_screen_s": 2.4
+  },
+  {
+   "what": "caption MOSQUITO TRIES DRY JANUARY",
+   "size_frac": 0.25,
+   "on_screen_s": 2.4
+  }
+ ],
+ "cast": {},
+ "beats": [
+  {
+   "t": 0.0,
+   "end": 2.4,
+   "shot": "FRAME 0, the mosquito close up, trembling, hugging a sign NO BLOOD 31 DAYS; the sleeping hero's bare arm is huge behind him",
+   "vo": "Narrator: This mosquito quit blood. For a month.",
+   "text": "MOSQUITO TRIES DRY JANUARY",
+   "clue": "weak",
+   "sfx": [
+    {
+     "t": 0.0,
+     "name": "wing buzz, under",
+     "under": true
+    }
+   ]
+  },
+  {
+   "t": 2.4,
+   "end": 5.2,
+   "shot": "the mosquito sips tomato juice through a tiny straw from a full glass, thumbs up; counter DAY 1/31 pops in",
+   "vo": "Narrator: Day one. Tomato juice. Same colour. Nailed it.",
+   "text": "DAY 1/31",
+   "sfx": [
+    {
+     "t": 2.5,
+     "name": "stone clack",
+     "under": true
+    },
+    {
+     "t": 4.6,
+     "name": "slurp",
+     "under": true
+    }
+   ]
+  },
+  {
+   "t": 5.2,
+   "end": 8.4,
+   "shot": "night: the empty juice glass; the mosquito hovers over the sleeping hero's arm, shaking, a drool drop falls; he slaps his own face and zips away",
+   "vo": "Narrator: Day four. The arm is right there.",
+   "text": "DAY 4/31",
+   "sfx": [
+    {
+     "t": 7.3,
+     "name": "slap",
+     "under": true
+    },
+    {
+     "t": 7.6,
+     "name": "whoosh",
+     "under": true
+    }
+   ]
+  },
+  {
+   "t": 8.4,
+   "end": 10.8,
+   "shot": "smash cut, the mosquito's eye fills the frame, pupil shaking",
+   "vo": "Narrator: That wasn't even the hard part.",
+   "text": "DAY 9/31",
+   "reloop": "escalation",
+   "sfx": [
+    {
+     "t": 8.4,
+     "name": "record scratch",
+     "under": true
+    }
+   ]
+  },
+  {
+   "t": 10.8,
+   "end": 14.0,
+   "shot": "New Year party wide: guests dance with bare arms; from the mosquito's POV every arm turns into a juice box with a straw",
+   "vo": "Narrator: Day nine. Party. Every arm's a juice box.",
+   "text": "",
+   "sfx": [
+    {
+     "t": 10.6,
+     "name": "muffled party music, under",
+     "under": true
+    },
+    {
+     "t": 12.6,
+     "name": "pop pop pop",
+     "under": true
+    }
+   ]
+  },
+  {
+   "t": 14.0,
+   "end": 17.0,
+   "shot": "the mosquito lands on the rim of the hero's glass of water; the hero wears a DRY JAN T-shirt; they look at each other; tiny clink of glass and straw",
+   "vo": "Narrator: Then he finds a fellow sufferer.",
+   "text": "",
+   "sfx": [
+    {
+     "t": 16.3,
+     "name": "glass clink",
+     "under": true
+    }
+   ]
+  },
+  {
+   "t": 17.0,
+   "end": 19.6,
+   "shot": "fast montage, side by side: both doing planks, both drinking water, both staring at a clock; counter flips 15, 22, 28",
+   "vo": "Narrator: Day fifteen. Twenty-two. Brothers in pain.",
+   "text": "DAY 28/31",
+   "sfx": [
+    {
+     "t": 17.0,
+     "name": "whoosh",
+     "under": true
+    },
+    {
+     "t": 17.9,
+     "name": "whoosh",
+     "under": true
+    },
+    {
+     "t": 18.8,
+     "name": "whoosh",
+     "under": true
+    }
+   ]
+  },
+  {
+   "t": 19.6,
+   "end": 22.0,
+   "shot": "push in on the clock: 11:59 PM, JAN 31; the hero and the mosquito sit side by side, both staring at it, both twitching",
+   "vo": "Narrator: But he forgot one thing.",
+   "text": "DAY 31/31",
+   "reloop": "missing_piece",
+   "clue": "weak",
+   "sfx": [
+    {
+     "t": 19.6,
+     "name": "clock tick, under",
+     "under": true
+    }
+   ],
+   "shows": {
+    "thing": 1
+   }
+  },
+  {
+   "t": 22.0,
+   "end": 25.0,
+   "shot": "the clock hits 12:00 FEB 1; split screen, the hero chugs a giant glass of wine and the mosquito dives into his arm at the same instant",
+   "vo": "Narrator: Midnight. They both break. Same second.",
+   "text": "FEB 1",
+   "reveal": true,
+   "sfx": [
+    {
+     "t": 22.0,
+     "name": "bell dong",
+     "under": true
+    },
+    {
+     "t": 22.6,
+     "name": "gulp",
+     "under": true
+    },
+    {
+     "t": 23.4,
+     "name": "bite pop",
+     "under": true
+    }
+   ]
+  },
+  {
+   "t": 25.0,
+   "end": 27.4,
+   "shot": "close on the mosquito, belly glowing red, eyes spinning; a big hiccup bubble",
+   "vo": "Narrator: First sip. Mostly wine.",
+   "text": "HIC",
+   "sfx": [
+    {
+     "t": 26.6,
+     "name": "hiccup",
+     "under": true
+    }
+   ]
+  },
+  {
+   "t": 27.4,
+   "end": 31.0,
+   "shot": "the mosquito flies a wobbly drunk loop and crashes into the wall counter; the sign flips from DAY 31/31 to DAY 1/31",
+   "vo": "Narrator: So, day one. Again.",
+   "text": "DAY 1/31",
+   "sfx": [
+    {
+     "t": 29.6,
+     "name": "thud",
+     "under": true
+    },
+    {
+     "t": 30.1,
+     "name": "sign flip clack",
+     "under": true
+    }
+   ]
+  },
+  {
+   "t": 31.0,
+   "end": 33.0,
+   "shot": "hold: the hero raises his wine glass to the dazed mosquito, who raises his tiny straw back; cut back to frame 0",
+   "vo": "",
+   "text": "",
+   "static": true,
+   "silence": "final hold so the toast lands and the Short loops back to frame 0",
+   "sfx": [
+    {
+     "t": 31.4,
+     "name": "tiny clink",
+     "under": true
+    }
+   ]
+  }
+ ]
+}

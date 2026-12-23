@@ -29,6 +29,12 @@ over an empty set.
 - Pattern interrupt = a *meaningful* change (angle, scale, tone, silence). Random zooms are not interrupts.
 - Shorts ending: last frame should cut cleanly back into frame 1 (loop), or end on the line people will quote.
 - Payoff test: say the ending in one sentence. If it isn't funny, surprising or useful, rewrite before production.
+- **Curiosity reloops** (owner's rule, 2026-12-23; notes in research/2026-12-23/reel-notes-lacedmedia.md): a hook grabs,
+  reloops hold. At every beat where the story could feel finished, re-open it with one short line (VO or caption):
+  *missing piece* ("But Tok didn't know one thing…"), *escalation* ("And that wasn't even the worst part."),
+  *method* ("Here's how he actually did it."). Shorts: 2–3 reloops, about one every 8–12 s, never two in a row.
+  Mark each in the beat sheet (`"reloop": "missing_piece|escalation|method"`). A visible progress counter
+  (BITE 1/3, LAYER 4/7) is a reloop too. End on the payoff with no outro so it loops.
 
 ## Psychology toolkit (use 2–3 per video, on purpose)
 

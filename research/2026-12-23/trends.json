@@ -1,0 +1,1520 @@
+{
+ "niche": "The Cave Talk: relatable life-in-your-20s comedy Shorts (stickman/caveman animation)",
+ "fetched_at": "2026-12-23T06:52:13+00:00",
+ "source": "youtube.com search pages (scraped)",
+ "verified": [
+  "views",
+  "upload age (rounded by YouTube)"
+ ],
+ "estimated": [
+  "velocity",
+  "score",
+  "stage"
+ ],
+ "errors": [
+  "rich vs poor [all]: no ytInitialData in page (layout change or consent wall): rich vs poor"
+ ],
+ "topics": [
+  {
+   "query": "relatable animation",
+   "score": 87.0,
+   "stage": "Emerging",
+   "points": {
+    "demand": 30,
+    "momentum": 30,
+    "freshness": 7.0,
+    "breakout": 20
+   },
+   "demand_median_views": 13500000,
+   "median_velocity": 20548,
+   "recent_count": 10,
+   "big_recent": 3,
+   "fresh_share": 0.35,
+   "best_recent": {
+    "id": "dPca6xhkR10",
+    "short": true,
+    "title": "How to annoy someone on christmas #cute #funny #animation #relatable #interactive ",
+    "views": 3000000,
+    "age_days": 1,
+    "channel": "",
+    "velocity_est": 3000000
+   },
+   "fastest_recent": [
+    {
+     "id": "dPca6xhkR10",
+     "short": true,
+     "title": "How to annoy someone on christmas #cute #funny #animation #relatable #interactive ",
+     "views": 3000000,
+     "age_days": 1,
+     "channel": "",
+     "velocity_est": 3000000
+    },
+    {
+     "id": "yLT8zpeSMB8",
+     "short": true,
+     "title": "Finding the perfect shower temperature #shorts",
+     "views": 570000,
+     "age_days": 2,
+     "channel": "",
+     "velocity_est": 285000
+    },
+    {
+     "id": "Szqn9RWwhM8",
+     "short": true,
+     "title": "That one text from mom that breaks you 💔 #vent #relatable #animation",
+     "views": 472000,
+     "age_days": 8,
+     "channel": "",
+     "velocity_est": 59000
+    },
+    {
+     "id": "fqvmTznCBdg",
+     "short": true,
+     "title": "If your gold fish starts filing your taxes…😳😆 #relatable #shorts",
+     "views": 70000,
+     "age_days": 2,
+     "channel": "",
+     "velocity_est": 35000
+    },
+    {
+     "id": "VHZT0000ADU",
+     "short": true,
+     "title": "I can hold it till morning! 🚽#sleep #relatable #animation #toilet",
+     "views": 31000,
+     "age_days": 1,
+     "channel": "",
+     "velocity_est": 31000
+    }
+   ]
+  },
+  {
+   "query": "$1 vs $1000",
+   "score": 82.0,
+   "stage": "Emerging",
+   "points": {
+    "demand": 30,
+    "momentum": 30,
+    "freshness": 2.0,
+    "breakout": 20
+   },
+   "demand_median_views": 106041363,
+   "median_velocity": 18682,
+   "recent_count": 21,
+   "big_recent": 2,
+   "fresh_share": 0.1,
+   "best_recent": {
+    "id": "epyUtOPFKpQ",
+    "short": false,
+    "title": "$1 vs $10,000 AI School Products!",
+    "views": 25988826,
+    "age_days": 10,
+    "channel": "Topper Guild",
+    "channel_url": "/@topperguild",
+    "velocity_est": 2598883
+   },
+   "fastest_recent": [
+    {
+     "id": "epyUtOPFKpQ",
+     "short": false,
+     "title": "$1 vs $10,000 AI School Products!",
+     "views": 25988826,
+     "age_days": 10,
+     "channel": "Topper Guild",
+     "channel_url": "/@topperguild",
+     "velocity_est": 2598883
+    },
+    {
+     "id": "qMcgpbytl2U",
+     "short": false,
+     "title": "$1 vs $1000 Hot Wheels Car",
+     "views": 1554259,
+     "age_days": 3,
+     "channel": "Dr Ryan",
+     "channel_url": "/@itsDrRyan",
+     "velocity_est": 518086
+    },
+    {
+     "id": "a-ycrb7083Q",
+     "short": false,
+     "title": "I Tried the Cheapest VS Most Expensive Healthy Meals",
+     "views": 40617,
+     "age_days": 0.333,
+     "channel": "Santa Cruz Medicinals",
+     "channel_url": "/@santacruzmedicinalss",
+     "velocity_est": 81234
+    },
+    {
+     "id": "LF9mcyfZ0G0",
+     "short": false,
+     "title": "$1 vs $1000 vs $1,000,000 Super Bike in GTA",
+     "views": 9341,
+     "age_days": 0.292,
+     "channel": "More Waffloos",
+     "channel_url": "/@MoreWaffloos",
+     "velocity_est": 18682
+    },
+    {
+     "id": "Qjj7vR5z34Q",
+     "short": false,
+     "title": "$1 Tutor VS $1,000 Tutor (ASMR)",
+     "views": 15930,
+     "age_days": 1,
+     "channel": "Keeruhh ASMR ",
+     "channel_url": "/@KeeruhhASMR",
+     "velocity_est": 15930
+    }
+   ]
+  },
+  {
+   "query": "first day at work be like",
+   "score": 80.9,
+   "stage": "Growing",
+   "points": {
+    "demand": 22.9,
+    "momentum": 30,
+    "freshness": 8.0,
+    "breakout": 20
+   },
+   "demand_median_views": 1952849,
+   "median_velocity": 10,
+   "recent_count": 103,
+   "big_recent": 6,
+   "fresh_share": 0.4,
+   "best_recent": {
+    "id": "wLyean20ZFg",
+    "short": false,
+    "title": "It's Christmas! 🎄 | Official Dandy's World Music Video",
+    "views": 2905699,
+    "age_days": 2,
+    "channel": "BlushCrunch Studio",
+    "channel_url": "/@TeamBlushCrunch",
+    "velocity_est": 1452850
+   },
+   "fastest_recent": [
+    {
+     "id": "wLyean20ZFg",
+     "short": false,
+     "title": "It's Christmas! 🎄 | Official Dandy's World Music Video",
+     "views": 2905699,
+     "age_days": 2,
+     "channel": "BlushCrunch Studio",
+     "channel_url": "/@TeamBlushCrunch",
+     "velocity_est": 1452850
+    },
+    {
+     "id": "ZqZRnOlt1-c",
+     "short": false,
+     "title": "Southeast Georgia judge’s election ruling puts Democrats’ House majority at risk",
+     "views": 185801,
+     "age_days": 0.292,
+     "channel": "Atlanta News First ",
+     "channel_url": "/@AtlantaNewsFirst",
+     "velocity_est": 371602
+    },
+    {
+     "id": "wY7YnC19fQo",
+     "short": true,
+     "title": "First day on the job 🤔Yea...This ain't gone work out.",
+     "views": 129000,
+     "age_days": 1,
+     "channel": "",
+     "velocity_est": 129000
+    },
+    {
+     "id": "Hu7dU1E_oZo",
+     "short": true,
+     "title": "POV:Gen Z’s first day on the job #genz #workhumor #comedy #skit #firstjob #animation #funny",
+     "views": 115000,
+     "age_days": 1,
+     "channel": "",
+     "velocity_est": 115000
+    },
+    {
+     "id": "fnvWpbIkHY4",
+     "short": false,
+     "title": "Vali’s First Day Without Belqis! A New Day of Challenges on the Farm 🌾❤️",
+     "views": 33317,
+     "age_days": 0.5,
+     "channel": "MERSANA",
+     "channel_url": "/@MERSAana",
+     "velocity_est": 66634
+    }
+   ]
+  },
+  {
+   "query": "gen z at work",
+   "score": 72.9,
+   "stage": "Growing",
+   "points": {
+    "demand": 22.4,
+    "momentum": 24.5,
+    "freshness": 6.0,
+    "breakout": 20
+   },
+   "demand_median_views": 1750678,
+   "median_velocity": 1120,
+   "recent_count": 10,
+   "big_recent": 5,
+   "fresh_share": 0.3,
+   "best_recent": {
+    "id": "ogoeN_dTnag",
+    "short": false,
+    "title": "Understand Gen Z's Mindset Around Work | Simon Sinek",
+    "views": 1701357,
+    "age_days": 6,
+    "channel": "Simon Sinek",
+    "channel_url": "/@SimonSinek",
+    "velocity_est": 283560
+   },
+   "fastest_recent": [
+    {
+     "id": "ogoeN_dTnag",
+     "short": false,
+     "title": "Understand Gen Z's Mindset Around Work | Simon Sinek",
+     "views": 1701357,
+     "age_days": 6,
+     "channel": "Simon Sinek",
+     "channel_url": "/@SimonSinek",
+     "velocity_est": 283560
+    },
+    {
+     "id": "c638ESb8Myc",
+     "short": true,
+     "title": "The Gen-z work culture #trending #genz #culture #getsethome #work #boss #deals #worklife",
+     "views": 769000,
+     "age_days": 8,
+     "channel": "",
+     "velocity_est": 96125
+    },
+    {
+     "id": "MpxvuZ-c5ag",
+     "short": false,
+     "title": "Why Gen Z Doesn't Want To Work Anymore",
+     "views": 111370,
+     "age_days": 4,
+     "channel": "Hawk Live Economics",
+     "channel_url": "/@HawkLiveEconomics",
+     "velocity_est": 27842
+    },
+    {
+     "id": "995p-Nvs4Eo",
+     "short": false,
+     "title": "Employers Stopped Hiring Gen Z…And They're Finally Saying Why",
+     "views": 564555,
+     "age_days": 21,
+     "channel": "Price Out",
+     "channel_url": "/@Street_Dispatch",
+     "velocity_est": 26884
+    },
+    {
+     "id": "50fGCubyYUs",
+     "short": false,
+     "title": "Employers Are FED UP With Hiring Gen Z… And Companies Are Revealing the BRUTAL Truth",
+     "views": 26068,
+     "age_days": 1,
+     "channel": "Last Store Standing and The Receipt Rebellion",
+     "channel_url": "/channel/UCNU4g5f609DLKiyjeANBkBg",
+     "velocity_est": 26068
+    }
+   ]
+  },
+  {
+   "query": "rich vs poor",
+   "score": 72.7,
+   "stage": "Trending",
+   "points": {
+    "demand": 20.4,
+    "momentum": 27.3,
+    "freshness": 20.0,
+    "breakout": 5.0
+   },
+   "demand_median_views": 1085364,
+   "median_velocity": 46556,
+   "recent_count": 17,
+   "big_recent": 14,
+   "fresh_share": 1.0,
+   "best_recent": {
+    "id": "zNCuez1VVR8",
+    "short": false,
+    "title": "We Built Secret Rooms for Poor vs Rich vs Giga Rich Princesses by Multi DO Smile",
+    "views": 7537387,
+    "age_days": 14,
+    "channel": "Multi DO Smile",
+    "channel_url": "/@MultiDOSmile",
+    "velocity_est": 538385
+   },
+   "fastest_recent": [
+    {
+     "id": "zNCuez1VVR8",
+     "short": false,
+     "title": "We Built Secret Rooms for Poor vs Rich vs Giga Rich Princesses by Multi DO Smile",
+     "views": 7537387,
+     "age_days": 14,
+     "channel": "Multi DO Smile",
+     "channel_url": "/@MultiDOSmile",
+     "velocity_est": 538385
+    },
+    {
+     "id": "2WqoMjOqrkw",
+     "short": false,
+     "title": "Rich vs Poor Christmas",
+     "views": 2082155,
+     "age_days": 4,
+     "channel": "Tyler Vitelli",
+     "channel_url": "/@tyler.vitelli",
+     "velocity_est": 520539
+    },
+    {
+     "id": "RdHQ5kph75U",
+     "short": false,
+     "title": "Rich Girl Vs Poor Girl Swap Lives! Rich Mom Swap Daughters With Poor Mom!",
+     "views": 674542,
+     "age_days": 2,
+     "channel": "Baby Doll Series - Official Channel",
+     "channel_url": "/@BABYDOLLSERIES-OFFCIAL",
+     "velocity_est": 337271
+    },
+    {
+     "id": "1yX2R5GIZng",
+     "short": false,
+     "title": "Rich vs Poor vs Giga Girl + More School Adventures about Friendship",
+     "views": 3914905,
+     "age_days": 13,
+     "channel": "Eva Bravo Play",
+     "channel_url": "/@EvaBravoPlay",
+     "velocity_est": 301147
+    },
+    {
+     "id": "oERRzi4ylqU",
+     "short": false,
+     "title": "Poor Vs Rich Vs Giga Rich Vs Normal Student At School!",
+     "views": 2346472,
+     "age_days": 14,
+     "channel": "Baby Doll Series - Official Channel",
+     "channel_url": "/@BABYDOLLSERIES-OFFCIAL",
+     "velocity_est": 167605
+    }
+   ]
+  },
+  {
+   "query": "corporate life be like",
+   "score": 68.3,
+   "stage": "Emerging",
+   "points": {
+    "demand": 22.3,
+    "momentum": 23.0,
+    "freshness": 4.0,
+    "breakout": 19.0
+   },
+   "demand_median_views": 1703700,
+   "median_velocity": 602,
+   "recent_count": 36,
+   "big_recent": 1,
+   "fresh_share": 0.2,
+   "best_recent": {
+    "id": "Roq6_9qiI8g",
+    "short": true,
+    "title": "#Shorts #CorporateLife #OfficeHumor #SalaryReality #OfficeComedy #DeskJob",
+    "views": 2000000,
+    "age_days": 10,
+    "channel": "",
+    "velocity_est": 200000
+   },
+   "fastest_recent": [
+    {
+     "id": "Roq6_9qiI8g",
+     "short": true,
+     "title": "#Shorts #CorporateLife #OfficeHumor #SalaryReality #OfficeComedy #DeskJob",
+     "views": 2000000,
+     "age_days": 10,
+     "channel": "",
+     "velocity_est": 200000
+    },
+    {
+     "id": "kukN_NDV-lE",
+     "short": true,
+     "title": "How NOT to Use the Company Credit Card #CorporateLife #WorkplaceHumor #TheOffice",
+     "views": 85000,
+     "age_days": 2,
+     "channel": "",
+     "velocity_est": 42500
+    },
+    {
+     "id": "c780N8RU7oE",
+     "short": true,
+     "title": "Corporate Life Explained in 10 Seconds 😭 #psychology #life #corporate #worklife #reality",
+     "views": 28000,
+     "age_days": 1,
+     "channel": "",
+     "velocity_est": 28000
+    },
+    {
+     "id": "v3pUliJf_iM",
+     "short": true,
+     "title": "😂 Corporate Life Is a Whole Different Kind of Comedy! | Relatable Office Humor",
+     "views": 83000,
+     "age_days": 3,
+     "channel": "",
+     "velocity_est": 27667
+    },
+    {
+     "id": "lGGH91iOhg4",
+     "short": true,
+     "title": "Workplace training videos be like 👍 #officehumor #corporatelife #skit #aussie #comedy",
+     "views": 14000,
+     "age_days": 1,
+     "channel": "",
+     "velocity_est": 14000
+    }
+   ]
+  },
+  {
+   "query": "doomscrolling",
+   "score": 60.7,
+   "stage": "Growing",
+   "points": {
+    "demand": 25.5,
+    "momentum": 21.4,
+    "freshness": 5.0,
+    "breakout": 8.8
+   },
+   "demand_median_views": 3580840,
+   "median_velocity": 3937,
+   "recent_count": 41,
+   "big_recent": 5,
+   "fresh_share": 0.25,
+   "best_recent": {
+    "id": "twxq4LCYWCQ",
+    "short": true,
+    "title": "Everyone Kept Scrolling… Until He Looked Up 📱💀 #Shorts",
+    "views": 139000,
+    "age_days": 1,
+    "channel": "",
+    "velocity_est": 139000
+   },
+   "fastest_recent": [
+    {
+     "id": "twxq4LCYWCQ",
+     "short": true,
+     "title": "Everyone Kept Scrolling… Until He Looked Up 📱💀 #Shorts",
+     "views": 139000,
+     "age_days": 1,
+     "channel": "",
+     "velocity_est": 139000
+    },
+    {
+     "id": "x9zWjQV1nYE",
+     "short": false,
+     "title": "You MUST stop doomscrolling (why creating content is worse for you than consuming content)",
+     "views": 91723,
+     "age_days": 1,
+     "channel": "Dr. Gavin G. Cook",
+     "channel_url": "/@drgavingcook",
+     "velocity_est": 91723
+    },
+    {
+     "id": "f5TGXd37Fa4",
+     "short": false,
+     "title": "Stop doomscrolling, here’s good news from 2026",
+     "views": 229685,
+     "age_days": 4,
+     "channel": "Sam Bentley",
+     "channel_url": "/@SamBentley",
+     "velocity_est": 57421
+    },
+    {
+     "id": "EsjGKQCOjWQ",
+     "short": true,
+     "title": "When Your Doomscrolling and You get Hit with an Avengers Doomsday Spoiler",
+     "views": 107000,
+     "age_days": 2,
+     "channel": "",
+     "velocity_est": 53500
+    },
+    {
+     "id": "FURRMkNhj64",
+     "short": true,
+     "title": "How it feels trying not to doomscroll 😭💀",
+     "views": 93000,
+     "age_days": 2,
+     "channel": "",
+     "velocity_est": 46500
+    }
+   ]
+  },
+  {
+   "query": "stickman animation funny",
+   "score": 60.6,
+   "stage": "Growing",
+   "points": {
+    "demand": 30,
+    "momentum": 18.5,
+    "freshness": 2.0,
+    "breakout": 10.1
+   },
+   "demand_median_views": 41000000,
+   "median_velocity": 15337,
+   "recent_count": 13,
+   "big_recent": 1,
+   "fresh_share": 0.1,
+   "best_recent": {
+    "id": "2Kqd0zIHQuo",
+    "short": true,
+    "title": "Turn Your Volume Up. No",
+    "views": 2000000,
+    "age_days": 28,
+    "channel": "",
+    "velocity_est": 71429
+   },
+   "fastest_recent": [
+    {
+     "id": "2Kqd0zIHQuo",
+     "short": true,
+     "title": "Turn Your Volume Up. No",
+     "views": 2000000,
+     "age_days": 28,
+     "channel": "",
+     "velocity_est": 71429
+    },
+    {
+     "id": "5TjzXilSAqA",
+     "short": true,
+     "title": "When an American asks for a half day off in Germany #comedy #stickman #animation #funny #funnyshorts",
+     "views": 32000,
+     "age_days": 0.75,
+     "channel": "",
+     "velocity_est": 42667
+    },
+    {
+     "id": "igF5o8aRDe4",
+     "short": true,
+     "title": "Love Your Enemy (Literally) 😂🍺 | Stickman Comedy #shorts #stickman #animation #comedy #funny #meme",
+     "views": 28000,
+     "age_days": 1,
+     "channel": "",
+     "velocity_est": 28000
+    },
+    {
+     "id": "Lq7lCckoS2Q",
+     "short": true,
+     "title": "Dad’s don’t sleep. They rest their eyes😂 #dad #shorts #stickman #funny #comedy #relatable",
+     "views": 22000,
+     "age_days": 1,
+     "channel": "",
+     "velocity_est": 22000
+    },
+    {
+     "id": "TQ358BLHlMc",
+     "short": true,
+     "title": "His Wife Was NOT Happy With That Answer! 😭 🤣                Stickman funny comedy shorts 🤣",
+     "views": 89000,
+     "age_days": 7,
+     "channel": "",
+     "velocity_est": 12714
+    }
+   ]
+  },
+  {
+   "query": "social media vs reality",
+   "score": 60.4,
+   "stage": "Growing",
+   "points": {
+    "demand": 30,
+    "momentum": 12.1,
+    "freshness": 2.0,
+    "breakout": 16.3
+   },
+   "demand_median_views": 24242070,
+   "median_velocity": 357,
+   "recent_count": 28,
+   "big_recent": 1,
+   "fresh_share": 0.1,
+   "best_recent": {
+    "id": "NwCuFkPD20Q",
+    "short": true,
+    "title": "SOCIAL MEDIA VS REALITY 😂😭",
+    "views": 226000,
+    "age_days": 14,
+    "channel": "",
+    "velocity_est": 16143
+   },
+   "fastest_recent": [
+    {
+     "id": "NwCuFkPD20Q",
+     "short": true,
+     "title": "SOCIAL MEDIA VS REALITY 😂😭",
+     "views": 226000,
+     "age_days": 14,
+     "channel": "",
+     "velocity_est": 16143
+    },
+    {
+     "id": "ZNqy-LOBr04",
+     "short": true,
+     "title": "Real Kindness or Fake Show-Off? 💔📱 The Truth Behind Social Media! #Shorts #lifelessons",
+     "views": 4100,
+     "age_days": 0.708,
+     "channel": "",
+     "velocity_est": 5791
+    },
+    {
+     "id": "7_ADYBTsxHA",
+     "short": true,
+     "title": "Social Media vs Reality: \"We're a Happy Couple!\" 😂📸 #shorts",
+     "views": 2300,
+     "age_days": 0.5,
+     "channel": "",
+     "velocity_est": 4600
+    },
+    {
+     "id": "STX4IE-vSUs",
+     "short": true,
+     "title": "🚨 Don't Trust Everything You See on Social Media! 🤯 | Reality Check #Shorts",
+     "views": 1300,
+     "age_days": 1,
+     "channel": "",
+     "velocity_est": 1300
+    },
+    {
+     "id": "AtAvQraWuRE",
+     "short": true,
+     "title": "Social media is a real job 🙄",
+     "views": 995,
+     "age_days": 1,
+     "channel": "",
+     "velocity_est": 995
+    }
+   ]
+  },
+  {
+   "query": "adulting be like",
+   "score": 58.8,
+   "stage": "Growing",
+   "points": {
+    "demand": 19.0,
+    "momentum": 13.0,
+    "freshness": 7.0,
+    "breakout": 19.8
+   },
+   "demand_median_views": 786226,
+   "median_velocity": 270,
+   "recent_count": 29,
+   "big_recent": 0,
+   "fresh_share": 0.35,
+   "best_recent": {
+    "id": "qb7CBbviV6U",
+    "short": true,
+    "title": "Being an adult is mostly saying “surely that can’t be right” and then paying anyway",
+    "views": 15000,
+    "age_days": 0.75,
+    "channel": "",
+    "velocity_est": 20000
+   },
+   "fastest_recent": [
+    {
+     "id": "qb7CBbviV6U",
+     "short": true,
+     "title": "Being an adult is mostly saying “surely that can’t be right” and then paying anyway",
+     "views": 15000,
+     "age_days": 0.75,
+     "channel": "",
+     "velocity_est": 20000
+    },
+    {
+     "id": "-CjUFkuRXIY",
+     "short": true,
+     "title": "she needs an assistant for basic adulting 😂 #comedy #adulting #relatable",
+     "views": 11000,
+     "age_days": 1,
+     "channel": "",
+     "velocity_est": 11000
+    },
+    {
+     "id": "8ptuii9HhhM",
+     "short": true,
+     "title": "They say like they not close to that age😂😭 #relatable #adulting #common",
+     "views": 9100,
+     "age_days": 3,
+     "channel": "",
+     "velocity_est": 3033
+    },
+    {
+     "id": "BpnUT00tJF8",
+     "short": true,
+     "title": "The art of adulting#meme #secretsanta #officememes #holidayseason #trending",
+     "views": 1200,
+     "age_days": 0.583,
+     "channel": "",
+     "velocity_est": 2058
+    },
+    {
+     "id": "92nv25RJcUs",
+     "short": true,
+     "title": "Being a Kid vs Being an Adult 😂 | The Difference Is Crazy! #shorts",
+     "views": 1100,
+     "age_days": 0.583,
+     "channel": "",
+     "velocity_est": 1887
+    }
+   ]
+  },
+  {
+   "query": "broke in my 20s",
+   "score": 58.0,
+   "stage": "Emerging",
+   "points": {
+    "demand": 19.5,
+    "momentum": 17.5,
+    "freshness": 1.0,
+    "breakout": 20
+   },
+   "demand_median_views": 895799,
+   "median_velocity": 33,
+   "recent_count": 48,
+   "big_recent": 1,
+   "fresh_share": 0.05,
+   "best_recent": {
+    "id": "0E-5vdlgRxE",
+    "short": false,
+    "title": "I wasted my 20s... here's my advice",
+    "views": 791599,
+    "age_days": 14,
+    "channel": "Sarah Novio",
+    "channel_url": "/@snovio4",
+    "velocity_est": 56543
+   },
+   "fastest_recent": [
+    {
+     "id": "0E-5vdlgRxE",
+     "short": false,
+     "title": "I wasted my 20s... here's my advice",
+     "views": 791599,
+     "age_days": 14,
+     "channel": "Sarah Novio",
+     "channel_url": "/@snovio4",
+     "velocity_est": 56543
+    },
+    {
+     "id": "uJOfF2CONd8",
+     "short": true,
+     "title": "Paying Off $35,000 of Debt in My 20s (Rebuilding at 26 Ep. 2)",
+     "views": 1200,
+     "age_days": 0.25,
+     "channel": "",
+     "velocity_est": 2400
+    },
+    {
+     "id": "e6fW-hePisQ",
+     "short": true,
+     "title": "She Never Knew About The $2,000 Debt #shorts",
+     "views": 1100,
+     "age_days": 1,
+     "channel": "",
+     "velocity_est": 1100
+    },
+    {
+     "id": "SIc0lxnHf4I",
+     "short": true,
+     "title": "The 50/30/20 Budget That Finally Worked for Me",
+     "views": 1100,
+     "age_days": 1,
+     "channel": "",
+     "velocity_est": 1100
+    },
+    {
+     "id": "RqwWpM45cSQ",
+     "short": true,
+     "title": "10 Money Tips for Your 20s and 30s That Build Real Wealth",
+     "views": 662,
+     "age_days": 0.667,
+     "channel": "",
+     "velocity_est": 993
+    }
+   ]
+  },
+  {
+   "query": "toxic boss",
+   "score": 56.8,
+   "stage": "Growing",
+   "points": {
+    "demand": 19.8,
+    "momentum": 14.0,
+    "freshness": 3.0,
+    "breakout": 20
+   },
+   "demand_median_views": 946973,
+   "median_velocity": 140,
+   "recent_count": 7,
+   "big_recent": 1,
+   "fresh_share": 0.15,
+   "best_recent": {
+    "id": "Q-3TyHPKYpw",
+    "short": true,
+    "title": "Toxic Boss vs. Real Leader: Guess which one wins #leadership #motivation",
+    "views": 524000,
+    "age_days": 21,
+    "channel": "",
+    "velocity_est": 24952
+   },
+   "fastest_recent": [
+    {
+     "id": "Q-3TyHPKYpw",
+     "short": true,
+     "title": "Toxic Boss vs. Real Leader: Guess which one wins #leadership #motivation",
+     "views": 524000,
+     "age_days": 21,
+     "channel": "",
+     "velocity_est": 24952
+    },
+    {
+     "id": "_Vrg98TOiSs",
+     "short": true,
+     "title": "Toxic Boss Habit: \"No Training",
+     "views": 29000,
+     "age_days": 3,
+     "channel": "",
+     "velocity_est": 9667
+    },
+    {
+     "id": "X5brtDYgptw",
+     "short": true,
+     "title": "When Your Toxic Boss Finds Out You're the New Boss | Part 2 #shorts",
+     "views": 2300,
+     "age_days": 0.375,
+     "channel": "",
+     "velocity_est": 4600
+    },
+    {
+     "id": "SVdtJm5sI3U",
+     "short": true,
+     "title": "31 Toxic Truths About Being the Boss",
+     "views": 583,
+     "age_days": 0.458,
+     "channel": "",
+     "velocity_est": 1166
+    },
+    {
+     "id": "fSIKpz6QLR4",
+     "short": false,
+     "title": "Why Good People Quit While Toxic Bosses Stay",
+     "views": 8475,
+     "age_days": 14,
+     "channel": "Lucy on Life",
+     "channel_url": "/@LucyOnLife",
+     "velocity_est": 605
+    }
+   ]
+  },
+  {
+   "query": "job hunting be like",
+   "score": 55.7,
+   "stage": "Growing",
+   "points": {
+    "demand": 20.6,
+    "momentum": 20.6,
+    "freshness": 3.0,
+    "breakout": 11.5
+   },
+   "demand_median_views": 1150000,
+   "median_velocity": 980,
+   "recent_count": 41,
+   "big_recent": 2,
+   "fresh_share": 0.15,
+   "best_recent": {
+    "id": "H-4uB6gZWSY",
+    "short": true,
+    "title": "This Boy just dropped the Job Search Hack Every Umemployed Person Needs🇺🇸💀 #america #usajobs",
+    "views": 109000,
+    "age_days": 0.958,
+    "channel": "",
+    "velocity_est": 113779
+   },
+   "fastest_recent": [
+    {
+     "id": "H-4uB6gZWSY",
+     "short": true,
+     "title": "This Boy just dropped the Job Search Hack Every Umemployed Person Needs🇺🇸💀 #america #usajobs",
+     "views": 109000,
+     "age_days": 0.958,
+     "channel": "",
+     "velocity_est": 113779
+    },
+    {
+     "id": "9ec5kdQm0hQ",
+     "short": false,
+     "title": "How to Automate Your Entire Job Search with AI in 2027",
+     "views": 35818,
+     "age_days": 1,
+     "channel": "CodeHelp - by Babbar",
+     "channel_url": "/@CodeHelp",
+     "velocity_est": 35818
+    },
+    {
+     "id": "kX_4nHNYSGo",
+     "short": true,
+     "title": "Job interviews are getting crazier every day #shorts #jobsearch #jobinterview #interviewtips #ai",
+     "views": 25000,
+     "age_days": 0.708,
+     "channel": "",
+     "velocity_est": 35311
+    },
+    {
+     "id": "PWe493YLEKc",
+     "short": true,
+     "title": "This generation is next level☠️🚀#parakeetaipartner  #interview #ai  #viral #shorts #jobs #job #genz",
+     "views": 67000,
+     "age_days": 2,
+     "channel": "",
+     "velocity_est": 33500
+    },
+    {
+     "id": "LqGuq663s34",
+     "short": false,
+     "title": "Your Job Hunt is now AI vs AI.",
+     "views": 118446,
+     "age_days": 4,
+     "channel": "The Infographics Show",
+     "channel_url": "/@TheInfographicsShow",
+     "velocity_est": 29612
+    }
+   ]
+  },
+  {
+   "query": "friends drifting apart",
+   "score": 54.5,
+   "stage": "Growing",
+   "points": {
+    "demand": 24.5,
+    "momentum": 10.0,
+    "freshness": 0.0,
+    "breakout": 20
+   },
+   "demand_median_views": 2829688,
+   "median_velocity": 114,
+   "recent_count": 17,
+   "big_recent": 0,
+   "fresh_share": 0.0,
+   "best_recent": {
+    "id": "XCmoHwHicYo",
+    "short": false,
+    "title": "The Older I Get, the Less I Chase Friendships",
+    "views": 10094,
+    "age_days": 1,
+    "channel": "Jennifer Kearney",
+    "channel_url": "/@jenniferkearney",
+    "velocity_est": 10094
+   },
+   "fastest_recent": [
+    {
+     "id": "XCmoHwHicYo",
+     "short": false,
+     "title": "The Older I Get, the Less I Chase Friendships",
+     "views": 10094,
+     "age_days": 1,
+     "channel": "Jennifer Kearney",
+     "channel_url": "/@jenniferkearney",
+     "velocity_est": 10094
+    },
+    {
+     "id": "-Z7OVhOJ5OU",
+     "short": true,
+     "title": "#pov gradually drifting apart & losing closeness with your friends…#acting #shorts #friendship #yt",
+     "views": 16000,
+     "age_days": 21,
+     "channel": "",
+     "velocity_est": 762
+    },
+    {
+     "id": "GTD2g9tx7ss",
+     "short": false,
+     "title": "why did you and your friends stop talking?",
+     "views": 614,
+     "age_days": 1,
+     "channel": "Lowkey Wisdom",
+     "channel_url": "/@lowkeywisdom_x",
+     "velocity_est": 614
+    },
+    {
+     "id": "21OjjzUe8DY",
+     "short": false,
+     "title": "Nobody Talks About Losing Friends As You Grow Up",
+     "views": 2053,
+     "age_days": 6,
+     "channel": "Neo - Broz",
+     "channel_url": "/@NeoBroz",
+     "velocity_est": 342
+    },
+    {
+     "id": "utPLaMlcleg",
+     "short": false,
+     "title": "Losing Homeschool Friends: The Reality Of Homeschool Friendships  Why We Drift Apart",
+     "views": 457,
+     "age_days": 4,
+     "channel": "Making Everyday Magic",
+     "channel_url": "/@MakingEverydayMagic",
+     "velocity_est": 114
+    }
+   ]
+  },
+  {
+   "query": "life in your 20s",
+   "score": 49.5,
+   "stage": "Growing",
+   "points": {
+    "demand": 23.9,
+    "momentum": 17.5,
+    "freshness": 1.0,
+    "breakout": 7.1
+   },
+   "demand_median_views": 2432155,
+   "median_velocity": 1343,
+   "recent_count": 19,
+   "big_recent": 6,
+   "fresh_share": 0.05,
+   "best_recent": {
+    "id": "0E-5vdlgRxE",
+    "short": false,
+    "title": "I wasted my 20s... here's my advice",
+    "views": 791599,
+    "age_days": 14,
+    "channel": "Sarah Novio",
+    "channel_url": "/@snovio4",
+    "velocity_est": 56543
+   },
+   "fastest_recent": [
+    {
+     "id": "0E-5vdlgRxE",
+     "short": false,
+     "title": "I wasted my 20s... here's my advice",
+     "views": 791599,
+     "age_days": 14,
+     "channel": "Sarah Novio",
+     "channel_url": "/@snovio4",
+     "velocity_est": 56543
+    },
+    {
+     "id": "tImEv1_HxCc",
+     "short": false,
+     "title": "How to Build an Unfair Advantage in Your 20s",
+     "views": 222777,
+     "age_days": 5,
+     "channel": "Knowspire",
+     "channel_url": "/@Knowspire96",
+     "velocity_est": 44555
+    },
+    {
+     "id": "4eo3kubqlYw",
+     "short": true,
+     "title": "The Girl You'll Date in Your 20s 💜 #datinghumor",
+     "views": 14000,
+     "age_days": 0.375,
+     "channel": "",
+     "velocity_est": 28000
+    },
+    {
+     "id": "c-4uV5SbDhI",
+     "short": false,
+     "title": "How to Actually Fix Your Life in Your 20s",
+     "views": 22934,
+     "age_days": 0.875,
+     "channel": "Soyology",
+     "channel_url": "/@Soyology",
+     "velocity_est": 26210
+    },
+    {
+     "id": "awBialpvOKk",
+     "short": false,
+     "title": "You’re Running Out Of Time To Figure Out Your Life - Dr Meg Jay",
+     "views": 151666,
+     "age_days": 12,
+     "channel": "Chris Williamson",
+     "channel_url": "/@ChrisWillx",
+     "velocity_est": 12639
+    }
+   ]
+  },
+  {
+   "query": "money in your 20s",
+   "score": 49.2,
+   "stage": "Saturated",
+   "points": {
+    "demand": 23.3,
+    "momentum": 6.9,
+    "freshness": 1.0,
+    "breakout": 18.0
+   },
+   "demand_median_views": 2124720,
+   "median_velocity": 529,
+   "recent_count": 13,
+   "big_recent": 0,
+   "fresh_share": 0.05,
+   "best_recent": {
+    "id": "ibvWMHww3pE",
+    "short": false,
+    "title": "8 Weird Habits To Save Serious Money But Still Enjoy Your 20s",
+    "views": 24549,
+    "age_days": 5,
+    "channel": "Honest Assets",
+    "channel_url": "/@HonestAssets",
+    "velocity_est": 4910
+   },
+   "fastest_recent": [
+    {
+     "id": "ibvWMHww3pE",
+     "short": false,
+     "title": "8 Weird Habits To Save Serious Money But Still Enjoy Your 20s",
+     "views": 24549,
+     "age_days": 5,
+     "channel": "Honest Assets",
+     "channel_url": "/@HonestAssets",
+     "velocity_est": 4910
+    },
+    {
+     "id": "8ZXuXmcrhSY",
+     "short": true,
+     "title": "Your 20s Are A Great Time For A Fun Car",
+     "views": 838,
+     "age_days": 0.333,
+     "channel": "",
+     "velocity_est": 1676
+    },
+    {
+     "id": "RqwWpM45cSQ",
+     "short": true,
+     "title": "10 Money Tips for Your 20s and 30s That Build Real Wealth",
+     "views": 662,
+     "age_days": 0.667,
+     "channel": "",
+     "velocity_est": 993
+    },
+    {
+     "id": "ZTQdZaTr840",
+     "short": true,
+     "title": "Why Being Too Frugal in Your 20s Leads to Major Regret",
+     "views": 263,
+     "age_days": 0.5,
+     "channel": "",
+     "velocity_est": 526
+    },
+    {
+     "id": "y6J2N1PFO6s",
+     "short": true,
+     "title": "Your 20s Will Make or Break Your Financial Future! (7 Money Rules) #youtubeshorts",
+     "views": 113,
+     "age_days": 0.875,
+     "channel": "",
+     "velocity_est": 129
+    }
+   ]
+  },
+  {
+   "query": "quitting your job",
+   "score": 43.2,
+   "stage": "Saturated",
+   "points": {
+    "demand": 23.1,
+    "momentum": 3.4,
+    "freshness": 3.0,
+    "breakout": 13.7
+   },
+   "demand_median_views": 2050000,
+   "median_velocity": 261,
+   "recent_count": 5,
+   "big_recent": 0,
+   "fresh_share": 0.15,
+   "best_recent": {
+    "id": "8twLmVr0q8k",
+    "short": false,
+    "title": "7 Signs You Need to Quit Your Job",
+    "views": 30412,
+    "age_days": 14,
+    "channel": "AmaryxGames",
+    "channel_url": "/@AmaryxGamesYT",
+    "velocity_est": 2172
+   },
+   "fastest_recent": [
+    {
+     "id": "8twLmVr0q8k",
+     "short": false,
+     "title": "7 Signs You Need to Quit Your Job",
+     "views": 30412,
+     "age_days": 14,
+     "channel": "AmaryxGames",
+     "channel_url": "/@AmaryxGamesYT",
+     "velocity_est": 2172
+    },
+    {
+     "id": "4fxHx-MpaQ8",
+     "short": false,
+     "title": "Are YOU thinking about quitting your 9-5 job to travel full-time??",
+     "views": 482,
+     "age_days": 0.417,
+     "channel": "Andrew's Life",
+     "channel_url": "/@andrewslife1979",
+     "velocity_est": 964
+    },
+    {
+     "id": "90Cvr0cz5Bk",
+     "short": false,
+     "title": "NEVER LEAVE YOUR JOB IN THE UK…",
+     "views": 8930,
+     "age_days": 11,
+     "channel": "Princess Dreaya",
+     "channel_url": "/@princessdreaya",
+     "velocity_est": 812
+    },
+    {
+     "id": "OkUQMzPCPso",
+     "short": false,
+     "title": "Quitting Your Job To Become a Full Time Influencer",
+     "views": 6560,
+     "age_days": 28,
+     "channel": "AMS Reacts",
+     "channel_url": "/@KingAMSreacts",
+     "velocity_est": 234
+    },
+    {
+     "id": "tsF48FEuNA8",
+     "short": false,
+     "title": "Quitting Your Job? The Full 3-Year Math ($90,000 or Nothing)",
+     "views": 6,
+     "age_days": 9,
+     "channel": "Rules By Jay",
+     "channel_url": "/@RulesByJay",
+     "velocity_est": 1
+    }
+   ]
+  },
+  {
+   "query": "making friends as an adult",
+   "score": 42.9,
+   "stage": "Evergreen",
+   "points": {
+    "demand": 12.9,
+    "momentum": 9.7,
+    "freshness": 6.0,
+    "breakout": 14.3
+   },
+   "demand_median_views": 195586,
+   "median_velocity": 276,
+   "recent_count": 10,
+   "big_recent": 2,
+   "fresh_share": 0.3,
+   "best_recent": {
+    "id": "1YlG1FeOqoQ",
+    "short": false,
+    "title": "How to Make Friends (and Keep Them) | Sheridan Voysey | TED",
+    "views": 196835,
+    "age_days": 21,
+    "channel": "TED",
+    "channel_url": "/@TED",
+    "velocity_est": 9373
+   },
+   "fastest_recent": [
+    {
+     "id": "1YlG1FeOqoQ",
+     "short": false,
+     "title": "How to Make Friends (and Keep Them) | Sheridan Voysey | TED",
+     "views": 196835,
+     "age_days": 21,
+     "channel": "TED",
+     "channel_url": "/@TED",
+     "velocity_est": 9373
+    },
+    {
+     "id": "RjWVyQtof00",
+     "short": false,
+     "title": "HOW TO MAKE FRIENDS AS AN ADULT | Where To Find Them, Red Flags & How To Keep Them",
+     "views": 115197,
+     "age_days": 14,
+     "channel": "Dimma Umeh",
+     "channel_url": "/@DimmaUmeh",
+     "velocity_est": 8228
+    },
+    {
+     "id": "_k_Un-6Qoto",
+     "short": false,
+     "title": "Making friends as an adult is hard",
+     "views": 19866,
+     "age_days": 8,
+     "channel": "Sydeon Plus",
+     "channel_url": "/@SydeonPlus",
+     "velocity_est": 2483
+    },
+    {
+     "id": "IUNHsp9LhkI",
+     "short": false,
+     "title": "How To Make Friends As An Adult",
+     "views": 3526,
+     "age_days": 2,
+     "channel": "Lemme Fix It!",
+     "channel_url": "/@FixItpod",
+     "velocity_est": 1763
+    },
+    {
+     "id": "OINSsmG7vn8",
+     "short": false,
+     "title": "Ways To Make Friends As An Adult That Actually Work",
+     "views": 41212,
+     "age_days": 28,
+     "channel": "Chill Dude Explains",
+     "channel_url": "/@ChillDudeExplains",
+     "velocity_est": 1472
+    }
+   ]
+  },
+  {
+   "query": "signs of burnout",
+   "score": 41.6,
+   "stage": "Saturated",
+   "points": {
+    "demand": 21.0,
+    "momentum": 3.7,
+    "freshness": 0.0,
+    "breakout": 16.9
+   },
+   "demand_median_views": 1262010,
+   "median_velocity": 101,
+   "recent_count": 21,
+   "big_recent": 0,
+   "fresh_share": 0.0,
+   "best_recent": {
+    "id": "a38yN6ybl54",
+    "short": false,
+    "title": "Burnout Is More Than Just Tiredness! Know the Warning Signs & How to Recover | Maarga Mind Care",
+    "views": 21136,
+    "age_days": 9,
+    "channel": "Maarga Mind Care",
+    "channel_url": "/@maargamindcare",
+    "velocity_est": 2348
+   },
+   "fastest_recent": [
+    {
+     "id": "a38yN6ybl54",
+     "short": false,
+     "title": "Burnout Is More Than Just Tiredness! Know the Warning Signs & How to Recover | Maarga Mind Care",
+     "views": 21136,
+     "age_days": 9,
+     "channel": "Maarga Mind Care",
+     "channel_url": "/@maargamindcare",
+     "velocity_est": 2348
+    },
+    {
+     "id": "AHs77P_o34Y",
+     "short": true,
+     "title": "The hidden signs your body is in burnout",
+     "views": 885,
+     "age_days": 0.917,
+     "channel": "",
+     "velocity_est": 965
+    },
+    {
+     "id": "k3g0iNgj3Ys",
+     "short": false,
+     "title": "Signs You're Battling Burnout (and how to fix it) | waterlogged & unreliable",
+     "views": 7823,
+     "age_days": 12,
+     "channel": "waterlogged & unreliable ",
+     "channel_url": "/@waterloggedandunreliable",
+     "velocity_est": 652
+    },
+    {
+     "id": "EieW304hTHA",
+     "short": false,
+     "title": "Am I Burnt Out or Just Lazy? 4 Signs of Burnout",
+     "views": 320,
+     "age_days": 2,
+     "channel": "Oddli",
+     "channel_url": "/@oddlimind",
+     "velocity_est": 160
+    },
+    {
+     "id": "pfk8teC-J5A",
+     "short": false,
+     "title": "4 Warning Signs of Burnout: Fatigue, Brain Fog, Apathy & Poor Sleep",
+     "views": 939,
+     "age_days": 7,
+     "channel": "Forum Health",
+     "channel_url": "/@forum_health",
+     "velocity_est": 134
+    }
+   ]
+  },
+  {
+   "query": "feeling behind in life",
+   "score": 35.9,
+   "stage": "Growing",
+   "points": {
+    "demand": 18.6,
+    "momentum": 11.1,
+    "freshness": 1.0,
+    "breakout": 5.2
+   },
+   "demand_median_views": 730486,
+   "median_velocity": 292,
+   "recent_count": 27,
+   "big_recent": 1,
+   "fresh_share": 0.05,
+   "best_recent": {
+    "id": "VyGbtdQhiHM",
+    "short": true,
+    "title": "IF YOU FEEL BEHIND IN LIFE",
+    "views": 39000,
+    "age_days": 3,
+    "channel": "",
+    "velocity_est": 13000
+   },
+   "fastest_recent": [
+    {
+     "id": "VyGbtdQhiHM",
+     "short": true,
+     "title": "IF YOU FEEL BEHIND IN LIFE",
+     "views": 39000,
+     "age_days": 3,
+     "channel": "",
+     "velocity_est": 13000
+    },
+    {
+     "id": "8AoOuJrXym4",
+     "short": false,
+     "title": "For People Feeling Behind In Life",
+     "views": 38464,
+     "age_days": 3,
+     "channel": "Gabe Bult and Gabe Bult - The Process",
+     "channel_url": "/channel/UC3F3zZFiRElw2GLwzndp05A",
+     "velocity_est": 12821
+    },
+    {
+     "id": "xETAiWvGtDk",
+     "short": false,
+     "title": "If you feel behind in life, come for a drive with me.",
+     "views": 189516,
+     "age_days": 21,
+     "channel": "William Scott",
+     "channel_url": "/@Williamscxtt",
+     "velocity_est": 9025
+    },
+    {
+     "id": "xAemiWWLOhI",
+     "short": false,
+     "title": "Feeling Behind in Life",
+     "views": 85238,
+     "age_days": 14,
+     "channel": "burgice",
+     "channel_url": "/@burgice",
+     "velocity_est": 6088
+    },
+    {
+     "id": "bCBRtJxFE2s",
+     "short": false,
+     "title": "Obama's Advice For Anyone Who Feels Behind In Life",
+     "views": 76108,
+     "age_days": 14,
+     "channel": "TheOwlMotivation",
+     "channel_url": "/@TheOwlMotivation",
+     "velocity_est": 5436
+    }
+   ]
+  }
+ ]
+}
