@@ -4,21 +4,23 @@ Every shot starts on a word (script.json), so peak motion lands on the action ve
 import json, re, pathlib, sys
 HERE = pathlib.Path(__file__).parent; HALF = "--half" in sys.argv
 S = json.loads((HERE / "script.json").read_text()); W = json.loads((HERE / "vo/words.json").read_text())
-LEAD, HOLD = 0.06, 1.6  # cut a hair before the word; hold on the last shot after the voice ends
-SAY = {}
-END = round(W[-1]["e"] + HOLD, 2)
-shots = []
-for li, ln in enumerate(S["lines"], 1):
-    lw = [w for w in W if w["line"] == li]
-    for case, wi in ln["shots"]: shots.append([case, 0.0 if not shots else round(lw[wi]["s"] - LEAD, 3), None, li])
-for i in range(len(shots)): shots[i][2] = shots[i + 1][1] if i + 1 < len(shots) else END
-caps = []
-for i, w in enumerate(W):
-    nxt = W[i + 1]["s"] if i + 1 < len(W) else END; txt = re.sub(r"[.,…]+$", "", w["w"]); caps.append([w["s"], round(min(nxt, w["e"] + 0.5), 3), SAY.get(txt, txt)])
+# v2: shot lengths are set by the action; each line starts "vo" seconds into its shot (script.json), so the bite gets its silence
+SAY, DELAY = {}, {7: 0.9, 9: 0.45}  # DELAY: badges that wait for their beat
+shots, starts, t0 = [], {}, 0.0
+for case, dur, vo in S["cut"]: shots.append([case, round(t0, 3), round(t0 + dur, 3), case]); starts[case] = t0 + vo; t0 += dur
+END = round(t0, 2); LT0 = {x["line"]: x["a"] for x in json.loads((HERE / "vo/timing.json").read_text())}
+for w in W: w["s"], w["e"] = round(w["s"] - LT0[w["line"]] + starts[w["line"]], 3), round(w["e"] - LT0[w["line"]] + starts[w["line"]], 3)
+caps, grp = [], []
+def flush(nxt):
+    if grp: caps.append([grp[0]["s"], round(min(nxt, grp[-1]["e"] + 0.45), 3), re.sub(r"[.,\u2026]+$", "", " ".join(g["w"] for g in grp))]); grp.clear()
+for w in W:  # captions in readable chunks: up to 13 characters, never across a sentence end or a line
+    if grp and (len(" ".join(g["w"] for g in grp)) + 1 + len(w["w"]) > 13 or grp[-1]["line"] != w["line"] or grp[-1]["w"][-1] in ".!?,"): flush(w["s"])
+    grp.append(w)
+flush(END)
 timing = {"end": END, "shots": shots}
 (HERE / "timing.json").write_text(json.dumps({**timing, "caps": caps}, indent=1))
 SCALE = 0.5 if HALF else 1.0; Wd, Ht = int(1080 * SCALE), int(1920 * SCALE)
-tags = "\n".join(f'        <div class="tag clip" data-start="{a + 0.08:.3f}" data-duration="{b - a - 0.1:.3f}" data-track-index="6"><span>{S["badges"][str(c)]}</span></div>'
+tags = "\n".join(f'        <div class="tag clip" data-start="{a + DELAY.get(c, 0.08):.3f}" data-duration="{b - a - DELAY.get(c, 0.08) - 0.02:.3f}" data-track-index="6"><span>{S["badges"][str(c)]}</span></div>'
                  for c, a, b, li in shots if str(c) in S["badges"])
 html = f"""<!doctype html>
 <html lang="en">
@@ -59,7 +61,7 @@ html = f"""<!doctype html>
         <div id="flash" class="clip" data-start="0" data-duration="{END}" data-track-index="5"></div>
         <div id="capwrap" class="clip" data-start="0" data-duration="{END}" data-track-index="6"><div id="cap"></div></div>
       </div>
-      <audio id="vo" class="clip" data-start="0" data-duration="{round(W[-1]['e'] + 0.3, 3)}" data-track-index="8" src="assets/audio/vo.wav"></audio>
+      <audio id="vo" class="clip" data-start="0" data-duration="{END}" data-track-index="8" src="assets/audio/vo.wav"></audio>
     </div>
     <script>
       window.TIMING = {json.dumps(timing)};
@@ -78,7 +80,7 @@ html = f"""<!doctype html>
       tl.to({{}}, {{ duration: 0.01 }}, {END - 0.01});
       window.__timelines["main"] = tl;
     </script>
-    <script type="module" src="./assets/scenes.js?v=8"></script>
+    <script type="module" src="./assets/scenes.js?v=11"></script>
   </body>
 </html>
 """

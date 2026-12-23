@@ -3,7 +3,7 @@
 // Limbs are two-segment sticks driven by IK: a pose names where each hand sits relative to its own shoulder and each foot relative to its hip.
 // API: puppet(spec) -> Group; setPuppet(p, {pose, expr, look, blink, blend:[a,b,k], breathe, over:{...}}); p.userData.faceCam(cam), hold(obj, side).
 import * as THREE from "three";
-import { head3d, inked } from "./head3d.js?v=8";
+import { head3d, inked } from "./head3d.js?v=11";
 
 const INK = "#1b1f26", PX = 640;
 function card(wM, hM, pivot, draw) {
@@ -28,6 +28,8 @@ export function drawHead(expr, look = 0, blink = 0) { return (g, W, H) => {
   if (["smile", "grin", "laugh", "proud", "smugshut", "plot", "hopeful", "smirk"].includes(expr)) { g.fillStyle = "rgba(240,120,110,0.3)"; for (const sx of [-1, 1]) { g.beginPath(); g.ellipse(cx + sx * 66 * s, cy + 24 * s, 20 * s, 12 * s, 0, 0, 7); g.fill(); } }
   for (const sx of [-1, 1]) { const ex = cx + sx * 40 * s + lx, ey = cy - 8 * s;
     if (EYES_SHUT[expr] || blink > 0.5) { g.beginPath(); if (expr === "laugh") g.arc(ex, ey + 6 * s, 12 * s, Math.PI * 1.1, Math.PI * 1.9); else g.arc(ex, ey - 4 * s, 12 * s, Math.PI * 0.15, Math.PI * 0.85); stroke(g, 6 * s); }
+    else if (expr === "squeeze") { for (const q of [-1, 1]) { g.beginPath(); g.moveTo(ex - sx * -17 * s, ey + q * 13 * s); g.lineTo(ex - sx * 13 * s, ey); stroke(g, 7 * s); } }
+    else if (expr === "crossed") { g.beginPath(); g.ellipse(ex, ey, 21 * s, 25 * s, 0, 0, 7); fillInk(g, "#fff", 5 * s); g.beginPath(); g.arc(ex - sx * 11 * s, ey + 11 * s, 7.5 * s, 0, 7); g.fillStyle = INK; g.fill(); }
     else if (["wow", "surprise", "disbelief"].includes(expr)) { const r = expr === "disbelief" ? 20 : 17; g.beginPath(); g.ellipse(ex, ey, r * s, (r + 4) * s, 0, 0, 7); fillInk(g, "#fff", 5 * s); g.beginPath(); g.arc(ex, ey + 2 * s, (expr === "disbelief" ? 5 : 7) * s, 0, 7); g.fillStyle = INK; g.fill(); }
     else {
       const lid = { sly: 0.5, focus: 0.55, proud: 0.45, frown: 0.5, plot: 0.45, tired: 0.6, weary: 0.5, smirk: 0.45, neutral: 0.12 }[expr] || 0;
@@ -36,7 +38,7 @@ export function drawHead(expr, look = 0, blink = 0) { return (g, W, H) => {
       if (lid > 0.2) { const ly = ey - eh + eh * 2 * lid, tilt = expr === "frown" || expr === "plot" ? sx * 4 * s : expr === "tired" || expr === "weary" ? -sx * 3 * s : 0;
         g.save(); g.beginPath(); g.ellipse(ex, ey, 11 * s, eh + 1 * s, 0, 0, 7); g.clip(); g.fillStyle = "#fff"; g.beginPath(); g.moveTo(ex - 15 * s, ey - eh - 3 * s); g.lineTo(ex + 15 * s, ey - eh - 3 * s); g.lineTo(ex + 15 * s, ly + tilt); g.lineTo(ex - 15 * s, ly - tilt); g.closePath(); g.fill(); g.restore();
         g.beginPath(); g.moveTo(ex - 12 * s, ly - tilt * 0.8); g.quadraticCurveTo(ex, ly - 2 * s, ex + 12 * s, ly + tilt * 0.8); stroke(g, 6 * s); } }
-    const lift = { wow: 44, surprise: 44, disbelief: 50, worried: 36, hopeful: 38, weary: 34, dread: 40 }[expr] || 30;
+    const lift = { wow: 44, surprise: 44, disbelief: 50, crossed: 46, squeeze: 24, worried: 36, hopeful: 38, weary: 34, dread: 40 }[expr] || 30;
     const tilt = { focus: 1, sly: 0.8, proud: 0.4, shout: 1.2, frown: 1.3, plot: 1.1, smirk: 0.6, worried: -0.9, hopeful: -0.8, weary: -0.7, dread: -1, tired: -0.4 }[expr] || 0;
     const by = ey - lift * s; g.beginPath(); g.moveTo(ex - 20 * s, by - tilt * sx * -7 * s); g.lineTo(ex + 20 * s, by + tilt * sx * -7 * s); stroke(g, 10 * s); }
   const my = cy + 46 * s;
@@ -50,7 +52,7 @@ export function drawHead(expr, look = 0, blink = 0) { return (g, W, H) => {
   else if (expr === "disbelief") { g.beginPath(); g.ellipse(cx, my + 14 * s, 18 * s, 34 * s, 0, 0, 7); fillInk(g, "#5a1c18", 6 * s); g.save(); g.clip(); g.fillStyle = "#e0736e"; g.beginPath(); g.ellipse(cx, my + 42 * s, 14 * s, 10 * s, 0, 0, 7); g.fill(); g.restore(); }
   else if (expr === "surprise") { g.beginPath(); g.ellipse(cx, my, 9 * s, 12 * s, 0, 0, 7); fillInk(g, "#5a1c18", 5 * s); }
   else if (expr === "frown" || expr === "tired" || expr === "dread") { g.beginPath(); g.arc(cx, my + 22 * s, 24 * s, 1.25 * Math.PI, 1.75 * Math.PI); stroke(g, 7 * s); }
-  else if (expr === "worried" || expr === "weary") { g.beginPath(); g.moveTo(cx - 22 * s, my + 4 * s); g.quadraticCurveTo(cx - 8 * s, my - 8 * s, cx, my); g.quadraticCurveTo(cx + 8 * s, my + 8 * s, cx + 22 * s, my - 4 * s); stroke(g, 6 * s); }
+  else if (expr === "worried" || expr === "weary" || expr === "squeeze") { g.beginPath(); g.moveTo(cx - 22 * s, my + 4 * s); g.quadraticCurveTo(cx - 8 * s, my - 8 * s, cx, my); g.quadraticCurveTo(cx + 8 * s, my + 8 * s, cx + 22 * s, my - 4 * s); stroke(g, 6 * s); }
   else if (expr === "sly") { g.beginPath(); g.moveTo(cx - 20 * s, my + 2 * s); g.quadraticCurveTo(cx + 6 * s, my + 8 * s, cx + 24 * s, my - 10 * s); stroke(g, 6 * s); }
   else { g.beginPath(); g.ellipse(cx + 4 * s, my, 8 * s, 5 * s, 0, 0, 7); g.fillStyle = INK; g.fill(); }
   if (["worried", "tired", "weary", "dread"].includes(expr)) { g.beginPath(); const dx = cx + 100 * s, dy = cy - 60 * s; g.moveTo(dx, dy - 24 * s); g.quadraticCurveTo(dx + 15 * s, dy, dx, dy + 8 * s); g.quadraticCurveTo(dx - 15 * s, dy, dx, dy - 24 * s); fillInk(g, "#9fd8f5", 4 * s); }

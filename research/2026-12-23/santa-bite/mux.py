@@ -19,7 +19,7 @@ af = f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={m['input_i']}:measured_TP={m['i
 # finishing pass on the picture: gentle contrast lift + vignette, and the hook title over the first 2.5 s (top band, inside the safe zone)
 fade = "alpha='if(lt(t,2.2),min(1,t/0.15),max(0,1-(t-2.2)/0.35))'"
 hook = lambda f, y, size, col: f"drawtext=fontfile={F}:textfile={HERE / f}:fontsize={size}:fontcolor={col}:borderw=10:bordercolor=0x14181f:x=(w-text_w)/2:y={y}:box=1:boxcolor=0xe0322f:boxborderw=22:{fade}"
-VF = ",".join(["eq=contrast=1.05:saturation=1.06", "vignette=angle=PI/5:mode=forward"])  # the hook title is in the HTML page
+VF = ",".join(["eq=contrast=1.05:saturation=1.06", "vignette=angle=PI/8:mode=forward"])  # the hook title is in the HTML page
 enc = ["-vf", VF, "-c:v", "libx264", "-preset", "slow", "-crf", "19", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(OUT)]
 run(af, enc)
 d = -14 - lufs(["-i", str(OUT)])  # loudnorm can fall back to dynamic mode and overshoot; trim the level once

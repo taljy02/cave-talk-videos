@@ -1,3 +1,5 @@
 raw*.mp4
 render*.log
 out/
+vo/v2/*.wav
+vo/v2/[ab].txt

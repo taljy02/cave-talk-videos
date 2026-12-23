@@ -1,6 +1,6 @@
 {
- "runtime": 25.36,
- "version": "v1",
+ "runtime": 26.2,
+ "version": "v2 (owner production notes 2026-12-23)",
  "format": "9:16 comedy Short, HyperFrames + Three.js kit, reusing the 2026-12-19 mosquito build (design D mosquito, hero, bedroom) plus a tree, Santa and a glowing nose; VoxCPM2 hype narrator",
  "hook_elements": [
   {
@@ -18,84 +18,84 @@
  "beats": [
   {
    "t": 0.0,
-   "end": 2.54,
-   "shot": "FRAME 0: wide bedroom at night, Christmas tree lit; the guy lies dead still in a Santa hat, eyes squeezed shut; the mosquito hovers big in the foreground by his head",
+   "end": 2.5,
+   "shot": "FRAME 0, cinematic close-up: the mosquito hovers huge in the foreground, he lies dead still in a Santa hat behind her, the tree twinkles",
    "vo": "Narrator: Santa only comes if you're asleep.",
    "text": "SLEEP OR NO SANTA",
    "sfx": []
   },
   {
-   "t": 2.54,
-   "end": 4.54,
-   "shot": "she zips past his ear in a figure-eight; his eyes snap open",
+   "t": 2.5,
+   "end": 4.75,
+   "shot": "she loops past his ear; his eyes snap open and follow her",
    "vo": "Narrator: But she has other plans.",
    "text": "SANTA ETA 7:00",
    "sfx": []
   },
   {
-   "t": 4.54,
-   "end": 6.74,
-   "shot": "he whips the duvet over his head",
+   "t": 4.75,
+   "end": 6.85,
+   "shot": "he grabs the blanket and yanks it over his head; it balloons, slaps down, and she is blown away; the lump trembles",
    "vo": "Narrator: He hides under the blanket.",
    "text": "SANTA ETA 4:00",
    "sfx": []
   },
   {
-   "t": 6.74,
-   "end": 9.9,
-   "shot": "she follows his breath plume down to the blanket edge",
+   "t": 6.85,
+   "end": 8.85,
+   "shot": "she rides his breath down the trail until she is nose to nose with the lump",
    "vo": "Narrator: She finds him anyway.",
    "text": "SANTA ETA 1:00",
    "sfx": []
   },
   {
-   "t": 9.9,
-   "end": 12.64,
-   "shot": "he peeks out, she lands on his nose; behind them the window slides open and Santa climbs in",
+   "t": 8.85,
+   "end": 11.85,
+   "shot": "he peeks out, she is on his nose; the camera whips to the window: it flies open, Santa pops up grinning and hops in",
    "vo": "Narrator: And that wasn't even the worst part.",
    "text": "SANTA ETA 0:00",
    "sfx": [],
    "reloop": "escalation"
   },
   {
-   "t": 12.64,
-   "end": 15.64,
-   "shot": "wide two-shot: Santa with his sack by the tree; the guy's eyes go huge, then slam shut",
+   "t": 11.85,
+   "end": 15.05,
+   "shot": "he stares, eyes huge, with her on his nose; Santa slowly turns his head toward him; he squeezes his eyes shut and fakes snoring",
    "vo": "Narrator: Santa's here. And he's still awake!",
    "text": "SANTA: HERE",
    "sfx": [],
    "clue": "weak"
   },
   {
-   "t": 15.64,
-   "end": 18.04,
-   "shot": "POV: she turns from the guy to Santa; a red reticle locks on Santa's nose",
+   "t": 15.05,
+   "end": 17.8,
+   "shot": "mosquito POV: whip from the guy to Santa, a red reticle locks on the nose, dive-zoom",
    "vo": "Narrator: But she just spotted a bigger dinner.",
    "text": "NEW TARGET",
    "sfx": [],
    "reloop": "missing_piece"
   },
   {
-   "t": 18.04,
-   "end": 20.64,
-   "shot": "she lands on Santa's nose, rears back and bites: hit-stop, red flash, star; the nose swells and glows red",
+   "t": 17.8,
+   "end": 20.9,
+   "shot": "she lands on the tip; silence; she bites: freeze-frame, red flash; Santa's eyes cross looking down at his nose; then it swells and blazes red",
    "vo": "Narrator: Right on the nose!",
    "text": "",
    "sfx": [],
    "reveal": true
   },
   {
-   "t": 20.64,
-   "end": 23.04,
-   "shot": "Santa grins and points at his glowing red nose, heading for the window",
+   "t": 20.9,
+   "end": 23.3,
+   "shot": "Santa proudly points at the glowing nose, then struts to the window; she drifts off, full",
    "vo": "Narrator: Rudolph's out of a job.",
    "text": "RUDOLPH: FIRED",
    "sfx": []
   },
   {
-   "t": 23.04,
-   "end": 25.36,
-   "shot": "the guy sleeps smiling; a present sits on the duvet; the mosquito sleeps on top of it",
+   "t": 23.3,
+   "end": 26.2,
+   "shot": "he sleeps for real, smiling; she lands on the bow of the present and falls asleep on it; held",
    "vo": "Narrator: Merry Christmas.",
    "text": "FROM: SANTA",
    "sfx": []

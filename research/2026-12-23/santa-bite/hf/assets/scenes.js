@@ -4,12 +4,12 @@
 // Lighting arc: moonlight blue > moonlight + hallway rim > harsh ceiling white > warm amber lamp and candle > dark room, blue phone glow.
 // Characters: the hero (stick.js: 2D body, 3D head, bedhead tuft; navy tee + gray shorts, then red pajamas) and the mosquito (mosquito.js).
 import * as THREE from "three";
-import { stage, fitShadow, rng, boot, ease, toScreen, blob } from "./stone-kit.js?v=8";
-import { post } from "./look.js?v=8";
-import { puppet, setPuppet, drawHead } from "./stick.js?v=8";
-import { mosquito, setMosquito } from "./mosquito.js?v=8";
-import { HERO } from "./moves.js?v=8";
-import { head3d, inked } from "./head3d.js?v=8";
+import { stage, fitShadow, rng, boot, ease, toScreen, blob } from "./stone-kit.js?v=11";
+import { post } from "./look.js?v=11";
+import { puppet, setPuppet, drawHead } from "./stick.js?v=11";
+import { mosquito, setMosquito } from "./mosquito.js?v=11";
+import { HERO } from "./moves.js?v=11";
+import { head3d, inked } from "./head3d.js?v=11";
 
 const T = window.TIMING, END = T.end;
 window.__hf = window.__hf || {}; window.__hf.buildReady = window.__hf.buildReady || {}; let ready; window.__hf.buildReady.sets = new Promise((r) => (ready = r));
@@ -260,7 +260,7 @@ function heroAt(h, x, z, pose, expr, t, o = {}) { h.visible = true; h.position.s
   const d = h.userData, m = o.still ? 0.3 : 1; d.head.rotation.z += Math.sin(t * 1.9) * 0.05 * m; d.headCard.position.y = 0.25 + Math.abs(Math.sin(t * 3.1)) * 0.008 * m; d.hips.rotation.z += Math.sin(t * 1.3) * 0.02 * m;
   d.arms.forEach((a, i) => { a.sh.rotation.z += Math.sin(t * 2.2 + i * 1.7) * 0.05 * m; a.el.rotation.z += Math.sin(t * 2.6 + i) * 0.04 * m; });
   if (!o.y) { heroShadow.visible = true; heroShadow.position.set(x, 0.005, z); } return h; }
-function bugAt(m, pos, expr, t, o = {}) { m.visible = true; const j = o.still ? 0 : o.flap === "slow" ? 0.2 : o.flap === "fold" ? 0.3 : 1; m.position.copy(pos).add(V((Math.sin(t * 13.1) * 0.012 + Math.sin(t * 29.7) * 0.006) * j, (Math.sin(t * 17.3) * 0.01 + Math.sin(t * 41.1) * 0.004) * j, Math.sin(t * 11.2) * 0.008 * j)); m.scale.setScalar((o.s || 1) * 2.3); m.scale.x *= o.sx || 1; m.scale.y *= o.sy || 1; setMosquito(m, { expr, t, flap: o.flap || "blur", facing: o.facing ?? 1, legs: o.legs || 0, roll: o.roll || 0, blink: o.blink ? blinkAt(t, 3) : 0, glow: o.glow || 0 }); return m; }
+function bugAt(m, pos, expr, t, o = {}) { m.visible = true; const j = o.still ? 0 : o.flap === "slow" ? 0.2 : o.flap === "fold" ? 0.3 : 1; m.position.copy(pos).add(V((Math.sin(t * 7.1) * 0.01 + Math.sin(t * 15.7) * 0.003) * j, (Math.sin(t * 9.3) * 0.009 + Math.sin(t * 19.1) * 0.003) * j, Math.sin(t * 6.2) * 0.006 * j)); m.scale.setScalar((o.s || 1) * 2.3); m.scale.x *= o.sx || 1; m.scale.y *= o.sy || 1; setMosquito(m, { expr, t, flap: o.flap || "blur", facing: o.facing ?? 1, legs: o.legs || 0, roll: o.roll || 0, blink: o.blink ? blinkAt(t, 3) : 0, glow: o.glow || 0 }); return m; }
 // landOn: the library landing on any spot. spot = where her feet touch; a0..a1 = approach (lt); returns true once she has touched down
 function landOn(m, spot, from, lt, a0, a1, t, expr, o = {}) { const a = clamp((lt - a0) / (a1 - a0)), touched = lt >= a1, FOOT = 0.086;
   const sq = Math.sin(Math.PI * clamp((lt - a1) / 0.2)), bounce = 0.012 * Math.sin(Math.PI * clamp((lt - a1 - 0.15) / 0.25));
@@ -271,7 +271,7 @@ function hold(h, obj, side, pos = [0, 0, 0], rot = [0, 0, 0]) { h.userData.hold(
 const HEAD_PILLOW = V(BX + 0.02, BED.top + 0.24, BED.z0 + 0.42);
 function lying(expr, t, o = {}) { bedHead.visible = true; bedHead.position.copy(HEAD_PILLOW); bedHead.rotation.set(-Math.PI / 2 + 0.55, o.turn || 0, 0); bedFace(expr, o.noBlink ? 0 : blinkAt(t, 2)); }
 const HELD = [pillowProp, match, phoneProp];
-const ORDER = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+const ORDER = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
 // particles
 function setPts(pts, fn) { const a = pts.geometry.attributes.position; pts.userData.s.forEach((s, i) => { const v = fn(s, i); a.setXYZ(i, v.x, v.y, v.z); }); a.needsUpdate = true; pts.visible = true; }
 const PLUME_PATH = new THREE.CatmullRomCurve3([V(BX + 0.25, BED.top + 0.25, BED.z0 + 0.65), V(BX + 0.7, 1.1, -1.2), V(0.2, 1.5, -0.6), V(1.2, 1.7, 0.4), V(2.0, 1.9, 1.3)]);
@@ -302,88 +302,125 @@ for (let i = 0; i < 14; i++) { const u = i / 13, x = lerp(WIN.x0 - 0.2, WIN.x1 +
 // Santa hat for the hero in bed
 const santaHat = (parent, y = 0.24, s = 1) => { const g = new THREE.Group(); g.position.y = y; g.scale.setScalar(s); parent.add(g); const c = inked(new THREE.ConeGeometry(0.2, 0.38, 24), 0xc8202a, 0.06); c.position.set(0.03, 0.17, 0); c.rotation.z = -0.35; g.add(c);
   const brim = inked(new THREE.TorusGeometry(0.19, 0.045, 10, 28), 0xffffff, 0.05); brim.rotation.x = Math.PI / 2; g.add(brim); const pom = inked(new THREE.SphereGeometry(0.06, 14, 10), 0xffffff, 0.08); pom.position.set(0.16, 0.33, 0); g.add(pom); return g; };
-santaHat(bh, 0.22, 1);
+{ const h = santaHat(bh, 0.22, 1), q = 1.0; h.children[0].position.set(0.03, 0.17 * Math.cos(q), 0.17 * Math.sin(q)); h.children[0].rotation.set(q, 0, -0.35); h.children[2].position.set(0.15, 0.33 * Math.cos(q) + 0.02, 0.33 * Math.sin(q)); } // flops up, clear of the headboard
 // Santa: the same puppet style, red suit, beard, hat, and a nose that can swell and glow
 const santa = puppet({ shirt: "#c8202a", pants: "#c8202a", hat: "none", buttons: true, long: true, scale: 1.12 }); scene.add(santa);
 santaHat(santa.userData.headCard, 0.22, 1.05);
 { const hc = santa.userData.headCard; const beard = inked(new THREE.SphereGeometry(0.2, 24, 16), 0xffffff, 0.06); beard.scale.set(1.15, 0.85, 0.55); beard.position.set(0, -0.2, 0.16); hc.add(beard);
-  const stache = inked(new THREE.SphereGeometry(0.08, 16, 10), 0xffffff, 0.08); stache.scale.set(1.6, 0.55, 0.6); stache.position.set(0, -0.07, 0.25); hc.add(stache);
+  const stache = inked(new THREE.SphereGeometry(0.08, 16, 10), 0xffffff, 0.08); stache.scale.set(1.6, 0.55, 0.6); stache.position.set(0, -0.07, 0.25); hc.add(stache); hc.userData.stache = stache;
   const belt = new THREE.Mesh(new THREE.BoxGeometry(0.47, 0.06, 0.02), new THREE.MeshStandardMaterial({ color: 0x1b1f26 })); belt.position.set(0, 0.2, 0.03); santa.userData.hips.add(belt); const buckle = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.07, 0.025), new THREE.MeshStandardMaterial({ color: 0xffd23f, metalness: 0.6, roughness: 0.3 })); buckle.position.set(0, 0.2, 0.04); santa.userData.hips.add(buckle); }
 const noseM = new THREE.MeshStandardMaterial({ color: 0xf0a090, emissive: 0xff2010, emissiveIntensity: 0, roughness: 0.5 });
 const nose = inked(new THREE.SphereGeometry(0.045, 16, 12), 0xf0a090, 0.1, noseM); nose.position.set(0, -0.0, 0.27); santa.userData.headCard.add(nose);
 const noseGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: softDot, color: 0xff2a1a, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending })); noseGlow.scale.set(0.6, 0.6, 1); nose.add(noseGlow);
 const noseLight = new THREE.PointLight(0xff2a1a, 0, 4, 1.4); nose.add(noseLight); noseLight.position.z = 0.1;
-function setNose(k, t) { nose.scale.setScalar(1 + 0.9 * k); noseM.color.set(k > 0.05 ? 0xff3020 : 0xf0a090); noseM.emissiveIntensity = 0.7 * k; noseGlow.material.opacity = 0.4 * k * (0.85 + 0.15 * Math.sin(t * 6)); noseGlow.scale.setScalar(0.2 + 0.25 * k); noseLight.intensity = 0.5 * k; }
-const sack = new THREE.Group(); { const b = inked(new THREE.SphereGeometry(0.28, 20, 14), 0x8a5a2b, 0.05); b.scale.set(1, 1.15, 0.9); b.position.y = 0.05; sack.add(b); const tie = inked(new THREE.CylinderGeometry(0.06, 0.09, 0.12, 12), 0x6b4226, 0.08); tie.position.y = 0.36; sack.add(tie); }
+function setNose(k, t) { nose.scale.setScalar(1 + 1.35 * k); noseM.color.set(k > 0.05 ? 0xff3020 : 0xf0a090); noseM.emissiveIntensity = 0.85 * k; noseGlow.material.opacity = 0.4 * k * (0.85 + 0.15 * Math.sin(t * 6)); noseGlow.scale.setScalar(0.2 + 0.25 * k); noseLight.intensity = 0.5 * k; }
+const sack = new THREE.Group(); { const b = inked(new THREE.SphereGeometry(0.28, 20, 14), 0xc08a4a, 0.05); b.scale.set(1, 1.15, 0.9); b.position.y = 0.05; sack.add(b); const tie = inked(new THREE.CylinderGeometry(0.06, 0.09, 0.12, 12), 0x6b4226, 0.08); tie.position.y = 0.36; sack.add(tie); }
 // the present: a box with a ribbon and a tag
 const gift = new THREE.Group(); scene.add(gift);
 { const bx = inked(new THREE.BoxGeometry(0.34, 0.24, 0.3), 0x2e9e5b, 0.04); bx.position.y = 0.12; gift.add(bx);
   const r1 = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.245, 0.305), std(0xffd23f)); r1.position.y = 0.12; gift.add(r1); const r2 = new THREE.Mesh(new THREE.BoxGeometry(0.345, 0.245, 0.06), std(0xffd23f)); r2.position.y = 0.12; gift.add(r2);
   for (const s of [-1, 1]) { const bw = inked(new THREE.TorusGeometry(0.05, 0.018, 8, 16), 0xffd23f, 0.08); bw.position.set(s * 0.05, 0.27, 0); bw.rotation.y = Math.PI / 2; gift.add(bw); } }
-const SANTA_AT = V(0.3, 0, -1.15); chair.visible = false;
+const SANTA_AT = V(0.42, 0, -1.45), SANTA_BED = V(-0.36, 0, -1.02); chair.visible = false;
+// v2 (owner's production notes, 2026-12-23): fists on the blanket, sleepy Zs, a warm key light so faces read, the whole window slides open
+const FISTS = [-1, 1].map(() => { const h = inked(new THREE.SphereGeometry(0.042, 14, 10), 0xffffff, 0.14); scene.add(h); return h; });
+function fists(z, y, spread = 0.2, wob = 0) { FISTS.forEach((h, i) => { h.visible = true; h.position.set(BX + (i ? spread : -spread), y + wob * (i ? 1 : -1), z); }); }
+const zT = cvTex(128, 128, (g) => { g.font = "900 110px 'Inter Display', Inter, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.lineWidth = 18; g.lineJoin = "round"; g.strokeStyle = "#14181f"; g.strokeText("z", 64, 58); g.fillStyle = "#ffffff"; g.fillText("z", 64, 58); });
+const ZED = SPR(zT, 6);
+function zzz(set, o, age, size = 0.13) { if (age < 0) return; for (let i = 0; i < 3; i++) { const z = ZED[set * 3 + i], u = (age * 0.55 + i / 3) % 1; if (age * 0.55 + i / 3 < 0.33 * (i + 1) && age < 0.3) continue; z.visible = true; z.position.copy(o).add(V(0.05 + 0.16 * u + 0.02 * Math.sin(u * 9), 0.36 * u, 0)); z.scale.setScalar(size * (0.45 + 0.75 * u)); z.material.opacity = Math.sin(Math.PI * Math.min(1, u * 1.02)); } }
+const keyWarm = new THREE.PointLight(0xffd2a0, 0, 5, 1.2); scene.add(keyWarm);
+Object.assign(L.NIGHT, { hs: 0x3c4c80, hg: 0x141620, hi: 0.6, mf: 1.0, exp: 1.12, fill: [0xb4c2ff, 0.85] }); Object.assign(L.BLUE, { exp: 1.12, fill: [0xb8c6ff, 0.85] });
+function openWindow(k) { sash.position.y = WY - WH / 4 + k * (WH + 0.1); upperSash.position.y = WY + WH / 4 + k * (WH + 0.1); } // both panes slide up inside the wall
+// one flight path for the mosquito, shared by neighbouring shots so she never jumps
+const E0 = HEAD_PILLOW.clone(), GUY_NOSE = E0.clone().add(V(0, 0.185, 0.2)), LAND = V(0, 0.086, 0);
+const orbit8 = (lt) => { const a = 0.5 + lt * 3.3; return E0.clone().add(V(0.3 + Math.sin(a) * 0.4, 0.3 + Math.sin(a * 2) * 0.11, 0.42 + Math.cos(a) * 0.1)); };
+const P2 = orbit8(2), P3 = PLUME_PATH.getPoint(0.34), P4 = V(BX + 0.2, BED.top + 0.36, BED.z0 + 0.72);
+const face1 = (dx) => (dx > 0 ? 1 : -1);
 
 function world(idx, t) {
-  [heroA, heroB, bedHead, bug, ...swarm, bedArm, bump, candle, heroShadow, santa, gift, ...FX_ALL].forEach((o) => (o.visible = false)); ALL_FX.forEach((o) => (o.visible = false));
+  [heroA, heroB, bedHead, bug, ...swarm, bedArm, bump, candle, heroShadow, santa, gift, ...FISTS, ...ZED, ...FX_ALL].forEach((o) => (o.visible = false)); ALL_FX.forEach((o) => (o.visible = false));
   HELD.forEach((o) => { o.visible = false; scene.add(o); }); scene.add(sack); sack.visible = false;
   setLight(idx <= 4 ? "BLUE" : "NIGHT", t); treeLight.intensity = 0.9 + 0.1 * Math.sin(t * 3);
   bulbs.forEach((b, i) => { const on = Math.sin(t * 2.4 + i * 1.3) > -0.3; b.material.color.set(on ? bulbCols[i % 5] : 0x2a2a2a); });
   lamp.rotation.set(0, 0, 0); phone.position.set(NS.x + 0.12, 0.56, NS.z + 0.08); phone.rotation.set(0, 0.3, 0); phone.visible = true; phoneLight.intensity = 0; pjFold.visible = true; swToggle.position.y = SW.y - 0.012;
-  sash.position.y = WY - WH / 4 + (idx >= 5 && idx <= 8 ? WH / 2 - 0.06 : 0); setNose(0, t);
+  openWindow(idx >= 5 && idx <= 8 ? 1 : 0); setNose(0, t); keyWarm.intensity = idx >= 4 && idx <= 8 ? 1.5 : 0.5; keyWarm.position.set(idx >= 5 ? 0.35 : -0.9, 1.75, idx >= 5 ? 0.35 : 0.1);
   if (idx <= 1 || idx === 9) setDuvet({ top: BED.z0 + 0.62, body: 1, t }); else if (idx <= 3) setDuvet({ top: BED.z0 + 0.1, body: 1, head: 1, t }); else setDuvet({ top: BED.z0 + 0.5, body: 1, t });
   setCurtains(t, idx >= 5 && idx <= 8 ? 1.0 : 0.3, idx >= 5 && idx <= 8 ? 0.6 : 0);
 }
-function santaAt(pos, pose, expr, t, o = {}) { const s = santa; s.visible = true; s.position.copy(pos); setPuppet(s, { pose, expr, blink: o.noBlink ? 0 : blinkAt(t, 4), breathe: t, over: o.over }); s.userData.head.rotation.z += Math.sin(t * 1.7) * 0.04; return s; }
+function santaAt(pos, pose, expr, t, o = {}) { const s = santa; s.visible = true; s.position.copy(pos); setPuppet(s, { pose, expr, blink: o.noBlink ? 0 : blinkAt(t, 4), breathe: t, over: o.over }); s.userData.head.rotation.z += Math.sin(t * 1.7) * 0.04; s.userData.headCard.rotation.y = o.turn || 0; return s; }
+function sackAt(x, z, k = 1) { sack.visible = true; sack.position.set(x, 0.3, z); sack.rotation.set(0, 0, 0); sack.scale.setScalar(k); }
 
-const SHOTS = T.shots, NOORBIT = new Set([2, 7]);
+const SHOTS = T.shots, NOORBIT = new Set([1, 5, 6, 7, 8, 11]);
 function draw(t) {
   let si = SHOTS.findIndex((x) => t < x[2]); if (si < 0) si = SHOTS.length - 1; const [n, a0, b0] = SHOTS[si], D = b0 - a0, idx = ORDER.indexOf(n);
   const lt = clamp((t - a0) / D) * 2, k = clamp(lt / 2), kio = ease.inOut(k), LT = lt;
   HIT = null; world(idx, t); aperture = 0.001; let fs = [-0.6, 0.6, -1.0], fr = 3.2, pov = 0, ret = null, rfl = 0; const A = (x) => (lt - x) * D / 2;
   switch (n) {
-    case 1: { // HOOK: he lies dead still in a Santa hat, eyes squeezed shut; the tree twinkles; she hovers by his ear. Wide enough to read bed, tree, window
-      lying("smugshut", t, { noBlink: true }); const e = HEAD_PILLOW.clone(); const c = V(-0.75, 0.9, -1.55); const [p, g] = move(V(0.55, 1.35, 0.75), V(0.45, 1.3, 0.55), c, c.clone().add(V(0.05, 0, 0)), k); const bp = lerpV(p, e, 0.62).add(V(0.45 + 0.03 * Math.sin(t * 2), 0.16 + 0.02 * Math.sin(t * 3), 0));
-      bugAt(bug, bp, "smug", t, { facing: -1, s: 1.5 }); look(p, g, 54, bp.clone().lerp(e, 0.4)); fs = [-0.6, 0.7, -1.3]; fr = 2.2; break; }
-    case 2: { // she rockets past his ear in a figure-eight; eyes snap open in dread
-      lying(lt < 0.7 ? "smugshut" : "dread", t, { noBlink: true }); const e = HEAD_PILLOW.clone(); const cp = e.clone().add(V(1.05, 0.65, 0.95)); const cd = cp.clone().sub(e).normalize(), rt = new THREE.Vector3().crossVectors(V(0, 1, 0), cd).normalize();
-      const a = lt * 3.6; bugAt(bug, e.clone().add(cd.clone().multiplyScalar(0.42)).add(rt.clone().multiplyScalar(Math.sin(a) * 0.38)).add(V(0, 0.16 + Math.sin(a * 2) * 0.1, 0)), "manic", t, { facing: Math.cos(a) > 0 ? 1 : -1, roll: Math.cos(a) * 0.3, s: 1.2 });
-      if (lt > 0.7) hit(0.7, 0.012); look(cp, e.clone().add(V(0, 0.12, 0)), 48, e); fs = [HEAD_PILLOW.x, 0.8, HEAD_PILLOW.z]; fr = 1.4; break; }
-    case 3: { // he whips the duvet over his head
-      const pull = ease.inOut(seg(lt, 0.15, 1.1)), billow = Math.sin(Math.PI * seg(lt, 0.15, 1.5));
-      setDuvet({ top: lerp(BED.z0 + 0.62, BED.z0 + 0.1, pull), body: 1, head: seg(lt, 0.9, 1.3), lift: billow * 0.9, t }); if (lt < 1.0) lying("worried", t, { noBlink: true });
-      bugAt(bug, V(BX + 0.6, 1.25, -1.1), "smug", t, { facing: -1, s: 1.2 }); const c = V(BX + 0.1, BED.top + 0.25, BED.z0 + 0.8); look(V(lerp(0.6, 0.5, k), 1.35, lerp(0.5, 0.3, k)), c, 52, c); fs = [BX, 0.6, -1.3]; fr = 1.8; hit(1.1, 0.008); break; }
-    case 4: { // she follows his breath under the blanket edge (CO2 plume), antennae twitching
-      const sk = V(BX + 0.2, BED.top + 0.25, BED.z0 + 0.65); plumeFx(t, 0.25, 0.7); const p = lerpV(sk.clone().add(V(0.5, 0.9, 0.3)), sk.clone().add(V(0.28, 0.25, 0.1)), ease.out(k));
-      bugAt(bug, p, "manic", t, { facing: -1, roll: 0.2 * Math.sin(lt * 5), s: 1.2 }); bug.userData.head.rotation.z = Math.sin(lt * 14) * 0.15;
-      const c4 = V(BX + 0.25, 0.85, -1.4); look(c4.clone().add(V(lerp(1.3, 1.1, k), 0.45, lerp(1.2, 1.0, k))), c4, 50, p); fs = [BX, 0.8, -1.3]; fr = 1.6; break; }
-    case 5: { // RELOOP (escalation): he peeks out, she sits right on his nose... and behind them the window slides open. Wide from the foot of the bed
-      lying("dread", t, { noBlink: true }); const tip = HEAD_PILLOW.clone().add(V(0, 0.12, 0.22)); landOn(bug, tip, tip.clone().add(V(0.4, 0.4, 0.3)), lt, 0, 0.5, t, "smug", { landed: "smug", facing: -1 });
-      const up = ease.out(seg(lt, 0.9, 1.5)); sash.position.y = WY - WH / 4 + up * (WH / 2 - 0.06); setCurtains(t, 0.3 + up, up * 0.6);
-      if (lt > 1.4) { santaAt(V(SANTA_AT.x, 0.55 * (1 - ease.out(seg(lt, 1.4, 2))), lerp(RZ0 + 0.1, SANTA_AT.z, ease.out(seg(lt, 1.4, 2)))), "window", "neutral", t); }
-      const c = V(-0.35, 1.0, -1.6); look(V(0.45, 1.55, 2.3), c, 54, HEAD_PILLOW); fs = [-0.4, 0.8, -1.5]; fr = 2.0; if (lt > 1.5) hit(1.5, 0.008); break; }
-    case 6: { // Santa is in the room with his sack; the boy's eyes go huge, then slam shut. Wide two-shot
-      const shut = lt > 1.05; lying(shut ? "smugshut" : "disbelief", t, { noBlink: true }); bugAt(bug, HEAD_PILLOW.clone().add(V(0.3, 0.35, 0.25)), "manic", t, { facing: 1, s: 1.2 });
-      santaAt(SANTA_AT, "hips", lt < 1.05 ? "surprise" : "smile", t); sack.visible = true; sack.position.copy(SANTA_AT).add(V(0.42, 0.28, -0.1)); sack.rotation.set(0, 0, 0);
-      if (shut) hit(1.05, 0.01); const c = V(-0.3, 1.0, -1.45); look(V(lerp(0.5, 0.4, k), 1.5, lerp(2.45, 2.25, k)), c, 56, c); fs = [-0.3, 0.8, -1.4]; fr = 2.2; break; }
-    case 7: { // RELOOP (missing piece): POV. She turns from the boy to Santa; reticle locks on the big red target
-      santaAt(SANTA_AT, "hips", "smile", t); sack.visible = true; sack.position.copy(SANTA_AT).add(V(0.42, 0.28, -0.1)); lying("smugshut", t, { noBlink: true });
-      santa.userData.faceCam({ position: HEAD_PILLOW.clone().add(V(0.55, 0.55, 0.75)) }); santa.updateMatrixWorld(true); const head = santa.userData.headCard.getWorldPosition(V(0, 0, 0)); const turn = ease.inOut(seg(lt, 0.2, 0.9)); const from = HEAD_PILLOW.clone().add(V(0.1, 0.1, 0.1)), aim = lerpV(from, head, turn);
-      const eye = HEAD_PILLOW.clone().add(V(0.55, 0.55, 0.75)); look(eye, aim, 46, aim); pov = turn; ret = { p: nose.getWorldPosition(V(0, 0, 0)), s: lerp(1.6, 0.8, ease.out(seg(lt, 0.9, 1.6))) }; aperture = 0.0012; fs = [0, 0.9, -1.3]; fr = 2.0; break; }
-    case 8: { // THE BITE: she lands on Santa's nose, rears back, JAB: hit-stop, red flash, star, the nose swells and lights up red
-      const lt = hstop(LT, 0.8, 2, D), rear = ease.out(seg(lt, 0.55, 0.7)), jab = ease.in(seg(lt, 0.7, 0.8)), ra = (LT - 0.8) * D / 2, sp = spring(ra);
-      const S = santaAt(SANTA_AT, "stand", lt < 0.8 ? "smile" : "disbelief", t, { noBlink: true, over: { lean: 0.1 * sp } }); S.userData.headCard.position.y = 0.25 + 0.04 * Math.max(0, sp);
-      S.userData.faceCam({ position: SANTA_AT.clone().add(V(0.35, 1.1, 1.5)) }); S.updateMatrixWorld(true); const nz = nose.getWorldPosition(V(0, 0, 0)); const tipN = nz.clone().add(V(0, -0.07, 0.07)), off = V(0.03 * rear - 0.05 * jab, 0.02 * rear, 0);
-      landOn(bug, tipN.clone().add(off), tipN.clone().add(V(0.4, 0.35, 0.3)), lt, 0, 0.5, t, "manic", { landed: "manic", facing: -1, roll: 0.25 * rear - 0.5 * jab });
-      setNose(ease.out(seg(LT, 0.85, 1.4)), t); ringAt(0, nz, A(0.8), 0.5, 0xff3a2e, 0.45); sparksAt(nz, A(0.8), 0.25, 0xffb0a0); starAt(0, nz.clone().add(V(0.05, 0.05, 0.05)), A(0.8), 0.3);
-      painAt(0, nz.clone().add(V(0.3, 0.25, 0)), A(0.85), 1, 1.0); rfl = LT > 0.8 ? Math.max(0, 1 - A(0.8) / 0.35) * 0.5 : 0; if (LT > 0.8) hit(0.8, 0.024, 0.2);
-      const c = nz.clone().add(V(0, -0.15, 0)); look(c.clone().add(V(0.35, 0.1, 1.5)), c, 46, c); fs = [SANTA_AT.x, 1, SANTA_AT.z]; fr = 1.2; break; }
-    case 9: { // the nose blazes red and lights the whole room; Santa grins, points at it, heads for the window. Badge RUDOLPH: FIRED
-      const S = santaAt(SANTA_AT.clone().add(V(-0.05 * k, 0, -0.25 * ease.in(seg(lt, 1.3, 2)))), "point", "grin", t, { over: { r: [0.12, 0.38] } }); setNose(1, t);
-      const nz = nose.getWorldPosition(V(0, 0, 0)); ringAt(0, nz, ((lt * 0.7) % 0.9), 0.5, 0xff4a3a, 0.9); lying("smugshut", t, { noBlink: true });
-      const c = V(SANTA_AT.x - 0.2, 1.2, SANTA_AT.z); look(V(lerp(1.5, 1.3, k), 1.5, lerp(1.2, 1.0, k)), c, 52, c); fs = [SANTA_AT.x, 1, SANTA_AT.z]; fr = 1.8; break; }
-    case 10: { // payoff + loop: he sleeps smiling in his Santa hat; on the duvet a present; she sleeps on top of it, belly full
-      lying("smugshut", t, { noBlink: true }); gift.visible = true; gift.position.set(BX + 0.15, BED.top + 0.12, -0.75); gift.rotation.y = 0.4;
-      bugAt(bug, gift.position.clone().add(V(0, 0.34, 0)), "happy", t, { still: true, flap: "fold", facing: -1, s: 1.2, glow: 0.4 });
-      const c = V(BX + 0.05, BED.top + 0.25, -1.05); look(V(lerp(0.55, 0.45, k), 1.35, lerp(0.75, 0.6, k)), c, 52, c); fs = [BX, 0.7, -1.0]; fr = 1.6; break; }
+    case 1: { // HOOK, cinematic close-up: she hovers huge in the foreground, he lies dead still behind her, the tree twinkles out of focus
+      lying("smugshut", t, { noBlink: true }); const p = lerpV(V(-1.98, 1.3, 0.5), V(-1.9, 1.24, 0.28), kio), g = V(-0.88, 0.9, -1.7); look(p, g, 58, E0);
+      camera.updateMatrixWorld(); const cd = g.clone().sub(p).normalize(), rt = new THREE.Vector3().crossVectors(cd, V(0, 1, 0)).normalize();
+      const near = p.clone().add(cd.clone().multiplyScalar(lerp(0.62, 0.88, kio))).add(rt.clone().multiplyScalar(0.07 + 0.05 * Math.sin(t * 2.1))).add(V(0, 0.07 + 0.03 * Math.sin(t * 3.3), 0));
+      const go = ease.in(seg(lt, 1.55, 2)); bugAt(bug, lerpV(near, orbit8(0), go), lt < 1.2 ? "smug" : "manic", t, { facing: -1, s: lerp(1.35, 1.2, go), roll: 0.1 * Math.sin(t * 2.6) - 0.35 * go }); look(p, g, 58, lerpV(bug.position, E0, 0.35)); aperture = 0.0007; fs = [-0.9, 0.7, -1.5]; fr = 2.2; break; }
+    case 2: { // she loops past his ear; his eyes snap open and track her; the head recoils into the pillow
+      const pos = orbit8(lt), ahead = orbit8(lt + 0.05), dx = ahead.x - pos.x, sp = spring((lt - 0.6) * D / 2); lying(lt < 0.6 ? "smugshut" : "dread", t, { noBlink: true, turn: lt > 0.6 ? clamp((pos.x - E0.x) * 0.8 + 0.5) * 0.7 - 0.35 : 0 });
+      bedHead.scale.set(1 + 0.1 * sp, 1 - 0.1 * sp, 1); bugAt(bug, pos, "manic", t, { facing: face1(dx), roll: clamp(Math.abs(dx) * 14) * 0.25 * -face1(dx), s: 1.2, sx: 1 + clamp(Math.abs(dx) * 16) * 0.18 });
+      if (lt > 0.6) hit(0.6, 0.012); painAt(0, E0.clone().add(V(0.36, 0.34, 0.1)), A(0.6), 1, 0.6); look(E0.clone().add(V(lerp(1.0, 0.85, k), 0.7, lerp(1.15, 0.95, k))), E0.clone().add(V(0.1, 0.16, 0)), 50, E0); fs = [E0.x, 0.8, E0.z]; fr = 1.4; break; }
+    case 3: { // blanket whip: he grabs, yanks it over his head, it balloons like a parachute and slaps down; she is blown back; the lump trembles
+      const grab = ease.out(seg(lt, 0, 0.3)), pull = backOut(seg(lt, 0.4, 0.95)), billow = Math.sin(Math.PI * seg(lt, 0.4, 1.25)), top = lerp(BED.z0 + 0.62 + 0.16 * grab, BED.z0 + 0.06, pull), shut = seg(lt, 0.85, 1.05), shake = lt > 1.15 ? Math.sin(t * 46) * 0.012 : 0;
+      setDuvet({ top, body: 1 + 0.25 * billow, head: shut * (1.05 + shake * 6) + 0.35 * spring((lt - 1.05) * D / 2), lift: billow * 1.7, ripple: billow, t }); if (lt < 0.95) lying("dread", t, { noBlink: true });
+      fists(top + 0.02, BED.top + 0.12, 0.2, shake);
+      const u = ease.out(seg(lt, 0.55, 1.5)), pos = lerpV(lerpV(P2, P2.clone().add(V(0.05, 0.08, 0)), seg(lt, 0, 0.55)), P3, u).add(V(0, 0.1 * Math.sin(Math.PI * u), 0)); bugAt(bug, pos, lt > 0.55 && lt < 1.3 ? "wow" : "smug", t, { facing: -1, s: 1.2, roll: -0.7 * Math.sin(Math.PI * u) });
+      if (lt > 0.5 && lt < 1.4) windFx(t, E0.clone().add(V(0.25, 0.2, 0.2)), V(0.8, 0.35, 0.5), 8, 0.9, [0.35, 0.3], 0.8 * Math.sin(Math.PI * seg(lt, 0.5, 1.4)), 2.2);
+      const c = V(BX + 0.2, BED.top + 0.34, BED.z0 + 0.7); look(V(lerp(0.35, 0.15, k), lerp(1.55, 1.35, k), lerp(0.75, 0.45, k)), c, 52, c); fs = [BX, 0.6, -1.3]; fr = 1.8; if (lt > 1.0) hit(1.0, 0.016); break; }
+    case 4: { // tension: she rides his breath down the trail, slower and slower, until she is nose to nose with the lump; the camera travels with her
+      const br = 0.5 + 0.5 * Math.sin(t * 6.5); setDuvet({ top: BED.z0 + 0.06, body: 1, head: 1.0 + 0.12 * br, t }); fists(BED.z0 + 0.12, BED.top + 0.1, 0.25, Math.sin(t * 46) * 0.006); plumeFx(t, 0.36, 0.75);
+      const u = ease.inOut(seg(lt, 0, 1.75)), along = PLUME_PATH.getPoint(lerp(0.34, 0.0, u)), pos = lerpV(along, P4, ease.in(u)).add(V(0, 0.05 * Math.sin(u * 13) * (1 - u), 0.05 * Math.cos(u * 11) * (1 - u))); if (lt < 0.1) pos.lerp(P3, 1 - lt * 10);
+      bugAt(bug, pos, "manic", t, { facing: -1, roll: 0.16 * Math.sin(lt * 6) * (1 - u) + 0.12 * u, s: 1.2 }); bug.userData.head.rotation.z = Math.sin(lt * 14) * 0.15;
+      const c = lerpV(P3, P4, u).add(V(-0.08, -0.02, 0)); look(c.clone().add(V(lerp(0.95, 0.62, kio), lerp(0.42, 0.24, kio), lerp(1.35, 0.95, kio))), c, 50, pos); fs = [BX, 0.8, -1.3]; fr = 1.6; break; }
+    case 5: { // he peeks out, she is on his nose... then the camera whips to the window: it flies open, Santa pops up grinning and hops in
+      const peek = ease.out(seg(lt, 0.05, 0.3)), top = lerp(BED.z0 + 0.06, BED.z0 + 0.58, peek); setDuvet({ top, body: 1, head: 1 - peek, t }); fists(top + 0.02, BED.top + lerp(0.1, 0.15, peek), 0.2); lying("dread", t, { noBlink: true });
+      landOn(bug, GUY_NOSE, P4, lt, 0.15, 0.5, t, "manic", { landed: "smug", facing: -1 });
+      const op = backOut(seg(lt, 0.95, 1.12)); openWindow(clamp(op)); setCurtains(t, 0.4 + 2 * seg(lt, 0.95, 1.1), 1.1 * seg(lt, 0.95, 1.2));
+      const rise = backOut(seg(lt, 1.12, 1.35)), hop = ease.inOut(seg(lt, 1.58, 1.86)), landed = lt > 1.86, ls = spring((lt - 1.86) * D / 2);
+      if (lt > 1.1) { const S = santaAt(V(0.42, lerp(-1.25, 0, rise) + 0.5 * Math.sin(Math.PI * hop), lerp(RZ0 - 0.4, SANTA_AT.z, hop)), hop > 0 && hop < 1 ? "carry" : "window", landed ? "proud" : "grin", t, { noBlink: true, over: hop > 0 && hop < 1 ? { l: [-0.3, 0.1], r: [0.3, 0.1], lf: [-0.16, -0.38], rf: [0.16, -0.38] } : undefined }); S.userData.rig.scale.set(1.12 * (1 + 0.16 * ls), 1.12 * (1 - 0.18 * ls), 1.12); }
+      if (landed) puffFx(V(0.42, 0.08, SANTA_AT.z + 0.15), A(1.86));
+      const wp = ease.inOut(seg(lt, 0.8, 1.0)), g = lerpV(E0.clone().add(V(0.06, 0.16, 0)), V(0.4, 1.3, RZ0), wp), p = lerpV(E0.clone().add(V(0.55, 0.62, 1.15)), V(0.15, 1.5, lerp(0.85, 0.6, seg(lt, 1, 2))), wp); look(p, g, lerp(46, 56, wp), wp > 0.5 ? V(0.4, 1.4, RZ0 + 0.3) : E0);
+      if (lt > 1.86) hit(1.86, 0.014); else if (lt > 1.0) hit(1.0, 0.016); fs = [lerp(E0.x, 0.4, wp), 1.0, -1.7]; fr = 1.7; break; }
+    case 6: { // he stares, eyes huge; Santa slowly turns his head toward the bed; SNAP, eyes squeezed shut, fake snoring, with her still on his nose
+      const turn = lerp(0.75, -0.95, ease.inOut(seg(lt, 0.45, 1.15))), shut = lt > 1.02, sq = spring((lt - 1.02) * D / 2), pull = ease.out(seg(lt, 1.02, 1.15)), top = BED.z0 + lerp(0.62, 0.5, pull);
+      setDuvet({ top, body: 1, t }); fists(top + 0.02, BED.top + 0.15 + 0.02 * pull, 0.2, shut ? 0 : Math.sin(t * 40) * 0.006); lying(shut ? (lt < 1.5 ? "squeeze" : "smugshut") : "disbelief", t, { noBlink: true, turn: shut ? 0 : 0.35 }); bedHead.scale.set(1 + 0.16 * sq, 1 - 0.16 * sq, 1);
+      bugAt(bug, GUY_NOSE.clone().add(LAND), shut ? "smug" : "manic", t * 2.5, { still: true, flap: "fold", facing: shut ? -1 : 1 }); if (shut) zzz(0, E0.clone().add(V(0.12, 0.3, 0.12)), A(1.45), 0.17);
+      santaAt(SANTA_BED, "hips", lt < 1.2 ? "neutral" : "sly", t, { turn }); sackAt(0.1, -0.85); if (shut) hit(1.02, 0.012);
+      const c = V(-0.86, 1.12, -1.35); look(V(lerp(-0.72, -0.78, k), lerp(1.42, 1.38, k), lerp(1.7, 1.42, kio)), c, 54, V(-0.9, 1.1, -1.4)); fs = [-0.8, 0.9, -1.3]; fr = 1.9; break; }
+    case 7: { // POV: from his nose she looks at him, whips round to Santa, the reticle locks, then a dive-zoom straight at the nose
+      santaAt(SANTA_BED, "hips", "smile", t, { noBlink: true }); sackAt(0.1, -0.85); lying("smugshut", t, { noBlink: true }); fists(BED.z0 + 0.52, BED.top + 0.17, 0.2);
+      const eye0 = E0.clone().add(V(0.12, 0.5, 0.95)); santa.userData.faceCam({ position: eye0 }); santa.updateMatrixWorld(true); const nz = nose.getWorldPosition(V(0, 0, 0)), turn = ease.inOut(seg(lt, 0.35, 0.7)), dive = ease.in(seg(lt, 1.25, 2)), aim = lerpV(E0.clone().add(V(0, 0.05, 0)), nz, turn);
+      const back = nz.clone().sub(eye0).normalize(), end = nz.clone().sub(back.clone().multiplyScalar(0.42)), wob = (1 - dive) * 0.012; look(lerpV(eye0, end, dive).add(V(Math.sin(t * 9) * wob, Math.sin(t * 11.3) * wob, 0)), aim, lerp(54, 40, dive), aim);
+      pov = 1; ret = { p: nz.clone(), s: lt < 0.7 ? 0.001 : lerp(2.6, 0.95, backOut(seg(lt, 0.75, 1.05))) * (1 + 0.6 * dive) * (1 + 0.05 * Math.sin(t * 20)) }; fs = [-0.6, 1.1, -1.1]; fr = 1.8; if (lt > 1.05) hit(1.05, 0.008); break; }
+    case 8: { // THE BITE: lands on the tip, rears back, everything goes quiet, JAB (freeze, red flash); Santa's eyes cross down at it; then the nose swells and blazes
+      const J = 0.72, lt = hstop(LT, J, 5, D), rear = ease.out(seg(lt, 0.42, 0.62)), jab = ease.in(seg(lt, 0.64, J)), ra = (LT - J) * D / 2, sp = LT > J + 0.12 ? spring((LT - J - 0.12) * D / 2) : 0;
+      const cross = LT > J + 0.16, gl = seg(LT, 1.28, 1.55), swell = gl > 0 ? backOut(gl) : 0, wow = LT > 1.5;
+      const S = santaAt(SANTA_BED, "stand", LT < J ? "smile" : wow ? "wow" : cross ? "crossed" : "disbelief", t, { noBlink: true, over: { lean: 0.1 * sp, l: [-0.03 - 0.2 * swell, -0.41 + 0.35 * swell], r: [0.03 + 0.2 * swell, -0.41 + 0.35 * swell] } }); S.userData.headCard.position.y = 0.25 + 0.04 * Math.max(0, sp); if (cross && !gl) S.userData.head.rotation.z += 0.03 * Math.sin(t * 30);
+      setNose(swell * (1 + 0.08 * Math.sin(t * 14) * gl), t); sackAt(0.1, -0.85); S.userData.faceCam({ position: SANTA_BED.clone().add(V(0.12, 1.1, 1.5)) }); S.updateMatrixWorld(true);
+      const nz = nose.getWorldPosition(V(0, 0, 0)), nr = 0.045 * 1.12 * nose.scale.x, spot = nz.clone().add(V(-0.02 + 0.035 * -rear * (1 - jab), nr * 0.92, 0.03));
+      landOn(bug, spot, spot.clone().add(V(-0.75, 0.32, 0.35)), lt, 0, 0.36, t, "manic", { landed: jab >= 1 ? "happy" : "manic", facing: 1, roll: 0.35 * rear - 0.85 * jab + 0.5 * seg(LT, J + 0.2, 1.1) }); bug.scale.multiplyScalar(0.95);
+      ringAt(0, nz, A(J), 0.55, 0xff3a2e, 0.4); sparksAt(nz, A(J), 0.28, 0xffb0a0); starAt(0, nz.clone().add(V(0.21, 0.13, 0.02)), A(J), 0.26); ringAt(1, nz, A(1.32), 0.95, 0xff5a3a, 0.5); ringAt(2, nz, A(1.45), 0.7, 0xffc07a, 0.5); if (gl > 0) sparksAt(nz, A(1.34), 0.5, 0xffd060);
+      rfl = LT > J ? Math.max(0, 1 - ra / 0.4) * 0.75 : 0; rfl = Math.max(rfl, 0.28 * swell); keyWarm.intensity = 1.5 - 0.9 * gl;
+      const c = nz.clone().add(V(0, lerp(-0.12, -0.05, seg(LT, J, 0.9)), 0)), dist = LT < J ? lerp(1.55, 1.2, ease.inOut(seg(LT, 0, J))) : gl > 0 ? lerp(0.98, 1.45, ease.out(gl)) : lerp(1.08, 0.98, seg(LT, J, 1.28)); look(c.clone().add(V(0.12, 0.05, dist)), c, 46, c); if (LT > 1.3) HIT = { at: 1.3, amp: 0.02, flash: 0 }; else if (LT > J) hit(J, 0.03, 0.25); fs = [SANTA_BED.x, 1, SANTA_BED.z]; fr = 1.3; break; }
+    case 9: { // proud: he points at the blazing nose, chest out; she drifts off, full; then he struts to the window with the nose lighting the way
+      const go = ease.inOut(seg(lt, 1.05, 2)), walk = lt > 1.05, pop = backOut(seg(lt, 0.1, 0.4)), base = HERO["walk"](t).over;
+      const S = santaAt(lerpV(SANTA_BED, V(0.42, 0, -1.72), go).add(V(0, walk ? 0.03 * Math.abs(Math.sin(t * 2 * Math.PI)) : 0, 0)), "hips", walk ? "proud" : "grin", t, { noBlink: true, turn: walk ? 0.55 * seg(lt, 1.05, 1.25) : 0, over: walk ? { ...base, r: [0.0, 0.3], front: 0.56 } : { r: [lerp(0.1, 0.0, pop), lerp(-0.3, 0.3 + 0.02 * Math.sin(t * 16), pop)], front: 0.56, lean: 0.05 * pop } });
+      S.userData.rig.scale.set(1.12 * (1 + 0.05 * spring((lt - 0.4) * D / 2)), 1.12 * (1 + 0.05 * Math.sin(t * 5)), 1.12); setNose(1, t); S.updateMatrixWorld(true); const nz = nose.getWorldPosition(V(0, 0, 0)); lying("smugshut", t, { noBlink: true }); if (walk) sackAt(lerp(0.1, 0.72, go), lerp(-0.85, -1.6, go), 0.9); else sackAt(0.1, -0.85);
+      const fu = ease.inOut(seg(lt, 0.35, 1.5)), n0 = V(SANTA_BED.x, 1.72, SANTA_BED.z + 0.36), pos = lerpV(n0, V(BX + 0.2, 1.05, -0.8), fu).add(V(0, 0.1 * Math.sin(Math.PI * fu) + 0.03 * Math.sin(t * 5), 0)); bugAt(bug, pos, "happy", t, { facing: -1, s: 0.98, roll: 0.15 * Math.sin(t * 4) });
+      ringAt(0, nz, ((lt * 0.7) % 0.9), 0.5, 0xff4a3a, 0.9); const c = lerpV(V(-0.36, 1.3, -1.1), V(0.27, 1.25, -1.6), go); look(c.clone().add(V(lerp(0.25, 0.1, k), lerp(0.02, 0.2, k), lerp(2.0, 2.35, kio))), c, 52, S.position.clone().add(V(0, 1.4, 0))); fs = [-0.2, 1, -1.3]; fr = 1.9; break; }
+    case 10: { // payoff, held: he sleeps for real now, smiling; the present sits on the duvet; she drops onto the bow, folds up and falls asleep on it
+      lying("smugshut", t, { noBlink: true }); gift.visible = true; gift.position.set(BX + 0.36, BED.top + 0.1, -0.92); gift.rotation.y = 0.4; const bow = gift.position.clone().add(V(0, 0.32, 0.02));
+      const down = landOn(bug, bow, V(BX + 0.62, 1.3, -0.7), lt, 0, 0.42, t, "happy", { landed: "happy", facing: -1 }); bug.scale.multiplyScalar(1.15); if (down) { bug.position.y -= 0.03 * seg(lt, 0.6, 0.9); bug.scale.y *= 1 + 0.05 * Math.sin(t * 3); zzz(1, bow.clone().add(V(0.02, 0.14, 0)), A(0.75), 0.11); }
+      const sq = spring((lt - 0.42) * D / 2); gift.scale.set(1 + 0.08 * sq, 1 - 0.1 * sq, 1 + 0.08 * sq); zzz(0, E0.clone().add(V(0.1, 0.32, 0.1)), t, 0.14);
+      const c = V(BX + 0.2, BED.top + 0.3, -1.3); look(V(lerp(-1.0, -1.08, kio), lerp(1.62, 1.55, kio), lerp(0.62, 0.36, kio)), c, 50, gift.position); fs = [BX, 0.7, -1.0]; fr = 1.6; break; }
+    case 11: { // the thumbnail still (thumb.py), never in the video
+      setLight("NIGHT", t); openWindow(1); keyWarm.intensity = 1.6; keyWarm.position.set(-0.6, 1.6, 0.5); const S = santaAt(SANTA_BED, "stand", "crossed", t, { noBlink: true, over: { l: [-0.1, 0.2], r: [0.1, 0.2], front: 0.5 } }); setNose(0.6, 0.26); nose.scale.setScalar(2.25); nose.position.y = -0.125; santa.userData.headCard.userData.stache.position.set(0, -0.23, 0.27); noseLight.intensity = 0.12; noseGlow.scale.setScalar(0.36); tree.position.set(0.2, 0.12, -1.7); S.userData.faceCam({ position: SANTA_BED.clone().add(V(0.1, 1.1, 1.5)) }); S.updateMatrixWorld(true);
+      const nz = nose.getWorldPosition(V(0, 0, 0)), nr = 0.045 * 1.12 * nose.scale.x; bugAt(bug, nz.clone().add(V(0.0, nr * 0.8 + 0.066, 0.06)), "happy", 0.3, { still: true, flap: "fold", facing: 1, s: 0.8 });
+      const c = nz.clone().add(V(0.05, 0.17, 0)); look(c.clone().add(V(0.1, 0.02, 1.7)), c, 50, nz); fs = [SANTA_BED.x, 1, SANTA_BED.z]; fr = 1.3; break; }
   }
   if (G.tgt && !NOORBIT.has(n)) { const sg = si % 2 ? 1 : -1, off = camera.position.clone().sub(G.tgt); off.applyAxisAngle(V(0, 1, 0), sg * 0.22 * (kio - 0.5)); off.multiplyScalar(1 - 0.1 * kio); camera.position.copy(G.tgt).add(off); camera.lookAt(G.tgt);
     if (st.dof) st.dof.uniforms.focus.value = camera.position.distanceTo(G.focus); }
@@ -397,6 +434,6 @@ function draw(t) {
 boot(st, (t) => {
   for (const h of [heroA, heroB, santa]) { h.userData.headCard.position.y = 0.25; h.userData.chest.position.y = 0.5; h.userData.rig.scale.setScalar(h === santa ? 1.12 : 1); h.traverse((o) => { if (o.material && o.material.emissiveMap && o.material !== h.userData.headCard?.userData?.face?.material) o.material.emissiveIntensity = 0.28; }); }
   for (const h of [heroA, heroB, santa]) h.userData.headCard.userData.face.material.emissiveIntensity = 0.12;
-  bug.scale.setScalar(1); bug.userData.head.rotation.set(0, 0, 0); lampBtn.position.y = 0.035;
+  bedHead.scale.set(1, 1, 1); gift.scale.set(1, 1, 1); bug.scale.setScalar(1); bug.userData.head.rotation.set(0, 0, 0); lampBtn.position.y = 0.035;
   return draw(t); });
 ready();

@@ -1,13 +1,7 @@
 {
  "_doc": "The Mosquito That Fired Rudolph: earshot effects + CC0 room tone on each shot (sound.py writes this file). Narration is mixed in mux.",
- "duration": 25.36,
+ "duration": 26.2,
  "samples": {
-  "click": {
-   "file": "audio/assets/earshot/click.wav",
-   "start": 0.0,
-   "end": 0.638,
-   "norm_peak_db": -10
-  },
   "fwip": {
    "file": "audio/assets/earshot/fwip.wav",
    "start": 0.0,
@@ -24,12 +18,6 @@
    "file": "audio/assets/earshot/whoosh.wav",
    "start": 0.0,
    "end": 0.305,
-   "norm_peak_db": -10
-  },
-  "slap": {
-   "file": "audio/assets/earshot/slap.wav",
-   "start": 0.0,
-   "end": 0.236,
    "norm_peak_db": -10
   },
   "cloth": {
@@ -98,16 +86,40 @@
    "end": 1.463,
    "norm_peak_db": -10
   },
-  "creak": {
-   "file": "audio/assets/earshot/creak.wav",
-   "start": 0.0,
-   "end": 3.022,
-   "norm_peak_db": -10
-  },
   "thud": {
    "file": "audio/assets/earshot/thud.wav",
    "start": 0.0,
    "end": 2.116,
+   "norm_peak_db": -10
+  },
+  "whack": {
+   "file": "audio/assets/earshot/whack.wav",
+   "start": 0.0,
+   "end": 0.59,
+   "norm_peak_db": -10
+  },
+  "slap": {
+   "file": "audio/assets/earshot/slap.wav",
+   "start": 0.0,
+   "end": 0.236,
+   "norm_peak_db": -10
+  },
+  "impact": {
+   "file": "audio/assets/earshot/impact.wav",
+   "start": 0.0,
+   "end": 0.488,
+   "norm_peak_db": -10
+  },
+  "flutter": {
+   "file": "audio/assets/earshot/flutter.wav",
+   "start": 0.0,
+   "end": 0.397,
+   "norm_peak_db": -10
+  },
+  "stretch": {
+   "file": "audio/assets/earshot/stretch.wav",
+   "start": 0.0,
+   "end": 0.35,
    "norm_peak_db": -10
   },
   "buzz": {
@@ -132,189 +144,510 @@
     "hp": 300
    }
   },
+  "buzzlow": {
+   "file": "audio/assets/earshot/buzz.wav",
+   "start": 0.0,
+   "end": 1.8,
+   "norm_peak_db": -14,
+   "fade_in": 0.1,
+   "fade_out": 0.4,
+   "eq": {
+    "hp": 140,
+    "lp": 1800
+   }
+  },
+  "window": {
+   "file": "audio/assets/earshot/window_slide.wav",
+   "start": 0.0,
+   "end": 1.6,
+   "norm_peak_db": -8,
+   "fade_out": 0.3
+  },
+  "reveal": {
+   "file": "audio/assets/earshot/reveal.wav",
+   "start": 0.0,
+   "end": 2.0,
+   "norm_peak_db": -8,
+   "fade_out": 0.8
+  },
+  "snore": {
+   "file": "audio/assets/earshot/snore.wav",
+   "start": 0.0,
+   "end": 4.124,
+   "norm_peak_db": -12,
+   "fade_out": 0.3
+  },
   "sparkle": {
    "file": "audio/assets/earshot/magic_sparkle_chime.wav",
    "start": 0.0,
    "end": 2.5,
-   "norm_peak_db": -10,
+   "norm_peak_db": -8,
    "fade_out": 0.8
+  },
+  "riser": {
+   "file": "audio/assets/earshot/riser.wav",
+   "start": 2.0,
+   "end": 3.4,
+   "norm_peak_db": -12,
+   "fade_in": 0.3,
+   "fade_out": 0.03
   }
  },
  "place": [
   {
-   "sample": "buzzshort",
+   "sample": "buzz",
    "at": 0.0,
-   "gain_db": -14,
-   "pan": 0.3,
+   "gain_db": -3,
+   "pan": 0.35,
    "align": "start"
   },
   {
+   "sample": "buzzlow",
+   "at": 0.125,
+   "gain_db": -6,
+   "pan": -0.1,
+   "align": "start"
+  },
+  {
+   "sample": "zip",
+   "at": 2.125,
+   "gain_db": -8,
+   "pan": 0.1,
+   "align": "attack"
+  },
+  {
    "sample": "buzz",
-   "at": 2.64,
+   "at": 2.5,
    "gain_db": -2,
    "pan": -0.6,
    "align": "start"
   },
   {
-   "sample": "tick",
-   "at": 3.24,
+   "sample": "buzzshort",
+   "at": 3.288,
+   "gain_db": -5,
+   "pan": 0.6,
+   "align": "start"
+  },
+  {
+   "sample": "swoosh",
+   "at": 2.894,
+   "gain_db": -8,
+   "pan": -0.5,
+   "align": "attack"
+  },
+  {
+   "sample": "pop",
+   "at": 3.175,
+   "gain_db": -4,
+   "pan": 0,
+   "align": "attack"
+  },
+  {
+   "sample": "swoosh",
+   "at": 3.963,
+   "gain_db": -9,
+   "pan": 0.5,
+   "align": "attack"
+  },
+  {
+   "sample": "cloth",
+   "at": 4.855,
    "gain_db": -8,
    "pan": 0,
    "align": "attack"
   },
   {
    "sample": "fwip",
-   "at": 4.76,
+   "at": 5.191,
    "gain_db": 0,
    "pan": 0,
    "align": "attack"
   },
   {
+   "sample": "flutter",
+   "at": 5.433,
+   "gain_db": -1,
+   "pan": 0,
+   "align": "attack"
+  },
+  {
    "sample": "cloth",
-   "at": 5.64,
-   "gain_db": -8,
-   "pan": 0,
-   "align": "attack"
-  },
-  {
-   "sample": "ping",
-   "at": 7.372,
-   "gain_db": -12,
-   "pan": 0,
-   "align": "attack"
-  },
-  {
-   "sample": "ping",
-   "at": 8.636,
-   "gain_db": -14,
-   "pan": 0,
-   "align": "attack"
-  },
-  {
-   "sample": "buzzshort",
-   "at": 6.74,
-   "gain_db": -14,
-   "pan": 0.3,
-   "align": "start"
-  },
-  {
-   "sample": "tick",
-   "at": 10.585,
-   "gain_db": -6,
-   "pan": 0,
-   "align": "attack"
-  },
-  {
-   "sample": "creak",
-   "at": 11.133,
-   "gain_db": -6,
-   "pan": 0,
-   "align": "attack"
-  },
-  {
-   "sample": "thud",
-   "at": 11.955,
-   "gain_db": -8,
-   "pan": 0,
-   "align": "attack"
-  },
-  {
-   "sample": "boing",
-   "at": 12.94,
-   "gain_db": -12,
-   "pan": 0,
-   "align": "attack"
-  },
-  {
-   "sample": "pop",
-   "at": 14.2,
-   "gain_db": -6,
-   "pan": 0,
-   "align": "attack"
-  },
-  {
-   "sample": "beep",
-   "at": 16.0,
-   "gain_db": -10,
-   "pan": 0,
-   "align": "attack"
-  },
-  {
-   "sample": "beep",
-   "at": 16.72,
-   "gain_db": -6,
-   "pan": 0,
-   "align": "attack"
-  },
-  {
-   "sample": "beep",
-   "at": 16.84,
-   "gain_db": -6,
-   "pan": 0,
-   "align": "attack"
-  },
-  {
-   "sample": "buzzshort",
-   "at": 18.04,
-   "gain_db": -10,
-   "pan": 0.2,
-   "align": "start"
-  },
-  {
-   "sample": "whoosh",
-   "at": 18.924,
-   "gain_db": -10,
-   "pan": 0,
-   "align": "attack"
-  },
-  {
-   "sample": "sting",
-   "at": 19.08,
+   "at": 5.643,
    "gain_db": -4,
    "pan": 0,
    "align": "attack"
   },
   {
-   "sample": "boom",
-   "at": 19.08,
-   "gain_db": -10,
+   "sample": "poof",
+   "at": 5.821,
+   "gain_db": -3,
    "pan": 0,
    "align": "attack"
   },
   {
-   "sample": "boing",
-   "at": 19.21,
-   "gain_db": -12,
+   "sample": "thud",
+   "at": 5.821,
+   "gain_db": -9,
    "pan": 0,
    "align": "attack"
   },
   {
-   "sample": "sparkle",
-   "at": 19.21,
-   "gain_db": -6,
-   "pan": 0,
+   "sample": "zip",
+   "at": 5.38,
+   "gain_db": -7,
+   "pan": 0.6,
+   "align": "attack"
+  },
+  {
+   "sample": "buzzshort",
+   "at": 5.905,
+   "gain_db": -14,
+   "pan": 0.6,
    "align": "start"
   },
   {
-   "sample": "ding",
-   "at": 20.76,
-   "gain_db": -8,
+   "sample": "buzzshort",
+   "at": 6.85,
+   "gain_db": -12,
+   "pan": 0.5,
+   "align": "start"
+  },
+  {
+   "sample": "buzzlow",
+   "at": 7.65,
+   "gain_db": -7,
+   "pan": 0.1,
+   "align": "start"
+  },
+  {
+   "sample": "ping",
+   "at": 7.0,
+   "gain_db": -15,
+   "pan": 0.2,
+   "align": "attack"
+  },
+  {
+   "sample": "ping",
+   "at": 7.6,
+   "gain_db": -13,
+   "pan": 0.2,
+   "align": "attack"
+  },
+  {
+   "sample": "ping",
+   "at": 8.05,
+   "gain_db": -11,
+   "pan": 0.2,
+   "align": "attack"
+  },
+  {
+   "sample": "ping",
+   "at": 8.35,
+   "gain_db": -10,
+   "pan": 0.2,
+   "align": "attack"
+  },
+  {
+   "sample": "ping",
+   "at": 8.57,
+   "gain_db": -9,
+   "pan": 0.2,
+   "align": "attack"
+  },
+  {
+   "sample": "cloth",
+   "at": 9.0,
+   "gain_db": -9,
+   "pan": 0,
+   "align": "attack"
+  },
+  {
+   "sample": "tick",
+   "at": 9.6,
+   "gain_db": -3,
+   "pan": 0,
+   "align": "attack"
+  },
+  {
+   "sample": "whoosh",
+   "at": 10.2,
+   "gain_db": -2,
+   "pan": 0,
+   "align": "attack"
+  },
+  {
+   "sample": "window",
+   "at": 10.245,
+   "gain_db": -2,
+   "pan": 0.2,
+   "align": "start"
+  },
+  {
+   "sample": "reveal",
+   "at": 10.62,
+   "gain_db": -5,
    "pan": 0,
    "align": "attack"
   },
   {
    "sample": "swoosh",
-   "at": 22.56,
+   "at": 11.325,
+   "gain_db": -6,
+   "pan": 0.1,
+   "align": "attack"
+  },
+  {
+   "sample": "thud",
+   "at": 11.64,
+   "gain_db": 0,
+   "pan": 0,
+   "align": "attack"
+  },
+  {
+   "sample": "boom",
+   "at": 11.64,
    "gain_db": -10,
    "pan": 0,
    "align": "attack"
   },
   {
+   "sample": "riser",
+   "at": 12.522,
+   "gain_db": -10,
+   "pan": 0.2,
+   "align": "start"
+  },
+  {
+   "sample": "snore",
+   "at": 14.122,
+   "gain_db": -6,
+   "pan": -0.35,
+   "align": "start"
+  },
+  {
+   "sample": "slap",
+   "at": 13.482,
+   "gain_db": -6,
+   "pan": -0.3,
+   "align": "attack"
+  },
+  {
+   "sample": "boing",
+   "at": 13.578,
+   "gain_db": -9,
+   "pan": -0.3,
+   "align": "attack"
+  },
+  {
+   "sample": "buzzlow",
+   "at": 15.05,
+   "gain_db": -6,
+   "pan": 0,
+   "align": "start"
+  },
+  {
+   "sample": "whoosh",
+   "at": 15.738,
+   "gain_db": -3,
+   "pan": 0,
+   "align": "attack"
+  },
+  {
+   "sample": "beep",
+   "at": 16.15,
+   "gain_db": -9,
+   "pan": 0,
+   "align": "attack"
+  },
+  {
+   "sample": "beep",
+   "at": 16.494,
+   "gain_db": -5,
+   "pan": 0,
+   "align": "attack"
+  },
+  {
+   "sample": "beep",
+   "at": 16.631,
+   "gain_db": -5,
+   "pan": 0,
+   "align": "attack"
+  },
+  {
+   "sample": "zip",
+   "at": 17.181,
+   "gain_db": -2,
+   "pan": 0,
+   "align": "attack"
+  },
+  {
+   "sample": "buzz",
+   "at": 16.7,
+   "gain_db": -2,
+   "pan": 0,
+   "align": "start"
+  },
+  {
+   "sample": "swoosh",
+   "at": 17.986,
+   "gain_db": -8,
+   "pan": -0.4,
+   "align": "attack"
+  },
+  {
+   "sample": "tick",
+   "at": 18.358,
+   "gain_db": -2,
+   "pan": 0,
+   "align": "attack"
+  },
+  {
+   "sample": "impact",
+   "at": 18.916,
+   "gain_db": 0,
+   "pan": 0,
+   "align": "attack"
+  },
+  {
+   "sample": "sting",
+   "at": 18.916,
+   "gain_db": -3,
+   "pan": 0,
+   "align": "attack"
+  },
+  {
+   "sample": "boom",
+   "at": 18.916,
+   "gain_db": -4,
+   "pan": 0,
+   "align": "attack"
+  },
+  {
+   "sample": "boing",
+   "at": 19.195,
+   "gain_db": -6,
+   "pan": 0,
+   "align": "attack"
+  },
+  {
+   "sample": "pop",
+   "at": 19.273,
+   "gain_db": -9,
+   "pan": -0.2,
+   "align": "attack"
+  },
+  {
+   "sample": "pop",
+   "at": 19.381,
+   "gain_db": -9,
+   "pan": 0.2,
+   "align": "attack"
+  },
+  {
+   "sample": "stretch",
+   "at": 19.768,
+   "gain_db": -8,
+   "pan": 0,
+   "align": "attack"
+  },
+  {
+   "sample": "boom",
+   "at": 19.846,
+   "gain_db": -9,
+   "pan": 0,
+   "align": "attack"
+  },
+  {
+   "sample": "sparkle",
+   "at": 19.784,
+   "gain_db": 0,
+   "pan": 0,
+   "align": "start"
+  },
+  {
    "sample": "ding",
-   "at": 23.272,
+   "at": 19.877,
+   "gain_db": -5,
+   "pan": 0,
+   "align": "attack"
+  },
+  {
+   "sample": "ding",
+   "at": 21.356,
+   "gain_db": -6,
+   "pan": 0,
+   "align": "attack"
+  },
+  {
+   "sample": "whack",
+   "at": 21.356,
    "gain_db": -12,
    "pan": 0,
    "align": "attack"
+  },
+  {
+   "sample": "thud",
+   "at": 22.28,
+   "gain_db": -10,
+   "pan": 0.0,
+   "align": "attack"
+  },
+  {
+   "sample": "thud",
+   "at": 22.7,
+   "gain_db": -10,
+   "pan": 0.2,
+   "align": "attack"
+  },
+  {
+   "sample": "thud",
+   "at": 23.12,
+   "gain_db": -10,
+   "pan": 0.35,
+   "align": "attack"
+  },
+  {
+   "sample": "buzzshort",
+   "at": 21.38,
+   "gain_db": -14,
+   "pan": -0.4,
+   "align": "start"
+  },
+  {
+   "sample": "swoosh",
+   "at": 22.22,
+   "gain_db": -11,
+   "pan": 0.2,
+   "align": "attack"
+  },
+  {
+   "sample": "buzzshort",
+   "at": 23.3,
+   "gain_db": -13,
+   "pan": 0.2,
+   "align": "start"
+  },
+  {
+   "sample": "poof",
+   "at": 23.909,
+   "gain_db": -6,
+   "pan": 0.15,
+   "align": "attack"
+  },
+  {
+   "sample": "ding",
+   "at": 24.025,
+   "gain_db": -13,
+   "pan": 0,
+   "align": "attack"
+  },
+  {
+   "sample": "snore",
+   "at": 24.677,
+   "gain_db": -5,
+   "pan": -0.15,
+   "align": "start"
   }
  ],
  "ambience": [
@@ -322,9 +655,9 @@
    "name": "am.room",
    "file": "audio/assets/ambience/fs-427851_empty-room-tone-4-large-room-background-.mp3",
    "src_start": 5,
-   "src_end": 31.36,
+   "src_end": 32.2,
    "at": 0.0,
-   "until": 25.36,
+   "until": 26.2,
    "fade_in": 0.2,
    "fade_out": 0.5,
    "gain_db": -8,
@@ -339,19 +672,19 @@
   "src_bpm": 100,
   "target_bpm": 100,
   "stretch": "none",
-  "gain_db": -13,
+  "gain_db": -9,
   "eq": {
    "hp": 40
   },
   "segments": [
    {
-    "label": "earshot pizzicato bed, then the warm jingle bed from the bite (pre-joined in bed.wav)",
+    "label": "Jingle Bells (public domain), synthesised by mk_bed.py: sneaky pizzicato, silence, bells",
     "src_from": 0.0,
-    "src_to": 25.41,
+    "src_to": 26.25,
     "at": 0.0,
     "fade_in": 0.1,
     "fade_out": 0.05,
-    "tail_fade": 0.8
+    "tail_fade": 0.3
    }
   ]
  },

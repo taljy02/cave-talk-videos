@@ -8,7 +8,7 @@ lines = json.load(open("script_lines.json"))
 m = WhisperModel("small.en", device="cpu", compute_type="int8")
 norm = lambda s: re.sub(r"[^a-z0-9 ]", " ", s.lower().replace("-", " ")).split()
 words_all, t0, parts = [], 0.0, []
-TGT = [2.6, 2.0, 2.2, 2.0, 3.9, 3.0, 2.4, 2.6, 2.4, 2.2]
+TGT = [2.6] * 10  # spacing here is only for review; place_vo.py sets the real starts
 for i, t in enumerate(lines, 1):
     src = sys.argv[i] if len(sys.argv) > i and sys.argv[i] != "-" else f"s{i}.wav"
     subprocess.run(["ffmpeg","-y","-loglevel","error","-i",src,"-af",
