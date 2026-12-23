@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script type="importmap">{ "imports": { "three": "./assets/three.module.min.js" } }</script>
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      :root { --ink: #14181f; --font: "Inter Display", "Inter", sans-serif; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0b1020; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+      #scale { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform: scale(1.0); transform-origin: 0 0; }
+      #gl { position: absolute; inset: 0; width: 1080px; height: 1920px; filter: saturate(1.08) contrast(1.06); }
+      #cap { position: absolute; left: 40px; right: 40px; top: 1260px; height: 130px; display: flex; align-items: center; justify-content: center; white-space: nowrap; transform-origin: 50% 50%; font-family: var(--font); font-weight: 900; font-size: 96px; line-height: 1; letter-spacing: 1px; color: #fff;
+             -webkit-text-stroke: 14px var(--ink); paint-order: stroke fill; text-shadow: 0 8px 0 rgba(0,0,0,0.35), 0 0 28px rgba(0,0,0,0.55); }
+      #pov { position: absolute; inset: 0; opacity: 0; pointer-events: none; background: radial-gradient(ellipse 60% 45% at 50% 48%, rgba(0,0,0,0) 40%, rgba(40,0,0,0.75) 100%); }
+      #ret { position: absolute; left: 0; top: 0; width: 360px; height: 360px; margin: -180px 0 0 -180px; border: 10px solid #ff3a2e; border-radius: 50%; box-shadow: 0 0 30px #ff3a2e, inset 0 0 20px rgba(255,58,46,0.6); }
+      #ret::before, #ret::after { content: ""; position: absolute; background: #ff3a2e; }
+      #ret::before { left: 50%; top: -60px; bottom: -60px; width: 8px; margin-left: -4px; }
+      #ret::after { top: 50%; left: -60px; right: -60px; height: 8px; margin-top: -4px; }
+      #rflash { position: absolute; inset: 0; opacity: 0; pointer-events: none; background: radial-gradient(ellipse 70% 55% at 50% 45%, rgba(255,40,30,0.15) 30%, rgba(200,0,0,0.75) 100%); }
+      #hook { position: absolute; left: 60px; right: 60px; top: 470px; text-align: center; font-family: var(--font); font-weight: 900; font-size: 84px; line-height: 1.05; color: #ffe066; -webkit-text-stroke: 12px var(--ink); paint-order: stroke fill; text-shadow: 0 8px 0 rgba(0,0,0,0.35); }
+      #flash { position: absolute; inset: 0; background: #ffffff; opacity: 0; pointer-events: none; }
+      .tag { position: absolute; left: 540px; top: 400px; width: 0; height: 0; font-family: var(--font); font-weight: 900; }
+      .tag span { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%) rotate(-2deg); white-space: nowrap; font-size: 68px; letter-spacing: 3px; color: #fff; background: #e0322f; border: 8px solid #fff; border-radius: 16px; padding: 8px 28px; box-shadow: 0 10px 18px rgba(0,0,0,0.45), 0 0 0 4px #9c1c1a; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="25.36" data-width="1080" data-height="1920">
+      <canvas id="gl" class="clip" data-layout-allow-overflow data-start="0" data-duration="25.36" data-track-index="0" width="1080" height="1920"></canvas>
+      <div id="scale">
+        <div class="tag clip" data-start="0.080" data-duration="2.440" data-track-index="6"><span>SANTA ETA 10:00</span></div>
+        <div class="tag clip" data-start="2.620" data-duration="1.900" data-track-index="6"><span>SANTA ETA 7:00</span></div>
+        <div class="tag clip" data-start="4.620" data-duration="2.100" data-track-index="6"><span>SANTA ETA 4:00</span></div>
+        <div class="tag clip" data-start="6.820" data-duration="3.060" data-track-index="6"><span>SANTA ETA 1:00</span></div>
+        <div class="tag clip" data-start="9.980" data-duration="2.640" data-track-index="6"><span>SANTA ETA 0:00</span></div>
+        <div class="tag clip" data-start="12.720" data-duration="2.900" data-track-index="6"><span>SANTA: HERE</span></div>
+        <div class="tag clip" data-start="15.720" data-duration="2.300" data-track-index="6"><span>NEW TARGET</span></div>
+        <div class="tag clip" data-start="20.720" data-duration="2.300" data-track-index="6"><span>RUDOLPH: FIRED</span></div>
+        <div class="tag clip" data-start="23.120" data-duration="2.220" data-track-index="6"><span>FROM: SANTA</span></div>
+        <div id="pov" class="clip" data-start="0" data-duration="25.36" data-track-index="4"><div id="ret"></div></div>
+        <div id="rflash" class="clip" data-start="0" data-duration="25.36" data-track-index="5"></div>
+        <div id="hookwrap" class="clip" data-start="0" data-duration="2.540" data-track-index="7"><div id="hook">SLEEP OR NO SANTA</div></div>
+        <div id="flash" class="clip" data-start="0" data-duration="25.36" data-track-index="5"></div>
+        <div id="capwrap" class="clip" data-start="0" data-duration="25.36" data-track-index="6"><div id="cap"></div></div>
+      </div>
+      <audio id="vo" class="clip" data-start="0" data-duration="24.06" data-track-index="8" src="assets/audio/vo.wav"></audio>
+    </div>
+    <script>
+      window.TIMING = {"end": 25.36, "shots": [[1, 0.0, 2.54, 1], [2, 2.54, 4.54, 2], [3, 4.54, 6.74, 3], [4, 6.74, 9.9, 4], [5, 9.9, 12.64, 5], [6, 12.64, 15.64, 6], [7, 15.64, 18.04, 7], [8, 18.04, 20.64, 8], [9, 20.64, 23.04, 9], [10, 23.04, 25.36, 10]]};
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const CAPS = [[0.0, 0.32, "Santa"], [0.32, 0.56, "only"], [0.56, 0.88, "comes"], [0.88, 1.06, "if"], [1.06, 1.2, "you're"], [1.2, 2.04, "asleep"], [2.6, 2.7, "but"], [2.7, 2.88, "she"], [2.88, 3.04, "has"], [3.04, 3.28, "other"], [3.28, 4.12, "plans"], [4.6, 4.78, "He"], [4.78, 5.26, "hides"], [5.26, 5.58, "under"], [5.58, 5.76, "the"], [5.76, 6.56, "blanket"], [6.8, 7.0, "She"], [7.0, 7.38, "finds"], [7.38, 7.62, "him"], [7.62, 8.42, "anyway"], [9.96, 10.36, "And"], [10.36, 10.54, "that"], [10.54, 10.9, "wasn't"], [10.9, 11.08, "even"], [11.08, 11.26, "the"], [11.26, 11.48, "worst"], [11.48, 12.32, "part"], [12.7, 13.16, "Santa's"], [13.16, 13.76, "here"], [13.76, 13.86, "and"], [13.86, 14.1, "he's"], [14.1, 14.28, "still"], [14.28, 15.04, "awake!"], [15.7, 15.8, "but"], [15.8, 15.96, "she"], [15.96, 16.14, "just"], [16.14, 16.52, "spotted"], [16.52, 16.7, "a"], [16.7, 16.9, "bigger"], [16.9, 17.68, "dinner"], [18.1, 18.34, "Right"], [18.34, 18.52, "on"], [18.52, 18.62, "the"], [18.62, 19.44, "nose!"], [20.7, 21.22, "Rudolph's"], [21.22, 21.36, "out"], [21.36, 21.46, "of"], [21.46, 21.6, "a"], [21.6, 22.4, "job!"], [23.1, 23.38, "Merry"], [23.38, 24.26, "Christmas!"]];
+      const capEl = document.getElementById("cap"); let last = null; const clock = { t: 0 };
+      tl.to(clock, { t: 25.36, duration: 25.36, ease: "none", onUpdate: () => {
+        const t = clock.t, c = CAPS.find((x) => t >= x[0] && t < x[1]);
+        if (c !== last) { capEl.textContent = c ? c[2] : ""; last = c; const w = capEl.scrollWidth; capEl.dataset.fit = w > 1000 ? 1000 / w : 1; }
+        const k = c ? Math.min(1, (t - c[0]) / 0.08) : 1; capEl.style.transform = `scale(${(1.08 - 0.08 * k) * capEl.dataset.fit})`;
+      } }, 0);
+      document.querySelectorAll(".tag").forEach((el) => { const a = parseFloat(el.dataset.start), b = a + parseFloat(el.dataset.duration);
+        tl.from(el.querySelector("span"), { scale: 0.4, opacity: 0, duration: 0.3, ease: "back.out(2.5)" }, a); tl.to(el, { opacity: 0, duration: 0.15 }, b - 0.15); });
+      tl.to("#hook", { opacity: 0, duration: 0.12 }, 2.420);
+      tl.to({}, { duration: 0.01 }, 25.349999999999998);
+      window.__timelines["main"] = tl;
+    </script>
+    <script type="module" src="./assets/scenes.js?v=8"></script>
+  </body>
+</html>

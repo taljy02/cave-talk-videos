@@ -1,0 +1,105 @@
+{
+ "runtime": 25.36,
+ "version": "v1",
+ "format": "9:16 comedy Short, HyperFrames + Three.js kit, reusing the 2026-12-19 mosquito build (design D mosquito, hero, bedroom) plus a tree, Santa and a glowing nose; VoxCPM2 hype narrator",
+ "hook_elements": [
+  {
+   "what": "the guy in a Santa hat, eyes squeezed shut, with the mosquito hovering big beside his head",
+   "size_frac": 0.4,
+   "on_screen_s": 2.5
+  },
+  {
+   "what": "caption SLEEP OR NO SANTA plus the SANTA ETA 10:00 counter",
+   "size_frac": 0.22,
+   "on_screen_s": 2.5
+  }
+ ],
+ "cast": {},
+ "beats": [
+  {
+   "t": 0.0,
+   "end": 2.54,
+   "shot": "FRAME 0: wide bedroom at night, Christmas tree lit; the guy lies dead still in a Santa hat, eyes squeezed shut; the mosquito hovers big in the foreground by his head",
+   "vo": "Narrator: Santa only comes if you're asleep.",
+   "text": "SLEEP OR NO SANTA",
+   "sfx": []
+  },
+  {
+   "t": 2.54,
+   "end": 4.54,
+   "shot": "she zips past his ear in a figure-eight; his eyes snap open",
+   "vo": "Narrator: But she has other plans.",
+   "text": "SANTA ETA 7:00",
+   "sfx": []
+  },
+  {
+   "t": 4.54,
+   "end": 6.74,
+   "shot": "he whips the duvet over his head",
+   "vo": "Narrator: He hides under the blanket.",
+   "text": "SANTA ETA 4:00",
+   "sfx": []
+  },
+  {
+   "t": 6.74,
+   "end": 9.9,
+   "shot": "she follows his breath plume down to the blanket edge",
+   "vo": "Narrator: She finds him anyway.",
+   "text": "SANTA ETA 1:00",
+   "sfx": []
+  },
+  {
+   "t": 9.9,
+   "end": 12.64,
+   "shot": "he peeks out, she lands on his nose; behind them the window slides open and Santa climbs in",
+   "vo": "Narrator: And that wasn't even the worst part.",
+   "text": "SANTA ETA 0:00",
+   "sfx": [],
+   "reloop": "escalation"
+  },
+  {
+   "t": 12.64,
+   "end": 15.64,
+   "shot": "wide two-shot: Santa with his sack by the tree; the guy's eyes go huge, then slam shut",
+   "vo": "Narrator: Santa's here. And he's still awake!",
+   "text": "SANTA: HERE",
+   "sfx": [],
+   "clue": "weak"
+  },
+  {
+   "t": 15.64,
+   "end": 18.04,
+   "shot": "POV: she turns from the guy to Santa; a red reticle locks on Santa's nose",
+   "vo": "Narrator: But she just spotted a bigger dinner.",
+   "text": "NEW TARGET",
+   "sfx": [],
+   "reloop": "missing_piece"
+  },
+  {
+   "t": 18.04,
+   "end": 20.64,
+   "shot": "she lands on Santa's nose, rears back and bites: hit-stop, red flash, star; the nose swells and glows red",
+   "vo": "Narrator: Right on the nose!",
+   "text": "",
+   "sfx": [],
+   "reveal": true
+  },
+  {
+   "t": 20.64,
+   "end": 23.04,
+   "shot": "Santa grins and points at his glowing red nose, heading for the window",
+   "vo": "Narrator: Rudolph's out of a job.",
+   "text": "RUDOLPH: FIRED",
+   "sfx": []
+  },
+  {
+   "t": 23.04,
+   "end": 25.36,
+   "shot": "the guy sleeps smiling; a present sits on the duvet; the mosquito sleeps on top of it",
+   "vo": "Narrator: Merry Christmas.",
+   "text": "FROM: SANTA",
+   "sfx": []
+  }
+ ],
+ "reloops": "SANTA ETA counter on screen from frame 0 to Santa's arrival; escalation at shot 5, missing piece at shot 7; ends on the payoff and loops"
+}

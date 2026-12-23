@@ -1,0 +1,312 @@
+{
+ "scores": {
+  "topic_demand": 8,
+  "packaging": 9,
+  "retention": 10,
+  "emotion_shareability": 9,
+  "story_originality": 5,
+  "interaction": 3,
+  "hook": 10,
+  "production_feasibility": 4
+ },
+ "evidence": {
+  "topic_demand": "Dry January Shorts in the logged searches mostly sit at 1-5k (e.g. 9OW7Qv5bn60 3.8k, 96zWuCCC648 5.4k, Q5VAUXGpyHg 1.9k, verified) with only year-old live-action outliers (owXtL3kAj6M 661k, _b5ogeBS1B0 559k); drunk-mosquito animations are mostly under 150 views except 0nLo0Lutm08 6.8k; the Jan 1 timing is right, but no market.py classification was run on 'dry january' or 'mosquito', so the niche stage is unverified.",
+  "packaging": "'Mosquito Tries Dry January \ud83e\udd9f #shorts' is search-first and 35 chars, but the cover ('DRY JANUARY?' on the frame-0 still) repeats the title instead of adding to it, the brand rock \ud83e\udea8 is missing, and 'Zizi' appears nowhere in title, cover or description, so the series character is not packaged.",
+  "retention": "The DAY x/31 counter and the reloops at 8.4 s and 19.6 s are well placed, but the counter disappears from 10.8-19.6 in the beats, the 14.0-19.6 bonding/montage stretch lowers the stakes (11 days pass with no temptation shown), and a 2.0 s static hold follows the payoff.",
+  "emotion_shareability": "The 'Dry January buddy' send-to-a-friend moment and the shared relapse are relatable, but the drunk-mosquito surprise is a known trope and the target 22-27 viewer's feeling (behind, broke, drifting) is only touched through 'giving up together'.",
+  "story_originality": "Lines like 'Tomato juice. Same colour. Nailed it.' are tight, but 'But he forgot one thing' is never paid off, 'Day nine. Party.' is labelled a New Year party, and the payoff (mosquito drunk on a drinker's blood) is logged repeatedly (jwipcnRa3A0, sTHcpIoDQ2Y, 0nLo0Lutm08, rIUeLcioyd0).",
+  "interaction": "'What are you quitting in January? Be honest \ud83d\udc47' is an easy confession that fits a Jan 1 post, but it is generic rather than tied to the video's own question, and there is no next-episode path for the Zizi series.",
+  "hook": "Opening A ('This mosquito quit blood. For a month.' + MOSQUITO TRIES DRY JANUARY over a sweating mosquito hugging NO BLOOD 31 DAYS) is a real visual contradiction with a clean spoken line, and 2.4-5.2 s ('Tomato juice. Same colour. Nailed it.') keeps the question open with a joke. Points come off for four things. (1) The 'huge bare arm' that puts the stakes in frame does not exist in this style: stick.js limbs are 'thin ink limbs' (a 6 cm stick card plus a drawn hand), so a 45%-of-frame arm means a new, off-model asset or it reads as a black line. (2) Frame 0 asks the viewer to read two text blocks (the caption plus the hand-drawn sign) in 1.5 s. (3) The joke needs the viewer to know what Dry January is; that is fine for UK and most 22-27s, unverified for the US share of the audience. (4) 'Hugging' the sign needs a leg gesture the rig cannot do: mosquito.js hard-codes the Aedes leg pose, and setMosquito only takes a 'legs' number.",
+  "production_feasibility": "\u00a76 quotes '4-5 h build + 3-4 h render'. Measured against the real code, it is about 19.5 h (optimised). What reuses cleanly: the bedroom, design-D mosquito, the dizzy/manic/wow/happy faces, moves loop de loop / tumble / stall and drop / dive / bite jab / land / hover, hit/hstop/starAt/ringAt/puffFx, the HTML badge system in build.py/script.json, and HERO 'cheer' (for the guests, as recoloured puppet() rigs). What is NEW, counted from the beat sheet: 1 set (party room with string lights); props (NO BLOOD sign, juice glass + straw, water glass, giant wine glass, wall clock with 11:59/12:00 faces, counter card, DRY JAN tee print, juice-box forearm card, hiccup bubble, sweat and drool drops, abdomen glow, since 'glow' only lights the face); mosquito leg gestures that have no API (hug sign, thumbs up, slap own face, toast); hero poses that are not in POSES (plank, sit on couch, chug, toast; stick.js has stand/point/hang/window/kneel/hips/cheeks/wrench/cross/tap/fist/carry); split screen (no scissor/viewport code anywhere in assets); about 13 new shot cases in scenes.js. Render: 33 s x 30 fps = 990 frames, which at the measured 15-29 frames/min is 34-66 min per full pass, and render.log shows renders queue one at a time (one waited 71 min). Plan for 3 full passes plus snapshots, so about 3 h of render alone."
+ },
+ "disqualifiers": [],
+ "qc_director_veto": false,
+ "checks": {
+  "hook_stress": {
+   "pass": true,
+   "evidence": "Opening A, answered as it is written. 1) Sound off: yes, the mosquito + NO BLOOD sign + caption carry it. Sound on: yes, 'This mosquito quit blood. For a month.' is 7 words, clear and in our voice. 2) 6-inch screen: yes for the mosquito (45%) and caption (25%), both on screen 2.4 s. NO for the 'huge bare arm' as the code stands (thin stick limb). Needs a dedicated close-up arm card or it drops out of the read. 3) Understood in 1.5 s: mostly. The mosquito and the 'no blood' idea read at once; the sign text is a second read. 4) Opens a question: yes, 'can a bloodsucker last 31 days?' 5) 3-6 s keeps it open: yes. Tomato juice is a cope, not an answer, and DAY 1/31 puts the distance on screen. 6) Tiny detail / outside knowledge: no sub-second clue; mild reliance on knowing 'Dry January' (the caption and sign explain enough). Passes on the condition that the sign is shortened to big NO BLOOD (drop '31 DAYS' because the counter says it) and the arm is built as a readable skin-coloured close-up asset in the stick style."
+  },
+  "simulation": {
+   "pass": false,
+   "evidence": "Typical 22-27 viewer, phone, first watch. 0-2.4: 'ha, mosquito on Dry January', stays (low swipe risk). 2.4-5.2: the mosquito sips through a 'tiny straw'. Some will ask why a mosquito needs a straw when it IS a straw; a missed gag. 'Same colour. Nailed it.' gets a laugh. 5.2-8.4: night hover, shaking, drool, he slaps his own face. Reads IF the leg-slap is built (no rig support today); if it is faked with a camera shake it reads as getting hit. 8.4-10.8: ECU of a mosquito eye with a 'shaking pupil'. The design-D eyes have no pupil (black ellipse + glint), and a 512 px face texture blown up to full screen goes soft. 'That wasn't even the hard part' holds them. 10.8-14: 'Day nine. Party.' but the shot and \u00a75 call it a NEW YEAR party; that was 9 days ago. Attentive viewers notice; the juice-box arms get the laugh. The DAY counter also disappears 10.8-17 (beats text empty) although \u00a74 promises it 'the whole time'. 14-17: lands on the water glass, sees DRY JAN tee, clink. Reads well, a nice beat. 17-19.6: side-by-side montage of planks / water / clock in 2.6 s (about 0.9 s per panel, in split screen, plus 3 counter flips). Too fast to read on a phone, and a horizontal mosquito 'planking' looks like a mosquito standing. Highest confusion point; swipe risk rises. 19.6-22: 'But he forgot one thing.' The viewer cannot work out what 'thing' is meant, and the next beat never names it. The reloop works as tension but pays off nothing. 22-25: split screen, chug + bite 'same second': reads, but split screen hides the best gag, which is that both happen on the SAME arm in one frame. 25-27.4: belly glows red, dizzy eyes, HIC: laugh. Some will comment that wine doesn't reach the blood in one second; acceptable comment bait. 27.4-31: drunk loop and crash into 'the wall counter'. Which counter? Up to now it was a screen overlay; a new in-world sign appearing now is confusing unless the mosquito crashes INTO the overlay (a 4th-wall gag). 31-33: toast; the loop to frame 0 is clean. Verdict: the opening, the payoff and the loop work. The middle (party continuity, unreadable montage, the 'one thing' that is never paid off) and three moves the engine cannot do yet fail the check until fixed."
+  }
+ },
+ "estimate": {
+  "premium": {
+   "hours": 29.5,
+   "tasks": {
+    "research": 0.5,
+    "scriptwriting": 1.5,
+    "image_generation": 8,
+    "video_generation": 11,
+    "voiceover": 2,
+    "editing": 2,
+    "sound_design": 2.5,
+    "quality_control": 2
+   },
+   "quality": "Everything as written plus: split-screen renderer, an 8-guest party with varied dance cycles and juice-box swaps on every arm, an in-world wall calendar counter visible in every bedroom shot, full mosquito leg-gesture rig, storyboard boards first, 4 render passes, flicker check. The best this kit can do. Image_generation here means building assets in code (sets, props, rigs); no AI images."
+  },
+  "optimised": {
+   "hours": 19.5,
+   "tasks": {
+    "research": 0.5,
+    "scriptwriting": 1,
+    "image_generation": 5,
+    "video_generation": 7.5,
+    "voiceover": 1.5,
+    "editing": 1.5,
+    "sound_design": 1.5,
+    "quality_control": 1
+   },
+   "quality": "The script with the QC fixes. Cut: the split screen (one wide two-shot on the couch: he chugs, she bites the same arm in the same frame, which is funnier and cheaper). The montage becomes 2 readable shots (both on the couch staring at the clock, the counter flipping 15-22-28) instead of 3 split panels. 4 recoloured puppet() guests with 'cheer', and only the nearest 2 arms swap to juice boxes. The counter stays an HTML badge, and the drunk mosquito crashes into the badge itself. Mosquito gestures cut down to 2 new leg moves (hug sign, toast); the face-slap becomes a head-shake + 'take off' zip. About 13 shot cases, 3 render passes (about 1 h each). Quality nearly matches premium; only the crowd scale is lower."
+  },
+  "simplified": {
+   "hours": 14.5,
+   "tasks": {
+    "research": 0.5,
+    "scriptwriting": 1,
+    "image_generation": 3,
+    "video_generation": 5,
+    "voiceover": 1.5,
+    "editing": 1,
+    "sound_design": 1.5,
+    "quality_control": 1
+   },
+   "quality": "No party set: the 'every arm's a juice box' beat plays in the bedroom (the sleeping hero's arm turns into a juice box in her POV, with a TV showing a party behind for the 'day nine' beat). No montage: one couch shot with the counter flipping. Bedroom + couch corner only, 3 new props (sign, wine glass, clock), 1 new mosquito gesture. Loses the escalation in scale, but keeps the premise, both reloops, the same-second break, the 'mostly wine' payoff and the DAY 1 loop.",
+   "concept_intact": true
+  },
+  "chosen": "optimised"
+ },
+ "concept": "research/2026-12-23/concepts-dryjan.json",
+ "beats": "research/2026-12-23/zizi-dry-january.beats.json",
+ "package": "research/2026-12-23/zizi-dry-january.md",
+ "research_dir": "research/2026-12-23",
+ "issues": [
+  {
+   "severity": "blocker",
+   "type": "D",
+   "role": "#11 Continuity Reviewer",
+   "where": "10.8-14.0, shot 'New Year party wide' with VO 'Day nine. Party. Every arm's a juice box.'",
+   "problem": "A New Year party on day nine of January is a timeline contradiction: New Year's Eve is the night before day one.",
+   "fix": "Either move the party to the very start ('Day one. 12:01 AM. The New Year party.' \u2013 the strongest temptation, and it can carry the fellow-sufferer meeting) and push the tomato-juice gag to day two, or relabel day nine as a birthday/office party with no New Year decor."
+  },
+  {
+   "severity": "blocker",
+   "type": "D",
+   "role": "#11 Continuity Reviewer / #9 Fact-Checker",
+   "where": "Whole VO ('he', 'his', 'Brothers in pain') vs research/2026-12-19/mosquito (breakdown_owner.md and keyframes.md use 'she')",
+   "problem": "The recurring mosquito is 'she' in the published 2026-12-19 Short and 'he' here; it is also only female mosquitoes that drink blood, so a 'he' quitting blood is a premise that commenters will correct and that breaks series continuity.",
+   "fix": "Make Zizi 'she' throughout: 'Then she finds a fellow sufferer', 'Partners in pain' instead of 'Brothers in pain', 'she forgot one thing'. Check the stick-hero pronouns stay 'he'."
+  },
+  {
+   "severity": "major",
+   "type": "A",
+   "role": "#1 Viral Strategist / #2 Scriptwriter",
+   "where": "Payoff 25.0-27.4 'First sip. Mostly wine.' and package \u00a71 'No title found for a mosquito doing Dry January. That is the angle.'",
+   "problem": "The angle claim rests on one title-only query whose 41 results were generic Dry January health videos; angle-specific searches today show the payoff is a crowded trope (jwipcnRa3A0, sTHcpIoDQ2Y \u2013 set at a new year party, 5 days old \u2013 0nLo0Lutm08, rIUeLcioyd0, yDVBliF5m9A, shL-Y9gQa9M, 7dGZLnkEsmg), the blood-quitting premise exists (Lp2Y_uH88Oc, 0Iitbb4Bn_U), and the Feb-1 relapse is a known meme (FEbXdcVQCek, gHhBwBdBXeM, I2wjksLESLk). None of these are in competitors.jsonl.",
+   "fix": "Log these as direct/loose rows in competitors.jsonl and top the trope with a second turn after the drunk beat: e.g. the hungover-looking hero sees the drunk mosquito, puts his wine down and flips HIS card to DAY 1 too (the mosquito accidentally saved him), or the hero's midnight drink is tomato juice (callback to day one) and the mosquito's wine comes from somewhere else. Send the upgrade through the concept iteration (concept.py verdict: improve)."
+  },
+  {
+   "severity": "major",
+   "type": "D",
+   "role": "#2 Scriptwriter / #3 Retention Specialist",
+   "where": "19.6-22.0 VO 'But he forgot one thing.'",
+   "problem": "The reloop promises a forgotten thing that is never named or paid off; the reveal shows both breaking at once, which the mosquito did not 'forget'. It is a fake reloop, and viewers notice unanswered promises.",
+   "fix": "Make the line point at the real reveal with a weak clue: 'But she forgot what HE was saving for midnight.' and show (14.0-19.6) a wine bottle with a 'FEB 1' sticky note on his shelf."
+  },
+  {
+   "severity": "major",
+   "type": "D",
+   "role": "#11 Continuity Reviewer",
+   "where": "Beats 8.4-10.8 (text 'DAY 9/31') and 10.8-17.0 (text '')",
+   "problem": "The counter shows DAY 9/31 during 'That wasn't even the hard part' before the VO says 'Day nine' at 10.8, then vanishes for 6.2 s although package \u00a74 says it is 'on screen the whole time'; the progress reloop drops exactly in the sagging middle.",
+   "fix": "Keep the DAY 4/31 card through 8.4-10.8, flip to DAY 9/31 on 'Day nine' at 10.8, keep a counter visible in every beat (DAY 12/31 on the glass-clink beat)."
+  },
+  {
+   "severity": "major",
+   "type": "D",
+   "role": "#11 Continuity Reviewer",
+   "where": "Reveal 22.0-27.4",
+   "problem": "Gates \u00a75 needs at least one weak clue so the twist re-reads earlier beats; nothing before 22.0 shows wine (the hero only has water and a DRY JAN shirt), so the wine arrives from nowhere.",
+   "fix": "Plant the wine once, small and in hindsight-only scale: the 'FEB 1' bottle on his shelf during the 17.0-19.6 montage (not centred, < 10% of frame)."
+  },
+  {
+   "severity": "major",
+   "type": "C",
+   "role": "#3 Retention Specialist",
+   "where": "14.0-19.6 ('Then he finds a fellow sufferer.' / 'Day fifteen. Twenty-two. Brothers in pain.')",
+   "problem": "After the party beat the temptation stops escalating: the bonding and plank/water montage is cozy, 19 days pass in 5.6 s, and the stakes fall right before the climax; a flat middle is where Shorts lose viewers.",
+   "fix": "Escalate inside the montage: each flip brings the arm closer (DAY 15 he sleeps with his arm out, DAY 22 a paper-cut drop of blood, DAY 28 the mosquito ties itself to the lamp with thread), while the hero mirrors it (wine ad on his phone, sniffing a cork)."
+  },
+  {
+   "severity": "major",
+   "type": "F",
+   "role": "#8 Packaging Specialist",
+   "where": "Package \u00a79 cover: frame-0 still with 'DRY JANUARY?'",
+   "problem": "Title and cover say the same thing, so the pair adds nothing; brand.md also asks for a strong character face at \u2265 35% and the \ud83e\udea8 rock in the title.",
+   "fix": "Cover: the DAY 4/31 drool shot (mosquito shaking over the giant arm) with '31 DAYS?' or 'DAY 4\u2026' in gold; title 'Mosquito Tries Dry January \ud83e\udea8 #shorts' (one emoji, the brand rock), and put 'Zizi' in the description's first line to build the series."
+  },
+  {
+   "severity": "minor",
+   "type": "B",
+   "role": "#8 Packaging Specialist",
+   "where": "0.0-2.4 frame 0",
+   "problem": "Sign 'NO BLOOD 31 DAYS' plus caption 'MOSQUITO TRIES DRY JANUARY' is 8 words on screen at once; brand.md caps it at 4.",
+   "fix": "Sign reads just 'NO BLOOD' (a drawn blood drop crossed out), caption stays 'MOSQUITO TRIES DRY JANUARY'."
+  },
+  {
+   "severity": "minor",
+   "type": "C",
+   "role": "#3 Retention Specialist",
+   "where": "31.0-33.0 static toast hold, no VO",
+   "problem": "The payoff lands at 30.1 (counter flip); a further 2.0 s static hold invites the swipe before the loop, and brand.md's ending is a 0.5 s hold.",
+   "fix": "Start the toast at 29.6 under 'So, day one. Again.' and hold ~0.8 s, total about 31.6 s."
+  },
+  {
+   "severity": "minor",
+   "type": "D",
+   "role": "#11 Continuity Reviewer",
+   "where": "27.4-31.0 counter 'DAY 1/31'",
+   "problem": "The reset happens on Feb 1, and February has 28 days.",
+   "fix": "Flip to 'DAY 1/28' \u2013 it is also a free extra joke (she is restarting in February)."
+  },
+  {
+   "severity": "minor",
+   "type": "D",
+   "role": "#11 Continuity Reviewer",
+   "where": "14.0 VO 'Then he finds a fellow sufferer.'",
+   "problem": "The hero is the same man whose arm the mosquito has hovered over since day four, so 'finds' reads as a new character; the VO should signal that the familiar arm guy is the sufferer.",
+   "fix": "'Then she notices the arm guy's shirt.' with the DRY JAN shirt as the visual reveal."
+  },
+  {
+   "severity": "minor",
+   "type": "G",
+   "role": "#6 Sound Designer",
+   "where": "22.0 bell dong, 22.6 gulp, 23.4 bite pop; 8.4 record scratch",
+   "problem": "The VO says 'Same second' but the gulp and bite sounds are 0.8 s apart; the bell and the record scratch sit on VO word onsets ('Midnight', 'That'), masking them (gates \u00a76).",
+   "fix": "Put gulp and bite pop on the same frame (\u224823.0, between words), move the bell to 21.8 (pre-lap) and the record scratch to 8.3."
+  },
+  {
+   "severity": "minor",
+   "type": "G",
+   "role": "#6 Sound Designer / brand",
+   "where": "Package \u00a75/\u00a78 'hype, the locked mosquito-Short delivery' vs voice.md 'calm, dry, a little wry'",
+   "problem": "The hype delivery conflicts with voice.md (which wins over brand-voice), and the locked take was ElevenLabs Will while the publish voice must be VoxCPM2, so the series voice will change anyway.",
+   "fix": "Record the owner's explicit OK for hype on the Zizi series in the package; match the VoxCPM2 take to the 2026-12-19 pacing and compare both before render."
+  },
+  {
+   "severity": "minor",
+   "type": "E",
+   "role": "#4 Audience Psychologist",
+   "where": "Package \u00a72 relatable truth",
+   "problem": "The 20s truth ('giving up is easier together') never surfaces on screen, so the share trigger depends on viewers inventing it.",
+   "fix": "Make the description and pinned comment the trigger: 'Send this to your Dry January buddy. You know who breaks first.'"
+  },
+  {
+   "severity": "minor",
+   "type": "H",
+   "role": "#9 Fact-Checker",
+   "where": "Package \u00a71 'Dry January skits have steady small demand: 96zWuCCC648 5.4k, 9OW7Qv5bn60 3.8k in 2 days' and '+52% week on week'",
+   "problem": "'in 2 days' reads as applying to both, but 96zWuCCC648 is about 334 days old; the +52% figure has no source file cited here (unverified).",
+   "fix": "Write '96zWuCCC648 5.4k (\u2248334 days old); 9OW7Qv5bn60 3.8k in 2 days (verified, rounded)' and cite the file for +52%."
+  },
+  {
+   "severity": "blocker",
+   "type": "E",
+   "where": "\u00a76 Effort: 'about 4-5 h of build and 3-4 h of render'",
+   "problem": "This is under half the real cost. It ignores about 12 new props, 1 new set, 4 mosquito leg gestures with no API (mosquito.js hard-codes the Aedes leg pose), 4 hero poses missing from stick.js POSES (plank, sit, chug, toast), a split-screen renderer that does not exist, and about 13 new shot cases. Render alone is 34-66 min per 990-frame pass, single-queue.",
+   "fix": "Re-quote at about 19.5 h optimised / 14.5 h simplified / 29.5 h premium (this file), and ask the owner to approve the hours (approved_pending_budget) before building."
+  },
+  {
+   "severity": "major",
+   "type": "G",
+   "where": "Beat 10.8-14.0: 'New Year party wide' + VO 'Day nine. Party.'",
+   "problem": "A New Year party is on Dec 31, before Dry January starts, not on day 9. The picture and the counter contradict each other.",
+   "fix": "Make it just 'a party' (birthday banner, or no banner) or 'Day nine. Friday night.' Drop 'New Year' from the shot."
+  },
+  {
+   "severity": "major",
+   "type": "B",
+   "where": "Beat 19.6-22.0: 'But he forgot one thing.'",
+   "problem": "The missing-piece reloop never names or pays off the 'thing'. The next beat shows both breaking, so the viewer cannot connect it to anything; the reloop is empty.",
+   "fix": "Tie it to the payoff: 'But he forgot one thing. Whose blood he'd drink.' Or swap it for an escalation that is true to the picture: 'And then the clock moved.'"
+  },
+  {
+   "severity": "major",
+   "type": "D",
+   "where": "Beat 17.0-19.6: side-by-side montage (planks, water, clock) in 2.6 s",
+   "problem": "3 split panels at about 0.9 s each plus 3 counter flips is unreadable on a phone. A planking mosquito looks like a standing mosquito, the rig has no split screen and the hero has no plank pose. This is the highest swipe risk in the video.",
+   "fix": "Two full-frame shots: (1) both on the couch drinking water, counter 15 to 22; (2) both staring at the clock, counter 28. Cut the planks or keep one hero-only plank with the mosquito on his back."
+  },
+  {
+   "severity": "major",
+   "type": "E",
+   "where": "Beats 0-2.4 (hug sign), 2.4-5.2 (thumbs up), 5.2-8.4 (slaps his own face), 31-33 (raises straw)",
+   "problem": "The mosquito has no hands, and the rig exposes no leg control (setMosquito: expr, t, flap, facing, legs, roll, glow; the legs are fixed in the Aedes pose). All four gestures are new rig work, and the hook depends on the first.",
+   "fix": "Add one front-leg IK override to mosquito.js (about 40 lines) and reuse it for hug + toast. Replace 'thumbs up' with a smug nod + happy face, and 'slap own face' with a hard head-shake + 'take off' zip (existing move)."
+  },
+  {
+   "severity": "major",
+   "type": "C",
+   "where": "Frame 0: 'the sleeping hero's huge bare arm filling the background'",
+   "problem": "In this character design the arm is a thin ink stick + drawn hand (stick.js 'thin ink limbs'). At 45% of the frame it reads as a black line, not as food, so the stakes vanish from the hook.",
+   "fix": "Build one close-up 'arm' card in the stick style: a skin-coloured tapered limb with an ink outline and a visible vein, used only in close shots (beats 1 and 3). Shorten the sign to NO BLOOD so frame 0 has one read."
+  },
+  {
+   "severity": "major",
+   "type": "G",
+   "where": "Package title 'Zizi Tries Dry January' vs script; pronoun 'he'",
+   "problem": "The series character is never named on screen (cast is {}), so the 'returning character gives a reason to subscribe' rationale isn't delivered. The 2026-12-19 published Short calls the mosquito 'she' (biting mosquitoes are female); this one says 'he' throughout.",
+   "fix": "Name her once on screen at frame 0 (small tag 'ZIZI' on the sign or caption 'ZIZI TRIES DRY JANUARY') and add her to cast. Pick one pronoun that matches the published Short (she) and keep it."
+  },
+  {
+   "severity": "major",
+   "type": "D",
+   "where": "Beat 22.0-25.0: split screen, chug + bite 'same instant'",
+   "problem": "The split screen needs new renderer code (no scissor/viewport in assets) and weakens the gag. Two panels look edited together; one frame proves 'same second'.",
+   "fix": "One wide two-shot on the couch: the clock hits 12:00, he tips the giant glass, she plunges into the same forearm, with a 2-frame hstop + starAt on the bite."
+  },
+  {
+   "severity": "minor",
+   "type": "G",
+   "where": "Beat 27.4-31.0: 'crashes into the wall counter'",
+   "problem": "The counter has been a screen overlay (badge) the whole time; a wall sign appearing now is a new object, and the crash makes no sense.",
+   "fix": "Have her fly drunk into the badge itself (the HTML overlay cracks/flips to DAY 1/31): a 4th-wall gag at no extra set cost. Or show the wall calendar from beat 2 on."
+  },
+  {
+   "severity": "minor",
+   "type": "G",
+   "where": "Beats 10.8-17.0 text empty vs \u00a74 'on screen the whole time'",
+   "problem": "The progress reloop disappears during the party and glass beats.",
+   "fix": "Keep DAY 9/31 up through 10.8-17 (same badge), and flip to 15 at 17.0."
+  },
+  {
+   "severity": "minor",
+   "type": "D",
+   "where": "Beat 2.4-5.2: 'sips tomato juice through a tiny straw'",
+   "problem": "The mosquito's proboscis already is a straw, so a separate straw wastes the gag and adds a prop.",
+   "fix": "She plunges her proboscis into the tomato juice like a straw; keep the 'tiny straw' only if she 'toasts' with it at the end, or toast with the proboscis tip."
+  },
+  {
+   "severity": "minor",
+   "type": "D",
+   "where": "Beat 8.4-10.8: 'the mosquito's eye fills the frame, pupil shaking'",
+   "problem": "The design-D eyes have no pupil (black ellipse + glint), and a full-screen ECU of the 512 px face card goes soft.",
+   "fix": "Frame a CU of the whole head (about 40% of frame) with the 'manic' face plus a head tremble, lock off the camera."
+  },
+  {
+   "severity": "minor",
+   "type": "B",
+   "where": "Beat 22.0-27.4 logic: 'same second' then 'mostly wine'",
+   "problem": "Wine can't be in his blood the second he drinks it; expect nitpick comments.",
+   "fix": "Optional: let it be comment bait, or move his first sip to 11:58 ('he broke two minutes early') so the wine has a beat to land."
+  },
+  {
+   "severity": "minor",
+   "type": "E",
+   "where": "\u00a78 Voice: hype delivery 'locked' + VoxCPM2 for publish",
+   "problem": "The locked hype delivery was the ElevenLabs Will take; it is unverified whether VoxCPM2 can match fast, punchy hype at about 4.7 s of compute per second of audio.",
+   "fix": "Render a 2-line VoxCPM2 test before the full VO, and budget 1.5 h for takes."
+  }
+ ]
+}

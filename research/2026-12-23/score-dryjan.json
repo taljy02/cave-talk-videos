@@ -1,0 +1,49 @@
+{
+ "total": 58,
+ "groups": {
+  "concept": {
+   "score": 16,
+   "max": 30
+  },
+  "script": {
+   "score": 29,
+   "max": 45
+  },
+  "production": {
+   "score": 13,
+   "max": 25
+  }
+ },
+ "checks": {
+  "concept_gate": false,
+  "continuity_reveal_pacing": true,
+  "evidence": true,
+  "hook_stress": true,
+  "simulation": false,
+  "estimate": true
+ },
+ "decision": "rejected",
+ "approved": false,
+ "budget": {
+  "chosen": "optimised",
+  "hours": 19.5,
+  "budget_h": 8,
+  "options": {
+   "premium": 29.5,
+   "optimised": 19.5,
+   "simplified": 14.5
+  }
+ },
+ "problems": [
+  "topic_demand: 8/15 below the 60% floor",
+  "story_originality: 5/10 below the 60% floor",
+  "production_feasibility: 4/10 below the 60% floor",
+  "concept score 16/30 below 80%",
+  "script score 29/45 below 80%",
+  "production score 13/25 below 80%",
+  "hook 10/15 below 12",
+  "total 58 < 85",
+  "concept gate: no angle passed",
+  "simulation: not passed or no evidence"
+ ]
+}

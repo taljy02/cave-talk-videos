@@ -1,0 +1,374 @@
+{
+ "_doc": "The Mosquito That Fired Rudolph: earshot effects + CC0 room tone on each shot (sound.py writes this file). Narration is mixed in mux.",
+ "duration": 25.36,
+ "samples": {
+  "click": {
+   "file": "audio/assets/earshot/click.wav",
+   "start": 0.0,
+   "end": 0.638,
+   "norm_peak_db": -10
+  },
+  "fwip": {
+   "file": "audio/assets/earshot/fwip.wav",
+   "start": 0.0,
+   "end": 0.397,
+   "norm_peak_db": -10
+  },
+  "ping": {
+   "file": "audio/assets/earshot/ping.wav",
+   "start": 0.0,
+   "end": 0.401,
+   "norm_peak_db": -10
+  },
+  "whoosh": {
+   "file": "audio/assets/earshot/whoosh.wav",
+   "start": 0.0,
+   "end": 0.305,
+   "norm_peak_db": -10
+  },
+  "slap": {
+   "file": "audio/assets/earshot/slap.wav",
+   "start": 0.0,
+   "end": 0.236,
+   "norm_peak_db": -10
+  },
+  "cloth": {
+   "file": "audio/assets/earshot/cloth.wav",
+   "start": 0.0,
+   "end": 1.131,
+   "norm_peak_db": -10
+  },
+  "beep": {
+   "file": "audio/assets/earshot/beep.wav",
+   "start": 0.0,
+   "end": 0.377,
+   "norm_peak_db": -10
+  },
+  "tick": {
+   "file": "audio/assets/earshot/tick.wav",
+   "start": 0.0,
+   "end": 0.042,
+   "norm_peak_db": -10
+  },
+  "zip": {
+   "file": "audio/assets/earshot/zip.wav",
+   "start": 0.0,
+   "end": 0.457,
+   "norm_peak_db": -10
+  },
+  "swoosh": {
+   "file": "audio/assets/earshot/swoosh.wav",
+   "start": 0.0,
+   "end": 1.982,
+   "norm_peak_db": -10
+  },
+  "ding": {
+   "file": "audio/assets/earshot/ding.wav",
+   "start": 0.0,
+   "end": 1.919,
+   "norm_peak_db": -10
+  },
+  "boing": {
+   "file": "audio/assets/earshot/boing.wav",
+   "start": 0.0,
+   "end": 0.708,
+   "norm_peak_db": -10
+  },
+  "boom": {
+   "file": "audio/assets/earshot/boom.wav",
+   "start": 0.0,
+   "end": 0.506,
+   "norm_peak_db": -10
+  },
+  "poof": {
+   "file": "audio/assets/earshot/poof.wav",
+   "start": 0.0,
+   "end": 0.4,
+   "norm_peak_db": -10
+  },
+  "pop": {
+   "file": "audio/assets/earshot/pop.wav",
+   "start": 0.0,
+   "end": 0.274,
+   "norm_peak_db": -10
+  },
+  "sting": {
+   "file": "audio/assets/earshot/sting.wav",
+   "start": 0.0,
+   "end": 1.463,
+   "norm_peak_db": -10
+  },
+  "creak": {
+   "file": "audio/assets/earshot/creak.wav",
+   "start": 0.0,
+   "end": 3.022,
+   "norm_peak_db": -10
+  },
+  "thud": {
+   "file": "audio/assets/earshot/thud.wav",
+   "start": 0.0,
+   "end": 2.116,
+   "norm_peak_db": -10
+  },
+  "buzz": {
+   "file": "audio/assets/earshot/buzz.wav",
+   "start": 0.0,
+   "end": 5.15,
+   "norm_peak_db": -12,
+   "fade_in": 0.05,
+   "fade_out": 0.3,
+   "eq": {
+    "hp": 300
+   }
+  },
+  "buzzshort": {
+   "file": "audio/assets/earshot/buzz.wav",
+   "start": 0.0,
+   "end": 1.4,
+   "norm_peak_db": -12,
+   "fade_in": 0.03,
+   "fade_out": 0.3,
+   "eq": {
+    "hp": 300
+   }
+  },
+  "sparkle": {
+   "file": "audio/assets/earshot/magic_sparkle_chime.wav",
+   "start": 0.0,
+   "end": 2.5,
+   "norm_peak_db": -10,
+   "fade_out": 0.8
+  }
+ },
+ "place": [
+  {
+   "sample": "buzzshort",
+   "at": 0.0,
+   "gain_db": -14,
+   "pan": 0.3,
+   "align": "start"
+  },
+  {
+   "sample": "buzz",
+   "at": 2.64,
+   "gain_db": -2,
+   "pan": -0.6,
+   "align": "start"
+  },
+  {
+   "sample": "tick",
+   "at": 3.24,
+   "gain_db": -8,
+   "pan": 0,
+   "align": "attack"
+  },
+  {
+   "sample": "fwip",
+   "at": 4.76,
+   "gain_db": 0,
+   "pan": 0,
+   "align": "attack"
+  },
+  {
+   "sample": "cloth",
+   "at": 5.64,
+   "gain_db": -8,
+   "pan": 0,
+   "align": "attack"
+  },
+  {
+   "sample": "ping",
+   "at": 7.372,
+   "gain_db": -12,
+   "pan": 0,
+   "align": "attack"
+  },
+  {
+   "sample": "ping",
+   "at": 8.636,
+   "gain_db": -14,
+   "pan": 0,
+   "align": "attack"
+  },
+  {
+   "sample": "buzzshort",
+   "at": 6.74,
+   "gain_db": -14,
+   "pan": 0.3,
+   "align": "start"
+  },
+  {
+   "sample": "tick",
+   "at": 10.585,
+   "gain_db": -6,
+   "pan": 0,
+   "align": "attack"
+  },
+  {
+   "sample": "creak",
+   "at": 11.133,
+   "gain_db": -6,
+   "pan": 0,
+   "align": "attack"
+  },
+  {
+   "sample": "thud",
+   "at": 11.955,
+   "gain_db": -8,
+   "pan": 0,
+   "align": "attack"
+  },
+  {
+   "sample": "boing",
+   "at": 12.94,
+   "gain_db": -12,
+   "pan": 0,
+   "align": "attack"
+  },
+  {
+   "sample": "pop",
+   "at": 14.2,
+   "gain_db": -6,
+   "pan": 0,
+   "align": "attack"
+  },
+  {
+   "sample": "beep",
+   "at": 16.0,
+   "gain_db": -10,
+   "pan": 0,
+   "align": "attack"
+  },
+  {
+   "sample": "beep",
+   "at": 16.72,
+   "gain_db": -6,
+   "pan": 0,
+   "align": "attack"
+  },
+  {
+   "sample": "beep",
+   "at": 16.84,
+   "gain_db": -6,
+   "pan": 0,
+   "align": "attack"
+  },
+  {
+   "sample": "buzzshort",
+   "at": 18.04,
+   "gain_db": -10,
+   "pan": 0.2,
+   "align": "start"
+  },
+  {
+   "sample": "whoosh",
+   "at": 18.924,
+   "gain_db": -10,
+   "pan": 0,
+   "align": "attack"
+  },
+  {
+   "sample": "sting",
+   "at": 19.08,
+   "gain_db": -4,
+   "pan": 0,
+   "align": "attack"
+  },
+  {
+   "sample": "boom",
+   "at": 19.08,
+   "gain_db": -10,
+   "pan": 0,
+   "align": "attack"
+  },
+  {
+   "sample": "boing",
+   "at": 19.21,
+   "gain_db": -12,
+   "pan": 0,
+   "align": "attack"
+  },
+  {
+   "sample": "sparkle",
+   "at": 19.21,
+   "gain_db": -6,
+   "pan": 0,
+   "align": "start"
+  },
+  {
+   "sample": "ding",
+   "at": 20.76,
+   "gain_db": -8,
+   "pan": 0,
+   "align": "attack"
+  },
+  {
+   "sample": "swoosh",
+   "at": 22.56,
+   "gain_db": -10,
+   "pan": 0,
+   "align": "attack"
+  },
+  {
+   "sample": "ding",
+   "at": 23.272,
+   "gain_db": -12,
+   "pan": 0,
+   "align": "attack"
+  }
+ ],
+ "ambience": [
+  {
+   "name": "am.room",
+   "file": "audio/assets/ambience/fs-427851_empty-room-tone-4-large-room-background-.mp3",
+   "src_start": 5,
+   "src_end": 31.36,
+   "at": 0.0,
+   "until": 25.36,
+   "fade_in": 0.2,
+   "fade_out": 0.5,
+   "gain_db": -8,
+   "width": 0.8,
+   "eq": {
+    "hp": 60
+   }
+  }
+ ],
+ "music": {
+  "file": "audio/assets/music/bed.wav",
+  "src_bpm": 100,
+  "target_bpm": 100,
+  "stretch": "none",
+  "gain_db": -13,
+  "eq": {
+   "hp": 40
+  },
+  "segments": [
+   {
+    "label": "earshot pizzicato bed, then the warm jingle bed from the bite (pre-joined in bed.wav)",
+    "src_from": 0.0,
+    "src_to": 25.41,
+    "at": 0.0,
+    "fade_in": 0.1,
+    "fade_out": 0.05,
+    "tail_fade": 0.8
+   }
+  ]
+ },
+ "buses": {
+  "music": {
+   "gain_db": 0.0
+  },
+  "amb": {
+   "gain_db": -6.0
+  },
+  "sfx": {
+   "gain_db": 0.0
+  }
+ },
+ "master": {
+  "lufs": -14,
+  "ceiling": 0.77,
+  "no_glue": true
+ }
+}

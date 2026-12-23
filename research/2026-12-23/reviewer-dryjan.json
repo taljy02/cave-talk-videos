@@ -1,0 +1,166 @@
+{
+ "scores": {
+  "topic_demand": 8,
+  "packaging": 9,
+  "retention": 10,
+  "emotion_shareability": 9,
+  "story_originality": 5,
+  "interaction": 3
+ },
+ "evidence": {
+  "topic_demand": "Dry January Shorts in the logged searches mostly sit at 1-5k (e.g. 9OW7Qv5bn60 3.8k, 96zWuCCC648 5.4k, Q5VAUXGpyHg 1.9k, verified) with only year-old live-action outliers (owXtL3kAj6M 661k, _b5ogeBS1B0 559k); drunk-mosquito animations are mostly under 150 views except 0nLo0Lutm08 6.8k; the Jan 1 timing is right, but no market.py classification was run on 'dry january' or 'mosquito', so the niche stage is unverified.",
+  "packaging": "'Mosquito Tries Dry January 🦟 #shorts' is search-first and 35 chars, but the cover ('DRY JANUARY?' on the frame-0 still) repeats the title instead of adding to it, the brand rock 🪨 is missing, and 'Zizi' appears nowhere in title, cover or description, so the series character is not packaged.",
+  "retention": "The DAY x/31 counter and the reloops at 8.4 s and 19.6 s are well placed, but the counter disappears from 10.8-19.6 in the beats, the 14.0-19.6 bonding/montage stretch lowers the stakes (11 days pass with no temptation shown), and a 2.0 s static hold follows the payoff.",
+  "emotion_shareability": "The 'Dry January buddy' send-to-a-friend moment and the shared relapse are relatable, but the drunk-mosquito surprise is a known trope and the target 22-27 viewer's feeling (behind, broke, drifting) is only touched through 'giving up together'.",
+  "story_originality": "Lines like 'Tomato juice. Same colour. Nailed it.' are tight, but 'But he forgot one thing' is never paid off, 'Day nine. Party.' is labelled a New Year party, and the payoff (mosquito drunk on a drinker's blood) is logged repeatedly (jwipcnRa3A0, sTHcpIoDQ2Y, 0nLo0Lutm08, rIUeLcioyd0).",
+  "interaction": "'What are you quitting in January? Be honest 👇' is an easy confession that fits a Jan 1 post, but it is generic rather than tied to the video's own question, and there is no next-episode path for the Zizi series."
+ },
+ "issues": [
+  {
+   "severity": "blocker",
+   "type": "D",
+   "role": "#11 Continuity Reviewer",
+   "where": "10.8-14.0, shot 'New Year party wide' with VO 'Day nine. Party. Every arm's a juice box.'",
+   "problem": "A New Year party on day nine of January is a timeline contradiction: New Year's Eve is the night before day one.",
+   "fix": "Either move the party to the very start ('Day one. 12:01 AM. The New Year party.' – the strongest temptation, and it can carry the fellow-sufferer meeting) and push the tomato-juice gag to day two, or relabel day nine as a birthday/office party with no New Year decor."
+  },
+  {
+   "severity": "blocker",
+   "type": "D",
+   "role": "#11 Continuity Reviewer / #9 Fact-Checker",
+   "where": "Whole VO ('he', 'his', 'Brothers in pain') vs research/2026-12-19/mosquito (breakdown_owner.md and keyframes.md use 'she')",
+   "problem": "The recurring mosquito is 'she' in the published 2026-12-19 Short and 'he' here; it is also only female mosquitoes that drink blood, so a 'he' quitting blood is a premise that commenters will correct and that breaks series continuity.",
+   "fix": "Make Zizi 'she' throughout: 'Then she finds a fellow sufferer', 'Partners in pain' instead of 'Brothers in pain', 'she forgot one thing'. Check the stick-hero pronouns stay 'he'."
+  },
+  {
+   "severity": "major",
+   "type": "A",
+   "role": "#1 Viral Strategist / #2 Scriptwriter",
+   "where": "Payoff 25.0-27.4 'First sip. Mostly wine.' and package §1 'No title found for a mosquito doing Dry January. That is the angle.'",
+   "problem": "The angle claim rests on one title-only query whose 41 results were generic Dry January health videos; angle-specific searches today show the payoff is a crowded trope (jwipcnRa3A0, sTHcpIoDQ2Y – set at a new year party, 5 days old – 0nLo0Lutm08, rIUeLcioyd0, yDVBliF5m9A, shL-Y9gQa9M, 7dGZLnkEsmg), the blood-quitting premise exists (Lp2Y_uH88Oc, 0Iitbb4Bn_U), and the Feb-1 relapse is a known meme (FEbXdcVQCek, gHhBwBdBXeM, I2wjksLESLk). None of these are in competitors.jsonl.",
+   "fix": "Log these as direct/loose rows in competitors.jsonl and top the trope with a second turn after the drunk beat: e.g. the hungover-looking hero sees the drunk mosquito, puts his wine down and flips HIS card to DAY 1 too (the mosquito accidentally saved him), or the hero's midnight drink is tomato juice (callback to day one) and the mosquito's wine comes from somewhere else. Send the upgrade through the concept iteration (concept.py verdict: improve)."
+  },
+  {
+   "severity": "major",
+   "type": "D",
+   "role": "#2 Scriptwriter / #3 Retention Specialist",
+   "where": "19.6-22.0 VO 'But he forgot one thing.'",
+   "problem": "The reloop promises a forgotten thing that is never named or paid off; the reveal shows both breaking at once, which the mosquito did not 'forget'. It is a fake reloop, and viewers notice unanswered promises.",
+   "fix": "Make the line point at the real reveal with a weak clue: 'But she forgot what HE was saving for midnight.' and show (14.0-19.6) a wine bottle with a 'FEB 1' sticky note on his shelf."
+  },
+  {
+   "severity": "major",
+   "type": "D",
+   "role": "#11 Continuity Reviewer",
+   "where": "Beats 8.4-10.8 (text 'DAY 9/31') and 10.8-17.0 (text '')",
+   "problem": "The counter shows DAY 9/31 during 'That wasn't even the hard part' before the VO says 'Day nine' at 10.8, then vanishes for 6.2 s although package §4 says it is 'on screen the whole time'; the progress reloop drops exactly in the sagging middle.",
+   "fix": "Keep the DAY 4/31 card through 8.4-10.8, flip to DAY 9/31 on 'Day nine' at 10.8, keep a counter visible in every beat (DAY 12/31 on the glass-clink beat)."
+  },
+  {
+   "severity": "major",
+   "type": "D",
+   "role": "#11 Continuity Reviewer",
+   "where": "Reveal 22.0-27.4",
+   "problem": "Gates §5 needs at least one weak clue so the twist re-reads earlier beats; nothing before 22.0 shows wine (the hero only has water and a DRY JAN shirt), so the wine arrives from nowhere.",
+   "fix": "Plant the wine once, small and in hindsight-only scale: the 'FEB 1' bottle on his shelf during the 17.0-19.6 montage (not centred, < 10% of frame)."
+  },
+  {
+   "severity": "major",
+   "type": "C",
+   "role": "#3 Retention Specialist",
+   "where": "14.0-19.6 ('Then he finds a fellow sufferer.' / 'Day fifteen. Twenty-two. Brothers in pain.')",
+   "problem": "After the party beat the temptation stops escalating: the bonding and plank/water montage is cozy, 19 days pass in 5.6 s, and the stakes fall right before the climax; a flat middle is where Shorts lose viewers.",
+   "fix": "Escalate inside the montage: each flip brings the arm closer (DAY 15 he sleeps with his arm out, DAY 22 a paper-cut drop of blood, DAY 28 the mosquito ties itself to the lamp with thread), while the hero mirrors it (wine ad on his phone, sniffing a cork)."
+  },
+  {
+   "severity": "major",
+   "type": "F",
+   "role": "#8 Packaging Specialist",
+   "where": "Package §9 cover: frame-0 still with 'DRY JANUARY?'",
+   "problem": "Title and cover say the same thing, so the pair adds nothing; brand.md also asks for a strong character face at ≥ 35% and the 🪨 rock in the title.",
+   "fix": "Cover: the DAY 4/31 drool shot (mosquito shaking over the giant arm) with '31 DAYS?' or 'DAY 4…' in gold; title 'Mosquito Tries Dry January 🪨 #shorts' (one emoji, the brand rock), and put 'Zizi' in the description's first line to build the series."
+  },
+  {
+   "severity": "minor",
+   "type": "B",
+   "role": "#8 Packaging Specialist",
+   "where": "0.0-2.4 frame 0",
+   "problem": "Sign 'NO BLOOD 31 DAYS' plus caption 'MOSQUITO TRIES DRY JANUARY' is 8 words on screen at once; brand.md caps it at 4.",
+   "fix": "Sign reads just 'NO BLOOD' (a drawn blood drop crossed out), caption stays 'MOSQUITO TRIES DRY JANUARY'."
+  },
+  {
+   "severity": "minor",
+   "type": "C",
+   "role": "#3 Retention Specialist",
+   "where": "31.0-33.0 static toast hold, no VO",
+   "problem": "The payoff lands at 30.1 (counter flip); a further 2.0 s static hold invites the swipe before the loop, and brand.md's ending is a 0.5 s hold.",
+   "fix": "Start the toast at 29.6 under 'So, day one. Again.' and hold ~0.8 s, total about 31.6 s."
+  },
+  {
+   "severity": "minor",
+   "type": "D",
+   "role": "#11 Continuity Reviewer",
+   "where": "27.4-31.0 counter 'DAY 1/31'",
+   "problem": "The reset happens on Feb 1, and February has 28 days.",
+   "fix": "Flip to 'DAY 1/28' – it is also a free extra joke (she is restarting in February)."
+  },
+  {
+   "severity": "minor",
+   "type": "D",
+   "role": "#11 Continuity Reviewer",
+   "where": "14.0 VO 'Then he finds a fellow sufferer.'",
+   "problem": "The hero is the same man whose arm the mosquito has hovered over since day four, so 'finds' reads as a new character; the VO should signal that the familiar arm guy is the sufferer.",
+   "fix": "'Then she notices the arm guy's shirt.' with the DRY JAN shirt as the visual reveal."
+  },
+  {
+   "severity": "minor",
+   "type": "G",
+   "role": "#6 Sound Designer",
+   "where": "22.0 bell dong, 22.6 gulp, 23.4 bite pop; 8.4 record scratch",
+   "problem": "The VO says 'Same second' but the gulp and bite sounds are 0.8 s apart; the bell and the record scratch sit on VO word onsets ('Midnight', 'That'), masking them (gates §6).",
+   "fix": "Put gulp and bite pop on the same frame (≈23.0, between words), move the bell to 21.8 (pre-lap) and the record scratch to 8.3."
+  },
+  {
+   "severity": "minor",
+   "type": "G",
+   "role": "#6 Sound Designer / brand",
+   "where": "Package §5/§8 'hype, the locked mosquito-Short delivery' vs voice.md 'calm, dry, a little wry'",
+   "problem": "The hype delivery conflicts with voice.md (which wins over brand-voice), and the locked take was ElevenLabs Will while the publish voice must be VoxCPM2, so the series voice will change anyway.",
+   "fix": "Record the owner's explicit OK for hype on the Zizi series in the package; match the VoxCPM2 take to the 2026-12-19 pacing and compare both before render."
+  },
+  {
+   "severity": "minor",
+   "type": "E",
+   "role": "#4 Audience Psychologist",
+   "where": "Package §2 relatable truth",
+   "problem": "The 20s truth ('giving up is easier together') never surfaces on screen, so the share trigger depends on viewers inventing it.",
+   "fix": "Make the description and pinned comment the trigger: 'Send this to your Dry January buddy. You know who breaks first.'"
+  },
+  {
+   "severity": "minor",
+   "type": "H",
+   "role": "#9 Fact-Checker",
+   "where": "Package §1 'Dry January skits have steady small demand: 96zWuCCC648 5.4k, 9OW7Qv5bn60 3.8k in 2 days' and '+52% week on week'",
+   "problem": "'in 2 days' reads as applying to both, but 96zWuCCC648 is about 334 days old; the +52% figure has no source file cited here (unverified).",
+   "fix": "Write '96zWuCCC648 5.4k (≈334 days old); 9OW7Qv5bn60 3.8k in 2 days (verified, rounded)' and cite the file for +52%."
+  }
+ ],
+ "disqualifiers": [],
+ "continuity_problems": [
+  "10.8-14.0: 'New Year party' on 'Day nine' – New Year's Eve precedes day one.",
+  "Series pronoun: mosquito is 'she' in the 2026-12-19 Short, 'he' here ('Brothers in pain'); only female mosquitoes drink blood.",
+  "Counter 'DAY 9/31' appears at 8.4 before the VO says 'Day nine' (10.8), then no counter 10.8-17.0 despite package §4 'on screen the whole time'.",
+  "'Same second' (22.0-25.0) vs gulp 22.6 and bite pop 23.4 sfx, 0.8 s apart.",
+  "'But he forgot one thing' (19.6) is never named or paid off.",
+  "Counter resets to 'DAY 1/31' on Feb 1; February has 28 days.",
+  "'Then he finds a fellow sufferer' (14.0) presents the established arm guy as a new find."
+ ],
+ "reveal_timeline": "t=0-14: viewer knows a mosquito is quitting blood for 31 days; hidden: that anyone else is on the same clock (no clue). t=14.0-17.0: DRY JAN shirt shows the hero is on the same deadline – from here a viewer can guess they will both break together at the end (soft guess ~15 s). t=19.6-22.0: clock 11:59 PM JAN 31, both twitching – shared relapse is now near-certain; no wine clue has been shown. t=22.0-23.4: split screen of the hero chugging wine as the mosquito bites – the drunk-mosquito twist is guessable here, ~2-3 s before 'Mostly wine' at 25.0, and trope-savvy viewers get it the moment wine appears. Net: the 'both break' turn is guessable ~7 s early; the wine twist is not guessable early only because it has no planted clue, which breaks the at-least-one-weak-clue rule.",
+ "independent": true,
+ "searches_used": [
+  "mosquito bites drunk person animation",
+  "vegan mosquito quits blood animation",
+  "february 1st after dry january funny shorts"
+ ],
+ "not_scored": "hook and production_feasibility (QC Director's criteria)"
+}

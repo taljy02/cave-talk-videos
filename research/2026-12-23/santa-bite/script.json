@@ -1,0 +1,100 @@
+{
+ "title": "The Mosquito That Fired Rudolph",
+ "hook": "SLEEP OR NO SANTA",
+ "voice": {
+  "engine": "VoiceStudio VoxCPM2 (Apache-2.0), seed 7, hype narrator instruct"
+ },
+ "lines": [
+  {
+   "shots": [
+    [
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "shots": [
+    [
+     2,
+     0
+    ]
+   ]
+  },
+  {
+   "shots": [
+    [
+     3,
+     0
+    ]
+   ]
+  },
+  {
+   "shots": [
+    [
+     4,
+     0
+    ]
+   ]
+  },
+  {
+   "shots": [
+    [
+     5,
+     0
+    ]
+   ]
+  },
+  {
+   "shots": [
+    [
+     6,
+     0
+    ]
+   ]
+  },
+  {
+   "shots": [
+    [
+     7,
+     0
+    ]
+   ]
+  },
+  {
+   "shots": [
+    [
+     8,
+     0
+    ]
+   ]
+  },
+  {
+   "shots": [
+    [
+     9,
+     0
+    ]
+   ]
+  },
+  {
+   "shots": [
+    [
+     10,
+     0
+    ]
+   ]
+  }
+ ],
+ "badges": {
+  "1": "SANTA ETA 10:00",
+  "2": "SANTA ETA 7:00",
+  "3": "SANTA ETA 4:00",
+  "4": "SANTA ETA 1:00",
+  "5": "SANTA ETA 0:00",
+  "6": "SANTA: HERE",
+  "7": "NEW TARGET",
+  "9": "RUDOLPH: FIRED",
+  "10": "FROM: SANTA"
+ }
+}

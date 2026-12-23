@@ -1,0 +1,128 @@
+{
+ "topic": "New Year / Dry January season, in the Cave Talk comedy-character format",
+ "iteration": 1,
+ "mode": "create-first",
+ "judge": "independent combined reviewer, 2026-12-23",
+ "angles": [
+  {
+   "name": "Mosquito Tries Dry January",
+   "approach": "surprising_twist",
+   "premise": "A mosquito quits blood for January with a DAY x/31 counter; it struggles, bonds with a human also doing Dry January, and at midnight on Feb 1 both break at the same second: the human chugs wine, the mosquito bites him and gets drunk, crashes into its counter and resets it to DAY 1/31.",
+   "scores": {
+    "interesting": 4,
+    "premise_clarity": 4,
+    "scroll_stop": 4,
+    "reason_to_finish": 4,
+    "differentiation": 2,
+    "visual": 4,
+    "feasibility": 4
+   },
+   "evidence": {
+    "interesting": "'A mosquito did Dry January and got drunk off the guy who quit with it' is a sentence a stranger would retell.",
+    "premise_clarity": "A bloodsucker refusing blood plus a DAY x/31 counter reads in one sentence; the only cost is that frame 0 leans on reading the NO BLOOD sign.",
+    "scroll_stop": "A sweating insect hugging a NO BLOOD sign next to a giant arm is a visual contradiction, but it lands only once the sign is read, so it is not a 5.",
+    "reason_to_finish": "A visible DAY x/31 counter is a built-in 'will it make it?' question paid off at midnight on Feb 1.",
+    "differentiation": "Each part is already logged: vegan/blood-quitting mosquito (Lp2Y_uH88Oc, 0Iitbb4Bn_U), mosquito gets drunk biting a drunk human (jwipcnRa3A0, sTHcpIoDQ2Y, 0nLo0Lutm08, rIUeLcioyd0, yDVBliF5m9A, shL-Y9gQa9M), Feb-1 relapse skits (FEbXdcVQCek, gHhBwBdBXeM, I2wjksLESLk); only the combination with Dry January is untested in the titles checked.",
+    "visual": "Counter card, sign, juice-box arms and a drunk flight are big simple images, though the midnight split screen needs care to read.",
+    "feasibility": "The 2026-12-19 mosquito, hero and bedroom already exist in the kit; only a party set and a few props are new."
+   },
+   "salvage": "The DAY x/31 progress counter as a reloop device, and the shared-relapse 'they both break the same second' beat; the drunk-mosquito payoff itself is a crowded trope and should be replaced or topped."
+  },
+  {
+   "name": "Dear Santa, Cave Edition",
+   "approach": "relatable_situation",
+   "premise": "Tok carves his wish list on the cave wall in sizes, like the 'Dear Santa I'm a size 3' trend: each item is about status (Bru's bigger cave, Kip's fire); the list keeps growing until it fills the wall and Ona adds one line: 'sleep'.",
+   "scores": {
+    "interesting": 2,
+    "premise_clarity": 2,
+    "scroll_stop": 2,
+    "reason_to_finish": 3,
+    "differentiation": 2,
+    "visual": 3,
+    "feasibility": 4
+   },
+   "evidence": {
+    "interesting": "It depends on knowing the 'Dear Santa I'm a size 3' trend, so a stranger has nothing to retell without the reference.",
+    "premise_clarity": "'A wish list in sizes' is confusing without the meme, and the status items (Bru's cave, Kip's fire) need cast knowledge.",
+    "scroll_stop": "Frame 0 is a caveman carving text on a wall, which is small-text-dependent and static.",
+    "reason_to_finish": "The growing list gives mild 'how long does it get' pull and Ona's 'sleep' line is a small but real payoff.",
+    "differentiation": "Untested: no logged YouTube search for this angle (the size-3 trend comes only from the YPulse web source).",
+    "visual": "A wall filling with carvings is drawable but text-heavy, against the brand's 4-words-on-screen rule.",
+    "feasibility": "Cave set, cast and text pop-ins already exist; mostly text animation."
+   },
+   "salvage": "Ona's one-word topper ('sleep') as a quiet-elder punchline that undercuts a status list."
+  },
+  {
+   "name": "The Resolution Graveyard",
+   "approach": "visual_comedy",
+   "premise": "Every January Tok plants a new resolution sapling (GYM, READ, SAVE STONES); a locked-frame time-lapse shows each one wilting into a tiny tombstone by Jan 9; the graveyard grows year by year, and Tok now sells resolution saplings at a profit.",
+   "scores": {
+    "interesting": 3,
+    "premise_clarity": 4,
+    "scroll_stop": 3,
+    "reason_to_finish": 3,
+    "differentiation": 2,
+    "visual": 5,
+    "feasibility": 4
+   },
+   "evidence": {
+    "interesting": "Resolutions dying is universally relatable but already a common joke, so it is mildly retellable at best.",
+    "premise_clarity": "Saplings labelled GYM/READ wilting into tombstones read instantly without words.",
+    "scroll_stop": "A sapling planted in a cave is calm; the graveyard only becomes striking several seconds in.",
+    "reason_to_finish": "The time-lapse gives a 'how big does it get' pull and the seller twist is decent but guessable.",
+    "differentiation": "Close to logged resolution-death animations, including the same tombstone image: vfnF9NrhGSk ('How Every New Year's Resolution Dies 🪦'), cyBNjztauLk, e6vKUVbwWao, eLNdTydSY8Q.",
+    "visual": "A locked-frame graveyard that grows year by year is one big, simple, drawable image.",
+    "feasibility": "Locked camera, instanced tombstones and one set suit the kit's speed rules well."
+   },
+   "salvage": "The locked-frame time-lapse of a growing graveyard of labelled tombstones (visual idea for any 'habit dies' topic)."
+  },
+  {
+   "name": "$1 vs $1,000 New Year's Eve Cave Party",
+   "approach": "proven_format",
+   "premise": "Three cave parties side by side: $1 (one stick, one friend), $100 (a fire and a mammoth leg), $1,000 (Bru's lava fountain); at midnight the $1,000 party sets the cave on fire and everyone ends up at the $1 stick.",
+   "scores": {
+    "interesting": 3,
+    "premise_clarity": 5,
+    "scroll_stop": 4,
+    "reason_to_finish": 4,
+    "differentiation": 2,
+    "visual": 4,
+    "feasibility": 2
+   },
+   "evidence": {
+    "interesting": "The rich party burns down and everyone ends at the $1 stick is a fair reversal but a familiar shape for the format.",
+    "premise_clarity": "The price labels are the premise; nothing to explain.",
+    "scroll_stop": "A three-way split with $1/$100/$1,000 tags reads in a glance, as the format's success in trends.md shows ($1 vs $1000 median 106M, verified).",
+    "reason_to_finish": "'How good is the $1,000 one, and what happens at midnight?' holds to the countdown.",
+    "differentiation": "Untested for this angle (no logged search for a New Year's $1 vs $1,000 party); the format itself is crowded per trends.md (epyUtOPFKpQ).",
+    "visual": "Three parties side by side and a lava fountain are strong images but split-screen detail shrinks on a phone.",
+    "feasibility": "Three populated sets, fire spread and crowd moves are the heaviest build of the five, buildable only with a long premium tier or a cut simplified one."
+   },
+   "salvage": "Bru's $1,000 lava fountain setting the cave on fire at midnight as a set-piece image."
+  },
+  {
+   "name": "Midnight on the Cave Wall",
+   "approach": "unusual_relationship",
+   "premise": "Tok doomscrolls the cave wall paintings through New Year's Eve and misses the midnight countdown; he watches everyone's paintings of the fireworks that happened ten steps behind him.",
+   "scores": {
+    "interesting": 3,
+    "premise_clarity": 3,
+    "scroll_stop": 2,
+    "reason_to_finish": 3,
+    "differentiation": 2,
+    "visual": 3,
+    "feasibility": 4
+   },
+   "evidence": {
+    "interesting": "Missing the real moment while scrolling is relatable for the 22-27 viewer, but it is a known message.",
+    "premise_clarity": "The cave-wall-as-phone metaphor needs a beat to land before the situation is clear.",
+    "scroll_stop": "A caveman staring at a wall is the weakest possible frame 0.",
+    "reason_to_finish": "'Will he notice the countdown?' is a mild question with a predictable answer.",
+    "differentiation": "Untested for this angle; loosely similar to the logged trend leader twxq4LCYWCQ ('Everyone Kept Scrolling… Until He Looked Up', trends.md).",
+    "visual": "Fireworks behind him vs paintings of fireworks in front of him is one clear contrast image, the rest is static.",
+    "feasibility": "One set, existing cast, simple FX."
+   },
+   "salvage": "Fireworks going off ten steps behind him while he watches paintings of them (one-shot irony image)."
+  }
+ ]
+}
