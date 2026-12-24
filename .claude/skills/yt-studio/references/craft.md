@@ -2,6 +2,15 @@
 
 ## First 30 seconds (Shorts: first 3 seconds) — its own mini-project
 
+**Owner's rules (2026-12-24; evidence and limits in research/2026-12-24/reel-notes-decodingyt.md):**
+1. **Frame 0 is the thing going wrong**, not the moment before it. If the trouble arrives at second 1, start at second 1.
+2. **The first line is about "you"** and puts the viewer inside the scene ("Santa only comes if you're asleep"). Never open on
+   a character's name: strangers don't know it. Names come later, or never.
+3. **Nothing sits still:** one shot per sentence, something moves in every shot, every line is acted out. A line that only
+   explains gets cut.
+4. **No closing question and no outro in the video.** It ends when the story ends; the question goes in the pinned comment.
+5. **One lane:** everyday things from the viewer's own life that go wrong. Before choosing a topic ask "has the viewer lived this?"
+
 Write it LAST-checked and FIRST-written. Three alternative hooks, each a different mechanism:
 
 | Mechanism | Example shape | Emotion | Question it plants |
@@ -41,9 +50,8 @@ over an empty set.
 Curiosity gap · surprise/reversal · anticipation · empathy/recognition ("that's me") · humour (specific beats
 generic) · status (rich vs poor, winner vs loser) · satisfaction (a mess resolved) · mild outrage (only if fair).
 
-One **conversation moment** per video: a choice viewers will argue about ("which cave would you pick?"),
-a prediction ("guess what happens to the $1,000,000 fire"), or a confession ("who else does this?").
-Ask once, in the place it arises. No begging.
+One **conversation moment** per video, asked in the **pinned comment**, never in the video: a choice viewers will argue about
+("which cave would you pick?"), a prediction, or a confession ("who else does this?"). Ask once. No begging.
 
 ## Script rules
 

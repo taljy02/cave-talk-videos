@@ -17,7 +17,7 @@ Male narrator (calm, dry, a little wry; Kokoro voice am_michael). Six short line
 modern life: money = mammoth legs / stones / furs, friends = the fire, jobs = the hunt, social
 media = cave paintings / cave walls. The joke lands visually; the narrator stays deadpan.
 
-Structure every time: relatable setup (2 lines) -> escalation (1-2 lines) -> the turn
+Structure every time: relatable setup (2 lines; line 1 is about "you", never a character's name) -> escalation (1-2 lines) -> the turn
 ("Here's the part nobody shows you:" / "Truth is," / "Here's the secret:") -> one-line truth ->
 a short, quotable payoff that reads like advice from a wise caveman.
 
@@ -66,4 +66,4 @@ Vertical 1080x1920, 19-24 s, 24 fps. No intro, no channel name, no subscribe pit
 video. Title bubble burned in at the top, captions at the bottom. Hand-drawn stickman look with
 wobble, warm desert/cave palette, music bed ducked under the voice, cartoon SFX on the gags.
 Posted as 5-part series per topic (Money, Friendships, First jobs, Social media vs reality),
-"Part X/5" in the title. Caption ends with one easy question + 👇. No swearing.
+"Part X/5" in the title. The post's description ends with one easy question + 👇; never ask it inside the video. No swearing.
