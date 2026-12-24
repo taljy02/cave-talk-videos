@@ -1,13 +1,423 @@
-{"channel": "UC36saXPIdMKHYqTd-WPPciQ", "date": "2026-12-24",
+{
+ "channel": "UC36saXPIdMKHYqTd-WPPciQ",
+ "date": "2026-12-24",
  "source": "YouTube Studio screenshots from the owner (verified); brightness = mean luma (0-255) of the first second of our source files (measured, the uploaded cut may differ)",
  "videos": [
-  {"title": "This Squirrel Beat EVERY B...", "stayed_pct": 60.8, "swiped_pct": 39.2, "avg_view": "0:29", "avg_view_pct": 64.6, "engaged_views_approx": 790, "days": 5, "first_second_luma": 145, "opening": "daylight, big face, voice starts with 'You', caption"},
-  {"title": "How NOT To Outsmart A Genie", "stayed_pct": 57.0, "swiped_pct": 43.0, "avg_view_pct": null, "engaged_views": 790, "days": 21, "first_second_luma": 145, "opening": "bright room, big shocked face, premise as text on frame 0"},
-  {"title": "The 3 AM vs. 7 AM struggle", "stayed_pct": 41.4, "swiped_pct": 58.6, "avg_view": "0:23", "avg_view_pct": 179.1, "engaged_views_approx": 504, "days": 13, "first_second_luma": 95, "opening": "dark, split screen, small figures, only time labels"},
-  {"title": "He found the only gap in the net", "stayed_pct": 36.7, "swiped_pct": 63.3, "avg_view": "0:17", "avg_view_pct": 115.9, "engaged_views": null, "days": 15, "first_second_luma": 111, "opening": "dark, grey-blue, small mosquito behind a net pattern, no text"}],
+  {
+   "title": "This Squirrel Beat EVERY B...",
+   "stayed_pct": 60.8,
+   "swiped_pct": 39.2,
+   "avg_view": "0:29",
+   "avg_view_pct": 64.6,
+   "engaged_views_approx": 790,
+   "days": 5,
+   "first_second_luma": 145,
+   "opening": "daylight, big face, voice starts with 'You', caption"
+  },
+  {
+   "title": "How NOT To Outsmart A Genie",
+   "stayed_pct": 57.0,
+   "swiped_pct": 43.0,
+   "avg_view_pct": null,
+   "engaged_views": 790,
+   "days": 21,
+   "first_second_luma": 145,
+   "opening": "bright room, big shocked face, premise as text on frame 0"
+  },
+  {
+   "title": "The 3 AM vs. 7 AM struggle",
+   "stayed_pct": 41.4,
+   "swiped_pct": 58.6,
+   "avg_view": "0:23",
+   "avg_view_pct": 179.1,
+   "engaged_views_approx": 504,
+   "days": 13,
+   "first_second_luma": 95,
+   "opening": "dark, split screen, small figures, only time labels"
+  },
+  {
+   "title": "He found the only gap in the net",
+   "stayed_pct": 36.7,
+   "swiped_pct": 63.3,
+   "avg_view": "0:17",
+   "avg_view_pct": 115.9,
+   "engaged_views": null,
+   "days": 15,
+   "first_second_luma": 111,
+   "opening": "dark, grey-blue, small mosquito behind a net pattern, no text"
+  }
+ ],
  "lessons": [
   "The first second is the bottleneck: 39-63% swipe away on all four. Reference channel (its own claim, reel-notes-decodingyt.md): 63% stayed = 1,200 views, 75% = 26,000.",
   "People who stay on the two short ones rewatch them (116% and 179%), so the stories work; the openings do not.",
-  "The two best openings are bright, with one big face and the premise in words within the first second. The two worst are dark, with small figures and no premise. Four videos only: a strong hint, not proof; brightness, face size and text all changed together.",
-  "Test target: stayed_pct of 70 or more. Log it for every new Short."],
- "santa_short_risk": "Its first second measures 108, as dark as the two worst; it does have the text, the voice and a large mosquito."}
+  "WITHDRAWN: 'dark openings lose' came from four videos. Across 24 videos the first second's brightness does not track engaged/views (correlation -0.11); two of the best stoppers are dark. See research/2026-12-24/channel-analysis.md.",
+  "Test target: stayed_pct of 70 or more. Log it for every new Short."
+ ],
+ "santa_short_risk": "Withdrawn: darkness is not a predictor in our data. The Santa Short is in our best-stopping format (narrated 3D story).",
+ "channel_totals_verified": {
+  "subscriberCount": 15,
+  "viewCount": 30206,
+  "videoCount": 32
+ },
+ "analytics": {
+  "source": "vidIQ channel_analytics top_videos (YouTube Analytics API), verified",
+  "window": [
+   "2026-11-15",
+   "2026-12-24"
+  ],
+  "columns": [
+   "video",
+   "views",
+   "engagedViews",
+   "averageViewDuration_s",
+   "averageViewPercentage",
+   "likes",
+   "comments",
+   "shares",
+   "subscribersGained"
+  ],
+  "rows": [
+   [
+    "3FqVdSctWzo",
+    2015,
+    625,
+    17,
+    115.91,
+    4,
+    0,
+    0,
+    0
+   ],
+   [
+    "-SKt2MY6hpw",
+    1884,
+    790,
+    18,
+    110.96,
+    8,
+    0,
+    0,
+    2
+   ],
+   [
+    "5P1nch2sL1k",
+    1503,
+    793,
+    29,
+    64.6,
+    20,
+    0,
+    0,
+    0
+   ],
+   [
+    "mrm5Dt5oWLM",
+    1502,
+    504,
+    23,
+    179.1,
+    8,
+    0,
+    0,
+    0
+   ],
+   [
+    "TdcvCNriYls",
+    1396,
+    597,
+    18,
+    81.33,
+    21,
+    0,
+    0,
+    2
+   ],
+   [
+    "VsnaeVg7EIY",
+    1380,
+    596,
+    14,
+    70.67,
+    8,
+    0,
+    0,
+    0
+   ],
+   [
+    "6gsEptDRCjc",
+    1373,
+    499,
+    20,
+    117.72,
+    8,
+    1,
+    1,
+    1
+   ],
+   [
+    "9wwkXEfLDE8",
+    1353,
+    642,
+    21,
+    70.59,
+    10,
+    1,
+    0,
+    0
+   ],
+   [
+    "jAW9t95e-28",
+    1315,
+    514,
+    19,
+    123.68,
+    10,
+    0,
+    0,
+    1
+   ],
+   [
+    "okKsQqpbQo4",
+    1301,
+    644,
+    22,
+    96.31,
+    22,
+    0,
+    0,
+    1
+   ],
+   [
+    "lwRC4H9KYfM",
+    1266,
+    553,
+    16,
+    73.13,
+    18,
+    0,
+    0,
+    0
+   ],
+   [
+    "7qU1du-Caoo",
+    1254,
+    419,
+    26,
+    100.15,
+    3,
+    0,
+    0,
+    0
+   ],
+   [
+    "bXrk-lBd3sA",
+    1245,
+    620,
+    16,
+    56.53,
+    16,
+    0,
+    2,
+    0
+   ],
+   [
+    "jJY87zlBFZI",
+    1231,
+    519,
+    23,
+    97.61,
+    29,
+    0,
+    0,
+    0
+   ],
+   [
+    "au3BQOXbX5A",
+    1221,
+    625,
+    28,
+    56.12,
+    13,
+    0,
+    0,
+    2
+   ],
+   [
+    "sbKzojG80sQ",
+    1217,
+    562,
+    26,
+    92.65,
+    12,
+    1,
+    1,
+    1
+   ],
+   [
+    "YdsgEutT978",
+    1212,
+    634,
+    15,
+    66.74,
+    11,
+    0,
+    0,
+    2
+   ],
+   [
+    "Rk6iQ2PGLB8",
+    1168,
+    728,
+    15,
+    58.85,
+    11,
+    0,
+    0,
+    1
+   ],
+   [
+    "WETfl9g_KRQ",
+    1149,
+    549,
+    18,
+    91.93,
+    20,
+    0,
+    0,
+    1
+   ],
+   [
+    "cIDEbLmp4SM",
+    1104,
+    327,
+    14,
+    61.43,
+    9,
+    0,
+    0,
+    0
+   ],
+   [
+    "PccFnFytoA4",
+    738,
+    320,
+    20,
+    87.1,
+    4,
+    1,
+    0,
+    1
+   ],
+   [
+    "dj7yU7pen4k",
+    493,
+    195,
+    15,
+    66.15,
+    6,
+    0,
+    0,
+    0
+   ],
+   [
+    "SsmH4nW3OYs",
+    447,
+    163,
+    27,
+    120.15,
+    3,
+    0,
+    1,
+    0
+   ],
+   [
+    "YesbC4oE96A",
+    418,
+    149,
+    13,
+    57.61,
+    4,
+    0,
+    0,
+    0
+   ],
+   [
+    "ltZsshZ_xCI",
+    378,
+    97,
+    17,
+    75.58,
+    3,
+    0,
+    0,
+    0
+   ],
+   [
+    "YX3Zm9vIpdg",
+    324,
+    97,
+    15,
+    63.64,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "Ge3VdfhZteQ",
+    229,
+    84,
+    17,
+    82.75,
+    2,
+    0,
+    0,
+    0
+   ],
+   [
+    "qyPvF-qyn3c",
+    53,
+    8,
+    19,
+    83.23,
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    "S7ssJ4A9QYM",
+    7,
+    5,
+    9,
+    29.25,
+    1,
+    1,
+    0,
+    0
+   ],
+   [
+    "uS-xOjfECLE",
+    7,
+    5,
+    61,
+    50.71,
+    0,
+    1,
+    0,
+    0
+   ],
+   [
+    "-cEgq1n09jQ",
+    5,
+    1,
+    9,
+    40.83,
+    0,
+    0,
+    0,
+    0
+   ]
+  ]
+ }
+}
