@@ -1,0 +1,97 @@
+{
+ "runtime": 23.3,
+ "version": "v1",
+ "format": "9:16 narrated 3D comedy Short, mosquito series",
+ "hook_elements": [
+  {
+   "what": "his face being slapped flat by his own hand, big stars",
+   "size_frac": 0.6,
+   "on_screen_s": 1.0
+  },
+  {
+   "what": "caption 3 AM: YOU VS HER",
+   "size_frac": 0.7,
+   "on_screen_s": 2.5
+  }
+ ],
+ "cast": {},
+ "beats": [
+  {
+   "t": 0.0,
+   "end": 2.5,
+   "shot": "FRAME 0 IS THE SLAP: his own hand flattens his cheek, stars fly; she slips out, circles, and he slaps the other cheek",
+   "vo": "Narrator: You just slapped your own face. Again.",
+   "text": "3 AM: YOU VS HER",
+   "sfx": []
+  },
+  {
+   "t": 2.5,
+   "end": 4.85,
+   "shot": "he hits the switch; she bolts down past his slipper hand; he whips the slipper up and finds nothing (clue: she dives toward the slipper)",
+   "vo": "Narrator: Light on... and she's gone.",
+   "text": "MOSQUITO 1 \u00b7 YOU 0",
+   "sfx": [],
+   "clue": "weak"
+  },
+  {
+   "t": 4.85,
+   "end": 7.6,
+   "shot": "three smash cuts: he whacks the wall, rips the curtain open, dives to look under the bed",
+   "vo": "Narrator: You check the wall. The curtain. Under the bed.",
+   "text": "MOSQUITO 1 \u00b7 YOU 0",
+   "sfx": []
+  },
+  {
+   "t": 7.6,
+   "end": 9.55,
+   "shot": "puzzled, he scratches his head with the slipper; the camera drifts to it and it starts to turn",
+   "vo": "Narrator: But here's what you can't see.",
+   "text": "MOSQUITO 1 \u00b7 YOU 0",
+   "sfx": [],
+   "reloop": "missing_piece"
+  },
+  {
+   "t": 9.55,
+   "end": 12.1,
+   "shot": "she is surfing on the slipper while he swings it around looking for her",
+   "vo": "Narrator: She's riding on your slipper!",
+   "text": "MOSQUITO 2 \u00b7 YOU 0",
+   "sfx": [],
+   "reveal": true
+  },
+  {
+   "t": 12.1,
+   "end": 14.8,
+   "shot": "she hops off and lands on his nose; he freezes and his eyes cross",
+   "vo": "Narrator: Then it gets worse. She's on your nose.",
+   "text": "MOSQUITO 2 \u00b7 YOU 0",
+   "sfx": [],
+   "reloop": "escalation"
+  },
+  {
+   "t": 14.8,
+   "end": 16.4,
+   "shot": "standoff: the slipper rises, trembling; a crosshair locks on his own nose",
+   "vo": "Narrator: One clean shot.",
+   "text": "MOSQUITO 2 \u00b7 YOU 0",
+   "sfx": []
+  },
+  {
+   "t": 16.4,
+   "end": 20.0,
+   "shot": "SMACK on his own face: freeze-frame, X eyes, slipper print; she floats back down and bites on the word didn't; the lump swells",
+   "vo": "Narrator: You missed. She didn't.",
+   "text": "MOSQUITO 3 \u00b7 YOU 0",
+   "sfx": []
+  },
+  {
+   "t": 20.0,
+   "end": 23.3,
+   "shot": "back in bed, beaten; click, dark, peace; she drifts in, his eyes snap open, his hand comes up: cut to frame 0",
+   "vo": "Narrator: Light off. Goodnight.",
+   "text": "MOSQUITO 3 \u00b7 YOU 0",
+   "sfx": []
+  }
+ ],
+ "reloops": "running score on every shot; missing piece at shot 4; escalation at shot 6; the last frame leads into frame 0"
+}

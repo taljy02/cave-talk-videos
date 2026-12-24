@@ -1,0 +1,67 @@
+{
+ "title": "She Was On Your Slipper",
+ "hook": "3 AM: YOU VS HER",
+ "_cut": "[shot, seconds, when its line starts inside the shot]",
+ "cut": [
+  [
+   1,
+   2.5,
+   0.12
+  ],
+  [
+   2,
+   2.35,
+   0.05
+  ],
+  [
+   3,
+   2.75,
+   0.05
+  ],
+  [
+   4,
+   1.95,
+   0.08
+  ],
+  [
+   5,
+   2.55,
+   0.06
+  ],
+  [
+   6,
+   2.7,
+   0.1
+  ],
+  [
+   7,
+   1.6,
+   0.25
+  ],
+  [
+   8,
+   3.6,
+   0.75
+  ],
+  [
+   9,
+   3.3,
+   0.12
+  ]
+ ],
+ "badges": {
+  "1": "MOSQUITO 1 · YOU 0",
+  "2": "MOSQUITO 1 · YOU 0",
+  "3": "MOSQUITO 1 · YOU 0",
+  "4": "MOSQUITO 1 · YOU 0",
+  "5": "MOSQUITO 2 · YOU 0",
+  "6": "MOSQUITO 2 · YOU 0",
+  "7": "MOSQUITO 2 · YOU 0",
+  "8": "MOSQUITO 3 · YOU 0",
+  "9": "MOSQUITO 3 · YOU 0"
+ },
+ "voice": {
+  "engine": "VoiceStudio VoxCPM2 (Apache-2.0)",
+  "takes": "vo/v1 (pick.txt), our own synthetic narrator voice"
+ }
+}

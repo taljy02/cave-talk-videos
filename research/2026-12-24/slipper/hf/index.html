@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script type="importmap">{ "imports": { "three": "./assets/three.module.min.js" } }</script>
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      :root { --ink: #14181f; --font: "Inter Display", "Inter", sans-serif; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0b1020; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+      #scale { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform: scale(1.0); transform-origin: 0 0; }
+      #gl { position: absolute; inset: 0; width: 1080px; height: 1920px; filter: saturate(1.08) contrast(1.06); }
+      #cap { position: absolute; left: 40px; right: 40px; top: 1260px; height: 130px; display: flex; align-items: center; justify-content: center; white-space: nowrap; transform-origin: 50% 50%; font-family: var(--font); font-weight: 900; font-size: 96px; line-height: 1; letter-spacing: 1px; color: #fff;
+             -webkit-text-stroke: 14px var(--ink); paint-order: stroke fill; text-shadow: 0 8px 0 rgba(0,0,0,0.35), 0 0 28px rgba(0,0,0,0.55); }
+      #pov { position: absolute; inset: 0; opacity: 0; pointer-events: none; background: radial-gradient(ellipse 60% 45% at 50% 48%, rgba(0,0,0,0) 40%, rgba(40,0,0,0.75) 100%); }
+      #ret { position: absolute; left: 0; top: 0; width: 360px; height: 360px; margin: -180px 0 0 -180px; border: 10px solid #ff3a2e; border-radius: 50%; box-shadow: 0 0 30px #ff3a2e, inset 0 0 20px rgba(255,58,46,0.6); }
+      #ret::before, #ret::after { content: ""; position: absolute; background: #ff3a2e; }
+      #ret::before { left: 50%; top: -60px; bottom: -60px; width: 8px; margin-left: -4px; }
+      #ret::after { top: 50%; left: -60px; right: -60px; height: 8px; margin-top: -4px; }
+      #rflash { position: absolute; inset: 0; opacity: 0; pointer-events: none; background: radial-gradient(ellipse 70% 55% at 50% 45%, rgba(255,40,30,0.15) 30%, rgba(200,0,0,0.75) 100%); }
+      #hook { position: absolute; left: 60px; right: 60px; top: 470px; text-align: center; font-family: var(--font); font-weight: 900; font-size: 84px; line-height: 1.05; color: #ffe066; -webkit-text-stroke: 12px var(--ink); paint-order: stroke fill; text-shadow: 0 8px 0 rgba(0,0,0,0.35); }
+      #flash { position: absolute; inset: 0; background: #ffffff; opacity: 0; pointer-events: none; }
+      .tag { position: absolute; left: 540px; top: 400px; width: 0; height: 0; font-family: var(--font); font-weight: 900; }
+      .tag span { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%) rotate(-2deg); white-space: nowrap; font-size: 68px; letter-spacing: 3px; color: #fff; background: #e0322f; border: 8px solid #fff; border-radius: 16px; padding: 8px 28px; box-shadow: 0 10px 18px rgba(0,0,0,0.45), 0 0 0 4px #9c1c1a; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="23.3" data-width="1080" data-height="1920">
+      <canvas id="gl" class="clip" data-layout-allow-overflow data-start="0" data-duration="23.3" data-track-index="0" width="1080" height="1920"></canvas>
+      <div id="scale">
+        <div class="tag clip" data-start="0.300" data-duration="2.180" data-track-index="6"><span>MOSQUITO 1 · YOU 0</span></div>
+        <div class="tag clip" data-start="2.580" data-duration="2.250" data-track-index="6"><span>MOSQUITO 1 · YOU 0</span></div>
+        <div class="tag clip" data-start="4.930" data-duration="2.650" data-track-index="6"><span>MOSQUITO 1 · YOU 0</span></div>
+        <div class="tag clip" data-start="7.680" data-duration="1.850" data-track-index="6"><span>MOSQUITO 1 · YOU 0</span></div>
+        <div class="tag clip" data-start="9.900" data-duration="2.180" data-track-index="6"><span>MOSQUITO 2 · YOU 0</span></div>
+        <div class="tag clip" data-start="12.180" data-duration="2.600" data-track-index="6"><span>MOSQUITO 2 · YOU 0</span></div>
+        <div class="tag clip" data-start="14.880" data-duration="1.500" data-track-index="6"><span>MOSQUITO 2 · YOU 0</span></div>
+        <div class="tag clip" data-start="18.400" data-duration="1.580" data-track-index="6"><span>MOSQUITO 3 · YOU 0</span></div>
+        <div class="tag clip" data-start="20.080" data-duration="3.200" data-track-index="6"><span>MOSQUITO 3 · YOU 0</span></div>
+        <div id="pov" class="clip" data-start="0" data-duration="23.3" data-track-index="4"><div id="ret"></div></div>
+        <div id="rflash" class="clip" data-start="0" data-duration="23.3" data-track-index="5"></div>
+        <div id="hookwrap" class="clip" data-start="0" data-duration="2.500" data-track-index="7"><div id="hook">3 AM: YOU VS HER</div></div>
+        <div id="flash" class="clip" data-start="0" data-duration="23.3" data-track-index="5"></div>
+        <div id="capwrap" class="clip" data-start="0" data-duration="23.3" data-track-index="6"><div id="cap"></div></div>
+      </div>
+      <audio id="vo" class="clip" data-start="0" data-duration="23.3" data-track-index="8" src="assets/audio/vo.wav"></audio>
+    </div>
+    <script>
+      window.TIMING = {"bite": 18.51, "end": 23.3, "shots": [[1, 0.0, 2.5, 1], [2, 2.5, 4.85, 2], [3, 4.85, 7.6, 3], [4, 7.6, 9.55, 4], [5, 9.55, 12.1, 5], [6, 12.1, 14.8, 6], [7, 14.8, 16.4, 7], [8, 16.4, 20.0, 8], [9, 20.0, 23.3, 9]]};
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const CAPS = [[0.12, 0.52, "You just"], [0.52, 1.2, "slapped your"], [1.2, 1.74, "own face"], [1.74, 2.55, "again"], [2.55, 3.59, "Light on"], [3.59, 4.25, "and she's"], [4.25, 4.9, "gone"], [4.9, 5.44, "You check the"], [5.44, 5.9, "wall"], [5.9, 6.52, "the curtain"], [6.52, 6.98, "under the"], [6.98, 7.68, "bed"], [7.68, 8.32, "But here's"], [8.32, 8.6, "what you"], [8.6, 9.61, "can't see"], [9.61, 10.21, "She's riding"], [10.21, 10.63, "on your"], [10.63, 11.66, "slipper"], [12.2, 12.66, "Then it gets"], [12.66, 13.45, "worse"], [13.48, 13.88, "She's on your"], [13.88, 14.59, "nose"], [15.05, 15.65, "One clean"], [15.65, 16.56, "shot"], [17.15, 18.12, "You missed"], [18.27, 19.4, "She didn't"], [20.12, 21.13, "Light off"], [21.16, 22.03, "Goodnight"]];
+      const capEl = document.getElementById("cap"); let last = null; const clock = { t: 0 };
+      tl.to(clock, { t: 23.3, duration: 23.3, ease: "none", onUpdate: () => {
+        const t = clock.t, c = CAPS.find((x) => t >= x[0] && t < x[1]);
+        if (c !== last) { capEl.textContent = c ? c[2] : ""; last = c; const w = capEl.scrollWidth; capEl.dataset.fit = w > 1000 ? 1000 / w : 1; }
+        const k = c ? Math.min(1, (t - c[0]) / 0.08) : 1; capEl.style.transform = `scale(${(1.08 - 0.08 * k) * capEl.dataset.fit})`;
+      } }, 0);
+      document.querySelectorAll(".tag").forEach((el) => { const a = parseFloat(el.dataset.start), b = a + parseFloat(el.dataset.duration);
+        tl.from(el.querySelector("span"), { scale: 0.4, opacity: 0, duration: 0.3, ease: "back.out(2.5)" }, a); tl.to(el, { opacity: 0, duration: 0.15 }, b - 0.15); });
+      tl.to("#hook", { opacity: 0, duration: 0.12 }, 2.380);
+      tl.to({}, { duration: 0.01 }, 23.29);
+      window.__timelines["main"] = tl;
+    </script>
+    <script type="module" src="./assets/scenes.js?v=20"></script>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+raw*.mp4
+render*.log
+out/
+vo/v1/*.wav
+vo/v1/[ab].txt
+work-*/
