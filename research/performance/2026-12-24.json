@@ -1,0 +1,13 @@
+{"channel": "UC36saXPIdMKHYqTd-WPPciQ", "date": "2026-12-24",
+ "source": "YouTube Studio screenshots from the owner (verified); brightness = mean luma (0-255) of the first second of our source files (measured, the uploaded cut may differ)",
+ "videos": [
+  {"title": "This Squirrel Beat EVERY B...", "stayed_pct": 60.8, "swiped_pct": 39.2, "avg_view": "0:29", "avg_view_pct": 64.6, "engaged_views_approx": 790, "days": 5, "first_second_luma": 145, "opening": "daylight, big face, voice starts with 'You', caption"},
+  {"title": "How NOT To Outsmart A Genie", "stayed_pct": 57.0, "swiped_pct": 43.0, "avg_view_pct": null, "engaged_views": 790, "days": 21, "first_second_luma": 145, "opening": "bright room, big shocked face, premise as text on frame 0"},
+  {"title": "The 3 AM vs. 7 AM struggle", "stayed_pct": 41.4, "swiped_pct": 58.6, "avg_view": "0:23", "avg_view_pct": 179.1, "engaged_views_approx": 504, "days": 13, "first_second_luma": 95, "opening": "dark, split screen, small figures, only time labels"},
+  {"title": "He found the only gap in the net", "stayed_pct": 36.7, "swiped_pct": 63.3, "avg_view": "0:17", "avg_view_pct": 115.9, "engaged_views": null, "days": 15, "first_second_luma": 111, "opening": "dark, grey-blue, small mosquito behind a net pattern, no text"}],
+ "lessons": [
+  "The first second is the bottleneck: 39-63% swipe away on all four. Reference channel (its own claim, reel-notes-decodingyt.md): 63% stayed = 1,200 views, 75% = 26,000.",
+  "People who stay on the two short ones rewatch them (116% and 179%), so the stories work; the openings do not.",
+  "The two best openings are bright, with one big face and the premise in words within the first second. The two worst are dark, with small figures and no premise. Four videos only: a strong hint, not proof; brightness, face size and text all changed together.",
+  "Test target: stayed_pct of 70 or more. Log it for every new Short."],
+ "santa_short_risk": "Its first second measures 108, as dark as the two worst; it does have the text, the voice and a large mosquito."}
