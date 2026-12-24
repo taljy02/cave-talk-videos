@@ -30,18 +30,24 @@ It's 26.2 s long, 9:16, 30 fps (v2, made to the owner's production notes; the sc
 | 20.9 | Santa proudly points at the glowing nose, then struts to the window; she drifts off, full | Rudolph's out of a job. | RUDOLPH: FIRED |
 | 23.3 | He sleeps for real, smiling; she lands on the bow of the present and falls asleep on it; held | Merry Christmas. | FROM: SANTA |
 
-## Packaging
-**Title:** pick one.
-- `The Mosquito That Fired Rudolph 🦟🎅 #shorts` **(recommended)**
-- `When you can't sleep on Christmas Eve 🎅 #shorts`
-- `Mosquito vs Santa 🦟🎄 #shorts`
+## Packaging (rewritten 2026-12-24 from live search results)
+**Title:** `Can't Sleep on Christmas Eve? Blame This Mosquito 🦟🎅 #shorts`
 
-**Description:**
-> She was supposed to wait for Santa… 🦟🎅 Who's still awake on Christmas Eve? 👇 #christmas #santa #rudolph #mosquito #animation 🪨
+Why: "I Can't Fall Asleep On Christmas Eve" (Y-j0lFEFjws) has 1.07M views in 14 days, and several new uploads use the same phrase. It is also exactly what the video shows. Rudolph is left to the thumbnail text.
 
-**Tags:** mosquito, mosquito funny, santa, rudolph, christmas eve, christmas animation, cant sleep christmas eve, funny animation, stickman animation, relatable, shorts
+**YouTube description:**
+> Can't sleep on Christmas Eve? He has to fall asleep before Santa comes, but one mosquito has other plans. Then she spots Santa's nose... and Rudolph is out of a job. 🎅🦟
+>
+> A funny Christmas animation about Santa, Rudolph and the most annoying mosquito ever. 🪨
+>
+> #christmas #santa #funny
 
-**Pinned comment:** "Be honest: how old were you when you stopped trying to stay awake for Santa? 👇"
+**TikTok / Instagram caption:**
+> Can't sleep on Christmas Eve? Blame her 🦟🎅 Wait for Rudolph 😭 #christmas #christmaseve #santa #rudolph #animation
+
+**Tags:** cant sleep on christmas eve, christmas eve, santa, santa claus, rudolph, mosquito, funny christmas animation, christmas shorts, santa animation, mosquito funny, stickman animation, christmas comedy
+
+**Pinned comment:** Who else is still awake? What time is it where you are? 👇
 
 ## When to post (Metricool best times, Europe/London)
 | Network | Best slot | Value |
