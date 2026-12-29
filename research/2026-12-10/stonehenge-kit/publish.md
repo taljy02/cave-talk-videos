@@ -4,7 +4,9 @@ Kit version: same voice, captions, sound and timing as the Blender cut, scenes r
 Length about 40 s, 1080x1920.
 
 ## Title
-How did they move 25-ton stones with NO wheels? 🪨 #shorts
+How Was Stonehenge Built Without Wheels? 🪨
+
+Cover: thumbnail.png (sources in thumb-src/, uses kit/stone-kit.js). Chosen 2026-12-29 from six YouTube searches.
 
 ## Description
 No wheels. No metal. Just wood, rope and a very good plan. 🪨
